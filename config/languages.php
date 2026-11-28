@@ -145,6 +145,13 @@ return [
             'html' => 'ta',
             'carbon' => 'ta',
         ],
+        'vi' => [
+            'name' => 'Vietnamese',
+            'native' => 'Tiếng Việt',
+            'flag' => '🇻🇳',
+            'html' => 'vi',
+            'carbon' => 'vi',
+        ],
     ],
 
     'session_key' => 'locale',
