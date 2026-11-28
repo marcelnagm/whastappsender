@@ -131,6 +131,13 @@ return [
             'html' => 'te',
             'carbon' => 'te',
         ],
+        'tr' => [
+            'name' => 'Turkish',
+            'native' => 'Türkçe',
+            'flag' => '🇹🇷',
+            'html' => 'tr',
+            'carbon' => 'tr',
+        ],
     ],
 
     'session_key' => 'locale',
