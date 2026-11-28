@@ -118,6 +118,7 @@ Real screens of the system running with **fictional demo data** (a plant shop). 
 | [Saved views](#-saved-views) | Named filters of contacts, follow-ups and funnel, private or shared |
 | [Mission control](#️-mission-control--pending-replies) | First screen after login: urgent queue, people requested, pending replies, channel health, today, workload, follow-ups, sales |
 | [Opt-out (chat or link)](#-opt-out-stop-messages-by-chat-or-by-link) | Customers stop by word, phrase or personal link; optional opt-out line in every campaign |
+| [Languages](#-languages) | 18 UI languages including Arabic/Urdu right-to-left, how to add more |
 | [Win/loss analysis](#-winloss-analysis) | Why deals are lost, win rate by origin and by person, catalog of lost reasons |
 | [Typebot flows](#-typebot-flows) | Typebot conversation flows on every channel, with hand-over to a person |
 | [Data export](#-data-export) | CSV backup of contacts, companies, deals, tasks, messages and consent history |
@@ -1251,6 +1252,37 @@ You can write your own sentence, with `{word}` and `{link}` placeholders: `Chega
 
 Needs `php artisan migrate` (adds `optout_mode`, `optout_text`, `optout_confirm` and `optout_confirm_text` to `users`).
 
+## 🌍 Languages
+
+The whole interface is available in **18 languages**: the original English, Portuguese (BR) and Spanish plus the 15 most spoken languages in the world (Ethnologue ranking by total speakers). Each user picks a language in the selector and the choice is stored per user; `APP_LOCALE` sets the default.
+
+| | Code | Language | Native name | Sample phrase |
+|---|---|---|---|---|
+| 🇺🇸 | `en` | English | English | Welcome back |
+| 🇧🇷 | `pt_BR` | Portuguese (Brazil) | Português (Brasil) | Bem-vindo de volta |
+| 🇪🇸 | `es` | Spanish | Español | Bienvenido de nuevo |
+| 🇨🇳 | `zh_CN` | Chinese (Simplified) | 简体中文 | 欢迎回来 |
+| 🇮🇳 | `hi` | Hindi | हिन्दी | वापसी पर स्वागत है |
+| 🇸🇦 | `ar` | Arabic (RTL) | العربية | مرحباً بعودتك |
+| 🇫🇷 | `fr` | French | Français | Bon retour parmi nous |
+| 🇧🇩 | `bn` | Bengali | বাংলা | আবার স্বাগতম |
+| 🇷🇺 | `ru` | Russian | Русский | С возвращением |
+| 🇵🇰 | `ur` | Urdu (RTL) | اردو | خوش آمدید |
+| 🇮🇩 | `id` | Indonesian | Bahasa Indonesia | Selamat datang kembali |
+| 🇩🇪 | `de` | German | Deutsch | Willkommen zurück |
+| 🇯🇵 | `ja` | Japanese | 日本語 | おかえりなさい |
+| 🇮🇳 | `mr` | Marathi | मराठी | पुन्हा स्वागत आहे |
+| 🇮🇳 | `te` | Telugu | తెలుగు | తిరిగి స్వాగతం |
+| 🇹🇷 | `tr` | Turkish | Türkçe | Tekrar hoş geldiniz |
+| 🇮🇳 | `ta` | Tamil | தமிழ் | மீண்டும் வருக |
+| 🇻🇳 | `vi` | Vietnamese | Tiếng Việt | Chào mừng trở lại |
+
+* **Right-to-left:** Arabic and Urdu set `dir="rtl"` on the `<html>` tag automatically (`'rtl' => true` in `config/languages.php`).
+* **Files per language:** `lang/<code>.json` (UI strings, English text is the key) and `lang/<code>/{auth,pagination,passwords,validation}.php` (framework messages, based on [Laravel-Lang](https://github.com/Laravel-Lang/lang)).
+* **Fallback:** a key that is missing in a language falls back to English, so a partial translation never breaks a screen.
+* **Machine translated:** the 15 new packs were produced by machine translation with placeholders (`:name`, `{count}`…) validated automatically; a review by native speakers is recommended before relying on them for customer-facing wording.
+* **Adding another language:** create `lang/<code>.json` and the four group files, then add an entry (`name`, `native`, `flag`, `html`, `carbon`, optional `rtl`) to `config/languages.php`. `tests/Feature/LanguagesTest.php` checks completeness automatically.
+
 ## 🏆 Win/loss analysis
 
 Menu **Funnel → Win/loss** (`/pipeline/win-loss`, deals permission). For the deals closed in the last 30/90/365 days it shows won and lost counts and value, the **win rate**, the **lost reasons** (grouped ignoring case and spaces, with share and lost value) and the win rate **by lead origin** and **by person in charge**.
@@ -1655,7 +1687,7 @@ All variables live in `.env` (copy `.env.example`, which carries the same commen
 | `APP_DEBUG` | false | Shows stack traces to visitors. Never `true` in production |
 | `APP_URL` | — **required** | Public https address; used to build webhook / OAuth callback URLs of every channel and payment gateway |
 | `FORCE_HTTPS` | false | Forces https links behind a TLS-terminating proxy |
-| `APP_LOCALE` | en | Default UI language (`en`, `pt_BR`, `es`) when the user has not chosen one |
+| `APP_LOCALE` | en | Default UI language (any code from `config/languages.php`, e.g. `en`, `pt_BR`, `es`, `zh_CN`, `ar`) when the user has not chosen one |
 | `LOG_CHANNEL`, `LOG_LEVEL` | stack, debug | Where logs go and the minimum level recorded |
 
 ### Database, cache, queue, storage, mail
@@ -1822,7 +1854,7 @@ Gateway credentials (Asaas, Efí, AbacatePay, Stone, Stripe, PayPal, PagBank, Me
 * ✅ **Smart Lead Management:** Bulk import via Excel/CSV with dynamic column mapping.
 * ✅ **High-Fidelity Multimedia:** Support for Images, PDFs, Videos, and Audio (OGG format to simulate human recording).
 * ✅ **WhatsApp Chat (CRM):** WhatsApp Web-style inbox with text, media, voice notes, replies, reactions and a CRM side panel.
-* ✅ **Multi-language UI:** English, Portuguese (BR) and Spanish with a language selector (`config/languages.php`).
+* ✅ **Multi-language UI:** 18 languages (English, Portuguese, Spanish + the 15 most spoken worldwide, with RTL for Arabic/Urdu) and a language selector (`config/languages.php`) — see [Languages](#-languages).
 * ✅ **Fair Send Queue:** every batch of 50 messages is balanced across users and sessions, so no campaign starves the others.
 * ✅ **Plans & Billing:** freemium + 3 plans, trial, due dates, grace period and read-only blocking for non-payment.
 * ✅ **Payments (Asaas, Efí, AbacatePay, Stone, Stripe, PayPal, PagBank, Mercado Pago):** Pix and credit card, one-time or automatic renewal, several providers at once, configured from the admin area.
