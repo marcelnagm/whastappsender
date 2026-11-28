@@ -138,6 +138,13 @@ return [
             'html' => 'tr',
             'carbon' => 'tr',
         ],
+        'ta' => [
+            'name' => 'Tamil',
+            'native' => 'தமிழ்',
+            'flag' => '🇮🇳',
+            'html' => 'ta',
+            'carbon' => 'ta',
+        ],
     ],
 
     'session_key' => 'locale',
