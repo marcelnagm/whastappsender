@@ -1,0 +1,182 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Models\Chat;
+use App\Models\CommerceSetting;
+use App\Models\Deal;
+use App\Models\PrivacySetting;
+use App\Services\AI\Llm\LlmException;
+use App\Services\Copilot\AiDisclosure;
+use App\Services\Copilot\CampaignRoi;
+use App\Services\Copilot\ChatCheckout;
+use App\Services\Copilot\IdentityResolver;
+use App\Services\Copilot\OutcomeMeter;
+use App\Services\Copilot\PaymentReminders;
+use App\Services\Copilot\RetentionRunner;
+use App\Services\Copilot\SalesCoach;
+use App\Services\Copilot\VerticalPacks;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+
+/** Payment reminders, checkout in the chat, one identity across channels, active privacy, campaign return, coaching, industry packs and outcome metering (REST + MCP tools). */
+class GrowthController extends ApiController
+{
+    // ---- payment reminders -----------------------------------------------------------------------------------------------
+
+    public function paymentSettings()
+    {
+        return $this->success(CommerceSetting::for(Auth::id())->only(['payment_instructions', 'dunning_enabled', 'dunning_days']));
+    }
+
+    public function updatePaymentSettings(Request $request)
+    {
+        $d = $request->validate(['payment_instructions' => 'nullable|string|max:1500', 'dunning_enabled' => 'sometimes|boolean', 'dunning_days' => ['sometimes', 'string', 'max:40', 'regex:/^-?\d{1,3}(,-?\d{1,3}){0,5}$/']]);
+        $cfg = CommerceSetting::for(Auth::id());
+        $cfg->fill($d)->save();
+
+        return $this->success($cfg->only(['payment_instructions', 'dunning_enabled', 'dunning_days']), 'Payment settings saved.');
+    }
+
+    public function reminders()
+    {
+        return $this->success(app(PaymentReminders::class)->upcoming(Auth::user()));
+    }
+
+    public function runReminders()
+    {
+        $cfg = CommerceSetting::for(Auth::id());
+        abort_if(!$cfg->exists || !$cfg->dunning_enabled, 422, 'Turn on the payment reminders first.');
+
+        return $this->success(app(PaymentReminders::class)->runFor($cfg));
+    }
+
+    public function markPaid(int $deal)
+    {
+        $d = Deal::where('user_id', Auth::id())->findOrFail($deal);
+
+        return $this->success(['deal_id' => $d->id, 'renews_at' => app(PaymentReminders::class)->markPaid($d)->renews_at?->toDateString()]);
+    }
+
+    // ---- checkout in the chat --------------------------------------------------------------------------------------------
+
+    public function sendCatalog(Chat $chat)
+    {
+        $this->authorizeOwner($chat);
+
+        return $this->success(app(ChatCheckout::class)->sendCatalog($chat, Auth::user(), Auth::id()));
+    }
+
+    public function cart(Request $request, Chat $chat)
+    {
+        $this->authorizeOwner($chat);
+        $d = $request->validate(['items' => 'required|array|min:1|max:30', 'items.*.product_id' => 'nullable|integer', 'items.*.name' => 'nullable|string|max:120',
+            'items.*.unit_price' => 'nullable|numeric|min:0', 'items.*.quantity' => 'nullable|numeric|min:0.01|max:100000', 'items.*.discount_pct' => 'nullable|numeric|min:0|max:100', 'send' => 'sometimes|boolean']);
+
+        return $this->success(app(ChatCheckout::class)->cart($chat, Auth::user(), $d['items'], Auth::id(), $request->boolean('send', true)));
+    }
+
+    public function confirmOrder(int $deal)
+    {
+        $d = Deal::where('user_id', Auth::id())->findOrFail($deal);
+        $d = app(ChatCheckout::class)->confirmPayment($d);
+
+        return $this->success(['deal_id' => $d->id, 'status' => $d->status]);
+    }
+
+    // ---- one identity across channels ------------------------------------------------------------------------------------
+
+    public function identitySuggestions(Request $request)
+    {
+        return $this->success(app(IdentityResolver::class)->suggestions(Auth::id(), min(max((int) $request->input('limit', 50), 1), 200)));
+    }
+
+    public function linkIdentities(Request $request)
+    {
+        $d = $request->validate(['channel_contact_id' => 'required|integer', 'whatsapp_contact_id' => 'required|integer']);
+        app(IdentityResolver::class)->apply(Auth::id(), $d['channel_contact_id'], $d['whatsapp_contact_id']);
+
+        return $this->success(['linked' => true]);
+    }
+
+    public function autoLinkIdentities()
+    {
+        return $this->success(['linked' => app(IdentityResolver::class)->autoLink(Auth::id())]);
+    }
+
+    // ---- active privacy --------------------------------------------------------------------------------------------------
+
+    public function privacySettings()
+    {
+        return $this->success(PrivacySetting::for(Auth::id())->only(['message_retention_months', 'inactive_contact_months', 'mask_pii_for_ai']));
+    }
+
+    public function updatePrivacySettings(Request $request)
+    {
+        $d = $request->validate(['message_retention_months' => 'nullable|integer|min:1|max:120', 'inactive_contact_months' => 'nullable|integer|min:6|max:240', 'mask_pii_for_ai' => 'sometimes|boolean']);
+        $cfg = PrivacySetting::for(Auth::id());
+        $cfg->fill($d)->save();
+
+        return $this->success($cfg->only(['message_retention_months', 'inactive_contact_months', 'mask_pii_for_ai']), 'Privacy settings saved.');
+    }
+
+    public function aiDisclosure(Request $request)
+    {
+        return $this->success(app(AiDisclosure::class)->summary(Auth::id(), min(max((int) $request->input('days', 30), 1), 365)));
+    }
+
+    /** Dry run by default; dry_run=false really wipes. */
+    public function retention(Request $request)
+    {
+        $cfg = PrivacySetting::for(Auth::id());
+        abort_if(!$cfg->exists, 422, 'Save the privacy settings first.');
+
+        return $this->success(app(RetentionRunner::class)->run($cfg, $request->boolean('dry_run', true)) + ['dry_run' => $request->boolean('dry_run', true)]);
+    }
+
+    // ---- return, coaching, packs, outcomes -------------------------------------------------------------------------------
+
+    public function roi(Request $request)
+    {
+        return $this->success(app(CampaignRoi::class)->report(Auth::id(), min(max((int) $request->input('days', 90), 1), 365), $request->filled('window_days') ? max(1, (int) $request->input('window_days')) : null,
+            $request->filled('cost_per_message') ? max(0, (float) $request->input('cost_per_message')) : null));
+    }
+
+    public function coaching(Request $request)
+    {
+        $days = min(max((int) $request->input('days', 30), 7), 180);
+        $coach = app(SalesCoach::class);
+
+        return $this->success($request->filled('agent_id') ? $coach->metrics(Auth::user(), (int) $request->input('agent_id'), $days) : $coach->team(Auth::user(), $days));
+    }
+
+    /** Written coaching note by the AI agent for one person (spends AI). */
+    public function coach(Request $request, int $agent)
+    {
+        try {
+            $r = app(SalesCoach::class)->coach(Auth::user(), $agent, min(max((int) $request->input('days', 30), 7), 180));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+
+        return $this->success($r->only(['id', 'agent_id', 'period_days', 'metrics', 'tips', 'ai_text']));
+    }
+
+    public function packs()
+    {
+        return $this->success(app(VerticalPacks::class)->all());
+    }
+
+    public function applyPack(string $key)
+    {
+        return $this->success(app(VerticalPacks::class)->apply(Auth::user(), $key));
+    }
+
+    public function outcomes(Request $request)
+    {
+        $m = $request->filled('month') && preg_match('/^\d{4}-\d{2}$/', $request->input('month')) ? Carbon::createFromFormat('Y-m-d', $request->input('month') . '-01') : null;
+
+        return $this->success(app(OutcomeMeter::class)->usage(Auth::user(), $m));
+    }
+}

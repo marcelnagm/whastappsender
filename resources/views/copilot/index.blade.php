@@ -6,6 +6,7 @@
 <div class="container py-4" style="max-width:1040px">
   <h4 class="mb-1"><i class="bi bi-stars me-1"></i> {{ __('Sales copilot') }}</h4>
   <p class="text-muted small">{{ __('An AI agent that follows up on quiet deals inside rules you set, a lead score that learns from your own sales, and an early warning for customers drifting away.') }}</p>
+  <p class="small"><a href="{{ route('copilot.tools') }}">{{ __('Copilot tools') }} &rarr;</a> <span class="text-muted">{{ __('payment reminders, privacy, campaign return, coaching, industry packs') }}</span></p>
   @include('layouts.partials.messages')
 
   <div class="row g-3 mb-3">

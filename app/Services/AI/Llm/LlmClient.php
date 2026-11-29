@@ -34,6 +34,8 @@ class LlmClient
         }
 
         $messages = $this->cleanTurns($messages);
+        // privacy: mask personal identifiers when the account asked for it and log what leaves for the provider
+        $messages = app(\App\Services\Copilot\AiDisclosure::class)->filter($profile, $systemPrompt, $messages);
         if (!$messages) {
             throw new LlmException(__('Nothing to answer.'));
         }

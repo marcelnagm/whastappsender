@@ -19,4 +19,18 @@ return [
 
     // Contacts whose churn risk is recalculated per run
     'churn_batch' => max(1, (int) env('COPILOT_CHURN_BATCH', 500)),
+
+    // Campaign return: attribution window (days after the campaign message) and what one message costs you
+    'roi' => [
+        'window_days' => max(1, (int) env('COPILOT_ROI_WINDOW_DAYS', 7)),
+        'cost_per_message' => (float) env('COPILOT_ROI_COST_PER_MESSAGE', 0),
+    ],
+
+    // Pricing by result: rates used to ESTIMATE what the AI delivered (0 = not priced). Plan invoices are not changed by these.
+    'outcomes' => [
+        'per_resolved_cents' => (int) env('COPILOT_PRICE_PER_RESOLVED_CENTS', 0),
+        'per_ai_message_cents' => (int) env('COPILOT_PRICE_PER_AI_MESSAGE_CENTS', 0),
+        'won_value_pct' => (float) env('COPILOT_PRICE_WON_VALUE_PCT', 0),
+        'currency' => env('COPILOT_PRICE_CURRENCY', 'BRL'),
+    ],
 ];

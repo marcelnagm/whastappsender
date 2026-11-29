@@ -1383,7 +1383,13 @@
       try { cpRender(await api(cfg.chatBase + '/' + chat.id + '/copilot', { method: 'POST', body: {} })); } catch (e) { toast(e.message); }
       cpBtn.disabled = false;
     });
-    cp.appendChild(cpBody); cp.appendChild(cpBtn);
+    var cpCat = h('button', 'btn btn-sm btn-outline-secondary mt-1 ms-1', T.cpCatalog); cpCat.type = 'button';
+    cpCat.addEventListener('click', async function () {
+      cpCat.disabled = true;
+      try { var r = await api(cfg.chatBase + '/' + chat.id + '/copilot/catalog', { method: 'POST', body: {} }); toast(r.sent ? T.cpCatalogSent : (r.reason || '')); } catch (e) { toast(e.message); }
+      cpCat.disabled = false;
+    });
+    cp.appendChild(cpBody); cp.appendChild(cpBtn); cp.appendChild(cpCat);
     host.appendChild(cp);
 
     // follow-up sequences

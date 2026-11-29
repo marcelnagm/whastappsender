@@ -67,6 +67,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('chat:wake')->everyMinute()->withoutOverlapping()->onOneServer();
         // First-response SLA alerts and escalations
         // Sales copilot: autonomous follow-up (guard-rails per account) and churn risk
+        $schedule->command('copilot:daily')->dailyAt('09:30')->withoutOverlapping()->onOneServer();
         $schedule->command('copilot:run')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
 
         $schedule->command('sla:check')->everyMinute()->withoutOverlapping()->onOneServer();

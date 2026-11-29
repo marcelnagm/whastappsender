@@ -94,6 +94,14 @@ class CopilotController extends Controller
         return response()->json($this->payload($chat, $s));
     }
 
+    /** Sends the product catalog to the conversation. */
+    public function catalog(Request $request, Chat $chat): JsonResponse
+    {
+        $this->authorizeChat($request, $chat);
+
+        return response()->json(app(\App\Services\Copilot\ChatCheckout::class)->sendCatalog($chat, $request->user(), $request->user()->id));
+    }
+
     private function payload(Chat $chat, array $s): array
     {
         $risk = $chat->contact_id ? Contact::whereKey($chat->contact_id)->first(['churn_risk', 'churn_reasons']) : null;

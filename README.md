@@ -118,7 +118,7 @@ Real screens of the system running with **fictional demo data** (a plant shop). 
 | [Saved views](#-saved-views) | Named filters of contacts, follow-ups and funnel, private or shared |
 | [Mission control](#️-mission-control--pending-replies) | First screen after login: urgent queue, people requested, pending replies, channel health, today, workload, follow-ups, sales |
 | [Opt-out (chat or link)](#-opt-out-stop-messages-by-chat-or-by-link) | Customers stop by word, phrase or personal link; optional opt-out line in every campaign |
-| [Sales copilot](#-sales-copilot) | Autonomous follow-up with guard-rails, predictive lead score, churn risk, conversation summary and next action (also as MCP tools) |
+| [Sales copilot](#-sales-copilot) | Autonomous follow-up, predictive lead score, churn risk, summaries, payment reminders and checkout in the chat, one identity across channels, active privacy, campaign ROI, coaching, industry packs, result metering (all also as REST and MCP tools) |
 | [Languages](#-languages) | 18 UI languages including Arabic/Urdu right-to-left, how to add more |
 | [Win/loss analysis](#-winloss-analysis) | Why deals are lost, win rate by origin and by person, catalog of lost reasons |
 | [Typebot flows](#-typebot-flows) | Typebot conversation flows on every channel, with hand-over to a person |
@@ -1255,7 +1255,7 @@ Needs `php artisan migrate` (adds `optout_mode`, `optout_text`, `optout_confirm`
 
 ## 🧠 Sales copilot
 
-Three tools that reuse what the CRM already knows (deal forecast, contact score, sequences, consent, AI agents). Menu: **Automations → Sales copilot** (`/copilot`); the summary also appears in the side panel of every conversation.
+Ten tools that reuse what the CRM already knows (deal forecast, contact score, sequences, consent, AI agents). Menu: **Automations → Sales copilot** (`/copilot`) and **Copilot tools** (`/copilot/tools`, items 4–10); the summary also appears in the side panel of every conversation.
 
 ### 1. Autonomous follow-up with guard-rails
 An AI agent drafts a short nudge for **open deals that went quiet** and, only inside the rules you set, sends it.
@@ -1273,6 +1273,31 @@ An AI agent drafts a short nudge for **open deals that went quiet** and, only in
 ### 3. Conversation summary and next best action
 In the side panel of a conversation, **Summarize and suggest next action** asks the AI agent for a short summary, sentiment, objections, the next step and a ready-to-edit reply (**Use this reply** puts it in the message box; nothing is sent automatically). The result is cached until a newer message arrives, opening the panel never spends AI, and without an agent you still get the rule-based next action of the deal forecast. Not implemented: transcription of WhatsApp voice notes.
 
+### 4. Payment reminders in the chat
+Subscription deals (won, with a billing cycle and a renewal date) get a message in **the customer's own chat** around the renewal date, carrying the account's **payment instructions** (Pix copy-and-paste, payment link...). Steps are days from the renewal date (default `-2,0,3,7`); only the **latest due step** is sent and older ones are marked skipped, so starting late never floods a customer. Opt-out / ignored contacts, the channel reply window and quiet hours are respected (a blocked reminder is retried on the next run). When a person confirms the payment (**Mark renewal paid**, which moves the renewal date forward) the reminders of the cycle stop. Configure under **Copilot tools** → *Payment reminders in the chat*; `copilot:daily` sends them every day at 09:30.
+> The CRM does **not** charge your customers itself (the payment gateways of the system bill the platform subscription): customers pay with your instructions and a person confirms.
+
+### 5. Checkout in the chat
+In the side panel **Send catalog** posts your active products to the conversation. The **cart** (API/MCP `create_chat_cart`, or the items of the deal) becomes the items of the conversation's deal and a **proposal** (the same public page where the customer accepts); one message carries the order, the total, the proposal link and your payment instructions. Changing the cart updates the same proposal. When a person confirms the payment (`confirm_order_payment`) the deal is closed as **won**.
+
+### 6. One identity across channels
+Telegram, Instagram, Facebook, TikTok and e-mail contacts are matched with WhatsApp contacts by **e-mail** and **phone number** (strong) or **full name** (weak, only suggested). A strong match with exactly one candidate has confidence *high* and is linked automatically by `copilot:daily`; everything else is a suggestion confirmed by a person (**Copilot tools** → *Same person on another channel?*). Linking reuses the channel links, so the person gets one timeline, score and set of deals.
+
+### 7. Active privacy
+* **Retention:** wipe message texts and media older than *N* months (the conversation and its dates stay for statistics) and anonymise contacts inactive for *N* months, with the same routine as a data-subject erasure. Contacts with an open deal or an active subscription are never touched. Preview first (dry run), then `copilot:daily` applies it.
+* **Masking for AI:** when turned on, e-mails, phone numbers, CPF/CNPJ and card numbers are replaced by placeholders (`[email]`, `[cpf]`...) in every text sent to an AI provider (agents, summaries, follow-ups, coaching, insights).
+* **AI disclosure log:** every request to a provider is recorded as provider, model, size and identifiers masked, never the content (`/api/v1/copilot/privacy/ai-log`, last 30 days on the screen).
+
+### 8. Campaign return (ROI)
+For every campaign: messages delivered, contacts who answered, **deals won by those contacts** and the revenue, all inside an attribution window after the message (`COPILOT_ROI_WINDOW_DAYS`, default 7), plus cost and ROI when you set what a message costs (`COPILOT_ROI_COST_PER_MESSAGE`). It is attribution by time window: a customer who bought for another reason inside the window is counted too, so read it as a guide. Not implemented: per-link click tracking.
+
+### 9. Sales coaching
+Per person: win rate, **median reply time**, share of slow answers, lost deals with no follow-up task and the most common lost reasons, with rule-based tips. `coach_agent` (or the API) adds a written note from the AI agent based on a few excerpts of won and lost conversations with identifiers masked; the AI phrases advice but never scores or ranks people. Numbers are in **Copilot tools** → *Sales coaching*.
+
+### 10. Industry packs and pricing by result
+* **Packs:** real estate, clinic, law firm and e-commerce (`config/verticals.php`, texts in English/Portuguese/Spanish and applied in the user's language) add a pipeline with stages, custom contact fields, lost reasons, quick replies and an **inactive** follow-up sequence to review. Applying only **adds what is missing**, so it can be repeated.
+* **Result metering:** per month, conversations **resolved by AI** (closed, answered by the AI and with no person writing), AI messages and won deals, with an **estimate** from the rates `COPILOT_PRICE_PER_RESOLVED_CENTS`, `COPILOT_PRICE_PER_AI_MESSAGE_CENTS` and `COPILOT_PRICE_WON_VALUE_PCT`. This is metering and an estimate: **plan invoices are not changed** by it (a plan billed by result would need a decision on how to invoice it).
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 
@@ -1285,10 +1310,23 @@ REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/
 | `get_lead_scores` | `GET /copilot/leads` | Open deals by chance to close, with reasons |
 | `get_churn_risk` / `refresh_churn_risk` | `GET /copilot/churn`, `POST /copilot/churn/{contact}/refresh` | Customers at risk |
 | `summarize_conversation` | `GET /copilot/conversations/{chat}/summary?refresh=1` | Summary and next action |
+| `get_payment_settings` / `update_payment_settings` | `GET/PUT /copilot/payments/settings` | Payment instructions and reminder schedule |
+| `list_payment_reminders` / `run_payment_reminders` | `GET /copilot/payments/reminders`, `POST .../reminders/run` | What would be sent / send now |
+| `mark_renewal_paid` | `POST /copilot/payments/{deal}/paid` | Confirm a subscription payment |
+| `send_catalog` / `create_chat_cart` | `POST /copilot/conversations/{chat}/catalog\|cart` | Catalog and order (proposal + payment instructions) in the chat |
+| `confirm_order_payment` | `POST /copilot/orders/{deal}/confirm` | Close the order as won |
+| `get_identity_suggestions` / `link_identities` / `auto_link_identities` | `GET /copilot/identity/suggestions`, `POST .../link`, `POST .../auto` | One identity across channels |
+| `get_privacy_settings` / `update_privacy_settings` | `GET/PUT /copilot/privacy/settings` | Retention and masking for AI |
+| `get_ai_disclosure_log` | `GET /copilot/privacy/ai-log` | What went to AI providers |
+| `run_data_retention` | `POST /copilot/privacy/retention` | Apply retention (`dry_run` defaults to true) |
+| `get_campaign_roi` | `GET /copilot/roi` | Delivered, replied, won, revenue, cost, ROI per campaign |
+| `get_coaching` / `coach_agent` | `GET /copilot/coaching`, `POST /copilot/coaching/{agent}` | Coaching numbers and AI note |
+| `list_industry_packs` / `apply_industry_pack` | `GET /copilot/packs`, `POST /copilot/packs/{key}` | Industry packs |
+| `get_outcome_usage` | `GET /copilot/outcomes?month=YYYY-MM` | Results delivered by the AI and estimate |
 
-Team roles: settings, drafts, leads and churn need **Automations**; the conversation summary needs **Chat**.
+Team roles: settings, drafts, leads, churn, reminders, identities, privacy and packs need **Automations**; the conversation summary, catalog and cart need **Chat**; campaign return, coaching and result metering need **Reports**.
 
-After pulling: `php artisan migrate` (tables `copilot_settings`, `copilot_actions`, `chat_summaries`; columns `churn_*` on contacts).
+After pulling: `php artisan migrate` (tables `copilot_settings`, `copilot_actions`, `chat_summaries`, `commerce_settings`, `dunning_notices`, `privacy_settings`, `ai_disclosures`, `coaching_reports`; columns `churn_*` on contacts). Schedule: `copilot:run` every 15 min (follow-ups, churn) and `copilot:daily` at 09:30 (payment reminders, identity links, retention; `--dry-run` for retention).
 
 ## 🌍 Languages
 
@@ -1730,6 +1768,9 @@ All variables live in `.env` (copy `.env.example`, which carries the same commen
 | `COPILOT_FOLLOWUP_MAX_PER_RUN` | 20 | Hard ceiling of drafts per account per run |
 | `COPILOT_HISTORY_ENABLED` | true | Blend the lead score with the win rate of closed deals |
 | `COPILOT_CHURN_BATCH` | 500 | Contacts whose churn risk is recalculated per run |
+| `COPILOT_ROI_WINDOW_DAYS` | 7 | Days after a campaign message in which replies and sales are attributed to it |
+| `COPILOT_ROI_COST_PER_MESSAGE` | 0 | What one campaign message costs you (to compute ROI) |
+| `COPILOT_PRICE_PER_RESOLVED_CENTS` / `COPILOT_PRICE_PER_AI_MESSAGE_CENTS` / `COPILOT_PRICE_WON_VALUE_PCT` / `COPILOT_PRICE_CURRENCY` | 0 / 0 / 0 / BRL | Rates for the result-metering estimate |
 | `LOG_CHANNEL`, `LOG_LEVEL` | stack, debug | Where logs go and the minimum level recorded |
 
 ### Database, cache, queue, storage, mail
@@ -1896,7 +1937,7 @@ Gateway credentials (Asaas, Efí, AbacatePay, Stone, Stripe, PayPal, PagBank, Me
 * ✅ **Smart Lead Management:** Bulk import via Excel/CSV with dynamic column mapping.
 * ✅ **High-Fidelity Multimedia:** Support for Images, PDFs, Videos, and Audio (OGG format to simulate human recording).
 * ✅ **WhatsApp Chat (CRM):** WhatsApp Web-style inbox with text, media, voice notes, replies, reactions and a CRM side panel.
-* ✅ **Sales copilot:** autonomous follow-up with guard-rails and approval, lead score that learns from your closed deals, churn risk and conversation summary with next best action, also as MCP tools — see [Sales copilot](#-sales-copilot).
+* ✅ **Sales copilot:** autonomous follow-up with guard-rails and approval, lead score that learns from your closed deals, churn risk, conversation summary, payment reminders and checkout in the chat, one identity across channels, active privacy, campaign ROI, coaching, industry packs and result metering, all as REST and MCP tools — see [Sales copilot](#-sales-copilot).
 * ✅ **Multi-language UI:** 18 languages (English, Portuguese, Spanish + the 15 most spoken worldwide, with RTL for Arabic/Urdu) and a language selector (`config/languages.php`) — see [Languages](#-languages).
 * ✅ **Fair Send Queue:** every batch of 50 messages is balanced across users and sessions, so no campaign starves the others.
 * ✅ **Plans & Billing:** freemium + 3 plans, trial, due dates, grace period and read-only blocking for non-payment.

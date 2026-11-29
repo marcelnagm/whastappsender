@@ -285,6 +285,8 @@
         assignedTo: @json(__('Handled by')),
         assignToMe: @json(__('Assign to me')),
         cpTitle: @json(__('Sales copilot')),
+        cpCatalog: @json(__('Send catalog')),
+        cpCatalogSent: @json(__('Catalog sent.')),
         cpSummarize: @json(__('Summarize and suggest next action')),
         cpSentiment: @json(__('Sentiment')),
         cpSent: { positive: @json(__('Positive')), neutral: @json(__('Neutral')), negative: @json(__('Negative')) },

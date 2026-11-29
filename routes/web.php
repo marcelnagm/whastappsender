@@ -109,6 +109,7 @@ Route::middleware(['auth', 'subscription.writable', 'plan.feature:chat'])->prefi
         Route::post('/chats/{chat}/assign', [$crm, 'assign'])->name('assign');
         Route::get('/chats/{chat}/copilot', [\App\Http\Controllers\CopilotController::class, 'show'])->name('copilot.show');
         Route::post('/chats/{chat}/copilot', [\App\Http\Controllers\CopilotController::class, 'summarize'])->middleware('throttle:20,1')->name('copilot.summarize');
+        Route::post('/chats/{chat}/copilot/catalog', [\App\Http\Controllers\CopilotController::class, 'catalog'])->middleware('throttle:20,1')->name('copilot.catalog');
         Route::post('/chats/{chat}/sequences', [\App\Http\Controllers\SequencesController::class, 'enroll'])->name('sequence.enroll');
         Route::delete('/chats/{chat}/sequences/{enrollment}', [\App\Http\Controllers\SequencesController::class, 'stop'])->whereNumber('enrollment')->name('sequence.stop');
         Route::post('/chats/{chat}/close', [$crm, 'close'])->name('close');
@@ -413,6 +414,12 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
     Route::get('copilot', [\App\Http\Controllers\CopilotController::class, 'index'])->name('copilot.index');
     Route::put('copilot', [\App\Http\Controllers\CopilotController::class, 'update'])->name('copilot.update');
     Route::post('copilot/actions/{action}/approve', [\App\Http\Controllers\CopilotController::class, 'approve'])->whereNumber('action')->name('copilot.approve');
+    Route::get('copilot/tools', [\App\Http\Controllers\CopilotToolsController::class, 'index'])->name('copilot.tools');
+    Route::post('copilot/tools/payments', [\App\Http\Controllers\CopilotToolsController::class, 'payments'])->name('copilot.tools.payments');
+    Route::post('copilot/tools/privacy', [\App\Http\Controllers\CopilotToolsController::class, 'privacy'])->name('copilot.tools.privacy');
+    Route::post('copilot/tools/retention', [\App\Http\Controllers\CopilotToolsController::class, 'retentionPreview'])->name('copilot.tools.retention');
+    Route::post('copilot/tools/packs/{key}', [\App\Http\Controllers\CopilotToolsController::class, 'pack'])->where('key', '[a-z]+')->name('copilot.tools.pack');
+    Route::post('copilot/tools/link', [\App\Http\Controllers\CopilotToolsController::class, 'link'])->name('copilot.tools.link');
     Route::post('copilot/actions/{action}/reject', [\App\Http\Controllers\CopilotController::class, 'reject'])->whereNumber('action')->name('copilot.reject');
 
     // Follow-up tasks

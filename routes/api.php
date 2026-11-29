@@ -154,6 +154,29 @@ Route::prefix('v1')->group(function () {
         Route::post('/copilot/churn/{contact}/refresh', [\App\Http\Controllers\Api\CopilotController::class, 'refreshChurn']);
         Route::get('/copilot/conversations/{chat}/summary', [\App\Http\Controllers\Api\CopilotController::class, 'summary']);
 
+        // Copilot, phase two (also MCP tools): reminders, checkout in the chat, identities, privacy, return, coaching, packs, outcomes
+        Route::get('/copilot/payments/settings', [\App\Http\Controllers\Api\GrowthController::class, 'paymentSettings']);
+        Route::put('/copilot/payments/settings', [\App\Http\Controllers\Api\GrowthController::class, 'updatePaymentSettings']);
+        Route::get('/copilot/payments/reminders', [\App\Http\Controllers\Api\GrowthController::class, 'reminders']);
+        Route::post('/copilot/payments/reminders/run', [\App\Http\Controllers\Api\GrowthController::class, 'runReminders']);
+        Route::post('/copilot/payments/{deal}/paid', [\App\Http\Controllers\Api\GrowthController::class, 'markPaid'])->whereNumber('deal');
+        Route::post('/copilot/conversations/{chat}/catalog', [\App\Http\Controllers\Api\GrowthController::class, 'sendCatalog']);
+        Route::post('/copilot/conversations/{chat}/cart', [\App\Http\Controllers\Api\GrowthController::class, 'cart']);
+        Route::post('/copilot/orders/{deal}/confirm', [\App\Http\Controllers\Api\GrowthController::class, 'confirmOrder'])->whereNumber('deal');
+        Route::get('/copilot/identity/suggestions', [\App\Http\Controllers\Api\GrowthController::class, 'identitySuggestions']);
+        Route::post('/copilot/identity/link', [\App\Http\Controllers\Api\GrowthController::class, 'linkIdentities']);
+        Route::post('/copilot/identity/auto', [\App\Http\Controllers\Api\GrowthController::class, 'autoLinkIdentities']);
+        Route::get('/copilot/privacy/settings', [\App\Http\Controllers\Api\GrowthController::class, 'privacySettings']);
+        Route::put('/copilot/privacy/settings', [\App\Http\Controllers\Api\GrowthController::class, 'updatePrivacySettings']);
+        Route::get('/copilot/privacy/ai-log', [\App\Http\Controllers\Api\GrowthController::class, 'aiDisclosure']);
+        Route::post('/copilot/privacy/retention', [\App\Http\Controllers\Api\GrowthController::class, 'retention']);
+        Route::get('/copilot/roi', [\App\Http\Controllers\Api\GrowthController::class, 'roi']);
+        Route::get('/copilot/coaching', [\App\Http\Controllers\Api\GrowthController::class, 'coaching']);
+        Route::post('/copilot/coaching/{agent}', [\App\Http\Controllers\Api\GrowthController::class, 'coach'])->whereNumber('agent');
+        Route::get('/copilot/packs', [\App\Http\Controllers\Api\GrowthController::class, 'packs']);
+        Route::post('/copilot/packs/{key}', [\App\Http\Controllers\Api\GrowthController::class, 'applyPack'])->where('key', '[a-z]+');
+        Route::get('/copilot/outcomes', [\App\Http\Controllers\Api\GrowthController::class, 'outcomes']);
+
         // Omnichannel inbox
         Route::middleware('plan.feature:chat')->group(function () {
             Route::get('/conversations', [ConversationController::class, 'index']);
