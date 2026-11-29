@@ -2389,5 +2389,18 @@
     "median reply": "respuesta mediana",
     "payment reminders, privacy, campaign return, coaching, industry packs": "recordatorios de pago, privacidad, retorno de campañas, coaching, paquetes por sector",
     "replied": "respondieron",
-    "won": "ganados"
+    "won": "ganados",
+    "The provider refused the audio (:s).": "El proveedor rechazó el audio (:s).",
+    "This AI provider cannot transcribe audio. Use an agent on Groq or OpenAI.": "Este proveedor de IA no transcribe audio. Usa un agente en Groq u OpenAI.",
+    "Track links: replace links in campaigns and copilot messages by short links that count clicks": "Rastrear enlaces: sustituye los enlaces de campañas y mensajes del copiloto por enlaces cortos que cuentan clics",
+    "Transcribe audio": "Transcribir audio",
+    "Transcribe inbound WhatsApp voice notes automatically (needs an agent on Groq or OpenAI)": "Transcribir automáticamente las notas de voz recibidas por WhatsApp (requiere un agente en Groq u OpenAI)",
+    "Transcribing...": "Transcribiendo...",
+    "clicks": "clics",
+    "Enter a valid http(s) address.": "Introduce una dirección http(s) válida.",
+    "No speech was recognised in this audio.": "No se reconoció habla en este audio.",
+    "Only voice notes and audio messages can be transcribed.": "Solo se pueden transcribir notas de voz y mensajes de audio.",
+    "The audio file is not available.": "El archivo de audio no está disponible.",
+    "The audio is too large to transcribe.": "El audio es demasiado grande para transcribir.",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Activa un agente de IA en Groq u OpenAI (con su clave de API) para transcribir audio."
 }

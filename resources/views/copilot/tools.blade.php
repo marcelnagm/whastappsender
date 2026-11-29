@@ -59,7 +59,7 @@
   <div class="card p-3 mb-3">
     <h6>{{ __('Campaign return') }} <span class="text-muted small">({{ __(':d-day window', ['d' => $roi['window_days']]) }})</span></h6>
     @forelse ($roi['campaigns'] as $c)
-      <div class="border-top pt-2 mt-2 small"><strong>{{ $c['name'] }}</strong> · {{ __('sent') }} {{ $c['sent'] }} · {{ __('replied') }} {{ $c['replied'] }} ({{ $c['reply_rate'] }}%) · {{ __('won') }} {{ $c['won_deals'] }} · {{ number_format($c['revenue'], 2, ',', '.') }}@if($c['roi_pct'] !== null) · ROI {{ $c['roi_pct'] }}%@endif</div>
+      <div class="border-top pt-2 mt-2 small"><strong>{{ $c['name'] }}</strong> · {{ __('sent') }} {{ $c['sent'] }} · {{ __('replied') }} {{ $c['replied'] }} ({{ $c['reply_rate'] }}%) · {{ __('clicks') }} {{ $c['clicks'] }} · {{ __('won') }} {{ $c['won_deals'] }} · {{ number_format($c['revenue'], 2, ',', '.') }}@if($c['roi_pct'] !== null) · ROI {{ $c['roi_pct'] }}%@endif</div>
     @empty <div class="text-muted small">{{ __('No campaign sent in the period.') }}</div> @endforelse
   </div>
 

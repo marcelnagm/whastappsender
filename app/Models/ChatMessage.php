@@ -27,6 +27,7 @@ class ChatMessage extends Model
         'error',
         'deleted',
         'message_timestamp',
+        'transcript_at',
         'sent_by',
         'source',
         'ai_feedback', 'ai_feedback_note', 'ai_feedback_by',
@@ -37,6 +38,7 @@ class ChatMessage extends Model
         'deleted' => 'boolean',
         'reactions' => 'array',
         'message_timestamp' => 'datetime',
+        'transcript_at' => 'datetime',
     ];
 
     protected static function booted(): void
@@ -95,6 +97,7 @@ class ChatMessage extends Model
             'status' => $this->status,
             'error' => $this->error,
             'deleted' => $this->deleted,
+            'transcribed' => $this->transcript_at !== null,
             'ai' => $this->source === 'ai',
             'ai_feedback' => $this->ai_feedback,
             'ts' => optional($this->message_timestamp ?? $this->created_at)->toIso8601String(),

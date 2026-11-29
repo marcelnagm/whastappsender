@@ -1271,7 +1271,7 @@ An AI agent drafts a short nudge for **open deals that went quiet** and, only in
 * **Churn risk (0–100):** compares the silence of each customer with **their own usual rhythm** (median gap between their messages), plus unanswered attempts from us, overdue or near renewals, negative sentiment in the last summary and engagement score. Every point has a reason; customers with fewer than 3 messages are not scored instead of guessed. Recalculated by `copilot:run` (500 contacts per run, `COPILOT_CHURN_BATCH`); listed under **Customers at risk of leaving** and in the conversation panel.
 
 ### 3. Conversation summary and next best action
-In the side panel of a conversation, **Summarize and suggest next action** asks the AI agent for a short summary, sentiment, objections, the next step and a ready-to-edit reply (**Use this reply** puts it in the message box; nothing is sent automatically). The result is cached until a newer message arrives, opening the panel never spends AI, and without an agent you still get the rule-based next action of the deal forecast. Not implemented: transcription of WhatsApp voice notes.
+In the side panel of a conversation, **Summarize and suggest next action** asks the AI agent for a short summary, sentiment, objections, the next step and a ready-to-edit reply (**Use this reply** puts it in the message box; nothing is sent automatically). The result is cached until a newer message arrives, opening the panel never spends AI, and without an agent you still get the rule-based next action of the deal forecast.
 
 ### 4. Payment reminders in the chat
 Subscription deals (won, with a billing cycle and a renewal date) get a message in **the customer's own chat** around the renewal date, carrying the account's **payment instructions** (Pix copy-and-paste, payment link...). Steps are days from the renewal date (default `-2,0,3,7`); only the **latest due step** is sent and older ones are marked skipped, so starting late never floods a customer. Opt-out / ignored contacts, the channel reply window and quiet hours are respected (a blocked reminder is retried on the next run). When a person confirms the payment (**Mark renewal paid**, which moves the renewal date forward) the reminders of the cycle stop. Configure under **Copilot tools** → *Payment reminders in the chat*; `copilot:daily` sends them every day at 09:30.
@@ -1289,7 +1289,7 @@ Telegram, Instagram, Facebook, TikTok and e-mail contacts are matched with Whats
 * **AI disclosure log:** every request to a provider is recorded as provider, model, size and identifiers masked, never the content (`/api/v1/copilot/privacy/ai-log`, last 30 days on the screen).
 
 ### 8. Campaign return (ROI)
-For every campaign: messages delivered, contacts who answered, **deals won by those contacts** and the revenue, all inside an attribution window after the message (`COPILOT_ROI_WINDOW_DAYS`, default 7), plus cost and ROI when you set what a message costs (`COPILOT_ROI_COST_PER_MESSAGE`). It is attribution by time window: a customer who bought for another reason inside the window is counted too, so read it as a guide. Not implemented: per-link click tracking.
+For every campaign: messages delivered, contacts who answered, **deals won by those contacts** and the revenue, all inside an attribution window after the message (`COPILOT_ROI_WINDOW_DAYS`, default 7), plus cost and ROI when you set what a message costs (`COPILOT_ROI_COST_PER_MESSAGE`). It is attribution by time window: a customer who bought for another reason inside the window is counted too, so read it as a guide. With **link tracking** on, the report also shows clicks and contacts who clicked per campaign.
 
 ### 9. Sales coaching
 Per person: win rate, **median reply time**, share of slow answers, lost deals with no follow-up task and the most common lost reasons, with rule-based tips. `coach_agent` (or the API) adds a written note from the AI agent based on a few excerpts of won and lost conversations with identifiers masked; the AI phrases advice but never scores or ranks people. Numbers are in **Copilot tools** → *Sales coaching*.
@@ -1297,6 +1297,12 @@ Per person: win rate, **median reply time**, share of slow answers, lost deals w
 ### 10. Industry packs and pricing by result
 * **Packs:** real estate, clinic, law firm and e-commerce (`config/verticals.php`, texts in English/Portuguese/Spanish and applied in the user's language) add a pipeline with stages, custom contact fields, lost reasons, quick replies and an **inactive** follow-up sequence to review. Applying only **adds what is missing**, so it can be repeated.
 * **Result metering:** per month, conversations **resolved by AI** (closed, answered by the AI and with no person writing), AI messages and won deals, with an **estimate** from the rates `COPILOT_PRICE_PER_RESOLVED_CENTS`, `COPILOT_PRICE_PER_AI_MESSAGE_CENTS` and `COPILOT_PRICE_WON_VALUE_PCT`. This is metering and an estimate: **plan invoices are not changed** by it (a plan billed by result would need a decision on how to invoice it).
+
+### 11. Audio transcription
+Voice notes become text with the Whisper endpoint of the account's own AI agent (**Groq** or **OpenAI** providers; models `AI_TRANSCRIPTION_MODEL_GROQ` / `AI_TRANSCRIPTION_MODEL_OPENAI`). **Transcribe audio** in the message menu does it on demand; the switch **Transcribe incoming audio automatically** (`auto_transcribe`, off by default) does it for inbound WhatsApp voice notes. The text is stored as the message body, so summaries, AI context, search and retention work with it; a 🎤 marks it. Audio above `COPILOT_TRANSCRIBE_MAX_MB` (default 20) or silent audio is refused; results are cached (`force` redoes it). Each call is recorded in the AI disclosure log. Limits: other providers have no transcription; automatic mode covers WhatsApp only (other channels on demand).
+
+### 12. Link tracking
+With **Track link clicks** (`track_links`, off by default) the links in campaign messages and in messages sent by the copilot are replaced by a short link `/l/{code}` that redirects (302, `Referrer-Policy: no-referrer`). In campaigns each contact gets their own link, so a click identifies the person. Only a keyed hash of the visitor is stored (no IP), and link-preview robots, HEAD requests and empty user agents are not counted. `create_tracked_link` makes a link by hand. Limits: manual chat messages and AI replies are not rewritten; attribution is per short link.
 
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
@@ -1322,11 +1328,14 @@ REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/
 | `get_campaign_roi` | `GET /copilot/roi` | Delivered, replied, won, revenue, cost, ROI per campaign |
 | `get_coaching` / `coach_agent` | `GET /copilot/coaching`, `POST /copilot/coaching/{agent}` | Coaching numbers and AI note |
 | `list_industry_packs` / `apply_industry_pack` | `GET /copilot/packs`, `POST /copilot/packs/{key}` | Industry packs |
+| `transcribe_audio` | `POST /copilot/conversations/{chat}/messages/{message}/transcribe` | Transcribe a voice note (`force` to redo) |
+| `create_tracked_link` | `POST /copilot/links` | Short tracked link (`url`, `label`, `campaign_id`, `contact_id`) |
+| `get_link_stats` | `GET /copilot/links/stats` | Clicks per link and campaign |
 | `get_outcome_usage` | `GET /copilot/outcomes?month=YYYY-MM` | Results delivered by the AI and estimate |
 
-Team roles: settings, drafts, leads, churn, reminders, identities, privacy and packs need **Automations**; the conversation summary, catalog and cart need **Chat**; campaign return, coaching and result metering need **Reports**.
+Team roles: `transcribe_audio` needs **Chat**, `create_tracked_link` **Automations**, `get_link_stats` **Reports**; settings, drafts, leads, churn, reminders, identities, privacy and packs need **Automations**; the conversation summary, catalog and cart need **Chat**; campaign return, coaching and result metering need **Reports**.
 
-After pulling: `php artisan migrate` (tables `copilot_settings`, `copilot_actions`, `chat_summaries`, `commerce_settings`, `dunning_notices`, `privacy_settings`, `ai_disclosures`, `coaching_reports`; columns `churn_*` on contacts). Schedule: `copilot:run` every 15 min (follow-ups, churn) and `copilot:daily` at 09:30 (payment reminders, identity links, retention; `--dry-run` for retention).
+After pulling: `php artisan migrate` (tables `copilot_settings`, `copilot_actions`, `chat_summaries`, `commerce_settings`, `dunning_notices`, `privacy_settings`, `ai_disclosures`, `coaching_reports`, `tracked_links`, `link_clicks`; columns `churn_*` on contacts). Schedule: `copilot:run` every 15 min (follow-ups, churn) and `copilot:daily` at 09:30 (payment reminders, identity links, retention; `--dry-run` for retention).
 
 ## 🌍 Languages
 
@@ -1769,6 +1778,8 @@ All variables live in `.env` (copy `.env.example`, which carries the same commen
 | `COPILOT_HISTORY_ENABLED` | true | Blend the lead score with the win rate of closed deals |
 | `COPILOT_CHURN_BATCH` | 500 | Contacts whose churn risk is recalculated per run |
 | `COPILOT_ROI_WINDOW_DAYS` | 7 | Days after a campaign message in which replies and sales are attributed to it |
+| `COPILOT_TRANSCRIBE_MAX_MB` | 20 | Largest voice note (MB) that is transcribed |
+| `AI_TRANSCRIPTION_MODEL_GROQ` / `AI_TRANSCRIPTION_MODEL_OPENAI` | whisper-large-v3-turbo / whisper-1 | Transcription models |
 | `COPILOT_ROI_COST_PER_MESSAGE` | 0 | What one campaign message costs you (to compute ROI) |
 | `COPILOT_PRICE_PER_RESOLVED_CENTS` / `COPILOT_PRICE_PER_AI_MESSAGE_CENTS` / `COPILOT_PRICE_WON_VALUE_PCT` / `COPILOT_PRICE_CURRENCY` | 0 / 0 / 0 / BRL | Rates for the result-metering estimate |
 | `LOG_CHANNEL`, `LOG_LEVEL` | stack, debug | Where logs go and the minimum level recorded |

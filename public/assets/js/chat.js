@@ -706,6 +706,7 @@
 
     if (m.body) {
       var cap = h('div', 'wa-caption');
+      if (m.transcribed) cap.appendChild(document.createTextNode('🎤 '));
       cap.appendChild(linkify(m.body));
       wrap.appendChild(cap);
     }
@@ -756,6 +757,9 @@
         if (navigator.clipboard) navigator.clipboard.writeText(m.body).then(function () { toast(T.copied); });
       });
     }
+    if (m.type === 'audio' && !m.transcribed && !m.from_me) {
+      item('mic', T.transcribe, function () { transcribe(m); });
+    }
     if (m.media_url) {
       item('download', T.download, function () { window.open(m.media_url, '_blank', 'noopener'); });
     }
@@ -774,6 +778,14 @@
 
     bubble.appendChild(menu);
     openMenuEl = menu;
+  }
+
+  async function transcribe(m) {
+    try {
+      toast(T.transcribing);
+      var data = await api(cfg.messageBase + '/' + m.id + '/transcribe', { method: 'POST', body: {} });
+      if (data && data.message) { upsert(data.message, true); layout(); }
+    } catch (e) { toast(e.message); }
   }
 
   async function aiFeedback(m, value, note) {

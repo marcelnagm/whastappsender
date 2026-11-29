@@ -171,6 +171,13 @@ class ToolRegistry
             self::tool('list_industry_packs', 'Industry packs available (real estate, clinic, law firm, e-commerce).'),
             self::tool('apply_industry_pack', 'Add an industry pack (pipeline, fields, lost reasons, quick replies, inactive sequence). Only adds what is missing.', ['key' => ['type' => 'string', 'enum' => ['realestate', 'clinic', 'law', 'ecommerce']]], ['key']),
             self::tool('get_outcome_usage', 'Results delivered by the AI in a month (conversations resolved by AI, AI messages, won deals) and the estimate by the configured result rates. month=YYYY-MM.', ['month' => ['type' => 'string']]),
+            self::tool('transcribe_audio', 'Transcribe a voice note (audio message) of a conversation; the text becomes the message body. Needs an AI agent on Groq or OpenAI.', [
+                'chat_id' => ['type' => 'integer'], 'message_id' => ['type' => 'integer'], 'force' => ['type' => 'boolean'],
+            ], ['chat_id', 'message_id']),
+            self::tool('create_tracked_link', 'Create a tracked short link (counts clicks) for an http(s) address, optionally tied to a campaign or contact.', [
+                'url' => ['type' => 'string'], 'label' => ['type' => 'string'], 'campaign_id' => ['type' => 'integer'], 'contact_id' => ['type' => 'integer'],
+            ], ['url']),
+            self::tool('get_link_stats', 'Clicks and distinct visitors of tracked links, optionally for one campaign or contact, plus totals per campaign.', ['campaign_id' => ['type' => 'integer'], 'contact_id' => ['type' => 'integer'], 'limit' => ['type' => 'integer']]),
             self::tool('get_channel_stats', 'Per-channel numbers (chats, messages, AI replies, first response time) for the last 7, 30 or 90 days.', [
                 'days' => ['type' => 'integer', 'enum' => [7, 30, 90]],
             ]),
@@ -423,6 +430,9 @@ class ToolRegistry
             'list_industry_packs' => [\App\Http\Controllers\Api\GrowthController::class, 'packs'],
             'apply_industry_pack' => [\App\Http\Controllers\Api\GrowthController::class, 'applyPack'],
             'get_outcome_usage' => [\App\Http\Controllers\Api\GrowthController::class, 'outcomes'],
+            'transcribe_audio' => [\App\Http\Controllers\Api\GrowthController::class, 'transcribe', 'chat_id' => 'chat', 'message_id' => 'message'],
+            'create_tracked_link' => [\App\Http\Controllers\Api\GrowthController::class, 'createLink'],
+            'get_link_stats' => [\App\Http\Controllers\Api\GrowthController::class, 'linkStats'],
             'get_channel_stats' => [\App\Http\Controllers\Api\ChannelController::class, 'stats'],
 
             'list_conversations' => [\App\Http\Controllers\Api\ConversationController::class, 'index'],

@@ -20,6 +20,9 @@ return [
     // Contacts whose churn risk is recalculated per run
     'churn_batch' => max(1, (int) env('COPILOT_CHURN_BATCH', 500)),
 
+    // Voice notes: largest audio file sent to the provider (MB)
+    'transcription' => ['max_mb' => max(1, (int) env('COPILOT_TRANSCRIBE_MAX_MB', 20))],
+
     // Campaign return: attribution window (days after the campaign message) and what one message costs you
     'roi' => [
         'window_days' => max(1, (int) env('COPILOT_ROI_WINDOW_DAYS', 7)),

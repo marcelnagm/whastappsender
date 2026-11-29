@@ -22,6 +22,7 @@ class CampaignRoi
 
         $jobs = DB::table('whatsapp_job')->where('user_id', $userId)->where('status', 'processado')->whereNotNull('campaign_id')->whereNotNull('contact_id')->where('updated_at', '>=', $since)
             ->get(['campaign_id', 'contact_id', 'updated_at']);
+        $clicks = app(LinkTracker::class)->byCampaign($userId);
         $names = Campaign::whereIn('id', $jobs->pluck('campaign_id')->unique())->pluck('name', 'id');
 
         $rows = [];
@@ -43,13 +44,13 @@ class CampaignRoi
             $sent = $group->count();
             $spent = round($sent * $cost, 2);
             $rows[] = ['campaign_id' => (int) $cid, 'name' => (string) ($names[$cid] ?? '#' . $cid), 'sent' => $sent, 'contacts' => $first->count(), 'replied' => $replied,
-                'reply_rate' => $first->count() ? round($replied / $first->count() * 100, 1) : 0.0, 'won_deals' => $wonDeals, 'revenue' => round($revenue, 2), 'cost' => $spent,
+                'reply_rate' => $first->count() ? round($replied / $first->count() * 100, 1) : 0.0, 'clicks' => $clicks[(int) $cid]['clicks'] ?? 0, 'contacts_clicked' => $clicks[(int) $cid]['contacts'] ?? 0, 'won_deals' => $wonDeals, 'revenue' => round($revenue, 2), 'cost' => $spent,
                 'roi_pct' => $spent > 0 ? round(($revenue - $spent) / $spent * 100, 1) : null, 'cost_per_won' => $wonDeals && $spent > 0 ? round($spent / $wonDeals, 2) : null];
         }
         usort($rows, fn ($a, $b) => $b['revenue'] <=> $a['revenue']);
 
         return ['window_days' => $window, 'cost_per_message' => $cost, 'campaigns' => $rows, 'totals' => [
-            'sent' => array_sum(array_column($rows, 'sent')), 'replied' => array_sum(array_column($rows, 'replied')), 'won_deals' => array_sum(array_column($rows, 'won_deals')),
+            'sent' => array_sum(array_column($rows, 'sent')), 'clicks' => array_sum(array_column($rows, 'clicks')), 'replied' => array_sum(array_column($rows, 'replied')), 'won_deals' => array_sum(array_column($rows, 'won_deals')),
             'revenue' => round(array_sum(array_column($rows, 'revenue')), 2), 'cost' => round(array_sum(array_column($rows, 'cost')), 2)]];
     }
 }

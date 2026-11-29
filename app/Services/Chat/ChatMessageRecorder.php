@@ -103,6 +103,9 @@ class ChatMessageRecorder
                     'message_timestamp' => $timestamp,
                 ]);
                 $isNew = true;
+                if (!$fromMe && $parsed['type'] === 'audio' && \App\Models\CopilotSetting::where('user_id', $instance->user_id)->where('auto_transcribe', true)->exists()) {
+                    \App\Jobs\TranscribeAudioJob::dispatch($message->id)->onQueue('default');
+                }
             } catch (QueryException $e) {
                 // Parallel webhook already created it (unique instance_id + message_id)
                 $message = ChatMessage::where('instance_id', $instance->id)->where('message_id', $messageId)->first();

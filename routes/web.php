@@ -23,6 +23,9 @@ use App\Http\Controllers\AdminBillingController;
 |
 */
 
+// Tracked link redirect (public, no session)
+Route::get('/l/{code}', [\App\Http\Controllers\LinkRedirectController::class, 'go'])->where('code', '[A-Za-z0-9]{4,12}')->middleware('throttle:120,1')->name('link.go');
+
 Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['guest']], function () {
     /**
      * Register Routes
@@ -131,6 +134,7 @@ Route::middleware(['auth', 'subscription.writable', 'plan.feature:chat'])->prefi
         Route::post('/messages/{message}/retry', [$chat, 'retry'])->name('retry');
         Route::post('/messages/{message}/react', [$chat, 'react'])->name('react');
         Route::post('/messages/{message}/ai-feedback', [$chat, 'aiFeedback'])->name('ai-feedback');
+        Route::post('/messages/{message}/transcribe', [\App\Http\Controllers\CopilotController::class, 'transcribe'])->middleware('throttle:30,1')->name('transcribe');
         Route::delete('/messages/{message}', [$chat, 'destroy'])->name('destroy');
     });
 });

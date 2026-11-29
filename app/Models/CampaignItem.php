@@ -163,6 +163,8 @@ class CampaignItem extends Model
         $text = $this->text;
         if ($contact && ($owner = \App\Models\User::find($this->user_id))) {
             $text = app(\App\Services\Consent\OptOut::class)->append($text, $owner, $contact);
+            // links become tracked short links (account option): who clicked, in which campaign
+            $text = app(\App\Services\Copilot\LinkTracker::class)->rewriteIfEnabled((string) $text, $owner->id, ['campaign_id' => $this->campaign_id, 'contact_id' => $contact->id]);
         }
 
         // Unknown extension: plain text, as before (the media endpoints need a known type)

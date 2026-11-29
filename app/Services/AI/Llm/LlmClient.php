@@ -53,6 +53,42 @@ class LlmClient
         }
     }
 
+    /** True when the provider of the profile has a speech-to-text endpoint (Groq, OpenAI). */
+    public static function canTranscribe(AiProfile $profile): bool
+    {
+        $p = $profile->providerConfig();
+
+        return $p && !empty($p['transcription_model']) && ($p['protocol'] ?? '') === 'openai';
+    }
+
+    /**
+     * Speech to text ({base}/audio/transcriptions, Whisper). Returns the text.
+     *
+     * @throws LlmException
+     */
+    public function transcribe(AiProfile $profile, string $binary, string $filename = 'audio.ogg', ?string $language = null): string
+    {
+        $provider = $profile->providerConfig();
+        if (!self::canTranscribe($profile)) {
+            throw new LlmException(__('This AI provider cannot transcribe audio. Use an agent on Groq or OpenAI.'));
+        }
+        $key = $this->apiKey($profile, $provider);
+        $base = $this->baseUrl($profile, $provider);
+
+        try {
+            $res = Http::withToken((string) $key)->timeout(120)->attach('file', $binary, $filename)
+                ->post($base . '/audio/transcriptions', array_filter(['model' => $provider['transcription_model'], 'response_format' => 'json', 'language' => $language]));
+        } catch (\Throwable $e) {
+            throw new LlmException($this->scrub($e->getMessage(), $key));
+        }
+        if (!$res->successful()) {
+            throw new LlmException($this->scrub(__('The provider refused the audio (:s).', ['s' => $res->status()]), $key));
+        }
+        app(\App\Services\Copilot\AiDisclosure::class)->record($profile, strlen($binary));
+
+        return trim((string) $res->json('text'));
+    }
+
     // ---- protocols ---------------------------------------------------------------------------------------------
 
     private function openai(AiProfile $p, array $provider, string $base, ?string $key, string $system, array $messages): array

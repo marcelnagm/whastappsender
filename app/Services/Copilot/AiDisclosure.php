@@ -37,6 +37,17 @@ class AiDisclosure
         return $messages;
     }
 
+    /** An audio file went to the provider: size in bytes is logged in place of characters, nothing else. */
+    public function record(AiProfile $profile, int $bytes): void
+    {
+        try {
+            if ($profile->user_id) {
+                DB::table('ai_disclosures')->insert(['user_id' => $profile->user_id, 'provider' => $profile->provider, 'model' => $profile->providerConfig()['transcription_model'] ?? $profile->model, 'chars' => $bytes, 'masked' => 0, 'created_at' => now()]);
+            }
+        } catch (\Throwable $e) {
+        }
+    }
+
     /** @return array{calls:int,chars:int,masked:int,masking_on:bool,by_provider:array<int,array{provider:string,model:?string,calls:int,chars:int,masked:int}>} last N days */
     public function summary(int $userId, int $days = 30): array
     {

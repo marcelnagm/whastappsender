@@ -34,6 +34,7 @@ class ChatSender
         if ($why = self::blocked($chat)) {
             return $why;
         }
+        $body = app(LinkTracker::class)->rewriteIfEnabled($body, (int) $chat->user_id, ['contact_id' => $chat->contact_id, 'chat_id' => $chat->id]);
         $m = ChatMessage::create(['chat_id' => $chat->id, 'instance_id' => $chat->instance_id, 'user_id' => $chat->user_id, 'from_me' => true, 'sent_by' => $by,
             'source' => $source, 'type' => 'text', 'body' => mb_substr($body, 0, 4096), 'status' => 'pending', 'message_timestamp' => now()]);
         app(ChatMessageRecorder::class)->touchChat($chat, $m, true);

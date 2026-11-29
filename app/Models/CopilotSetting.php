@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class CopilotSetting extends Model
 {
     protected $fillable = ['user_id', 'followup_enabled', 'require_approval', 'max_per_day', 'max_per_contact', 'min_silence_hours', 'quiet_start', 'quiet_end',
-        'max_discount_pct', 'min_chance', 'forbidden_words', 'instructions'];
+        'max_discount_pct', 'min_chance', 'forbidden_words', 'instructions', 'auto_transcribe', 'track_links'];
 
-    protected $casts = ['followup_enabled' => 'boolean', 'require_approval' => 'boolean', 'max_per_day' => 'integer', 'max_per_contact' => 'integer',
+    protected $casts = ['followup_enabled' => 'boolean', 'require_approval' => 'boolean', 'auto_transcribe' => 'boolean', 'track_links' => 'boolean', 'max_per_day' => 'integer', 'max_per_contact' => 'integer',
         'min_silence_hours' => 'integer', 'quiet_start' => 'integer', 'quiet_end' => 'integer', 'max_discount_pct' => 'integer', 'min_chance' => 'integer'];
 
     public static function for(int $userId): self

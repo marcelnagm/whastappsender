@@ -7,7 +7,10 @@ use App\Models\CommerceSetting;
 use App\Models\Deal;
 use App\Models\PrivacySetting;
 use App\Services\AI\Llm\LlmException;
+use App\Models\ChatMessage;
 use App\Services\Copilot\AiDisclosure;
+use App\Services\Copilot\AudioTranscriber;
+use App\Services\Copilot\LinkTracker;
 use App\Services\Copilot\CampaignRoi;
 use App\Services\Copilot\ChatCheckout;
 use App\Services\Copilot\IdentityResolver;
@@ -178,5 +181,37 @@ class GrowthController extends ApiController
         $m = $request->filled('month') && preg_match('/^\d{4}-\d{2}$/', $request->input('month')) ? Carbon::createFromFormat('Y-m-d', $request->input('month') . '-01') : null;
 
         return $this->success(app(OutcomeMeter::class)->usage(Auth::user(), $m));
+    }
+
+    // ---- audio transcription and link tracking ---------------------------------------------------------------------------
+
+    /** Voice note to text; the transcription becomes the body of the message. */
+    public function transcribe(Request $request, Chat $chat, int $message)
+    {
+        $this->authorizeOwner($chat);
+        $m = ChatMessage::where('chat_id', $chat->id)->findOrFail($message);
+        try {
+            $r = app(AudioTranscriber::class)->transcribe($m, Auth::user(), $request->boolean('force'));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+
+        return $this->success(['message_id' => $m->id, 'text' => $r['text'], 'already_transcribed' => $r['already']]);
+    }
+
+    public function createLink(Request $request)
+    {
+        $d = $request->validate(['url' => 'required|string|max:2000', 'label' => 'nullable|string|max:120', 'campaign_id' => 'nullable|integer', 'contact_id' => 'nullable|integer']);
+        $l = app(LinkTracker::class)->create(Auth::id(), $d['url'], $d);
+
+        return $this->success(['id' => $l->id, 'code' => $l->code, 'short_url' => $l->shortUrl(), 'url' => $l->url]);
+    }
+
+    public function linkStats(Request $request)
+    {
+        $t = app(LinkTracker::class);
+
+        return $this->success(['links' => $t->stats(Auth::id(), $request->filled('campaign_id') ? (int) $request->input('campaign_id') : null,
+            $request->filled('contact_id') ? (int) $request->input('contact_id') : null, min(max((int) $request->input('limit', 50), 1), 200)), 'by_campaign' => $t->byCampaign(Auth::id())]);
     }
 }

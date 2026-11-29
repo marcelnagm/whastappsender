@@ -42,7 +42,7 @@ class CopilotController extends Controller
             'min_chance' => 'required|integer|min:0|max:99', 'forbidden_words' => 'nullable|string|max:1000', 'instructions' => 'nullable|string|max:1500',
         ]);
         CopilotSetting::updateOrCreate(['user_id' => $request->user()->id], $d + [
-            'followup_enabled' => $request->boolean('followup_enabled'),
+            'followup_enabled' => $request->boolean('followup_enabled'), 'auto_transcribe' => $request->boolean('auto_transcribe'), 'track_links' => $request->boolean('track_links'),
             // autonomy is a deliberate step: approval stays on unless the box is explicitly unticked
             'require_approval' => !$request->boolean('autonomous'),
         ]);
@@ -92,6 +92,20 @@ class CopilotController extends Controller
         }
 
         return response()->json($this->payload($chat, $s));
+    }
+
+    /** Voice note to text (body of the message). */
+    public function transcribe(Request $request, \App\Models\ChatMessage $message): JsonResponse
+    {
+        $chat = Chat::findOrFail($message->chat_id);
+        $this->authorizeChat($request, $chat);
+        try {
+            app(\App\Services\Copilot\AudioTranscriber::class)->transcribe($message, $request->user(), $request->boolean('force'));
+        } catch (LlmException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
+
+        return response()->json(['message' => $message->fresh()->toApi()]);
     }
 
     /** Sends the product catalog to the conversation. */

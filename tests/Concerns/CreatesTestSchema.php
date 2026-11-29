@@ -210,6 +210,7 @@ trait CreatesTestSchema
             '2026_11_18_100000_add_billing_currency_to_users.php',
             '2026_11_19_100000_create_copilot_tables.php',
             '2026_11_20_100000_create_copilot_phase_two_tables.php',
+            '2026_11_21_100000_add_audio_transcription_and_link_tracking.php',
             '2026_11_13_100000_add_webchat_and_saved_views.php',
             '2026_11_05_160000_add_message_sender_and_team_goals.php',
         ] as $file) {

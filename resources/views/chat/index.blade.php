@@ -285,6 +285,8 @@
         assignedTo: @json(__('Handled by')),
         assignToMe: @json(__('Assign to me')),
         cpTitle: @json(__('Sales copilot')),
+        transcribe: @json(__('Transcribe audio')),
+        transcribing: @json(__('Transcribing...')),
         cpCatalog: @json(__('Send catalog')),
         cpCatalogSent: @json(__('Catalog sent.')),
         cpSummarize: @json(__('Summarize and suggest next action')),
