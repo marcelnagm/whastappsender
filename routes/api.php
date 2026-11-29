@@ -142,6 +142,18 @@ Route::prefix('v1')->group(function () {
         Route::post('/channels/{instance}/renew', [ChannelController::class, 'renew']);
         Route::delete('/channels/{instance}', [ChannelController::class, 'destroy']);
 
+        // Sales copilot (also MCP tools): guard-rails, drafts to approve, hottest leads, churn risk, conversation summary
+        Route::get('/copilot/settings', [\App\Http\Controllers\Api\CopilotController::class, 'settings']);
+        Route::put('/copilot/settings', [\App\Http\Controllers\Api\CopilotController::class, 'updateSettings']);
+        Route::get('/copilot/drafts', [\App\Http\Controllers\Api\CopilotController::class, 'drafts']);
+        Route::post('/copilot/drafts/{action}/approve', [\App\Http\Controllers\Api\CopilotController::class, 'approve'])->whereNumber('action');
+        Route::post('/copilot/drafts/{action}/reject', [\App\Http\Controllers\Api\CopilotController::class, 'reject'])->whereNumber('action');
+        Route::post('/copilot/run', [\App\Http\Controllers\Api\CopilotController::class, 'run']);
+        Route::get('/copilot/leads', [\App\Http\Controllers\Api\CopilotController::class, 'leads']);
+        Route::get('/copilot/churn', [\App\Http\Controllers\Api\CopilotController::class, 'churn']);
+        Route::post('/copilot/churn/{contact}/refresh', [\App\Http\Controllers\Api\CopilotController::class, 'refreshChurn']);
+        Route::get('/copilot/conversations/{chat}/summary', [\App\Http\Controllers\Api\CopilotController::class, 'summary']);
+
         // Omnichannel inbox
         Route::middleware('plan.feature:chat')->group(function () {
             Route::get('/conversations', [ConversationController::class, 'index']);

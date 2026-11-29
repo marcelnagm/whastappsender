@@ -118,6 +118,7 @@ Real screens of the system running with **fictional demo data** (a plant shop). 
 | [Saved views](#-saved-views) | Named filters of contacts, follow-ups and funnel, private or shared |
 | [Mission control](#️-mission-control--pending-replies) | First screen after login: urgent queue, people requested, pending replies, channel health, today, workload, follow-ups, sales |
 | [Opt-out (chat or link)](#-opt-out-stop-messages-by-chat-or-by-link) | Customers stop by word, phrase or personal link; optional opt-out line in every campaign |
+| [Sales copilot](#-sales-copilot) | Autonomous follow-up with guard-rails, predictive lead score, churn risk, conversation summary and next action (also as MCP tools) |
 | [Languages](#-languages) | 18 UI languages including Arabic/Urdu right-to-left, how to add more |
 | [Win/loss analysis](#-winloss-analysis) | Why deals are lost, win rate by origin and by person, catalog of lost reasons |
 | [Typebot flows](#-typebot-flows) | Typebot conversation flows on every channel, with hand-over to a person |
@@ -1252,6 +1253,43 @@ You can write your own sentence, with `{word}` and `{link}` placeholders: `Chega
 
 Needs `php artisan migrate` (adds `optout_mode`, `optout_text`, `optout_confirm` and `optout_confirm_text` to `users`).
 
+## 🧠 Sales copilot
+
+Three tools that reuse what the CRM already knows (deal forecast, contact score, sequences, consent, AI agents). Menu: **Automations → Sales copilot** (`/copilot`); the summary also appears in the side panel of every conversation.
+
+### 1. Autonomous follow-up with guard-rails
+An AI agent drafts a short nudge for **open deals that went quiet** and, only inside the rules you set, sends it.
+
+* **Safe by default:** off, and when turned on every message **waits for a person to approve** (edit and approve, or discard). Sending without approval is a separate, deliberate tick-box.
+* **When it acts:** the deal has a chat, **you spoke last**, the customer has been silent for at least *N* hours and the chance to close is at least the minimum. A customer who is waiting for an answer is never touched (that is for a person or the AI auto-reply).
+* **Guard-rails (enforced in code, not left to the model):** daily cap, follow-ups in a row without an answer (1–5), quiet hours (default 20h–8h, server time), opt-out / ignored contacts, channel reply window (Instagram, Facebook, TikTok), closed or snoozed chats, human hand-off, **forbidden words** and a **discount ceiling** (default 0 = any percentage or "discount/desconto/descuento/promo" is blocked). A draft that breaks a rule is stored as *blocked* with the reason and never sent. Edits made while approving are checked again, and an approval expires if the customer wrote in the meantime.
+* **Plan and usage:** needs the `ai_auto_reply` feature; each sent message counts as an AI reply (`ai_replies_per_month`) and is logged in *AI usage* (`copilot_followup`).
+* **Schedule:** `php artisan copilot:run` runs every 15 minutes (`--user=ID`, `--no-followup`). `COPILOT_FOLLOWUP_ENABLED=false` turns it off for the whole installation.
+
+### 2. Predictive lead score and churn risk
+* **Lead score:** the transparent rules of the deal forecast are **blended (35%) with the win rate of your own closed deals**, by lead origin and by the engagement tier of the contact (smoothed, and ignored until a group has at least 5 closed deals). The reason "History of this account" shows what was learned. `COPILOT_HISTORY_ENABLED=false` returns to the pure rules. The **Hottest leads** list is on the copilot page.
+* **Churn risk (0–100):** compares the silence of each customer with **their own usual rhythm** (median gap between their messages), plus unanswered attempts from us, overdue or near renewals, negative sentiment in the last summary and engagement score. Every point has a reason; customers with fewer than 3 messages are not scored instead of guessed. Recalculated by `copilot:run` (500 contacts per run, `COPILOT_CHURN_BATCH`); listed under **Customers at risk of leaving** and in the conversation panel.
+
+### 3. Conversation summary and next best action
+In the side panel of a conversation, **Summarize and suggest next action** asks the AI agent for a short summary, sentiment, objections, the next step and a ready-to-edit reply (**Use this reply** puts it in the message box; nothing is sent automatically). The result is cached until a newer message arrives, opening the panel never spends AI, and without an agent you still get the rule-based next action of the deal forecast. Not implemented: transcription of WhatsApp voice notes.
+
+### API and MCP tools
+REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
+
+| Tool | REST | What it does |
+|---|---|---|
+| `get_copilot_settings` / `update_copilot_settings` | `GET/PUT /copilot/settings` | Guard-rails (`require_approval` can only be turned off explicitly) |
+| `list_copilot_drafts` | `GET /copilot/drafts?status=pending` | Drafts (pending, sent, rejected, blocked, expired) |
+| `approve_copilot_draft` / `reject_copilot_draft` | `POST /copilot/drafts/{id}/approve\|reject` | Approve (optionally with an edited `body`) or discard |
+| `run_copilot_followup` | `POST /copilot/run` | Run the agent now for the account |
+| `get_lead_scores` | `GET /copilot/leads` | Open deals by chance to close, with reasons |
+| `get_churn_risk` / `refresh_churn_risk` | `GET /copilot/churn`, `POST /copilot/churn/{contact}/refresh` | Customers at risk |
+| `summarize_conversation` | `GET /copilot/conversations/{chat}/summary?refresh=1` | Summary and next action |
+
+Team roles: settings, drafts, leads and churn need **Automations**; the conversation summary needs **Chat**.
+
+After pulling: `php artisan migrate` (tables `copilot_settings`, `copilot_actions`, `chat_summaries`; columns `churn_*` on contacts).
+
 ## 🌍 Languages
 
 The whole interface is available in **18 languages**: the original English, Portuguese (BR) and Spanish plus the 15 most spoken languages in the world (Ethnologue ranking by total speakers). Each user picks a language in the selector and the choice is stored per user; `APP_LOCALE` sets the default.
@@ -1688,6 +1726,10 @@ All variables live in `.env` (copy `.env.example`, which carries the same commen
 | `APP_URL` | — **required** | Public https address; used to build webhook / OAuth callback URLs of every channel and payment gateway |
 | `FORCE_HTTPS` | false | Forces https links behind a TLS-terminating proxy |
 | `APP_LOCALE` | en | Default UI language (any code from `config/languages.php`, e.g. `en`, `pt_BR`, `es`, `zh_CN`, `ar`) when the user has not chosen one |
+| `COPILOT_FOLLOWUP_ENABLED` | true | Installation-wide switch of the autonomous follow-up (each account also turns it on) |
+| `COPILOT_FOLLOWUP_MAX_PER_RUN` | 20 | Hard ceiling of drafts per account per run |
+| `COPILOT_HISTORY_ENABLED` | true | Blend the lead score with the win rate of closed deals |
+| `COPILOT_CHURN_BATCH` | 500 | Contacts whose churn risk is recalculated per run |
 | `LOG_CHANNEL`, `LOG_LEVEL` | stack, debug | Where logs go and the minimum level recorded |
 
 ### Database, cache, queue, storage, mail
@@ -1841,7 +1883,7 @@ Gateway credentials (Asaas, Efí, AbacatePay, Stone, Stripe, PayPal, PagBank, Me
 
 ## 🧪 Tests
 
-`vendor/bin/phpunit` (in-memory SQLite, no external services): fair queue planner and command, chat backend, Telegram, Instagram and TikTok channels (webhook secret/signature, OAuth, token refresh, inbound, AI reply through the same bot/account, reply window, settings), channel statistics and cross-channel contact links, unresponsive-contact deactivation, contact score ranking, Facebook Messenger, team roles and approval, audience by score and channel, plan queue priority, quick replies, consent register (opt-in / opt-out proof, keywords, forms), custom contact fields and segments, automations (triggers, actions, loops), follow-up tasks and reminders, team inbox (balanced assignment, visibility, labels, internal notes) and deals opened from conversations and forms, sales pipeline, e-mail channel (SMTP send, IMAP mailbox through webklex/php-imap with a scripted server, message mapping, threading, AI reply, loop protection, contact unification), embeddable contact forms (public script/endpoint, spam protection, contact + chat creation, AI reply channel choice), the new channel / inbox / ranking API endpoints and MCP tools, avatar caching, billing lifecycle and plan enforcement, the Mercado Pago gateway (admin settings, Pix, card, recurrence, webhook) and the Asaas / Efí / AbacatePay / Stone (Pagar.me) / Stripe / PayPal / PagBank gateways (HTTP faked), Stripe Billing (card renewal, renewal/failure/cancelation/refund/dispute events, portal).
+`vendor/bin/phpunit` (in-memory SQLite, no external services): fair queue planner and command, chat backend, Telegram, Instagram and TikTok channels (webhook secret/signature, OAuth, token refresh, inbound, AI reply through the same bot/account, reply window, settings), channel statistics and cross-channel contact links, unresponsive-contact deactivation, contact score ranking, Facebook Messenger, team roles and approval, audience by score and channel, plan queue priority, quick replies, consent register (opt-in / opt-out proof, keywords, forms), custom contact fields and segments, automations (triggers, actions, loops), follow-up tasks and reminders, team inbox (balanced assignment, visibility, labels, internal notes) and deals opened from conversations and forms, sales pipeline, e-mail channel (SMTP send, IMAP mailbox through webklex/php-imap with a scripted server, message mapping, threading, AI reply, loop protection, contact unification), embeddable contact forms (public script/endpoint, spam protection, contact + chat creation, AI reply channel choice), the new channel / inbox / ranking API endpoints and MCP tools, avatar caching, billing lifecycle and plan enforcement, the Mercado Pago gateway (admin settings, Pix, card, recurrence, webhook) and the Asaas / Efí / AbacatePay / Stone (Pagar.me) / Stripe / PayPal / PagBank gateways (HTTP faked), Stripe Billing (card renewal, renewal/failure/cancelation/refund/dispute events, portal), the sales copilot (autonomous follow-up guard-rails and approval, predictive lead score, churn risk, conversation summary, REST and MCP tools).
 
 * * *
 
@@ -1854,6 +1896,7 @@ Gateway credentials (Asaas, Efí, AbacatePay, Stone, Stripe, PayPal, PagBank, Me
 * ✅ **Smart Lead Management:** Bulk import via Excel/CSV with dynamic column mapping.
 * ✅ **High-Fidelity Multimedia:** Support for Images, PDFs, Videos, and Audio (OGG format to simulate human recording).
 * ✅ **WhatsApp Chat (CRM):** WhatsApp Web-style inbox with text, media, voice notes, replies, reactions and a CRM side panel.
+* ✅ **Sales copilot:** autonomous follow-up with guard-rails and approval, lead score that learns from your closed deals, churn risk and conversation summary with next best action, also as MCP tools — see [Sales copilot](#-sales-copilot).
 * ✅ **Multi-language UI:** 18 languages (English, Portuguese, Spanish + the 15 most spoken worldwide, with RTL for Arabic/Urdu) and a language selector (`config/languages.php`) — see [Languages](#-languages).
 * ✅ **Fair Send Queue:** every batch of 50 messages is balanced across users and sessions, so no campaign starves the others.
 * ✅ **Plans & Billing:** freemium + 3 plans, trial, due dates, grace period and read-only blocking for non-payment.

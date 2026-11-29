@@ -1357,6 +1357,35 @@
     sch.appendChild(sb); sch.appendChild(sd); sch.appendChild(sc); sch.appendChild(sa);
     host.appendChild(sch);
 
+    // sales copilot: summary, sentiment, objections and next best action
+    var cp = h('div', 'mb-2');
+    cp.appendChild(h('label', 'form-label small mb-1 d-block', T.cpTitle));
+    var cpBody = h('div', 'small');
+    var cpBtn = h('button', 'btn btn-sm btn-outline-secondary mt-1', T.cpSummarize); cpBtn.type = 'button';
+    function cpRender(c) {
+      cpBody.textContent = '';
+      if (c.summary) cpBody.appendChild(h('div', 'mb-1', c.summary));
+      if (c.sentiment) cpBody.appendChild(h('div', 'text-muted', T.cpSentiment + ': ' + (T.cpSent[c.sentiment] || c.sentiment)));
+      if (c.objections && c.objections.length) cpBody.appendChild(h('div', 'text-muted', T.cpObjections + ': ' + c.objections.join('; ')));
+      if (c.churn) cpBody.appendChild(h('div', c.churn.level === 'high' ? 'text-danger' : 'text-muted', T.cpChurn + ': ' + c.churn.risk + ' — ' + c.churn.reasons.map(function (r) { return r.text; }).join(' · ')));
+      if (c.next_action) cpBody.appendChild(h('div', 'fw-semibold mt-1', T.cpNext + ': ' + c.next_action));
+      if (c.suggested_reply) {
+        var use = h('button', 'btn btn-sm btn-outline-primary mt-1', T.cpUse); use.type = 'button';
+        use.addEventListener('click', function () { var box = document.getElementById('wa-input'); if (box) { box.value = c.suggested_reply; box.focus(); } else { navigator.clipboard && navigator.clipboard.writeText(c.suggested_reply); toast(T.cpCopied); } });
+        cpBody.appendChild(h('div', 'p-2 mt-1 border rounded', c.suggested_reply)); cpBody.appendChild(use);
+      }
+      if (c.stale) cpBody.appendChild(h('div', 'text-muted fst-italic', T.cpStale));
+      if (c.error) cpBody.appendChild(h('div', 'text-danger', c.error));
+    }
+    api(cfg.chatBase + '/' + chat.id + '/copilot').then(cpRender).catch(function () {});
+    cpBtn.addEventListener('click', async function () {
+      cpBtn.disabled = true;
+      try { cpRender(await api(cfg.chatBase + '/' + chat.id + '/copilot', { method: 'POST', body: {} })); } catch (e) { toast(e.message); }
+      cpBtn.disabled = false;
+    });
+    cp.appendChild(cpBody); cp.appendChild(cpBtn);
+    host.appendChild(cp);
+
     // follow-up sequences
     var sq = h('div', 'mb-2');
     sq.appendChild(h('label', 'form-label small mb-1 d-block', T.seqTitle));

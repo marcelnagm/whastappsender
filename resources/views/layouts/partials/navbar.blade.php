@@ -37,6 +37,7 @@
             ['ai', route('ai.insights.index'), 'bi-lightbulb', __('Business insights'), 'ai/insights*'],
             ['automations', route('automations.index'), 'bi-diagram-3', __('Automations'), 'automations*'],
             ['automations', route('typebot.index'), 'bi-signpost-split', 'Typebot', 'typebot*'],
+            ['automations', route('copilot.index'), 'bi-stars', __('Sales copilot'), 'copilot*'],
             ['automations', route('kb.index'), 'bi-book', __('Knowledge base'), 'kb*'],
             ['chat', route('replies.index'), 'bi-lightning-charge', __('Quick replies'), 'replies*'],
         ]],

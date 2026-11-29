@@ -153,7 +153,8 @@ class DealForecast
             $out[$d->id] = ['score' => $total, 'level' => $total >= 66 ? 'hot' : ($total >= 36 ? 'warm' : 'cold'), 'reasons' => $reasons, 'next' => $next, 'waiting_hours' => $waiting];
         }
 
-        return $out;
+        // predictive part: blend with what really happened in this account's closed deals (needs enough of them)
+        return app(\App\Services\Copilot\HistoricalWinRate::class)->blend($deals, $out);
     }
 
     /** Value weighted by chance to close, over open deals. */

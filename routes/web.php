@@ -107,6 +107,8 @@ Route::middleware(['auth', 'subscription.writable', 'plan.feature:chat'])->prefi
         $crm = \App\Http\Controllers\ChatCrmController::class;
         Route::get('/chats/{chat}/crm', [$crm, 'show'])->name('crm');
         Route::post('/chats/{chat}/assign', [$crm, 'assign'])->name('assign');
+        Route::get('/chats/{chat}/copilot', [\App\Http\Controllers\CopilotController::class, 'show'])->name('copilot.show');
+        Route::post('/chats/{chat}/copilot', [\App\Http\Controllers\CopilotController::class, 'summarize'])->middleware('throttle:20,1')->name('copilot.summarize');
         Route::post('/chats/{chat}/sequences', [\App\Http\Controllers\SequencesController::class, 'enroll'])->name('sequence.enroll');
         Route::delete('/chats/{chat}/sequences/{enrollment}', [\App\Http\Controllers\SequencesController::class, 'stop'])->whereNumber('enrollment')->name('sequence.stop');
         Route::post('/chats/{chat}/close', [$crm, 'close'])->name('close');
@@ -406,6 +408,12 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
     // First-response SLA
     Route::get('sla', [\App\Http\Controllers\SlaController::class, 'index'])->name('sla.index');
     Route::put('sla', [\App\Http\Controllers\SlaController::class, 'update'])->name('sla.update');
+
+    // Sales copilot: autonomous follow-up, lead score, churn risk
+    Route::get('copilot', [\App\Http\Controllers\CopilotController::class, 'index'])->name('copilot.index');
+    Route::put('copilot', [\App\Http\Controllers\CopilotController::class, 'update'])->name('copilot.update');
+    Route::post('copilot/actions/{action}/approve', [\App\Http\Controllers\CopilotController::class, 'approve'])->whereNumber('action')->name('copilot.approve');
+    Route::post('copilot/actions/{action}/reject', [\App\Http\Controllers\CopilotController::class, 'reject'])->whereNumber('action')->name('copilot.reject');
 
     // Follow-up tasks
     Route::prefix('tasks')->name('tasks.')->group(function () {

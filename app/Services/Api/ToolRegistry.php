@@ -119,6 +119,28 @@ class ToolRegistry
             self::tool('remove_channel_account', 'Disconnect and remove a Telegram, Instagram, Facebook, TikTok or e-mail account.', [
                 'instance_id' => ['type' => 'integer'],
             ], ['instance_id']),
+            self::tool('get_copilot_settings', 'Guard-rails of the autonomous follow-up agent (limits, quiet hours, discount ceiling, forbidden words, approval).'),
+            self::tool('update_copilot_settings', 'Change the follow-up agent guard-rails. require_approval=false lets it send without a person approving.', [
+                'followup_enabled' => ['type' => 'boolean'], 'require_approval' => ['type' => 'boolean'],
+                'max_per_day' => ['type' => 'integer'], 'max_per_contact' => ['type' => 'integer', 'description' => 'Follow-ups in a row without an answer (1-5)'],
+                'min_silence_hours' => ['type' => 'integer'], 'quiet_start' => ['type' => 'integer', 'description' => 'Hour 0-23'], 'quiet_end' => ['type' => 'integer', 'description' => 'Hour 0-23'],
+                'max_discount_pct' => ['type' => 'integer', 'description' => '0 = never mention discounts'], 'min_chance' => ['type' => 'integer'],
+                'forbidden_words' => ['type' => 'string'], 'instructions' => ['type' => 'string'],
+            ]),
+            self::tool('list_copilot_drafts', 'Follow-up messages written by the AI agent. status: pending (waiting for approval, default), sent, rejected, blocked, expired.', [
+                'status' => ['type' => 'string', 'enum' => ['pending', 'sent', 'rejected', 'blocked', 'expired']], 'limit' => ['type' => 'integer'],
+            ]),
+            self::tool('approve_copilot_draft', 'Approve and send a pending follow-up draft (optionally with an edited body). Guard-rails are checked again.', [
+                'action_id' => ['type' => 'integer'], 'body' => ['type' => 'string'],
+            ], ['action_id']),
+            self::tool('reject_copilot_draft', 'Discard a pending follow-up draft.', ['action_id' => ['type' => 'integer']], ['action_id']),
+            self::tool('run_copilot_followup', 'Run the follow-up agent now for this account (needs it turned on; every guard-rail applies).'),
+            self::tool('get_lead_scores', 'Open deals ranked by chance to close (rules + the account\'s own win-rate history) with the reasons and next step.', ['limit' => ['type' => 'integer']]),
+            self::tool('get_churn_risk', 'Customers at risk of leaving (risk 0-100 with reasons), highest first.', ['min_risk' => ['type' => 'integer'], 'limit' => ['type' => 'integer']]),
+            self::tool('refresh_churn_risk', 'Recalculate the churn risk of one contact now.', ['contact_id' => ['type' => 'integer']], ['contact_id']),
+            self::tool('summarize_conversation', 'Summary, sentiment, objections, next best action and a suggested reply for a conversation. refresh=true asks the AI agent for a new one (spends AI).', [
+                'chat_id' => ['type' => 'integer'], 'refresh' => ['type' => 'boolean'],
+            ], ['chat_id']),
             self::tool('get_channel_stats', 'Per-channel numbers (chats, messages, AI replies, first response time) for the last 7, 30 or 90 days.', [
                 'days' => ['type' => 'integer', 'enum' => [7, 30, 90]],
             ]),
@@ -340,6 +362,16 @@ class ToolRegistry
             'get_tiktok_connect_url' => [\App\Http\Controllers\Api\ChannelController::class, 'tiktokUrl'],
             'renew_channel_connection' => [\App\Http\Controllers\Api\ChannelController::class, 'renew', 'instance_id' => 'instance'],
             'remove_channel_account' => [\App\Http\Controllers\Api\ChannelController::class, 'destroy', 'instance_id' => 'instance'],
+            'get_copilot_settings' => [\App\Http\Controllers\Api\CopilotController::class, 'settings'],
+            'update_copilot_settings' => [\App\Http\Controllers\Api\CopilotController::class, 'updateSettings'],
+            'list_copilot_drafts' => [\App\Http\Controllers\Api\CopilotController::class, 'drafts'],
+            'approve_copilot_draft' => [\App\Http\Controllers\Api\CopilotController::class, 'approve', 'action_id' => 'action'],
+            'reject_copilot_draft' => [\App\Http\Controllers\Api\CopilotController::class, 'reject', 'action_id' => 'action'],
+            'run_copilot_followup' => [\App\Http\Controllers\Api\CopilotController::class, 'run'],
+            'get_lead_scores' => [\App\Http\Controllers\Api\CopilotController::class, 'leads'],
+            'get_churn_risk' => [\App\Http\Controllers\Api\CopilotController::class, 'churn'],
+            'refresh_churn_risk' => [\App\Http\Controllers\Api\CopilotController::class, 'refreshChurn', 'contact_id' => 'contact'],
+            'summarize_conversation' => [\App\Http\Controllers\Api\CopilotController::class, 'summary', 'chat_id' => 'chat'],
             'get_channel_stats' => [\App\Http\Controllers\Api\ChannelController::class, 'stats'],
 
             'list_conversations' => [\App\Http\Controllers\Api\ConversationController::class, 'index'],
