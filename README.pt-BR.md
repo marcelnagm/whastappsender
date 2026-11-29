@@ -1,0 +1,52 @@
+# 🚀 SAMA Envios — Plataforma de WhatsApp e IA para atendimento e vendas
+
+🌍 [English](README.md) · **Português (Brasil)** · [Español](README.es.md)
+
+> ℹ️ **Este é um resumo com o essencial.** A documentação completa e atualizada está em inglês no [README.md](README.md). Se precisar de algum detalhe que não está aqui (API, MCP, copiloto de vendas, LGPD, filas), abra o README em inglês e use o tradutor do navegador.
+
+**SAMA Envios** é uma plataforma em **Laravel** para disparos em massa e atendimento com **IA** no WhatsApp, Telegram, Instagram, Facebook Messenger, TikTok e e-mail, numa única caixa de entrada. Você escolhe o modelo de IA (Groq, OpenAI, Claude, Gemini, DeepSeek, Mistral, OpenRouter, Ollama ou qualquer endpoint compatível com OpenAI). Sobre a caixa de entrada há um **CRM de vendas** completo: funil Kanban, atribuição e etiquetas, tarefas, automações, campos personalizados, consentimento/opt-out e relatórios da equipe.
+
+## ⚡ Início rápido
+
+**1. Testar na sua máquina** (PHP 8.1+, Composer e Docker). O Docker roda só MySQL, Evolution API (WhatsApp), MinIO e Mailpit:
+
+```bash
+git clone https://github.com/marcelnagm/whastappsender.git && cd whastappsender
+cp .env.example .env && php artisan key:generate
+composer install
+./start-local.sh --fix-env --admin-email voce@exemplo.com --php
+# abra http://localhost:8000 e entre (a senha do administrador é exibida no terminal)
+```
+
+**2. Colocar num servidor** (VPS Debian/Ubuntu novo, como root, com o DNS já apontando): Nginx, PHP-FPM, MySQL, workers, agendador e HTTPS em um comando:
+
+```bash
+sudo ./install.sh vps --domain sama.exemplo.com --email voce@exemplo.com --admin-email voce@exemplo.com
+```
+
+## Primeiros 15 minutos
+
+1. **Conectar o WhatsApp:** *Canais → Minhas instâncias → Nova instância* e leia o QR code.
+2. **Ensinar a IA:** *IA e automação → Conhecimento do negócio* (FAQ, tabela de preços, site). Depois *Agentes de IA → Novo agente*, escolha o provedor (o Groq tem plano gratuito) e cole a chave de API.
+3. **Atender:** abra o **Chat**; atribua, etiquete e use `/` para respostas rápidas.
+4. **Vender:** *Vendas → Funil* transforma conversas em negócios.
+5. **Relatório:** *IA e automação → Insights do negócio → Gerar relatório*.
+6. **Equipe:** *Configurações → Equipe*, com um papel para cada pessoa.
+
+## Requisitos de produção
+
+- **Fila (queue worker) e agendador (scheduler) precisam estar rodando.** `./start-local.sh --php` e `install.sh vps` já iniciam os dois. Sem eles não há envios nem tarefas automáticas.
+- `.env` com `QUEUE_CONNECTION=database` e `php artisan migrate` executado.
+- Em produção, mantenha os workers sob o **Supervisor**.
+- Faça backup do banco e proteja o `.env` (chaves de API).
+
+## Principais recursos
+
+- **Canais:** WhatsApp (Evolution API), Telegram, Instagram, Messenger, TikTok, e-mail e chat para site.
+- **IA:** agentes por provedor, base de conhecimento (RAG), resumo de conversa, previsão de negócios.
+- **Copiloto de vendas:** follow-up autônomo com aprovação, pontuação de leads, risco de churn, cobranças no chat, **transcrição de áudio** e **rastreio de cliques em links** (ambos desligados por padrão).
+- **Privacidade:** consentimento, opt-out por mensagem ou link, retenção e mascaramento de dados para a IA (LGPD).
+- **API e MCP:** API REST (Sanctum) e ferramentas MCP para agentes de IA; veja o README em inglês.
+- **Idiomas:** interface em 18 idiomas, escolhida por usuário no seletor.
+
+Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastappsender/issues. Se o projeto ajudou, deixe uma ⭐.

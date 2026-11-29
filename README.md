@@ -1,5 +1,7 @@
 # 🚀 SAMA Envios - Enterprise AI & WhatsApp Automation Platform
 
+🌍 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
+
 ![PHP Version](https://img.shields.io/badge/php-%5E8.0-777bb4?style=for-the-badge&logo=php&logoColor=white)
 ![Laravel Version](https://img.shields.io/badge/laravel-%5E9.0-ff2d20?style=for-the-badge&logo=laravel&logoColor=white)
 ![AI-Powered](https://img.shields.io/badge/AI-Groq_%C2%B7_OpenAI_%C2%B7_Claude_%C2%B7_Gemini_%C2%B7_Ollama-orange?style=for-the-badge&logo=openai)
@@ -1340,6 +1342,8 @@ After pulling: `php artisan migrate` (tables `copilot_settings`, `copilot_action
 ## 🌍 Languages
 
 The whole interface is available in **18 languages**: the original English, Portuguese (BR) and Spanish plus the 15 most spoken languages in the world (Ethnologue ranking by total speakers). Each user picks a language in the selector and the choice is stored per user; `APP_LOCALE` sets the default.
+
+> **Documentation languages:** the interface is translated, but this README is complete only in English. Short summaries with the essentials exist in [Português (Brasil)](README.pt-BR.md) and [Español](README.es.md). For any other language, use your browser's built-in page translation on this README: it keeps the code blocks intact and always reflects the latest version.
 
 | | Code | Language | Native name | Sample phrase |
 |---|---|---|---|---|
