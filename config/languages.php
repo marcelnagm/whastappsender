@@ -152,6 +152,13 @@ return [
             'html' => 'vi',
             'carbon' => 'vi',
         ],
+        'it' => [
+            'name' => 'Italian',
+            'native' => 'Italiano',
+            'flag' => '🇮🇹',
+            'html' => 'it',
+            'carbon' => 'it',
+        ],
     ],
 
     'session_key' => 'locale',
