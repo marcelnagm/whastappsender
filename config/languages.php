@@ -173,6 +173,13 @@ return [
             'html' => 'uk',
             'carbon' => 'uk',
         ],
+        'nl' => [
+            'name' => 'Dutch',
+            'native' => 'Nederlands',
+            'flag' => '🇳🇱',
+            'html' => 'nl',
+            'carbon' => 'nl',
+        ],
     ],
 
     'session_key' => 'locale',
