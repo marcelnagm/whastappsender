@@ -159,6 +159,13 @@ return [
             'html' => 'it',
             'carbon' => 'it',
         ],
+        'pl' => [
+            'name' => 'Polish',
+            'native' => 'Polski',
+            'flag' => '🇵🇱',
+            'html' => 'pl',
+            'carbon' => 'pl',
+        ],
     ],
 
     'session_key' => 'locale',
