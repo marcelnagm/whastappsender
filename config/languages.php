@@ -166,6 +166,13 @@ return [
             'html' => 'pl',
             'carbon' => 'pl',
         ],
+        'uk' => [
+            'name' => 'Ukrainian',
+            'native' => 'Українська',
+            'flag' => '🇺🇦',
+            'html' => 'uk',
+            'carbon' => 'uk',
+        ],
     ],
 
     'session_key' => 'locale',
