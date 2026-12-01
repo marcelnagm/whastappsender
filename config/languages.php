@@ -180,6 +180,13 @@ return [
             'html' => 'nl',
             'carbon' => 'nl',
         ],
+        'ro' => [
+            'name' => 'Romanian',
+            'native' => 'Română',
+            'flag' => '🇷🇴',
+            'html' => 'ro',
+            'carbon' => 'ro',
+        ],
     ],
 
     'session_key' => 'locale',
