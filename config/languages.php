@@ -201,6 +201,13 @@ return [
             'html' => 'cs',
             'carbon' => 'cs',
         ],
+        'hu' => [
+            'name' => 'Hungarian',
+            'native' => 'Magyar',
+            'flag' => '🇭🇺',
+            'html' => 'hu',
+            'carbon' => 'hu',
+        ],
     ],
 
     'session_key' => 'locale',
