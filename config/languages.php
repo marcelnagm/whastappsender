@@ -187,6 +187,13 @@ return [
             'html' => 'ro',
             'carbon' => 'ro',
         ],
+        'el' => [
+            'name' => 'Greek',
+            'native' => 'Ελληνικά',
+            'flag' => '🇬🇷',
+            'html' => 'el',
+            'carbon' => 'el',
+        ],
     ],
 
     'session_key' => 'locale',
