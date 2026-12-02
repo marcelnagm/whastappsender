@@ -1341,7 +1341,7 @@ After pulling: `php artisan migrate` (tables `copilot_settings`, `copilot_action
 
 ## 🌍 Languages
 
-The whole interface is available in **18 languages**: the original English, Portuguese (BR) and Spanish plus the 15 most spoken languages in the world (Ethnologue ranking by total speakers). Each user picks a language in the selector and the choice is stored per user; `APP_LOCALE` sets the default.
+The whole interface is available in **26 languages**: the original English, Portuguese (BR) and Spanish, the 15 most spoken languages in the world (Ethnologue ranking by total speakers) and 8 more European ones (Italian, Polish, Ukrainian, Dutch, Romanian, Greek, Czech, Hungarian). Each user picks a language in the selector and the choice is stored per user; `APP_LOCALE` sets the default.
 
 > **Documentation languages:** the interface is translated, but this README is complete only in English. Short summaries with the essentials exist in [Português (Brasil)](README.pt-BR.md) and [Español](README.es.md). For any other language, use your browser's built-in page translation on this README: it keeps the code blocks intact and always reflects the latest version.
 
@@ -1365,6 +1365,14 @@ The whole interface is available in **18 languages**: the original English, Port
 | 🇹🇷 | `tr` | Turkish | Türkçe | Tekrar hoş geldiniz |
 | 🇮🇳 | `ta` | Tamil | தமிழ் | மீண்டும் வருக |
 | 🇻🇳 | `vi` | Vietnamese | Tiếng Việt | Chào mừng trở lại |
+| 🇮🇹 | `it` | Italian | Italiano | Bentornato |
+| 🇵🇱 | `pl` | Polish | Polski | Witaj ponownie |
+| 🇺🇦 | `uk` | Ukrainian | Українська | З поверненням |
+| 🇳🇱 | `nl` | Dutch | Nederlands | Welkom terug |
+| 🇷🇴 | `ro` | Romanian | Română | Bine ai revenit |
+| 🇬🇷 | `el` | Greek | Ελληνικά | Καλώς ήρθατε ξανά |
+| 🇨🇿 | `cs` | Czech | Čeština | Vítejte zpět |
+| 🇭🇺 | `hu` | Hungarian | Magyar | Üdv újra |
 
 * **Right-to-left:** Arabic and Urdu set `dir="rtl"` on the `<html>` tag automatically (`'rtl' => true` in `config/languages.php`).
 * **Files per language:** `lang/<code>.json` (UI strings, English text is the key) and `lang/<code>/{auth,pagination,passwords,validation}.php` (framework messages, based on [Laravel-Lang](https://github.com/Laravel-Lang/lang)).
@@ -1953,7 +1961,7 @@ Gateway credentials (Asaas, Efí, AbacatePay, Stone, Stripe, PayPal, PagBank, Me
 * ✅ **High-Fidelity Multimedia:** Support for Images, PDFs, Videos, and Audio (OGG format to simulate human recording).
 * ✅ **WhatsApp Chat (CRM):** WhatsApp Web-style inbox with text, media, voice notes, replies, reactions and a CRM side panel.
 * ✅ **Sales copilot:** autonomous follow-up with guard-rails and approval, lead score that learns from your closed deals, churn risk, conversation summary, payment reminders and checkout in the chat, one identity across channels, active privacy, campaign ROI, coaching, industry packs and result metering, all as REST and MCP tools — see [Sales copilot](#-sales-copilot).
-* ✅ **Multi-language UI:** 18 languages (English, Portuguese, Spanish + the 15 most spoken worldwide, with RTL for Arabic/Urdu) and a language selector (`config/languages.php`) — see [Languages](#-languages).
+* ✅ **Multi-language UI:** 26 languages (English, Portuguese, Spanish + the 15 most spoken worldwide + 8 European, with RTL for Arabic/Urdu) and a language selector (`config/languages.php`) — see [Languages](#-languages).
 * ✅ **Fair Send Queue:** every batch of 50 messages is balanced across users and sessions, so no campaign starves the others.
 * ✅ **Plans & Billing:** freemium + 3 plans, trial, due dates, grace period and read-only blocking for non-payment.
 * ✅ **Payments (Asaas, Efí, AbacatePay, Stone, Stripe, PayPal, PagBank, Mercado Pago):** Pix and credit card, one-time or automatic renewal, several providers at once, configured from the admin area.

@@ -13,7 +13,7 @@ class LanguagesTest extends TestCase
 
     public function test_at_least_eighteen_languages_are_supported(): void
     {
-        $this->assertGreaterThanOrEqual(18, count($this->codes()));
+        $this->assertGreaterThanOrEqual(26, count($this->codes()));
     }
 
     public function test_every_language_has_json_and_group_files(): void

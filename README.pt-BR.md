@@ -47,6 +47,6 @@ sudo ./install.sh vps --domain sama.exemplo.com --email voce@exemplo.com --admin
 - **Copiloto de vendas:** follow-up autônomo com aprovação, pontuação de leads, risco de churn, cobranças no chat, **transcrição de áudio** e **rastreio de cliques em links** (ambos desligados por padrão).
 - **Privacidade:** consentimento, opt-out por mensagem ou link, retenção e mascaramento de dados para a IA (LGPD).
 - **API e MCP:** API REST (Sanctum) e ferramentas MCP para agentes de IA; veja o README em inglês.
-- **Idiomas:** interface em 18 idiomas, escolhida por usuário no seletor.
+- **Idiomas:** interface em 26 idiomas, escolhida por usuário no seletor.
 
 Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastappsender/issues. Se o projeto ajudou, deixe uma ⭐.
