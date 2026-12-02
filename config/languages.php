@@ -194,6 +194,13 @@ return [
             'html' => 'el',
             'carbon' => 'el',
         ],
+        'cs' => [
+            'name' => 'Czech',
+            'native' => 'Čeština',
+            'flag' => '🇨🇿',
+            'html' => 'cs',
+            'carbon' => 'cs',
+        ],
     ],
 
     'session_key' => 'locale',
