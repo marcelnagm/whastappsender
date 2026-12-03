@@ -111,8 +111,8 @@ final class TeamRoles
     private const API = [
         ['any', ['auth/me', 'auth/logout', 'notifications*']],
         ['chat', ['conversations*']],
-        ['chat', ['copilot/conversations*', 'copilot/translate']],
-        ['reports', ['copilot/roi*', 'copilot/coaching', 'copilot/outcomes*', 'copilot/links/stats', 'copilot/qa', 'copilot/send-time']],
+        ['chat', ['copilot/conversations*', 'copilot/translate', 'copilot/briefing', 'copilot/urgent*']],
+        ['reports', ['copilot/roi*', 'copilot/coaching', 'copilot/outcomes*', 'copilot/links/stats', 'copilot/qa', 'copilot/send-time', 'copilot/ask']],
         ['automations', ['copilot*']],
         ['contacts.view', ['contacts/ranking', 'contacts/*/channels'], 'R'],
         ['contacts.view', ['contacts', 'contacts/*'], 'R'],
@@ -132,7 +132,7 @@ final class TeamRoles
     /** MCP tool => permission. Not listed = denied for members. */
     private const TOOLS = [
         'any' => ['list_notifications', 'mark_notifications_read'],
-        'chat' => ['list_conversations', 'get_conversation_messages', 'send_conversation_message', 'mark_conversation_read', 'pause_conversation_ai', 'summarize_conversation', 'send_catalog', 'create_chat_cart', 'transcribe_audio', 'translate_message', 'translate_text', 'score_conversation'],
+        'chat' => ['list_conversations', 'get_conversation_messages', 'send_conversation_message', 'mark_conversation_read', 'pause_conversation_ai', 'summarize_conversation', 'send_catalog', 'create_chat_cart', 'transcribe_audio', 'translate_message', 'translate_text', 'score_conversation', 'get_customer_briefing', 'list_urgent_conversations', 'resolve_urgent_alert'],
         'contacts.view' => ['list_contacts', 'get_contact', 'get_contact_ranking', 'get_contact_channels'],
         'contacts.manage' => ['create_contact', 'update_contact', 'delete_contact', 'bulk_delete_contacts', 'bulk_update_contact_status', 'sync_contact_photo', 'rescore_contact', 'link_contacts', 'unlink_contact', 'check_unresponsive_contacts'],
         'team' => ['clear_contacts', 'list_team_members', 'add_team_member', 'update_team_member', 'remove_team_member'],
@@ -145,7 +145,7 @@ final class TeamRoles
         'campaigns.send' => ['generate_test_send', 'launch_campaign', 'retry_send_job', 'bulk_retry_send_jobs', 'bulk_delete_send_jobs'],
         'campaigns.approve' => ['approve_campaign_item', 'reject_campaign_item', 'list_pending_approvals'],
         'any-audience' => ['preview_campaign_audience'],
-        'reports' => ['get_dashboard', 'get_channel_stats', 'get_campaign_roi', 'get_coaching', 'get_outcome_usage', 'get_link_stats', 'get_quality_report', 'get_best_send_time'],
+        'reports' => ['get_dashboard', 'get_channel_stats', 'get_campaign_roi', 'get_coaching', 'get_outcome_usage', 'get_link_stats', 'get_quality_report', 'get_best_send_time', 'ask_crm'],
         'channels' => ['list_instances', 'get_instance', 'create_instance', 'delete_instance', 'get_instance_qr', 'check_instance_connection', 'toggle_instance_warmup', 'sync_instance_contacts',
             'list_channels', 'connect_telegram_bot', 'connect_instagram_account', 'connect_facebook_page', 'connect_email_account', 'get_tiktok_connect_url', 'renew_channel_connection', 'remove_channel_account'],
     ];

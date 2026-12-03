@@ -187,6 +187,16 @@ class ToolRegistry
                 'chat_id' => ['type' => 'integer'], 'refresh' => ['type' => 'boolean'],
             ], ['chat_id']),
             self::tool('get_quality_report', 'Average conversation quality per attendant and the worst scored conversations of the last days. Never spends AI.', ['days' => ['type' => 'integer']]),
+            self::tool('get_customer_briefing', 'Briefing of a customer before answering: contact, deals, purchases, tasks, sentiment, churn risk, satisfaction, urgency, last messages and the highlights to read first. Give chat_id or contact_id. No AI cost.', [
+                'chat_id' => ['type' => 'integer'], 'contact_id' => ['type' => 'integer'],
+            ]),
+            self::tool('list_urgent_conversations', 'Conversations flagged as urgent (angry, legal threat, cancel/refund, shouting) that still wait for a person; all=true includes handled ones.', [
+                'days' => ['type' => 'integer'], 'all' => ['type' => 'boolean'], 'limit' => ['type' => 'integer'],
+            ]),
+            self::tool('resolve_urgent_alert', 'Mark an urgent alert as handled.', ['alert_id' => ['type' => 'integer']], ['alert_id']),
+            self::tool('ask_crm', 'Ask a business question in plain language ("which deals are most likely to close?", "how many customers wait for an answer?"); it runs read-only queries on the account and answers from the numbers. Needs an AI agent.', [
+                'question' => ['type' => 'string'],
+            ], ['question']),
             self::tool('get_channel_stats', 'Per-channel numbers (chats, messages, AI replies, first response time) for the last 7, 30 or 90 days.', [
                 'days' => ['type' => 'integer', 'enum' => [7, 30, 90]],
             ]),
@@ -447,6 +457,10 @@ class ToolRegistry
             'get_best_send_time' => [\App\Http\Controllers\Api\GrowthController::class, 'sendTime'],
             'score_conversation' => [\App\Http\Controllers\Api\GrowthController::class, 'qaScore', 'chat_id' => 'chat'],
             'get_quality_report' => [\App\Http\Controllers\Api\GrowthController::class, 'qaReport'],
+            'get_customer_briefing' => [\App\Http\Controllers\Api\GrowthController::class, 'briefing'],
+            'list_urgent_conversations' => [\App\Http\Controllers\Api\GrowthController::class, 'urgent'],
+            'resolve_urgent_alert' => [\App\Http\Controllers\Api\GrowthController::class, 'handleUrgent', 'alert_id' => 'alert'],
+            'ask_crm' => [\App\Http\Controllers\Api\GrowthController::class, 'ask'],
             'get_channel_stats' => [\App\Http\Controllers\Api\ChannelController::class, 'stats'],
 
             'list_conversations' => [\App\Http\Controllers\Api\ConversationController::class, 'index'],

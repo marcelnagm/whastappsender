@@ -41,6 +41,7 @@ class InboundHooks
             if ($m->body && \App\Services\Chat\HumanRequests::detect((string) $m->body)) {
                 app(\App\Services\Chat\HumanRequests::class)->request($chat->fresh(), __('The customer asked for a person.'));
             }
+            app(\App\Services\Copilot\UrgencyWatch::class)->onInbound($chat->fresh(), $owner, $m);
             $deals = app(LeadDeals::class);
             $deals->fromInbound($chat->fresh(), $owner, $m);
             if ($m->body) {

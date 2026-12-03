@@ -15,6 +15,9 @@ use App\Services\Copilot\CampaignRoi;
 use App\Services\Copilot\ChatCheckout;
 use App\Services\Copilot\ChatTranslator;
 use App\Services\Copilot\ConversationQa;
+use App\Services\Copilot\CrmAsk;
+use App\Services\Copilot\CustomerBriefing;
+use App\Services\Copilot\UrgencyWatch;
 use App\Services\Copilot\SendTime;
 use App\Services\Copilot\IdentityResolver;
 use App\Services\Copilot\OutcomeMeter;
@@ -269,5 +272,50 @@ class GrowthController extends ApiController
     public function qaReport(Request $request)
     {
         return $this->success(app(ConversationQa::class)->report(Auth::id(), min(max((int) $request->input('days', 30), 1), 365)));
+    }
+
+    /** Everything to know about a customer before answering (by chat_id or contact_id). No AI, no cost. */
+    public function briefing(Request $request)
+    {
+        $d = $request->validate(['chat_id' => 'nullable|integer', 'contact_id' => 'nullable|integer']);
+        abort_unless(!empty($d['chat_id']) || !empty($d['contact_id']), 422, 'Send chat_id or contact_id.');
+        $svc = app(CustomerBriefing::class);
+        if (!empty($d['chat_id'])) {
+            $chat = Chat::findOrFail((int) $d['chat_id']);
+            $this->authorizeOwner($chat);
+            $b = $svc->forChat($chat);
+            abort_if($b === null, 404, 'This conversation has no contact yet.');
+
+            return $this->success($b);
+        }
+        $contact = \App\Models\Contact::findOrFail((int) $d['contact_id']);
+        $this->authorizeOwner($contact);
+
+        return $this->success($svc->forContact($contact));
+    }
+
+    /** Conversations flagged as urgent (angry, legal threat, cancellation). */
+    public function urgent(Request $request)
+    {
+        return $this->success(app(UrgencyWatch::class)->list(Auth::id(), min(max((int) $request->input('days', 7), 1), 90), !$request->boolean('all'), min(max((int) $request->input('limit', 50), 1), 200)));
+    }
+
+    public function handleUrgent(int $alert)
+    {
+        $a = \App\Models\UrgencyAlert::where('user_id', Auth::id())->findOrFail($alert);
+        app(UrgencyWatch::class)->handle($a);
+
+        return $this->success(['id' => $a->id, 'handled' => true]);
+    }
+
+    /** A question in plain language answered from the account's own numbers (read-only queries). */
+    public function ask(Request $request)
+    {
+        $d = $request->validate(['question' => 'required|string|max:500']);
+        try {
+            return $this->success(app(CrmAsk::class)->ask(Auth::user(), $d['question']));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
     }
 }

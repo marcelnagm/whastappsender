@@ -1315,6 +1315,15 @@ From the hours when a contact has written to us (a burst in one hour counts once
 ### 15. Conversation quality (AI scoring)
 `score_conversation` asks the AI agent to grade the **attendant side** (a person or the AI) of a conversation from 1 to 5 in courtesy, clarity and resolution, with the problems it found. Needs at least `COPILOT_QA_MIN_MESSAGES` (4) messages from both sides, reads the last 40 with personal identifiers masked, and is cached until a newer message arrives. `get_quality_report` shows the average per attendant and the worst conversations; reading it never spends AI. It is a guide for coaching, not an evaluation of a person: the model can be wrong, so read the conversation before acting. Nothing reaches the customer.
 
+### 16. Urgency alerts
+With **Urgency alerts** on (`urgency_alerts`, off by default) every inbound text is read with plain rules (no AI call: nothing is spent and nothing leaves the server) for legal threats (Procon, lawyer, "sue you"), cancellation and refund requests, anger ("scam", "absurdo", "estafa"), urgency and SHOUTING. The message gets a score from 0 to 100; from `COPILOT_URGENCY_MIN_SCORE` (35) the conversation is flagged **needs a person** (the existing flag, dashboard filter and notification to the person in charge) and an alert is recorded. The same chat is not flagged again for `COPILOT_URGENCY_COOLDOWN_HOURS` (6). Alerts stay open until a person answers or you mark them handled (`resolve_urgent_alert`). Nothing is ever sent to the customer. Limits: the lexicon covers Portuguese, English and Spanish; other languages are only caught by shouting or shared words, so treat it as a safety net, not as a sentiment model. Sarcasm and polite complaints are missed, and an angry word in a harmless sentence can raise a false alert.
+
+### 17. Customer briefing
+**Customer briefing** in the conversation panel (and `get_customer_briefing`, by `chat_id` or `contact_id`) gathers in one place the contact, company, lifecycle stage, open deals with their chance, purchases and total, open and overdue tasks, last summary and sentiment, churn risk, last satisfaction answer, open urgent alert, link clicks, notes and the last messages, plus the **highlights** to read first (opt-out, urgency, risk, low satisfaction, open deals, overdue tasks, suggested next step). It is built from data you already have: no AI call and no cost.
+
+### 18. Ask your CRM
+In *Copilot tools → Ask your CRM* (and `ask_crm`, `POST /copilot/ask`) you write a question in plain language ("which deals are most likely to close?", "how many customers are waiting for an answer?"). The AI agent only **chooses** from a fixed list of read-only queries (open deals, deals won/lost, top leads, churn risk, waiting conversations, overdue tasks, new contacts, campaign results, conversation quality, satisfaction, urgent conversations; `app/Services/Copilot/CrmQueries.php`), the code runs them scoped to your account with parameters clamped to safe ranges, and the agent then **phrases** the answer from the result. It never writes SQL, never changes data and sees only what those queries return, with e-mails, phones, CPF/CNPJ and card numbers masked (and at most `COPILOT_ASK_MAX_DATA_CHARS` of data). Each question is logged (`crm_questions`). Limits: it answers only what the list covers (otherwise it says so), a model can misread numbers, so check important figures in the report itself, and it uses two AI calls per question.
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 
@@ -1347,11 +1356,14 @@ REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/
 | `get_best_send_time` | `GET /copilot/send-time?contact_id=` | Hours when the contact (or the account) usually writes |
 | `score_conversation` | `POST /copilot/conversations/{chat}/qa` | Courtesy, clarity and resolution of a conversation (`refresh`) |
 | `get_quality_report` | `GET /copilot/qa?days=30` | Average per attendant and the worst conversations |
+| `get_customer_briefing` | `GET /copilot/briefing?chat_id=\|contact_id=` | Briefing with highlights (no AI) |
+| `list_urgent_conversations` / `resolve_urgent_alert` | `GET /copilot/urgent`, `POST /copilot/urgent/{id}/handle` | Urgent conversations and marking one as handled |
+| `ask_crm` | `POST /copilot/ask` | Plain-language question answered from read-only queries |
 | `get_outcome_usage` | `GET /copilot/outcomes?month=YYYY-MM` | Results delivered by the AI and estimate |
 
-Team roles: `translate_message`, `translate_text` and `score_conversation` need **Chat**, `get_quality_report` and `get_best_send_time` **Reports**; `transcribe_audio` needs **Chat**, `create_tracked_link` **Automations**, `get_link_stats` **Reports**; settings, drafts, leads, churn, reminders, identities, privacy and packs need **Automations**; the conversation summary, catalog and cart need **Chat**; campaign return, coaching and result metering need **Reports**.
+Team roles: `get_customer_briefing`, `list_urgent_conversations` and `resolve_urgent_alert` need **Chat**, `ask_crm` **Reports**; `translate_message`, `translate_text` and `score_conversation` need **Chat**, `get_quality_report` and `get_best_send_time` **Reports**; `transcribe_audio` needs **Chat**, `create_tracked_link` **Automations**, `get_link_stats` **Reports**; settings, drafts, leads, churn, reminders, identities, privacy and packs need **Automations**; the conversation summary, catalog and cart need **Chat**; campaign return, coaching and result metering need **Reports**.
 
-After pulling: `php artisan migrate` (tables `copilot_settings`, `copilot_actions`, `chat_summaries`, `commerce_settings`, `dunning_notices`, `privacy_settings`, `ai_disclosures`, `coaching_reports`, `tracked_links`, `link_clicks`, `message_translations`, `chat_qa`; columns `churn_*` on contacts). Schedule: `copilot:run` every 15 min (follow-ups, churn) and `copilot:daily` at 09:30 (payment reminders, identity links, retention; `--dry-run` for retention).
+After pulling: `php artisan migrate` (tables `copilot_settings`, `copilot_actions`, `chat_summaries`, `commerce_settings`, `dunning_notices`, `privacy_settings`, `ai_disclosures`, `coaching_reports`, `tracked_links`, `link_clicks`, `message_translations`, `chat_qa`, `urgency_alerts`, `crm_questions`; columns `churn_*` on contacts). Schedule: `copilot:run` every 15 min (follow-ups, churn) and `copilot:daily` at 09:30 (payment reminders, identity links, retention; `--dry-run` for retention).
 
 ## 🌍 Languages
 
@@ -1806,6 +1818,8 @@ All variables live in `.env` (copy `.env.example`, which carries the same commen
 | `COPILOT_ROI_WINDOW_DAYS` | 7 | Days after a campaign message in which replies and sales are attributed to it |
 | `COPILOT_TRANSLATE_MAX_CHARS` | 2000 | Longest text sent to the AI in one translation |
 | `COPILOT_SENDTIME_DAYS` / `COPILOT_SENDTIME_MIN_CONTACT` / `COPILOT_SENDTIME_MIN_ACCOUNT` | 180 / 3 / 20 | History read and minimum messages before a send-time pattern is trusted |
+| `COPILOT_URGENCY_MIN_SCORE` / `COPILOT_URGENCY_COOLDOWN_HOURS` | 35 / 6 | Minimum score to flag a conversation and hours before the same chat is flagged again |
+| `COPILOT_ASK_MAX_DATA_CHARS` | 6000 | Largest data block sent to the AI to phrase an answer in Ask your CRM |
 | `COPILOT_QA_MIN_MESSAGES` | 4 | Fewer messages than this are not scored |
 | `COPILOT_TRANSCRIBE_MAX_MB` | 20 | Largest voice note (MB) that is transcribed |
 | `AI_TRANSCRIPTION_MODEL_GROQ` / `AI_TRANSCRIPTION_MODEL_OPENAI` | whisper-large-v3-turbo / whisper-1 | Transcription models |

@@ -292,6 +292,8 @@
         hideTranslation: @json(__('Hide translation')),
         sameLanguage: @json(__('Already in your language')),
         cpCatalog: @json(__('Send catalog')),
+        cpBriefing: @json(__('Customer briefing')),
+        cpBriefingEmpty: @json(__('Nothing to highlight yet.')),
         cpCatalogSent: @json(__('Catalog sent.')),
         cpSummarize: @json(__('Summarize and suggest next action')),
         cpSentiment: @json(__('Sentiment')),

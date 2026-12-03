@@ -44,7 +44,7 @@ class CopilotController extends Controller
         ]);
         $d['agent_language'] = \App\Services\Copilot\ChatTranslator::normalize($d['agent_language'] ?? null);
         CopilotSetting::updateOrCreate(['user_id' => $request->user()->id], $d + [
-            'followup_enabled' => $request->boolean('followup_enabled'), 'auto_transcribe' => $request->boolean('auto_transcribe'), 'track_links' => $request->boolean('track_links'), 'smart_timing' => $request->boolean('smart_timing'),
+            'followup_enabled' => $request->boolean('followup_enabled'), 'auto_transcribe' => $request->boolean('auto_transcribe'), 'track_links' => $request->boolean('track_links'), 'smart_timing' => $request->boolean('smart_timing'), 'urgency_alerts' => $request->boolean('urgency_alerts'),
             // autonomy is a deliberate step: approval stays on unless the box is explicitly unticked
             'require_approval' => !$request->boolean('autonomous'),
         ]);
@@ -108,6 +108,14 @@ class CopilotController extends Controller
         }
 
         return response()->json(['message' => $message->fresh()->toApi()]);
+    }
+
+    /** Briefing of the customer of a conversation (no AI). */
+    public function briefing(Request $request, Chat $chat): JsonResponse
+    {
+        $this->authorizeChat($request, $chat);
+
+        return response()->json(app(\App\Services\Copilot\CustomerBriefing::class)->forChat($chat) ?? ['highlights' => [], 'empty' => true]);
     }
 
     /** Translates one message into the language the team reads (cached). */

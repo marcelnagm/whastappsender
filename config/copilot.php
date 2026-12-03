@@ -49,4 +49,10 @@ return [
 
     // Conversation quality (AI scoring): conversations with fewer messages are not scored
     'qa' => ['min_messages' => (int) env('COPILOT_QA_MIN_MESSAGES', 4)],
+
+    // Urgency alerts: minimum score (0-100) of a customer message to flag the conversation, and quiet time before the same chat is flagged again
+    'urgency' => ['min_score' => (int) env('COPILOT_URGENCY_MIN_SCORE', 35), 'cooldown_hours' => (int) env('COPILOT_URGENCY_COOLDOWN_HOURS', 6)],
+
+    // Ask the CRM: queries one question may run, and the largest data block sent to the AI to phrase the answer
+    'ask' => ['max_queries' => 3, 'max_data_chars' => (int) env('COPILOT_ASK_MAX_DATA_CHARS', 6000)],
 ];

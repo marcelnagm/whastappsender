@@ -6,6 +6,9 @@ use App\Models\CommerceSetting;
 use App\Models\PrivacySetting;
 use App\Services\Copilot\AiDisclosure;
 use App\Services\Copilot\CampaignRoi;
+use App\Services\Copilot\CrmAsk;
+use App\Services\Copilot\UrgencyWatch;
+use App\Services\AI\Llm\LlmException;
 use App\Services\Copilot\IdentityResolver;
 use App\Services\Copilot\OutcomeMeter;
 use App\Services\Copilot\PaymentReminders;
@@ -25,7 +28,29 @@ class CopilotToolsController extends Controller
             'commerce' => CommerceSetting::for($u->id), 'privacy' => PrivacySetting::for($u->id), 'reminders' => app(PaymentReminders::class)->upcoming($u),
             'roi' => app(CampaignRoi::class)->report($u->id), 'coaching' => app(SalesCoach::class)->team($u), 'suggestions' => app(IdentityResolver::class)->suggestions($u->id, 20),
             'packs' => app(VerticalPacks::class)->all(), 'outcomes' => app(OutcomeMeter::class)->usage($u), 'disclosure' => app(AiDisclosure::class)->summary($u->id),
+            'urgent' => app(UrgencyWatch::class)->list($u->id, 7, true, 20),
         ]);
+    }
+
+    /** "Ask the CRM": the answer comes back in the flash message of the same page. */
+    public function ask(Request $request)
+    {
+        $d = $request->validate(['question' => 'required|string|max:500']);
+        try {
+            $r = app(CrmAsk::class)->ask($request->user(), $d['question']);
+        } catch (LlmException $e) {
+            return back()->withInput()->withErrors(['question' => $e->getMessage()]);
+        }
+
+        return back()->withInput()->with('ask_answer', $r['answer']);
+    }
+
+    public function handleUrgent(Request $request, int $alert)
+    {
+        $a = \App\Models\UrgencyAlert::where('user_id', $request->user()->id)->findOrFail($alert);
+        app(UrgencyWatch::class)->handle($a);
+
+        return back()->with('success', __('Alert marked as handled.'));
     }
 
     public function payments(Request $request)

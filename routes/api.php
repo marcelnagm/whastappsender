@@ -183,6 +183,10 @@ Route::prefix('v1')->group(function () {
         Route::get('/copilot/send-time', [\App\Http\Controllers\Api\GrowthController::class, 'sendTime']);
         Route::post('/copilot/conversations/{chat}/qa', [\App\Http\Controllers\Api\GrowthController::class, 'qaScore']);
         Route::get('/copilot/qa', [\App\Http\Controllers\Api\GrowthController::class, 'qaReport']);
+        Route::get('/copilot/briefing', [\App\Http\Controllers\Api\GrowthController::class, 'briefing']);
+        Route::get('/copilot/urgent', [\App\Http\Controllers\Api\GrowthController::class, 'urgent']);
+        Route::post('/copilot/urgent/{alert}/handle', [\App\Http\Controllers\Api\GrowthController::class, 'handleUrgent'])->whereNumber('alert');
+        Route::post('/copilot/ask', [\App\Http\Controllers\Api\GrowthController::class, 'ask'])->middleware('throttle:20,1');
         Route::get('/copilot/outcomes', [\App\Http\Controllers\Api\GrowthController::class, 'outcomes']);
 
         // Omnichannel inbox

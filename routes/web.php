@@ -111,6 +111,7 @@ Route::middleware(['auth', 'subscription.writable', 'plan.feature:chat'])->prefi
         Route::get('/chats/{chat}/crm', [$crm, 'show'])->name('crm');
         Route::post('/chats/{chat}/assign', [$crm, 'assign'])->name('assign');
         Route::get('/chats/{chat}/copilot', [\App\Http\Controllers\CopilotController::class, 'show'])->name('copilot.show');
+        Route::get('/chats/{chat}/briefing', [\App\Http\Controllers\CopilotController::class, 'briefing'])->name('copilot.briefing');
         Route::post('/chats/{chat}/copilot', [\App\Http\Controllers\CopilotController::class, 'summarize'])->middleware('throttle:20,1')->name('copilot.summarize');
         Route::post('/chats/{chat}/copilot/catalog', [\App\Http\Controllers\CopilotController::class, 'catalog'])->middleware('throttle:20,1')->name('copilot.catalog');
         Route::post('/chats/{chat}/sequences', [\App\Http\Controllers\SequencesController::class, 'enroll'])->name('sequence.enroll');
@@ -420,6 +421,8 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
     Route::put('copilot', [\App\Http\Controllers\CopilotController::class, 'update'])->name('copilot.update');
     Route::post('copilot/actions/{action}/approve', [\App\Http\Controllers\CopilotController::class, 'approve'])->whereNumber('action')->name('copilot.approve');
     Route::get('copilot/tools', [\App\Http\Controllers\CopilotToolsController::class, 'index'])->name('copilot.tools');
+    Route::post('copilot/tools/ask', [\App\Http\Controllers\CopilotToolsController::class, 'ask'])->middleware('throttle:20,1')->name('copilot.tools.ask');
+    Route::post('copilot/tools/urgent/{alert}', [\App\Http\Controllers\CopilotToolsController::class, 'handleUrgent'])->whereNumber('alert')->name('copilot.tools.urgent');
     Route::post('copilot/tools/payments', [\App\Http\Controllers\CopilotToolsController::class, 'payments'])->name('copilot.tools.payments');
     Route::post('copilot/tools/privacy', [\App\Http\Controllers\CopilotToolsController::class, 'privacy'])->name('copilot.tools.privacy');
     Route::post('copilot/tools/retention', [\App\Http\Controllers\CopilotToolsController::class, 'retentionPreview'])->name('copilot.tools.retention');

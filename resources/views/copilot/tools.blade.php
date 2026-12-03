@@ -9,6 +9,31 @@
   @include('layouts.partials.messages')
 
   <div class="card p-3 mb-3">
+    <h6><i class="bi bi-chat-square-dots me-1"></i>{{ __('Ask your CRM') }}</h6>
+    <p class="small text-muted">{{ __('Ask in plain language, for example: which deals are most likely to close? how many customers are waiting for an answer? Answers come from your own numbers; nothing is changed.') }}</p>
+    <form method="POST" action="{{ route('copilot.tools.ask') }}" class="d-flex gap-2">
+      @csrf
+      <input name="question" maxlength="500" class="form-control" value="{{ old('question') }}" placeholder="{{ __('Your question') }}" required>
+      <button class="btn btn-primary btn-sm">{{ __('Ask') }}</button>
+    </form>
+    @error('question')<div class="text-danger small mt-2">{{ $message }}</div>@enderror
+    @if (session('ask_answer'))<div class="border rounded p-2 mt-2 small" style="white-space:pre-wrap">{{ session('ask_answer') }}</div>@endif
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h6><i class="bi bi-exclamation-triangle me-1"></i>{{ __('Urgent conversations') }}</h6>
+    @forelse ($urgent as $u)
+      <form method="POST" action="{{ route('copilot.tools.urgent', $u['id']) }}" class="border-top pt-2 mt-2 small d-flex flex-wrap align-items-center gap-2">
+        @csrf
+        <a href="{{ route('chat.index', ['chat' => $u['chat_id']]) }}"><strong>{{ $u['name'] }}</strong></a>
+        <span class="badge bg-{{ $u['level'] === 'high' ? 'danger' : 'warning text-dark' }}">{{ $u['score'] }}</span>
+        <span class="text-muted">{{ implode(' · ', array_map(fn ($r) => \App\Services\Copilot\UrgencyWatch::label($r), $u['reasons'])) }}</span>
+        <button class="btn btn-sm btn-outline-secondary ms-auto">{{ __('Mark as handled') }}</button>
+      </form>
+    @empty <div class="text-muted small">{{ __('No urgent conversation waiting. Turn on urgency alerts in the copilot settings.') }}</div> @endforelse
+  </div>
+
+  <div class="card p-3 mb-3">
     <h6>{{ __('Payment reminders in the chat') }}</h6>
     <p class="small text-muted">{{ __('Subscription customers get a message in their own chat before and after the renewal date, with your payment instructions. You confirm the payment on the deal (renewal) and the reminders stop.') }}</p>
     <form method="POST" action="{{ route('copilot.tools.payments') }}">
