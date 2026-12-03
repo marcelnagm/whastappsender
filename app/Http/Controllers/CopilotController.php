@@ -40,9 +40,11 @@ class CopilotController extends Controller
             'max_per_day' => 'required|integer|min:1|max:500', 'max_per_contact' => 'required|integer|min:1|max:5', 'min_silence_hours' => 'required|integer|min:1|max:720',
             'quiet_start' => 'required|integer|min:0|max:23', 'quiet_end' => 'required|integer|min:0|max:23', 'max_discount_pct' => 'required|integer|min:0|max:100',
             'min_chance' => 'required|integer|min:0|max:99', 'forbidden_words' => 'nullable|string|max:1000', 'instructions' => 'nullable|string|max:1500',
+            'agent_language' => 'nullable|string|max:12|regex:/^[a-z]{2,3}([-_][A-Za-z]{2,4})?$/',
         ]);
+        $d['agent_language'] = \App\Services\Copilot\ChatTranslator::normalize($d['agent_language'] ?? null);
         CopilotSetting::updateOrCreate(['user_id' => $request->user()->id], $d + [
-            'followup_enabled' => $request->boolean('followup_enabled'), 'auto_transcribe' => $request->boolean('auto_transcribe'), 'track_links' => $request->boolean('track_links'),
+            'followup_enabled' => $request->boolean('followup_enabled'), 'auto_transcribe' => $request->boolean('auto_transcribe'), 'track_links' => $request->boolean('track_links'), 'smart_timing' => $request->boolean('smart_timing'),
             // autonomy is a deliberate step: approval stays on unless the box is explicitly unticked
             'require_approval' => !$request->boolean('autonomous'),
         ]);
@@ -106,6 +108,20 @@ class CopilotController extends Controller
         }
 
         return response()->json(['message' => $message->fresh()->toApi()]);
+    }
+
+    /** Translates one message into the language the team reads (cached). */
+    public function translate(Request $request, \App\Models\ChatMessage $message): JsonResponse
+    {
+        $this->authorizeChat($request, Chat::findOrFail($message->chat_id));
+        $to = $request->validate(['to' => 'nullable|string|max:12'])['to'] ?? null;
+        try {
+            $r = app(\App\Services\Copilot\ChatTranslator::class)->message($message, $request->user(), $to, $request->boolean('force'));
+        } catch (LlmException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
+
+        return response()->json($r);
     }
 
     /** Sends the product catalog to the conversation. */

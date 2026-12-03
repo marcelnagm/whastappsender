@@ -709,6 +709,11 @@
       if (m.transcribed) cap.appendChild(document.createTextNode('🎤 '));
       cap.appendChild(linkify(m.body));
       wrap.appendChild(cap);
+      if (m.translation) {
+        var tr = h('div', 'wa-caption small fst-italic text-muted');
+        tr.textContent = '🌐 ' + m.translation;
+        wrap.appendChild(tr);
+      }
     }
     return wrap;
   }
@@ -757,6 +762,9 @@
         if (navigator.clipboard) navigator.clipboard.writeText(m.body).then(function () { toast(T.copied); });
       });
     }
+    if (m.body && m.type !== 'sticker') {
+      item('translate', m.translation ? T.hideTranslation : T.translate, function () { translate(m); });
+    }
     if (m.type === 'audio' && !m.transcribed && !m.from_me) {
       item('mic', T.transcribe, function () { transcribe(m); });
     }
@@ -778,6 +786,18 @@
 
     bubble.appendChild(menu);
     openMenuEl = menu;
+  }
+
+  async function translate(m) {
+    if (m.translation) { m.translation = null; upsert(m, true); layout(); return; }
+    try {
+      toast(T.translating);
+      var data = await api(cfg.messageBase + '/' + m.id + '/translate', { method: 'POST', body: {} });
+      if (!data) return;
+      if (data.same_language) { toast(T.sameLanguage); return; }
+      m.translation = data.text;
+      upsert(m, true); layout();
+    } catch (e) { toast(e.message); }
   }
 
   async function transcribe(m) {

@@ -128,6 +128,11 @@ class AutoFollowup
             return false;
         }
 
+        // smart timing: wait for the hours when this customer usually writes (the run repeats every 15 minutes, so it is only postponed)
+        if ($cfg->smart_timing && !app(SendTime::class)->isGoodNow((int) $owner->id, $chat->contact_id ? (int) $chat->contact_id : null)) {
+            return false;
+        }
+
         $lastIn = ChatMessage::where('chat_id', $chat->id)->where('from_me', false)->where('deleted', false)->max('message_timestamp');
         $lastOut = ChatMessage::where('chat_id', $chat->id)->where('from_me', true)->where('deleted', false)->max('message_timestamp');
         // only when WE spoke last and the customer has been quiet long enough: a waiting customer is for a person (or the AI auto-reply)

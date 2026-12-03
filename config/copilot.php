@@ -36,4 +36,17 @@ return [
         'won_value_pct' => (float) env('COPILOT_PRICE_WON_VALUE_PCT', 0),
         'currency' => env('COPILOT_PRICE_CURRENCY', 'BRL'),
     ],
+
+    // Chat translation: longest text sent to the AI in one translation
+    'translation' => ['max_chars' => (int) env('COPILOT_TRANSLATE_MAX_CHARS', 2000)],
+
+    // Best send time: how much history is read and how many customer messages are needed before the pattern is trusted
+    'send_time' => [
+        'days' => (int) env('COPILOT_SENDTIME_DAYS', 180),
+        'min_contact_samples' => (int) env('COPILOT_SENDTIME_MIN_CONTACT', 3),
+        'min_account_samples' => (int) env('COPILOT_SENDTIME_MIN_ACCOUNT', 20),
+    ],
+
+    // Conversation quality (AI scoring): conversations with fewer messages are not scored
+    'qa' => ['min_messages' => (int) env('COPILOT_QA_MIN_MESSAGES', 4)],
 ];

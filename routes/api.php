@@ -178,6 +178,11 @@ Route::prefix('v1')->group(function () {
         Route::post('/copilot/conversations/{chat}/messages/{message}/transcribe', [\App\Http\Controllers\Api\GrowthController::class, 'transcribe'])->whereNumber('message');
         Route::post('/copilot/links', [\App\Http\Controllers\Api\GrowthController::class, 'createLink']);
         Route::get('/copilot/links/stats', [\App\Http\Controllers\Api\GrowthController::class, 'linkStats']);
+        Route::post('/copilot/conversations/{chat}/messages/{message}/translate', [\App\Http\Controllers\Api\GrowthController::class, 'translate'])->whereNumber('message');
+        Route::post('/copilot/translate', [\App\Http\Controllers\Api\GrowthController::class, 'translateText']);
+        Route::get('/copilot/send-time', [\App\Http\Controllers\Api\GrowthController::class, 'sendTime']);
+        Route::post('/copilot/conversations/{chat}/qa', [\App\Http\Controllers\Api\GrowthController::class, 'qaScore']);
+        Route::get('/copilot/qa', [\App\Http\Controllers\Api\GrowthController::class, 'qaReport']);
         Route::get('/copilot/outcomes', [\App\Http\Controllers\Api\GrowthController::class, 'outcomes']);
 
         // Omnichannel inbox

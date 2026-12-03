@@ -135,6 +135,7 @@ Route::middleware(['auth', 'subscription.writable', 'plan.feature:chat'])->prefi
         Route::post('/messages/{message}/react', [$chat, 'react'])->name('react');
         Route::post('/messages/{message}/ai-feedback', [$chat, 'aiFeedback'])->name('ai-feedback');
         Route::post('/messages/{message}/transcribe', [\App\Http\Controllers\CopilotController::class, 'transcribe'])->middleware('throttle:30,1')->name('transcribe');
+        Route::post('/messages/{message}/translate', [\App\Http\Controllers\CopilotController::class, 'translate'])->middleware('throttle:60,1')->name('translate');
         Route::delete('/messages/{message}', [$chat, 'destroy'])->name('destroy');
     });
 });

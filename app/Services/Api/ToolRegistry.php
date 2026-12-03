@@ -178,6 +178,15 @@ class ToolRegistry
                 'url' => ['type' => 'string'], 'label' => ['type' => 'string'], 'campaign_id' => ['type' => 'integer'], 'contact_id' => ['type' => 'integer'],
             ], ['url']),
             self::tool('get_link_stats', 'Clicks and distinct visitors of tracked links, optionally for one campaign or contact, plus totals per campaign.', ['campaign_id' => ['type' => 'integer'], 'contact_id' => ['type' => 'integer'], 'limit' => ['type' => 'integer']]),
+            self::tool('translate_message', 'Translate a conversation message into the language the team reads (or `to`, e.g. pt-BR); cached per language. Needs an AI agent.', [
+                'chat_id' => ['type' => 'integer'], 'message_id' => ['type' => 'integer'], 'to' => ['type' => 'string'], 'force' => ['type' => 'boolean'],
+            ], ['chat_id', 'message_id']),
+            self::tool('translate_text', 'Translate a draft text into the language of the customer. Nothing is stored or sent.', ['text' => ['type' => 'string'], 'to' => ['type' => 'string']], ['text', 'to']),
+            self::tool('get_best_send_time', 'Hours of the day when a contact (or, without contact_id, the whole account) usually writes to us, with the sample size.', ['contact_id' => ['type' => 'integer']]),
+            self::tool('score_conversation', 'Score the service quality of a conversation (courtesy, clarity, resolution 1-5) with the AI agent; cached until a newer message arrives.', [
+                'chat_id' => ['type' => 'integer'], 'refresh' => ['type' => 'boolean'],
+            ], ['chat_id']),
+            self::tool('get_quality_report', 'Average conversation quality per attendant and the worst scored conversations of the last days. Never spends AI.', ['days' => ['type' => 'integer']]),
             self::tool('get_channel_stats', 'Per-channel numbers (chats, messages, AI replies, first response time) for the last 7, 30 or 90 days.', [
                 'days' => ['type' => 'integer', 'enum' => [7, 30, 90]],
             ]),
@@ -433,6 +442,11 @@ class ToolRegistry
             'transcribe_audio' => [\App\Http\Controllers\Api\GrowthController::class, 'transcribe', 'chat_id' => 'chat', 'message_id' => 'message'],
             'create_tracked_link' => [\App\Http\Controllers\Api\GrowthController::class, 'createLink'],
             'get_link_stats' => [\App\Http\Controllers\Api\GrowthController::class, 'linkStats'],
+            'translate_message' => [\App\Http\Controllers\Api\GrowthController::class, 'translate', 'chat_id' => 'chat', 'message_id' => 'message'],
+            'translate_text' => [\App\Http\Controllers\Api\GrowthController::class, 'translateText'],
+            'get_best_send_time' => [\App\Http\Controllers\Api\GrowthController::class, 'sendTime'],
+            'score_conversation' => [\App\Http\Controllers\Api\GrowthController::class, 'qaScore', 'chat_id' => 'chat'],
+            'get_quality_report' => [\App\Http\Controllers\Api\GrowthController::class, 'qaReport'],
             'get_channel_stats' => [\App\Http\Controllers\Api\ChannelController::class, 'stats'],
 
             'list_conversations' => [\App\Http\Controllers\Api\ConversationController::class, 'index'],

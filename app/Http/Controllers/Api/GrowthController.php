@@ -13,6 +13,9 @@ use App\Services\Copilot\AudioTranscriber;
 use App\Services\Copilot\LinkTracker;
 use App\Services\Copilot\CampaignRoi;
 use App\Services\Copilot\ChatCheckout;
+use App\Services\Copilot\ChatTranslator;
+use App\Services\Copilot\ConversationQa;
+use App\Services\Copilot\SendTime;
 use App\Services\Copilot\IdentityResolver;
 use App\Services\Copilot\OutcomeMeter;
 use App\Services\Copilot\PaymentReminders;
@@ -213,5 +216,58 @@ class GrowthController extends ApiController
 
         return $this->success(['links' => $t->stats(Auth::id(), $request->filled('campaign_id') ? (int) $request->input('campaign_id') : null,
             $request->filled('contact_id') ? (int) $request->input('contact_id') : null, min(max((int) $request->input('limit', 50), 1), 200)), 'by_campaign' => $t->byCampaign(Auth::id())]);
+    }
+
+    /** Translate one message into the language the team reads (or `to`). */
+    public function translate(Request $request, Chat $chat, int $message)
+    {
+        $this->authorizeOwner($chat);
+        $m = ChatMessage::where('chat_id', $chat->id)->findOrFail($message);
+        try {
+            $r = app(ChatTranslator::class)->message($m, Auth::user(), $request->input('to'), $request->boolean('force'));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+
+        return $this->success(['message_id' => $m->id] + $r);
+    }
+
+    /** Translate a free text (a draft) into `to`; nothing is stored or sent. */
+    public function translateText(Request $request)
+    {
+        $d = $request->validate(['text' => 'required|string|max:4000', 'to' => 'required|string|max:12']);
+        try {
+            return $this->success(app(ChatTranslator::class)->text($d['text'], $d['to'], Auth::user()));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+    }
+
+    /** Hours of the day when a contact (or the whole account) usually writes. */
+    public function sendTime(Request $request)
+    {
+        $contact = $request->filled('contact_id') ? (int) $request->input('contact_id') : null;
+        if ($contact) {
+            abort_unless(\App\Models\Contact::where('user_id', Auth::id())->whereKey($contact)->exists(), 404);
+        }
+        $r = app(SendTime::class)->forContact(Auth::id(), $contact);
+
+        return $this->success($r + ['good_now' => app(SendTime::class)->isGoodNow(Auth::id(), $contact), 'timezone' => config('app.timezone')]);
+    }
+
+    /** Score one conversation (courtesy, clarity, resolution). */
+    public function qaScore(Request $request, Chat $chat)
+    {
+        $this->authorizeOwner($chat);
+        try {
+            return $this->success(app(ConversationQa::class)->score($chat, Auth::user(), $request->boolean('refresh')));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+    }
+
+    public function qaReport(Request $request)
+    {
+        return $this->success(app(ConversationQa::class)->report(Auth::id(), min(max((int) $request->input('days', 30), 1), 365)));
     }
 }
