@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "Csak hangüzenetek és hangfájlok írhatók át.",
     "The audio file is not available.": "A hangfájl nem érhető el.",
     "The audio is too large to transcribe.": "A hangfelvétel túl nagy az átíráshoz.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Kapcsoljon be egy MI-ügynököt Groq vagy OpenAI szolgáltatóval (API-kulccsal) a hang átírásához."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Kapcsoljon be egy MI-ügynököt Groq vagy OpenAI szolgáltatóval (API-kulccsal) a hang átírásához.",
+    "Already in your language": "Már az Ön nyelvén van",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Hozzon létre és kapcsoljon be egy MI-ügynököt (API-kulcsával) a beszélgetések értékeléséhez.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Hozzon létre és kapcsoljon be egy MI-ügynököt (API-kulcsával) a fordításhoz.",
+    "Hide translation": "Fordítás elrejtése",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Az a nyelv, amelyen a csapat olvas (a fordítások erre készülnek, pl. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Okos időzítés: csak azokban az órákban küldjön utánkövetést, amikor az ügyfél általában ír",
+    "The AI agent could not score this conversation.": "Az MI-ügynök nem tudta értékelni ezt a beszélgetést.",
+    "The conversation needs at least :n messages from both sides to be scored.": "Az értékeléshez legalább :n üzenet szükséges mindkét féltől.",
+    "There is no text to translate.": "Nincs lefordítandó szöveg.",
+    "This message has no text to translate.": "Ez az üzenet nem tartalmaz lefordítandó szöveget.",
+    "Translate": "Fordítás",
+    "Translating...": "Fordítás folyamatban...",
+    "Use a language code such as en, es or pt-BR.": "Használjon nyelvkódot, például en, es vagy pt-BR."
 }

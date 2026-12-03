@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "শুধু ভয়েস নোট ও অডিও বার্তা ট্রান্সক্রাইব করা যায়।",
     "The audio file is not available.": "অডিও ফাইলটি পাওয়া যাচ্ছে না।",
     "The audio is too large to transcribe.": "অডিওটি ট্রান্সক্রাইব করার জন্য অনেক বড়।",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "অডিও ট্রান্সক্রাইব করতে Groq বা OpenAI-তে একটি এআই এজেন্ট (এর API কী সহ) চালু করুন।"
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "অডিও ট্রান্সক্রাইব করতে Groq বা OpenAI-তে একটি এআই এজেন্ট (এর API কী সহ) চালু করুন।",
+    "Already in your language": "ইতিমধ্যে আপনার ভাষায়",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "কথোপকথন মূল্যায়নের জন্য একটি AI এজেন্ট (এর API কী সহ) তৈরি ও চালু করুন।",
+    "Create and turn on an AI agent (with its API key) to translate.": "অনুবাদের জন্য একটি AI এজেন্ট (এর API কী সহ) তৈরি ও চালু করুন।",
+    "Hide translation": "অনুবাদ লুকান",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "দল যে ভাষায় পড়ে (অনুবাদ এই ভাষায় যাবে, যেমন pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "স্মার্ট টাইমিং: গ্রাহক সাধারণত যে সময়গুলোতে লেখে কেবল সেই সময়েই ফলো-আপ করুন",
+    "The AI agent could not score this conversation.": "AI এজেন্ট এই কথোপকথনটি মূল্যায়ন করতে পারেনি।",
+    "The conversation needs at least :n messages from both sides to be scored.": "মূল্যায়নের জন্য কথোপকথনে দুই পক্ষ থেকে কমপক্ষে :n টি বার্তা থাকতে হবে।",
+    "There is no text to translate.": "অনুবাদ করার মতো কোনো লেখা নেই।",
+    "This message has no text to translate.": "এই বার্তায় অনুবাদ করার মতো কোনো লেখা নেই।",
+    "Translate": "অনুবাদ করুন",
+    "Translating...": "অনুবাদ হচ্ছে...",
+    "Use a language code such as en, es or pt-BR.": "en, es বা pt-BR-এর মতো একটি ভাষা কোড ব্যবহার করুন।"
 }

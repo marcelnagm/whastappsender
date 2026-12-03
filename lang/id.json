@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "Hanya pesan suara dan audio yang dapat ditranskripsi.",
     "The audio file is not available.": "File audio tidak tersedia.",
     "The audio is too large to transcribe.": "Audio terlalu besar untuk ditranskripsi.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Aktifkan agen AI di Groq atau OpenAI (beserta API key-nya) untuk mentranskripsi audio."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Aktifkan agen AI di Groq atau OpenAI (beserta API key-nya) untuk mentranskripsi audio.",
+    "Already in your language": "Sudah dalam bahasa Anda",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Buat dan aktifkan agen AI (dengan kunci API-nya) untuk menilai percakapan.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Buat dan aktifkan agen AI (dengan kunci API-nya) untuk menerjemahkan.",
+    "Hide translation": "Sembunyikan terjemahan",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Bahasa yang dibaca tim (terjemahan akan dibuat dalam bahasa ini, mis. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Waktu cerdas: tindak lanjuti hanya pada jam saat pelanggan biasanya menulis",
+    "The AI agent could not score this conversation.": "Agen AI tidak dapat menilai percakapan ini.",
+    "The conversation needs at least :n messages from both sides to be scored.": "Percakapan memerlukan minimal :n pesan dari kedua pihak untuk dinilai.",
+    "There is no text to translate.": "Tidak ada teks untuk diterjemahkan.",
+    "This message has no text to translate.": "Pesan ini tidak memiliki teks untuk diterjemahkan.",
+    "Translate": "Terjemahkan",
+    "Translating...": "Menerjemahkan...",
+    "Use a language code such as en, es or pt-BR.": "Gunakan kode bahasa seperti en, es, atau pt-BR."
 }

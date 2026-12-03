@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "Alleen spraakberichten en audioberichten kunnen worden getranscribeerd.",
     "The audio file is not available.": "Het audiobestand is niet beschikbaar.",
     "The audio is too large to transcribe.": "De audio is te groot om te transcriberen.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Schakel een AI-agent bij Groq of OpenAI in (met zijn API-sleutel) om audio te transcriberen."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Schakel een AI-agent bij Groq of OpenAI in (met zijn API-sleutel) om audio te transcriberen.",
+    "Already in your language": "Al in uw taal",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Maak een AI-agent (met de API-sleutel) aan en zet hem aan om gesprekken te beoordelen.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Maak een AI-agent (met de API-sleutel) aan en zet hem aan om te vertalen.",
+    "Hide translation": "Vertaling verbergen",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Taal die het team leest (vertalingen worden in deze taal gemaakt, bijv. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Slimme timing: volg alleen op tijdens de uren waarop de klant meestal schrijft",
+    "The AI agent could not score this conversation.": "De AI-agent kon dit gesprek niet beoordelen.",
+    "The conversation needs at least :n messages from both sides to be scored.": "Het gesprek heeft minstens :n berichten van beide kanten nodig om beoordeeld te worden.",
+    "There is no text to translate.": "Er is geen tekst om te vertalen.",
+    "This message has no text to translate.": "Dit bericht bevat geen tekst om te vertalen.",
+    "Translate": "Vertalen",
+    "Translating...": "Bezig met vertalen...",
+    "Use a language code such as en, es or pt-BR.": "Gebruik een taalcode zoals en, es of pt-BR."
 }

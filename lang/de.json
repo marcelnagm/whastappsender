@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "Nur Sprachnachrichten und Audionachrichten können transkribiert werden.",
     "The audio file is not available.": "Die Audiodatei ist nicht verfügbar.",
     "The audio is too large to transcribe.": "Die Audiodatei ist zu groß zum Transkribieren.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Aktivieren Sie einen KI-Agenten bei Groq oder OpenAI (mit API-Schlüssel), um Audio zu transkribieren."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Aktivieren Sie einen KI-Agenten bei Groq oder OpenAI (mit API-Schlüssel), um Audio zu transkribieren.",
+    "Already in your language": "Bereits in Ihrer Sprache",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Erstellen und aktivieren Sie einen KI-Agenten (mit seinem API-Schlüssel), um Unterhaltungen zu bewerten.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Erstellen und aktivieren Sie einen KI-Agenten (mit seinem API-Schlüssel) zum Übersetzen.",
+    "Hide translation": "Übersetzung ausblenden",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Sprache, in der das Team liest (Übersetzungen werden in dieser Sprache erstellt, z. B. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Intelligentes Timing: Nachfassen nur zu den Zeiten, in denen der Kunde üblicherweise schreibt",
+    "The AI agent could not score this conversation.": "Der KI-Agent konnte diese Unterhaltung nicht bewerten.",
+    "The conversation needs at least :n messages from both sides to be scored.": "Die Unterhaltung braucht mindestens :n Nachrichten von beiden Seiten, um bewertet zu werden.",
+    "There is no text to translate.": "Es gibt keinen Text zum Übersetzen.",
+    "This message has no text to translate.": "Diese Nachricht enthält keinen Text zum Übersetzen.",
+    "Translate": "Übersetzen",
+    "Translating...": "Wird übersetzt...",
+    "Use a language code such as en, es or pt-BR.": "Verwenden Sie einen Sprachcode wie en, es oder pt-BR."
 }

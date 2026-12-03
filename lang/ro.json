@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "Doar mesajele vocale și audio pot fi transcrise.",
     "The audio file is not available.": "Fișierul audio nu este disponibil.",
     "The audio is too large to transcribe.": "Audio-ul este prea mare pentru a fi transcris.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Activați un agent AI pe Groq sau OpenAI (cu cheia sa API) pentru a transcrie audio."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Activați un agent AI pe Groq sau OpenAI (cu cheia sa API) pentru a transcrie audio.",
+    "Already in your language": "Deja în limba dumneavoastră",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Creați și activați un agent AI (cu cheia sa API) pentru a evalua conversațiile.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Creați și activați un agent AI (cu cheia sa API) pentru a traduce.",
+    "Hide translation": "Ascunde traducerea",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Limba citită de echipă (traducerile vor fi făcute în această limbă, de ex. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Program inteligent: urmăriți clienții doar în orele în care aceștia scriu de obicei",
+    "The AI agent could not score this conversation.": "Agentul AI nu a putut evalua această conversație.",
+    "The conversation needs at least :n messages from both sides to be scored.": "Conversația are nevoie de cel puțin :n mesaje din partea ambelor părți pentru a fi evaluată.",
+    "There is no text to translate.": "Nu există text de tradus.",
+    "This message has no text to translate.": "Acest mesaj nu are text de tradus.",
+    "Translate": "Traduceți",
+    "Translating...": "Se traduce...",
+    "Use a language code such as en, es or pt-BR.": "Folosiți un cod de limbă, precum en, es sau pt-BR."
 }

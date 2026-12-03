@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "Транскрибувати можна лише голосові повідомлення та аудіо.",
     "The audio file is not available.": "Аудіофайл недоступний.",
     "The audio is too large to transcribe.": "Аудіо занадто велике для транскрибування.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Увімкніть ШІ-агента на Groq або OpenAI (з його ключем API), щоб транскрибувати аудіо."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Увімкніть ШІ-агента на Groq або OpenAI (з його ключем API), щоб транскрибувати аудіо.",
+    "Already in your language": "Вже вашою мовою",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Створіть і увімкніть ШІ-агента (з його API-ключем) для оцінювання розмов.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Створіть і увімкніть ШІ-агента (з його API-ключем) для перекладу.",
+    "Hide translation": "Приховати переклад",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Мова, якою читає команда (переклади створюватимуться цією мовою, напр. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Розумний час: надсилайте нагадування лише в ті години, коли клієнт зазвичай пише",
+    "The AI agent could not score this conversation.": "ШІ-агент не зміг оцінити цю розмову.",
+    "The conversation needs at least :n messages from both sides to be scored.": "Для оцінювання в розмові має бути щонайменше :n повідомлень з кожного боку.",
+    "There is no text to translate.": "Немає тексту для перекладу.",
+    "This message has no text to translate.": "Це повідомлення не містить тексту для перекладу.",
+    "Translate": "Перекласти",
+    "Translating...": "Перекладається...",
+    "Use a language code such as en, es or pt-BR.": "Використовуйте код мови, наприклад en, es або pt-BR."
 }

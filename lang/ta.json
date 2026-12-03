@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "குரல் குறிப்புகள் மற்றும் ஒலிச் செய்திகளை மட்டுமே எழுத்துருவாக்க முடியும்.",
     "The audio file is not available.": "ஒலிக் கோப்பு கிடைக்கவில்லை.",
     "The audio is too large to transcribe.": "ஒலி எழுத்துருவாக்க முடியாத அளவுக்குப் பெரியது.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "ஒலியை எழுத்துருவாக்க Groq அல்லது OpenAI இல் AI முகவரை (அதன் API விசையுடன்) இயக்கவும்."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "ஒலியை எழுத்துருவாக்க Groq அல்லது OpenAI இல் AI முகவரை (அதன் API விசையுடன்) இயக்கவும்.",
+    "Already in your language": "ஏற்கனவே உங்கள் மொழியில் உள்ளது",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "உரையாடல்களை மதிப்பிட ஒரு AI முகவரை (அதன் API விசையுடன்) உருவாக்கி இயக்கவும்.",
+    "Create and turn on an AI agent (with its API key) to translate.": "மொழிபெயர்க்க ஒரு AI முகவரை (அதன் API விசையுடன்) உருவாக்கி இயக்கவும்.",
+    "Hide translation": "மொழிபெயர்ப்பை மறை",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "குழு படிக்கும் மொழி (மொழிபெயர்ப்புகள் இதில் வழங்கப்படும், எ.கா. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "ஸ்மார்ட் நேரம்: வாடிக்கையாளர் பொதுவாக எழுதும் நேரங்களில் மட்டும் பின்தொடரவும்",
+    "The AI agent could not score this conversation.": "இந்த உரையாடலை AI முகவரால் மதிப்பிட முடியவில்லை.",
+    "The conversation needs at least :n messages from both sides to be scored.": "மதிப்பிடுவதற்கு உரையாடலில் இருபக்கமும் குறைந்தது :n செய்திகள் தேவை.",
+    "There is no text to translate.": "மொழிபெயர்க்க உரை இல்லை.",
+    "This message has no text to translate.": "இந்தச் செய்தியில் மொழிபெயர்க்க உரை இல்லை.",
+    "Translate": "மொழிபெயர்",
+    "Translating...": "மொழிபெயர்க்கப்படுகிறது...",
+    "Use a language code such as en, es or pt-BR.": "en, es அல்லது pt-BR போன்ற மொழிக் குறியீட்டைப் பயன்படுத்தவும்."
 }

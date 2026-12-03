@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "Μόνο φωνητικά σημειώματα και ηχητικά μηνύματα μπορούν να μεταγραφούν.",
     "The audio file is not available.": "Το ηχητικό αρχείο δεν είναι διαθέσιμο.",
     "The audio is too large to transcribe.": "Ο ήχος είναι πολύ μεγάλος για μεταγραφή.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Ενεργοποιήστε πράκτορα AI στο Groq ή στο OpenAI (με το κλειδί API του) για μεταγραφή ήχου."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Ενεργοποιήστε πράκτορα AI στο Groq ή στο OpenAI (με το κλειδί API του) για μεταγραφή ήχου.",
+    "Already in your language": "Ήδη στη γλώσσα σας",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Δημιουργήστε και ενεργοποιήστε έναν πράκτορα AI (με το κλειδί API του) για βαθμολόγηση συνομιλιών.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Δημιουργήστε και ενεργοποιήστε έναν πράκτορα AI (με το κλειδί API του) για μετάφραση.",
+    "Hide translation": "Απόκρυψη μετάφρασης",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Γλώσσα που διαβάζει η ομάδα (οι μεταφράσεις θα γίνονται σε αυτήν, π.χ. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Έξυπνος χρονισμός: στείλτε υπενθυμίσεις μόνο τις ώρες που συνήθως γράφει ο πελάτης",
+    "The AI agent could not score this conversation.": "Ο πράκτορας AI δεν μπόρεσε να βαθμολογήσει αυτή τη συνομιλία.",
+    "The conversation needs at least :n messages from both sides to be scored.": "Η συνομιλία χρειάζεται τουλάχιστον :n μηνύματα από κάθε πλευρά για βαθμολόγηση.",
+    "There is no text to translate.": "Δεν υπάρχει κείμενο για μετάφραση.",
+    "This message has no text to translate.": "Αυτό το μήνυμα δεν έχει κείμενο για μετάφραση.",
+    "Translate": "Μετάφραση",
+    "Translating...": "Μετάφραση...",
+    "Use a language code such as en, es or pt-BR.": "Χρησιμοποιήστε κωδικό γλώσσας όπως en, es ή pt-BR."
 }

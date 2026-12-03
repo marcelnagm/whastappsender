@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "Yalnızca sesli notlar ve ses mesajları metne dökülebilir.",
     "The audio file is not available.": "Ses dosyası kullanılamıyor.",
     "The audio is too large to transcribe.": "Ses dosyası metne dökülemeyecek kadar büyük.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Ses kaydını metne dökmek için Groq veya OpenAI üzerinde bir yapay zeka ajanını (API anahtarıyla birlikte) etkinleştirin."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Ses kaydını metne dökmek için Groq veya OpenAI üzerinde bir yapay zeka ajanını (API anahtarıyla birlikte) etkinleştirin.",
+    "Already in your language": "Zaten dilinizde",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Görüşmeleri puanlamak için bir yapay zeka ajanı (API anahtarıyla) oluşturun ve etkinleştirin.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Çeviri yapmak için bir yapay zeka ajanı (API anahtarıyla) oluşturun ve etkinleştirin.",
+    "Hide translation": "Çeviriyi gizle",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Ekibin okuduğu dil (çeviriler bu dile yapılır, ör. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Akıllı zamanlama: yalnızca müşterinin genellikle yazdığı saatlerde takip yapın",
+    "The AI agent could not score this conversation.": "Yapay zeka ajanı bu görüşmeyi puanlayamadı.",
+    "The conversation needs at least :n messages from both sides to be scored.": "Görüşmenin puanlanması için iki taraftan en az :n mesaj gerekir.",
+    "There is no text to translate.": "Çevrilecek metin yok.",
+    "This message has no text to translate.": "Bu mesajda çevrilecek metin yok.",
+    "Translate": "Çevir",
+    "Translating...": "Çevriliyor...",
+    "Use a language code such as en, es or pt-BR.": "en, es veya pt-BR gibi bir dil kodu kullanın."
 }

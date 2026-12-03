@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "Přepsat lze pouze hlasové zprávy a audio zprávy.",
     "The audio file is not available.": "Audio soubor není k dispozici.",
     "The audio is too large to transcribe.": "Audio je příliš velké na přepsání.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Pro přepis audia zapněte AI agenta na Groq nebo OpenAI (s jeho API klíčem)."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Pro přepis audia zapněte AI agenta na Groq nebo OpenAI (s jeho API klíčem).",
+    "Already in your language": "Už ve vašem jazyce",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Vytvořte a zapněte AI agenta (s jeho API klíčem) pro hodnocení konverzací.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Vytvořte a zapněte AI agenta (s jeho API klíčem) pro překlad.",
+    "Hide translation": "Skrýt překlad",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Jazyk, ve kterém tým čte (překlady budou vytvářeny v tomto jazyce, např. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Chytré načasování: navazujte pouze v hodinách, kdy zákazník obvykle píše",
+    "The AI agent could not score this conversation.": "AI agent tuto konverzaci nemohl ohodnotit.",
+    "The conversation needs at least :n messages from both sides to be scored.": "Pro ohodnocení musí konverzace obsahovat alespoň :n zpráv od obou stran.",
+    "There is no text to translate.": "Není žádný text k přeložení.",
+    "This message has no text to translate.": "Tato zpráva neobsahuje text k přeložení.",
+    "Translate": "Přeložit",
+    "Translating...": "Překládá se...",
+    "Use a language code such as en, es or pt-BR.": "Použijte kód jazyka, například en, es nebo pt-BR."
 }

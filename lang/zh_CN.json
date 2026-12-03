@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "只能转录语音消息和音频消息。",
     "The audio file is not available.": "音频文件不可用。",
     "The audio is too large to transcribe.": "音频过大，无法转录。",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "请启用 Groq 或 OpenAI 上的 AI 代理（需配置其 API 密钥）以转录音频。"
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "请启用 Groq 或 OpenAI 上的 AI 代理（需配置其 API 密钥）以转录音频。",
+    "Already in your language": "已是你的语言",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "创建并启用 AI 代理（使用其 API 密钥）以对会话评分。",
+    "Create and turn on an AI agent (with its API key) to translate.": "创建并启用 AI 代理（使用其 API 密钥）以进行翻译。",
+    "Hide translation": "隐藏翻译",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "团队阅读的语言（译文将以此语言提供，例如 pt-BR、en、es）",
+    "Smart timing: follow up only around the hours when the customer usually writes": "智能时机：仅在客户通常发消息的时段进行跟进",
+    "The AI agent could not score this conversation.": "AI 代理无法对此会话评分。",
+    "The conversation needs at least :n messages from both sides to be scored.": "会话至少需要双方各 :n 条消息才能评分。",
+    "There is no text to translate.": "没有可翻译的文本。",
+    "This message has no text to translate.": "此消息没有可翻译的文本。",
+    "Translate": "翻译",
+    "Translating...": "正在翻译...",
+    "Use a language code such as en, es or pt-BR.": "请使用语言代码，例如 en、es 或 pt-BR。"
 }

@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "صرف صوتی نوٹس اور آڈیو پیغامات کی تحریر ہو سکتی ہے۔",
     "The audio file is not available.": "آڈیو فائل دستیاب نہیں ہے۔",
     "The audio is too large to transcribe.": "آڈیو تحریر کرنے کے لیے بہت بڑی ہے۔",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "آڈیو کی تحریر کے لیے Groq یا OpenAI پر AI ایجنٹ (اس کی API کی کے ساتھ) فعال کریں۔"
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "آڈیو کی تحریر کے لیے Groq یا OpenAI پر AI ایجنٹ (اس کی API کی کے ساتھ) فعال کریں۔",
+    "Already in your language": "پہلے ہی آپ کی زبان میں ہے",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "گفتگو کو اسکور کرنے کے لیے ایک AI ایجنٹ (اس کی API کلید کے ساتھ) بنائیں اور آن کریں۔",
+    "Create and turn on an AI agent (with its API key) to translate.": "ترجمہ کرنے کے لیے ایک AI ایجنٹ (اس کی API کلید کے ساتھ) بنائیں اور آن کریں۔",
+    "Hide translation": "ترجمہ چھپائیں",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "وہ زبان جسے ٹیم پڑھتی ہے (ترجمے اسی زبان میں جائیں گے، جیسے pt-BR، en، es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "اسمارٹ ٹائمنگ: صرف ان اوقات میں فالو اپ کریں جب گاہک عام طور پر لکھتا ہے",
+    "The AI agent could not score this conversation.": "AI ایجنٹ اس گفتگو کا اسکور نہیں کر سکا۔",
+    "The conversation needs at least :n messages from both sides to be scored.": "اسکور کرنے کے لیے گفتگو میں دونوں طرف سے کم از کم :n پیغامات ہونے چاہئیں۔",
+    "There is no text to translate.": "ترجمہ کرنے کے لیے کوئی متن نہیں ہے۔",
+    "This message has no text to translate.": "اس پیغام میں ترجمہ کرنے کے لیے کوئی متن نہیں ہے۔",
+    "Translate": "ترجمہ کریں",
+    "Translating...": "ترجمہ ہو رہا ہے...",
+    "Use a language code such as en, es or pt-BR.": "en، es یا pt-BR جیسا زبان کوڈ استعمال کریں۔"
 }

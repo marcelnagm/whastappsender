@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "Possono essere trascritti solo note vocali e messaggi audio.",
     "The audio file is not available.": "Il file audio non è disponibile.",
     "The audio is too large to transcribe.": "L'audio è troppo grande per essere trascritto.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Attiva un agente IA su Groq o OpenAI (con la sua chiave API) per trascrivere l'audio."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Attiva un agente IA su Groq o OpenAI (con la sua chiave API) per trascrivere l'audio.",
+    "Already in your language": "Già nella tua lingua",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Crea e attiva un agente IA (con la sua chiave API) per valutare le conversazioni.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Crea e attiva un agente IA (con la sua chiave API) per tradurre.",
+    "Hide translation": "Nascondi traduzione",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Lingua letta dal team (le traduzioni verranno create in questa lingua, es. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Orari intelligenti: invia solo follow-up nelle ore in cui il cliente di solito scrive",
+    "The AI agent could not score this conversation.": "L'agente IA non è riuscito a valutare questa conversazione.",
+    "The conversation needs at least :n messages from both sides to be scored.": "Per la valutazione, la conversazione deve contenere almeno :n messaggi da entrambe le parti.",
+    "There is no text to translate.": "Non c'è testo da tradurre.",
+    "This message has no text to translate.": "Questo messaggio non contiene testo da tradurre.",
+    "Translate": "Traduci",
+    "Translating...": "Traduzione in corso...",
+    "Use a language code such as en, es or pt-BR.": "Usa un codice lingua come en, es o pt-BR."
 }

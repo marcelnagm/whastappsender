@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "Chỉ có thể chuyển ghi âm và tin nhắn âm thanh thành văn bản.",
     "The audio file is not available.": "Tệp âm thanh không khả dụng.",
     "The audio is too large to transcribe.": "Âm thanh quá lớn để chuyển thành văn bản.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Bật tác nhân AI trên Groq hoặc OpenAI (kèm khóa API) để chuyển âm thanh thành văn bản."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Bật tác nhân AI trên Groq hoặc OpenAI (kèm khóa API) để chuyển âm thanh thành văn bản.",
+    "Already in your language": "Đã ở ngôn ngữ của bạn",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Tạo và bật một tác nhân AI (kèm khóa API) để chấm điểm các cuộc trò chuyện.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Tạo và bật một tác nhân AI (kèm khóa API) để dịch.",
+    "Hide translation": "Ẩn bản dịch",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Ngôn ngữ mà nhóm đọc (bản dịch sẽ được tạo sang ngôn ngữ này, ví dụ pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Thời gian thông minh: chỉ theo dõi vào các khung giờ khách hàng thường nhắn tin",
+    "The AI agent could not score this conversation.": "Tác nhân AI không thể chấm điểm cuộc trò chuyện này.",
+    "The conversation needs at least :n messages from both sides to be scored.": "Cuộc trò chuyện cần có ít nhất :n tin nhắn từ cả hai phía để được chấm điểm.",
+    "There is no text to translate.": "Không có văn bản để dịch.",
+    "This message has no text to translate.": "Tin nhắn này không có văn bản để dịch.",
+    "Translate": "Dịch",
+    "Translating...": "Đang dịch...",
+    "Use a language code such as en, es or pt-BR.": "Hãy dùng mã ngôn ngữ như en, es hoặc pt-BR."
 }

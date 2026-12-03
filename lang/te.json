@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "వాయిస్ నోట్స్ మరియు ఆడియో సందేశాలను మాత్రమే ట్రాన్స్‌స్క్రైబ్ చేయగలరు.",
     "The audio file is not available.": "ఆడియో ఫైల్ అందుబాటులో లేదు.",
     "The audio is too large to transcribe.": "ఆడియో ట్రాన్స్‌స్క్రైబ్ చేయడానికి చాలా పెద్దదిగా ఉంది.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "ఆడియోను ట్రాన్స్‌స్క్రైబ్ చేయడానికి Groq లేదా OpenAI లో AI ఏజెంట్‌ను (దాని API కీతో) ఆన్ చేయండి."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "ఆడియోను ట్రాన్స్‌స్క్రైబ్ చేయడానికి Groq లేదా OpenAI లో AI ఏజెంట్‌ను (దాని API కీతో) ఆన్ చేయండి.",
+    "Already in your language": "ఇప్పటికే మీ భాషలోనే ఉంది",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "సంభాషణలకు స్కోర్ ఇవ్వడానికి AI ఏజెంట్‌ను (దాని API కీతో) సృష్టించి ఆన్ చేయండి.",
+    "Create and turn on an AI agent (with its API key) to translate.": "అనువదించడానికి AI ఏజెంట్‌ను (దాని API కీతో) సృష్టించి ఆన్ చేయండి.",
+    "Hide translation": "అనువాదాన్ని దాచు",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "బృందం చదివే భాష (అనువాదాలు దీనిలోకే వెళ్తాయి, ఉదా. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "స్మార్ట్ టైమింగ్: కస్టమర్ సాధారణంగా రాసే సమయాల్లోనే ఫాలో-అప్ చేయండి",
+    "The AI agent could not score this conversation.": "ఈ సంభాషణకు AI ఏజెంట్ స్కోర్ ఇవ్వలేకపోయింది.",
+    "The conversation needs at least :n messages from both sides to be scored.": "స్కోర్ చేయడానికి సంభాషణలో ఇరువైపుల నుండి కనీసం :n సందేశాలు ఉండాలి.",
+    "There is no text to translate.": "అనువదించడానికి టెక్స్ట్ లేదు.",
+    "This message has no text to translate.": "ఈ సందేశంలో అనువదించడానికి టెక్స్ట్ లేదు.",
+    "Translate": "అనువదించు",
+    "Translating...": "అనువదిస్తోంది...",
+    "Use a language code such as en, es or pt-BR.": "en, es లేదా pt-BR వంటి భాషా కోడ్‌ను ఉపయోగించండి."
 }

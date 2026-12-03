@@ -2402,5 +2402,18 @@
     "The audio file is not available.": "Le fichier audio n'est pas disponible.",
     "The audio is too large to transcribe.": "L'audio est trop volumineux pour être transcrit.",
     "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Activez un agent IA sur Groq ou OpenAI (avec sa clé API) pour transcrire l'audio.",
-    "The given :attribute has appeared in a data leak. Please choose a different :attribute.": "Le :attribute indiqué figure dans une fuite de données. Veuillez choisir un autre :attribute."
+    "The given :attribute has appeared in a data leak. Please choose a different :attribute.": "Le :attribute indiqué figure dans une fuite de données. Veuillez choisir un autre :attribute.",
+    "Already in your language": "Déjà dans votre langue",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Créez et activez un agent IA (avec sa clé API) pour évaluer les conversations.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Créez et activez un agent IA (avec sa clé API) pour traduire.",
+    "Hide translation": "Masquer la traduction",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Langue lue par l'équipe (les traductions y seront envoyées, ex. pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Horaires intelligents : relancer uniquement aux heures où le client écrit habituellement",
+    "The AI agent could not score this conversation.": "L'agent IA n'a pas pu évaluer cette conversation.",
+    "The conversation needs at least :n messages from both sides to be scored.": "La conversation doit comporter au moins :n messages de chaque côté pour être évaluée.",
+    "There is no text to translate.": "Il n'y a aucun texte à traduire.",
+    "This message has no text to translate.": "Ce message ne contient aucun texte à traduire.",
+    "Translate": "Traduire",
+    "Translating...": "Traduction en cours...",
+    "Use a language code such as en, es or pt-BR.": "Utilisez un code de langue tel que en, es ou pt-BR."
 }

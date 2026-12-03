@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "لا يمكن تفريغ إلا الرسائل الصوتية والملفات الصوتية.",
     "The audio file is not available.": "ملف الصوت غير متاح.",
     "The audio is too large to transcribe.": "حجم الملف الصوتي كبير جدًا للتفريغ.",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "فعّل وكيل ذكاء اصطناعي على Groq أو OpenAI (مع مفتاح API الخاص به) لتفريغ الصوت."
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "فعّل وكيل ذكاء اصطناعي على Groq أو OpenAI (مع مفتاح API الخاص به) لتفريغ الصوت.",
+    "Already in your language": "بلغتك بالفعل",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "أنشئ وفعّل وكيل ذكاء اصطناعي (مع مفتاح API الخاص به) لتقييم المحادثات.",
+    "Create and turn on an AI agent (with its API key) to translate.": "أنشئ وفعّل وكيل ذكاء اصطناعي (مع مفتاح API الخاص به) للترجمة.",
+    "Hide translation": "إخفاء الترجمة",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "لغة يقرأ بها الفريق (تُرسل الترجمات إليها، مثل pt-BR أو en أو es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "توقيت ذكي: تابع فقط في الساعات التي يكتب فيها العميل عادةً",
+    "The AI agent could not score this conversation.": "تعذّر على وكيل الذكاء الاصطناعي تقييم هذه المحادثة.",
+    "The conversation needs at least :n messages from both sides to be scored.": "تحتاج المحادثة إلى :n رسائل على الأقل من الطرفين لتقييمها.",
+    "There is no text to translate.": "لا يوجد نص للترجمة.",
+    "This message has no text to translate.": "لا يوجد نص للترجمة في هذه الرسالة.",
+    "Translate": "ترجم",
+    "Translating...": "جارٍ الترجمة...",
+    "Use a language code such as en, es or pt-BR.": "استخدم رمز لغة مثل en أو es أو pt-BR."
 }

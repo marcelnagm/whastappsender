@@ -2402,5 +2402,18 @@
     "The audio file is not available.": "Аудиофайл недоступен.",
     "The audio is too large to transcribe.": "Аудио слишком большое для расшифровки.",
     "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "Включите ИИ-агента на Groq или OpenAI (с его API-ключом), чтобы расшифровывать аудио.",
-    ":n run(s)": ":n запуск(ов)"
+    ":n run(s)": ":n запуск(ов)",
+    "Already in your language": "Уже на вашем языке",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "Создайте и включите ИИ-агента (с его API-ключом) для оценки диалогов.",
+    "Create and turn on an AI agent (with its API key) to translate.": "Создайте и включите ИИ-агента (с его API-ключом) для перевода.",
+    "Hide translation": "Скрыть перевод",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "Язык, на котором читает команда (переводы будут на него, например pt-BR, en, es)",
+    "Smart timing: follow up only around the hours when the customer usually writes": "Умное время: отправляйте напоминания только в часы, когда клиент обычно пишет",
+    "The AI agent could not score this conversation.": "ИИ-агент не смог оценить этот диалог.",
+    "The conversation needs at least :n messages from both sides to be scored.": "Для оценки в диалоге должно быть не менее :n сообщений с каждой стороны.",
+    "There is no text to translate.": "Нет текста для перевода.",
+    "This message has no text to translate.": "В этом сообщении нет текста для перевода.",
+    "Translate": "Перевести",
+    "Translating...": "Перевод...",
+    "Use a language code such as en, es or pt-BR.": "Используйте код языка, например en, es или pt-BR."
 }

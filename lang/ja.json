@@ -2402,5 +2402,18 @@
     "Only voice notes and audio messages can be transcribed.": "文字起こしできるのはボイスメッセージと音声メッセージのみです。",
     "The audio file is not available.": "音声ファイルが利用できません。",
     "The audio is too large to transcribe.": "音声が大きすぎて文字起こしできません。",
-    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "音声を文字起こしするには、GroqまたはOpenAIのAIエージェント（APIキー付き）を有効にしてください。"
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to transcribe audio.": "音声を文字起こしするには、GroqまたはOpenAIのAIエージェント（APIキー付き）を有効にしてください。",
+    "Already in your language": "すでにお使いの言語です",
+    "Create and turn on an AI agent (with its API key) to score conversations.": "会話を評価するAIエージェント（APIキー付き）を作成して有効にします。",
+    "Create and turn on an AI agent (with its API key) to translate.": "翻訳するAIエージェント（APIキー付き）を作成して有効にします。",
+    "Hide translation": "翻訳を非表示",
+    "Language the team reads (translations go to it, e.g. pt-BR, en, es)": "チームが読む言語（翻訳はこの言語で作成されます。例: pt-BR、en、es）",
+    "Smart timing: follow up only around the hours when the customer usually writes": "スマートタイミング: 顧客が普段メッセージを送る時間帯にのみフォローアップします",
+    "The AI agent could not score this conversation.": "AIエージェントはこの会話を評価できませんでした。",
+    "The conversation needs at least :n messages from both sides to be scored.": "評価するには、会話の双方から少なくとも :n 件のメッセージが必要です。",
+    "There is no text to translate.": "翻訳するテキストがありません。",
+    "This message has no text to translate.": "このメッセージには翻訳するテキストがありません。",
+    "Translate": "翻訳",
+    "Translating...": "翻訳中...",
+    "Use a language code such as en, es or pt-BR.": "en、es、pt-BR などの言語コードを使用してください。"
 }
