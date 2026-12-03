@@ -765,6 +765,9 @@
     if (m.body && m.type !== 'sticker') {
       item('translate', m.translation ? T.hideTranslation : T.translate, function () { translate(m); });
     }
+    if (m.type === 'image' && !m.from_me) {
+      item('receipt', T.readProof, function () { readProof(m); });
+    }
     if (m.type === 'audio' && !m.transcribed && !m.from_me) {
       item('mic', T.transcribe, function () { transcribe(m); });
     }
@@ -797,6 +800,16 @@
       if (data.same_language) { toast(T.sameLanguage); return; }
       m.translation = data.text;
       upsert(m, true); layout();
+    } catch (e) { toast(e.message); }
+  }
+
+  async function readProof(m) {
+    try {
+      toast(T.readingProof);
+      var p = await api(cfg.messageBase + '/' + m.id + '/proof', { method: 'POST', body: {} });
+      if (!p) return;
+      if (!p.is_proof) { toast(T.notProof); return; }
+      toast(T.proofFound.replace(':a', (p.amount || 0).toFixed(2)) + (p.match === 'exact' ? ' ✓ ' + T.proofMatches : ''));
     } catch (e) { toast(e.message); }
   }
 

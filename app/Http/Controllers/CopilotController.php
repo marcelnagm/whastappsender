@@ -44,7 +44,7 @@ class CopilotController extends Controller
         ]);
         $d['agent_language'] = \App\Services\Copilot\ChatTranslator::normalize($d['agent_language'] ?? null);
         CopilotSetting::updateOrCreate(['user_id' => $request->user()->id], $d + [
-            'followup_enabled' => $request->boolean('followup_enabled'), 'auto_transcribe' => $request->boolean('auto_transcribe'), 'track_links' => $request->boolean('track_links'), 'smart_timing' => $request->boolean('smart_timing'), 'urgency_alerts' => $request->boolean('urgency_alerts'),
+            'followup_enabled' => $request->boolean('followup_enabled'), 'auto_transcribe' => $request->boolean('auto_transcribe'), 'track_links' => $request->boolean('track_links'), 'smart_timing' => $request->boolean('smart_timing'), 'urgency_alerts' => $request->boolean('urgency_alerts'), 'read_proofs' => $request->boolean('read_proofs'),
             // autonomy is a deliberate step: approval stays on unless the box is explicitly unticked
             'require_approval' => !$request->boolean('autonomous'),
         ]);
@@ -108,6 +108,20 @@ class CopilotController extends Controller
         }
 
         return response()->json(['message' => $message->fresh()->toApi()]);
+    }
+
+    /** Reads an image as a payment proof (a suggestion for a person; nothing is marked as paid). */
+    public function proof(Request $request, \App\Models\ChatMessage $message): JsonResponse
+    {
+        $this->authorizeChat($request, Chat::findOrFail($message->chat_id));
+        try {
+            $svc = app(\App\Services\Copilot\PaymentProofReader::class);
+            $p = $svc->read($message, $request->user(), $request->boolean('force'));
+        } catch (LlmException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
+
+        return response()->json($svc->present($p));
     }
 
     /** Briefing of the customer of a conversation (no AI). */

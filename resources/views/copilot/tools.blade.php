@@ -21,6 +21,46 @@
   </div>
 
   <div class="card p-3 mb-3">
+    <h6><i class="bi bi-receipt me-1"></i>{{ __('Payment proofs to review') }}</h6>
+    <p class="small text-muted">{{ __('The AI only reads the image and compares the amount with the deals of that customer. Check your bank statement before confirming: images can be edited or old.') }}</p>
+    @forelse ($proofs as $p)
+      <form method="POST" class="border-top pt-2 mt-2 small d-flex flex-wrap align-items-center gap-2">
+        @csrf
+        <a href="{{ route('chat.index', ['chat' => $p['chat_id']]) }}"><strong>{{ $p['customer'] }}</strong></a>
+        <span>{{ number_format((float) $p['amount'], 2, ',', '.') }} {{ $p['currency'] }}</span>
+        <span class="text-muted">{{ implode(' · ', array_filter([$p['paid_on'], $p['payer'], $p['bank'], $p['reference']])) }}</span>
+        @if ($p['deal_title'])<span class="badge bg-success">{{ __('matches ":t"', ['t' => $p['deal_title']]) }}</span>@elseif ($p['match'] === 'multiple')<span class="badge bg-warning text-dark">{{ __('several deals match') }}</span>@else<span class="badge bg-secondary">{{ __('no deal matches') }}</span>@endif
+        <span class="ms-auto">
+          @if ($p['deal_id'])<button class="btn btn-sm btn-success" formaction="{{ route('copilot.tools.proof', $p['id']) }}" name="action" value="confirm">{{ __('Confirm payment') }}</button>@endif
+          <button class="btn btn-sm btn-outline-secondary" formaction="{{ route('copilot.tools.proof', $p['id']) }}" name="action" value="dismiss">{{ __('Dismiss') }}</button>
+        </span>
+      </form>
+    @empty <div class="text-muted small">{{ __('No payment proof waiting. Turn on proof reading in the copilot settings.') }}</div> @endforelse
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h6><i class="bi bi-telephone me-1"></i>{{ __('Call notes') }}</h6>
+    <p class="small text-muted">{{ __('Paste a transcript or send a recording (needs an agent on Groq or OpenAI): you get the summary, decisions and action items. Tell the other person when you record a call.') }}</p>
+    <form method="POST" action="{{ route('copilot.tools.call') }}" enctype="multipart/form-data">
+      @csrf
+      <input name="title" maxlength="160" class="form-control mb-2" value="{{ old('title') }}" placeholder="{{ __('Title (optional)') }}">
+      <textarea name="transcript" class="form-control mb-2" rows="4" maxlength="100000" placeholder="{{ __('Transcript') }}">{{ old('transcript') }}</textarea>
+      <input type="file" name="audio" accept="audio/*,.mp3,.m4a,.wav,.ogg,.webm,.flac" class="form-control mb-2">
+      <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="create_tasks" value="1" id="cnT"><label class="form-check-label" for="cnT">{{ __('Create follow-up tasks from the action items that are ours') }}</label></div>
+      @error('transcript')<div class="text-danger small mb-2">{{ $message }}</div>@enderror
+      @error('audio')<div class="text-danger small mb-2">{{ $message }}</div>@enderror
+      <button class="btn btn-primary btn-sm">{{ __('Summarize') }}</button>
+    </form>
+    @foreach ($calls as $c)
+      <div class="border-top pt-2 mt-2 small"><strong>{{ $c['title'] }}</strong> · {{ \Illuminate\Support\Carbon::parse($c['created_at'])->format('d/m H:i') }}
+        <div>{{ $c['summary'] }}</div>
+        @foreach ($c['decisions'] as $d)<div class="text-muted">✔ {{ $d }}</div>@endforeach
+        @foreach ($c['action_items'] as $i)<div class="text-muted">• {{ $i['title'] }} ({{ $i['owner'] === 'us' ? __('us') : __('customer') }})</div>@endforeach
+      </div>
+    @endforeach
+  </div>
+
+  <div class="card p-3 mb-3">
     <h6><i class="bi bi-exclamation-triangle me-1"></i>{{ __('Urgent conversations') }}</h6>
     @forelse ($urgent as $u)
       <form method="POST" action="{{ route('copilot.tools.urgent', $u['id']) }}" class="border-top pt-2 mt-2 small d-flex flex-wrap align-items-center gap-2">

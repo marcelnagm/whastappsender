@@ -6,7 +6,9 @@ use App\Models\CommerceSetting;
 use App\Models\PrivacySetting;
 use App\Services\Copilot\AiDisclosure;
 use App\Services\Copilot\CampaignRoi;
+use App\Services\Copilot\CallSummarizer;
 use App\Services\Copilot\CrmAsk;
+use App\Services\Copilot\PaymentProofReader;
 use App\Services\Copilot\UrgencyWatch;
 use App\Services\AI\Llm\LlmException;
 use App\Services\Copilot\IdentityResolver;
@@ -29,6 +31,7 @@ class CopilotToolsController extends Controller
             'roi' => app(CampaignRoi::class)->report($u->id), 'coaching' => app(SalesCoach::class)->team($u), 'suggestions' => app(IdentityResolver::class)->suggestions($u->id, 20),
             'packs' => app(VerticalPacks::class)->all(), 'outcomes' => app(OutcomeMeter::class)->usage($u), 'disclosure' => app(AiDisclosure::class)->summary($u->id),
             'urgent' => app(UrgencyWatch::class)->list($u->id, 7, true, 20),
+            'proofs' => app(PaymentProofReader::class)->list($u->id, 'pending', 20), 'calls' => app(CallSummarizer::class)->list($u->id, 10),
         ]);
     }
 
@@ -43,6 +46,32 @@ class CopilotToolsController extends Controller
         }
 
         return back()->withInput()->with('ask_answer', $r['answer']);
+    }
+
+    public function reviewProof(Request $request, int $proof)
+    {
+        $d = $request->validate(['action' => 'required|in:confirm,dismiss']);
+        $p = \App\Models\PaymentProof::where('user_id', $request->user()->id)->findOrFail($proof);
+        app(PaymentProofReader::class)->review($p, $request->user(), $d['action']);
+
+        return back()->with('success', $d['action'] === 'confirm' ? __('Payment confirmed.') : __('Proof dismissed.'));
+    }
+
+    public function call(Request $request)
+    {
+        $d = $request->validate(['title' => 'nullable|string|max:160', 'transcript' => 'nullable|string|max:100000', 'audio' => 'nullable|file|max:25600|mimes:mp3,m4a,mp4,wav,webm,ogg,oga,mpeg,mpga,flac']);
+        $binary = $request->hasFile('audio') ? (string) file_get_contents($request->file('audio')->getRealPath()) : null;
+        if ($binary === null && trim((string) ($d['transcript'] ?? '')) === '') {
+            return back()->withInput()->withErrors(['transcript' => __('Send a transcript or a recording.')]);
+        }
+        try {
+            $n = app(CallSummarizer::class)->summarize($request->user(), $d['transcript'] ?? null, $binary, $request->hasFile('audio') ? preg_replace('/[^\w.\-]/', '_', $request->file('audio')->getClientOriginalName()) : 'call.mp3',
+                ['title' => $d['title'] ?? null, 'create_tasks' => $request->boolean('create_tasks')]);
+        } catch (LlmException $e) {
+            return back()->withInput()->withErrors(['transcript' => $e->getMessage()]);
+        }
+
+        return back()->with('success', __('Call note saved: :n task(s) created.', ['n' => $n->tasks_created]));
     }
 
     public function handleUrgent(Request $request, int $alert)

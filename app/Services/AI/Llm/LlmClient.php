@@ -89,6 +89,49 @@ class LlmClient
         return trim((string) $res->json('text'));
     }
 
+    /** True when the provider of the profile can read images through the OpenAI-compatible endpoint (Groq, OpenAI). */
+    public static function canSee(AiProfile $profile): bool
+    {
+        $p = $profile->providerConfig();
+
+        return $p && !empty($p['vision_model']) && ($p['protocol'] ?? '') === 'openai';
+    }
+
+    /**
+     * Reads an image with a vision model and answers the instruction. The image goes to the provider of the account's own agent.
+     *
+     * @throws LlmException
+     */
+    public function vision(AiProfile $profile, string $binary, string $mime, string $instruction): string
+    {
+        $provider = $profile->providerConfig();
+        if (!self::canSee($profile)) {
+            throw new LlmException(__('This AI provider cannot read images. Use an agent on Groq or OpenAI.'));
+        }
+        $key = $this->apiKey($profile, $provider);
+        $base = $this->baseUrl($profile, $provider);
+
+        try {
+            $res = Http::withToken((string) $key)->timeout(90)->post($base . '/chat/completions', [
+                'model' => $provider['vision_model'],
+                'messages' => [['role' => 'user', 'content' => [
+                    ['type' => 'text', 'text' => $instruction],
+                    ['type' => 'image_url', 'image_url' => ['url' => 'data:' . $mime . ';base64,' . base64_encode($binary)]],
+                ]]],
+                ($provider['max_tokens_param'] ?? 'max_tokens') => 400,
+                'temperature' => 0,
+            ]);
+        } catch (\Throwable $e) {
+            throw new LlmException($this->scrub($e->getMessage(), $key));
+        }
+        if (!$res->successful()) {
+            throw new LlmException($this->scrub(__('The provider refused the image (:s).', ['s' => $res->status()]), $key));
+        }
+        app(\App\Services\Copilot\AiDisclosure::class)->record($profile, strlen($binary));
+
+        return trim((string) $res->json('choices.0.message.content'));
+    }
+
     // ---- protocols ---------------------------------------------------------------------------------------------
 
     private function openai(AiProfile $p, array $provider, string $base, ?string $key, string $system, array $messages): array

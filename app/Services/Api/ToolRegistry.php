@@ -197,6 +197,18 @@ class ToolRegistry
             self::tool('ask_crm', 'Ask a business question in plain language ("which deals are most likely to close?", "how many customers wait for an answer?"); it runs read-only queries on the account and answers from the numbers. Needs an AI agent.', [
                 'question' => ['type' => 'string'],
             ], ['question']),
+            self::tool('read_payment_proof', 'Read an image sent by the customer as a payment proof (amount, date, payer, bank, reference) and compare it with the customer\'s open deals. It is a suggestion: nothing is marked as paid. Needs an AI agent on Groq or OpenAI.', [
+                'chat_id' => ['type' => 'integer'], 'message_id' => ['type' => 'integer'], 'force' => ['type' => 'boolean'],
+            ], ['chat_id', 'message_id']),
+            self::tool('list_payment_proofs', 'Payment proofs read from images, by status (pending, confirmed, dismissed, all).', ['status' => ['type' => 'string', 'enum' => ['pending', 'confirmed', 'dismissed', 'all']], 'limit' => ['type' => 'integer']]),
+            self::tool('review_payment_proof', 'A person decides a payment proof: confirm (closes the matched order as won or renews the matched subscription) or dismiss.', [
+                'proof_id' => ['type' => 'integer'], 'action' => ['type' => 'string', 'enum' => ['confirm', 'dismiss']],
+            ], ['proof_id', 'action']),
+            self::tool('summarize_call', 'Write the notes of a call or meeting (summary, decisions, action items) from a transcript or a recording (audio_base64 + audio_name); with create_tasks the items that are ours become follow-up tasks.', [
+                'transcript' => ['type' => 'string'], 'audio_base64' => ['type' => 'string'], 'audio_name' => ['type' => 'string'], 'title' => ['type' => 'string'],
+                'contact_id' => ['type' => 'integer'], 'chat_id' => ['type' => 'integer'], 'create_tasks' => ['type' => 'boolean'],
+            ]),
+            self::tool('list_call_notes', 'Recent call notes, optionally of one contact.', ['contact_id' => ['type' => 'integer'], 'limit' => ['type' => 'integer']]),
             self::tool('get_channel_stats', 'Per-channel numbers (chats, messages, AI replies, first response time) for the last 7, 30 or 90 days.', [
                 'days' => ['type' => 'integer', 'enum' => [7, 30, 90]],
             ]),
@@ -461,6 +473,11 @@ class ToolRegistry
             'list_urgent_conversations' => [\App\Http\Controllers\Api\GrowthController::class, 'urgent'],
             'resolve_urgent_alert' => [\App\Http\Controllers\Api\GrowthController::class, 'handleUrgent', 'alert_id' => 'alert'],
             'ask_crm' => [\App\Http\Controllers\Api\GrowthController::class, 'ask'],
+            'read_payment_proof' => [\App\Http\Controllers\Api\GrowthController::class, 'readProof', 'chat_id' => 'chat', 'message_id' => 'message'],
+            'list_payment_proofs' => [\App\Http\Controllers\Api\GrowthController::class, 'proofs'],
+            'review_payment_proof' => [\App\Http\Controllers\Api\GrowthController::class, 'reviewProof', 'proof_id' => 'proof'],
+            'summarize_call' => [\App\Http\Controllers\Api\GrowthController::class, 'summarizeCall'],
+            'list_call_notes' => [\App\Http\Controllers\Api\GrowthController::class, 'calls'],
             'get_channel_stats' => [\App\Http\Controllers\Api\ChannelController::class, 'stats'],
 
             'list_conversations' => [\App\Http\Controllers\Api\ConversationController::class, 'index'],

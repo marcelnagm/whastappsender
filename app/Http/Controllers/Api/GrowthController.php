@@ -14,7 +14,9 @@ use App\Services\Copilot\LinkTracker;
 use App\Services\Copilot\CampaignRoi;
 use App\Services\Copilot\ChatCheckout;
 use App\Services\Copilot\ChatTranslator;
+use App\Services\Copilot\CallSummarizer;
 use App\Services\Copilot\ConversationQa;
+use App\Services\Copilot\PaymentProofReader;
 use App\Services\Copilot\CrmAsk;
 use App\Services\Copilot\CustomerBriefing;
 use App\Services\Copilot\UrgencyWatch;
@@ -317,5 +319,70 @@ class GrowthController extends ApiController
         } catch (LlmException $e) {
             return $this->success(null, $e->getMessage(), 422);
         }
+    }
+
+    // ---- payment proofs ---------------------------------------------------------------------------------------------------
+
+    /** Read an image sent by the customer as a payment proof and compare it with the customer's deals (a suggestion, never a payment). */
+    public function readProof(Request $request, Chat $chat, int $message)
+    {
+        $this->authorizeOwner($chat);
+        $m = ChatMessage::where('chat_id', $chat->id)->findOrFail($message);
+        try {
+            $svc = app(PaymentProofReader::class);
+
+            return $this->success($svc->present($svc->read($m, Auth::user(), $request->boolean('force'))));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+    }
+
+    public function proofs(Request $request)
+    {
+        $status = in_array($request->input('status'), ['pending', 'confirmed', 'dismissed', 'all'], true) ? $request->input('status') : 'pending';
+
+        return $this->success(app(PaymentProofReader::class)->list(Auth::id(), $status, min(max((int) $request->input('limit', 50), 1), 200)));
+    }
+
+    /** A person confirms (closes the order / renews the subscription) or dismisses a proof. */
+    public function reviewProof(Request $request, int $proof)
+    {
+        $d = $request->validate(['action' => 'required|in:confirm,dismiss']);
+        $p = \App\Models\PaymentProof::where('user_id', Auth::id())->findOrFail($proof);
+        $svc = app(PaymentProofReader::class);
+
+        return $this->success($svc->present($svc->review($p, Auth::user(), $d['action'])));
+    }
+
+    // ---- call notes -------------------------------------------------------------------------------------------------------
+
+    /** Notes of a call or meeting from a transcript, a recording (file `audio` or `audio_base64`) and optionally follow-up tasks. */
+    public function summarizeCall(Request $request)
+    {
+        $d = $request->validate(['title' => 'nullable|string|max:160', 'transcript' => 'nullable|string|max:100000', 'audio' => 'nullable|file|max:25600', 'audio_base64' => 'nullable|string',
+            'audio_name' => 'nullable|string|max:80|regex:/^[\w.\- ]+\.(mp3|m4a|mp4|wav|webm|ogg|oga|mpeg|mpga|flac)$/i', 'contact_id' => 'nullable|integer', 'chat_id' => 'nullable|integer', 'create_tasks' => 'nullable|boolean']);
+        $binary = null;
+        $name = $d['audio_name'] ?? 'call.mp3';
+        if ($request->hasFile('audio')) {
+            $binary = (string) file_get_contents($request->file('audio')->getRealPath());
+            $name = preg_replace('/[^\w.\-]/', '_', $request->file('audio')->getClientOriginalName()) ?: $name;
+        } elseif (!empty($d['audio_base64'])) {
+            $binary = base64_decode((string) preg_replace('/^data:[^;]+;base64,/', '', $d['audio_base64']), true);
+            abort_if($binary === false || $binary === '', 422, 'audio_base64 is not valid base64.');
+        }
+        abort_if($binary === null && trim((string) ($d['transcript'] ?? '')) === '', 422, 'Send a transcript or a recording.');
+        try {
+            $svc = app(CallSummarizer::class);
+            $note = $svc->summarize(Auth::user(), $d['transcript'] ?? null, $binary, $name, $d);
+
+            return $this->success($svc->present($note));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+    }
+
+    public function calls(Request $request)
+    {
+        return $this->success(app(CallSummarizer::class)->list(Auth::id(), min(max((int) $request->input('limit', 20), 1), 100), $request->filled('contact_id') ? (int) $request->input('contact_id') : null));
     }
 }

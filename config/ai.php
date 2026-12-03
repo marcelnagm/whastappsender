@@ -52,6 +52,7 @@ return [
             'models' => ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b'],
             'docs' => 'https://console.groq.com/keys',
             'transcription_model' => env('AI_TRANSCRIPTION_MODEL_GROQ', 'whisper-large-v3-turbo'), // speech to text (voice notes)
+            'vision_model' => env('AI_VISION_MODEL_GROQ', 'meta-llama/llama-4-scout-17b-16e-instruct'),   // reads images (payment proofs)
         ],
         'openai' => [
             'label' => 'OpenAI (ChatGPT)',
@@ -62,6 +63,7 @@ return [
             'models' => ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1-mini', 'gpt-4.1'],
             'docs' => 'https://platform.openai.com/api-keys',
             'transcription_model' => env('AI_TRANSCRIPTION_MODEL_OPENAI', 'whisper-1'),
+            'vision_model' => env('AI_VISION_MODEL_OPENAI', 'gpt-4o-mini'),
         ],
         'anthropic' => [
             'label' => 'Anthropic (Claude)',

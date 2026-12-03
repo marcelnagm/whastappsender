@@ -55,4 +55,8 @@ return [
 
     // Ask the CRM: queries one question may run, and the largest data block sent to the AI to phrase the answer
     'ask' => ['max_queries' => 3, 'max_data_chars' => (int) env('COPILOT_ASK_MAX_DATA_CHARS', 6000)],
+
+    // Payment proofs (images read by the AI) and call notes (audio or text summarised by the AI)
+    'proof' => ['max_mb' => (int) env('COPILOT_PROOF_MAX_MB', 8)],
+    'calls' => ['max_mb' => (int) env('COPILOT_CALL_MAX_MB', 25), 'max_chars' => (int) env('COPILOT_CALL_MAX_CHARS', 20000)],
 ];

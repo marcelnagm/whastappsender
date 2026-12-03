@@ -136,6 +136,7 @@ Route::middleware(['auth', 'subscription.writable', 'plan.feature:chat'])->prefi
         Route::post('/messages/{message}/react', [$chat, 'react'])->name('react');
         Route::post('/messages/{message}/ai-feedback', [$chat, 'aiFeedback'])->name('ai-feedback');
         Route::post('/messages/{message}/transcribe', [\App\Http\Controllers\CopilotController::class, 'transcribe'])->middleware('throttle:30,1')->name('transcribe');
+        Route::post('/messages/{message}/proof', [\App\Http\Controllers\CopilotController::class, 'proof'])->middleware('throttle:30,1')->name('proof');
         Route::post('/messages/{message}/translate', [\App\Http\Controllers\CopilotController::class, 'translate'])->middleware('throttle:60,1')->name('translate');
         Route::delete('/messages/{message}', [$chat, 'destroy'])->name('destroy');
     });
@@ -423,6 +424,8 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
     Route::get('copilot/tools', [\App\Http\Controllers\CopilotToolsController::class, 'index'])->name('copilot.tools');
     Route::post('copilot/tools/ask', [\App\Http\Controllers\CopilotToolsController::class, 'ask'])->middleware('throttle:20,1')->name('copilot.tools.ask');
     Route::post('copilot/tools/urgent/{alert}', [\App\Http\Controllers\CopilotToolsController::class, 'handleUrgent'])->whereNumber('alert')->name('copilot.tools.urgent');
+    Route::post('copilot/tools/proofs/{proof}', [\App\Http\Controllers\CopilotToolsController::class, 'reviewProof'])->whereNumber('proof')->name('copilot.tools.proof');
+    Route::post('copilot/tools/calls', [\App\Http\Controllers\CopilotToolsController::class, 'call'])->middleware('throttle:20,1')->name('copilot.tools.call');
     Route::post('copilot/tools/payments', [\App\Http\Controllers\CopilotToolsController::class, 'payments'])->name('copilot.tools.payments');
     Route::post('copilot/tools/privacy', [\App\Http\Controllers\CopilotToolsController::class, 'privacy'])->name('copilot.tools.privacy');
     Route::post('copilot/tools/retention', [\App\Http\Controllers\CopilotToolsController::class, 'retentionPreview'])->name('copilot.tools.retention');
