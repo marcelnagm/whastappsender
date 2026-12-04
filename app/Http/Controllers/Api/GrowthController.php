@@ -360,7 +360,7 @@ class GrowthController extends ApiController
     public function summarizeCall(Request $request)
     {
         $d = $request->validate(['title' => 'nullable|string|max:160', 'transcript' => 'nullable|string|max:100000', 'audio' => 'nullable|file|max:25600', 'audio_base64' => 'nullable|string',
-            'audio_name' => 'nullable|string|max:80|regex:/^[\w.\- ]+\.(mp3|m4a|mp4|wav|webm|ogg|oga|mpeg|mpga|flac)$/i', 'contact_id' => 'nullable|integer', 'chat_id' => 'nullable|integer', 'create_tasks' => 'nullable|boolean']);
+            'audio_name' => ['nullable', 'string', 'max:80', 'regex:/^[\w.\- ]+\.(mp3|m4a|mp4|wav|webm|ogg|oga|mpeg|mpga|flac)$/i'], 'contact_id' => 'nullable|integer', 'chat_id' => 'nullable|integer', 'create_tasks' => 'nullable|boolean']);
         $binary = null;
         $name = $d['audio_name'] ?? 'call.mp3';
         if ($request->hasFile('audio')) {

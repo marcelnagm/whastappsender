@@ -57,6 +57,7 @@ class CopilotInsightsTest extends TestCase
 
     private function llm(string $text): void
     {
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response(['choices' => [['message' => ['content' => $text]]], 'usage' => ['prompt_tokens' => 1, 'completion_tokens' => 1]])]);
     }
 
@@ -325,17 +326,17 @@ class CopilotInsightsTest extends TestCase
         $chat = $this->talk();
         $m = $this->msg($chat, 'Hello');
         $this->llm('{"source":"en","translation":"Olá"}');
-        $this->tool('translate_message', ['chat_id' => $chat->id, 'message_id' => $m->id, 'to' => 'pt'])->assertOk()->assertJsonPath('data.text', 'Olá')->assertJsonPath('data.cached', false);
-        $this->tool('translate_message', ['chat_id' => $chat->id, 'message_id' => $m->id, 'to' => 'pt'])->assertOk()->assertJsonPath('data.cached', true);
+        $this->tool('translate_message', ['chat_id' => $chat->id, 'message_id' => $m->id, 'to' => 'pt'])->assertOk()->assertJsonPath('result.data.text', 'Olá')->assertJsonPath('result.data.cached', false);
+        $this->tool('translate_message', ['chat_id' => $chat->id, 'message_id' => $m->id, 'to' => 'pt'])->assertOk()->assertJsonPath('result.data.cached', true);
         $this->tool('translate_text', ['text' => 'Bom dia', 'to' => 'english!'])->assertStatus(422);
-        $this->tool('translate_text', ['text' => 'Bom dia', 'to' => 'en'])->assertOk()->assertJsonPath('data.to', 'en');
+        $this->tool('translate_text', ['text' => 'Bom dia', 'to' => 'en'])->assertOk()->assertJsonPath('result.data.to', 'en');
 
         $this->llm('{"courtesy":3,"clarity":3,"resolution":3,"summary":"ok","issues":[]}');
-        $this->assertEquals(3, $this->tool('score_conversation', ['chat_id' => $chat->id])->assertOk()->json('data.score'));
+        $this->assertEquals(3, $this->tool('score_conversation', ['chat_id' => $chat->id])->assertOk()->json('result.data.score'));
         $this->postJson('/api/v1/copilot/conversations/' . $chat->id . '/qa')->assertOk()->assertJsonPath('data.cached', true);
-        $this->tool('get_quality_report')->assertOk()->assertJsonPath('data.conversations', 1);
+        $this->tool('get_quality_report')->assertOk()->assertJsonPath('result.data.conversations', 1);
         $this->getJson('/api/v1/copilot/qa?days=7')->assertOk();
-        $this->tool('get_best_send_time')->assertOk()->assertJsonPath('data.source', 'none');
+        $this->tool('get_best_send_time')->assertOk()->assertJsonPath('result.data.source', 'none');
         $this->getJson('/api/v1/copilot/send-time?contact_id=' . $chat->contact_id)->assertOk()->assertJsonPath('data.good_now', true);
         $this->getJson('/api/v1/copilot/send-time?contact_id=999999')->assertNotFound();
         $this->assertSame(1, MessageTranslation::count());

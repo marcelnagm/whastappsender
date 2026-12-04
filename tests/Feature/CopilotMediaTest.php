@@ -53,9 +53,9 @@ class CopilotMediaTest extends TestCase
 
     private function chat(): Chat
     {
-        $c = Contact::create(['user_id' => $this->owner->id, 'name' => 'Ana Souza', 'contact' => '5595999990001']);
+        $c = Contact::firstOrCreate(['user_id' => $this->owner->id, 'contact' => '5595999990001'], ['name' => 'Ana Souza']);
 
-        return Chat::create(['user_id' => $this->owner->id, 'instance_id' => $this->inst->id, 'contact_id' => $c->id, 'remote_jid' => '5595999990001@s.whatsapp.net', 'name' => 'Ana']);
+        return Chat::firstOrCreate(['instance_id' => $this->inst->id, 'remote_jid' => '5595999990001@s.whatsapp.net'], ['user_id' => $this->owner->id, 'contact_id' => $c->id, 'name' => 'Ana']);
     }
 
     private function audio(Chat $chat, bool $withFile = true): ChatMessage
@@ -152,6 +152,7 @@ class CopilotMediaTest extends TestCase
         (new TranscribeAudioJob($mine->id))->handle(app(AudioTranscriber::class));
         $this->assertNull($mine->fresh()->body);
 
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response('boom', 500)]);
         $x = $this->audio($this->chat());
         (new TranscribeAudioJob($x->id))->handle(app(AudioTranscriber::class)); // logs, does not throw
@@ -230,12 +231,12 @@ class CopilotMediaTest extends TestCase
         $item = CampaignItem::create(['name' => 'i', 'text' => 'Oferta: https://loja.com/bf', 'user_id' => $this->owner->id, 'campaign_id' => $camp->id]);
 
         $off = $item->generate($c->id);
-        $this->assertStringContainsString('https://loja.com/bf', json_encode($off));
+        $this->assertStringContainsString('https://loja.com/bf', json_encode($off, JSON_UNESCAPED_SLASHES));
 
         CopilotSetting::create(['user_id' => $this->owner->id, 'track_links' => true]);
-        $on = json_encode($item->generate($c->id));
+        $on = json_encode($item->generate($c->id), JSON_UNESCAPED_SLASHES);
         $this->assertStringNotContainsString('loja.com', $on);
-        $this->assertStringContainsString('\/l\/', $on);
+        $this->assertStringContainsString('/l/', $on);
         $this->assertDatabaseHas('tracked_links', ['user_id' => $this->owner->id, 'campaign_id' => $camp->id, 'contact_id' => $c->id, 'url' => 'https://loja.com/bf']);
     }
 
@@ -263,14 +264,14 @@ class CopilotMediaTest extends TestCase
         Http::fake(['*' => Http::response(['text' => 'quero comprar'])]);
         $chat = $this->chat();
         $m = $this->audio($chat);
-        $this->tool('transcribe_audio', ['chat_id' => $chat->id, 'message_id' => $m->id])->assertOk()->assertJsonPath('data.text', 'quero comprar')->assertJsonPath('data.already_transcribed', false);
-        $this->tool('transcribe_audio', ['chat_id' => $chat->id, 'message_id' => $m->id])->assertOk()->assertJsonPath('data.already_transcribed', true);
+        $this->tool('transcribe_audio', ['chat_id' => $chat->id, 'message_id' => $m->id])->assertOk()->assertJsonPath('result.data.text', 'quero comprar')->assertJsonPath('result.data.already_transcribed', false);
+        $this->tool('transcribe_audio', ['chat_id' => $chat->id, 'message_id' => $m->id])->assertOk()->assertJsonPath('result.data.already_transcribed', true);
 
         $r = $this->tool('create_tracked_link', ['url' => 'https://loja.com/x', 'label' => 'Oferta'])->assertOk();
-        $this->assertStringContainsString('/l/' . $r->json('data.code'), $r->json('data.short_url'));
+        $this->assertStringContainsString('/l/' . $r->json('result.data.code'), $r->json('result.data.short_url'));
         $this->tool('create_tracked_link', ['url' => 'javascript:alert(1)'])->assertStatus(422);
-        $this->get('/l/' . $r->json('data.code'), ['User-Agent' => 'Mozilla/5.0'])->assertRedirect('https://loja.com/x');
-        $this->tool('get_link_stats')->assertOk()->assertJsonPath('data.links.0.clicks', 1);
+        $this->get('/l/' . $r->json('result.data.code'), ['User-Agent' => 'Mozilla/5.0'])->assertRedirect('https://loja.com/x');
+        $this->tool('get_link_stats')->assertOk()->assertJsonPath('result.data.links.0.clicks', 1);
         $this->getJson('/api/v1/copilot/links/stats')->assertOk();
     }
 }

@@ -113,6 +113,7 @@ class CopilotProofCallTest extends TestCase
     public function test_image_is_read_matched_to_the_deal_and_nothing_is_paid(): void
     {
         $this->agent();
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response($this->reply(self::PROOF))]);
         $chat = $this->chat();
         $deal = $this->deal($chat, 'Plano', 1234.56);
@@ -129,6 +130,7 @@ class CopilotProofCallTest extends TestCase
         Http::assertSent(fn ($r) => str_contains($r->url(), '/chat/completions') && str_contains(json_encode($r->data()), 'image_url') && str_contains(json_encode($r->data()), base64_encode('JPEGDATA')));
         $this->assertDatabaseHas('ai_disclosures', ['user_id' => $this->owner->id]);
 
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response([], 500)]);
         $this->assertSame($p->id, app(PaymentProofReader::class)->read($m, $this->owner)->id, 'cached');
         Http::assertNothingSent();
@@ -137,6 +139,7 @@ class CopilotProofCallTest extends TestCase
     public function test_no_match_and_several_matches(): void
     {
         $this->agent();
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response($this->reply(self::PROOF))]);
         $none = $this->chat('Bia');
         $this->deal($none, 'Barato', 10);
@@ -153,6 +156,7 @@ class CopilotProofCallTest extends TestCase
     public function test_confirm_closes_the_order_and_dismiss_only_records(): void
     {
         $this->agent();
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response($this->reply(self::PROOF))]);
         $chat = $this->chat();
         $deal = $this->deal($chat, 'Plano', 1234.56);
@@ -171,6 +175,7 @@ class CopilotProofCallTest extends TestCase
     public function test_confirm_without_a_matching_deal_is_refused_but_dismiss_works(): void
     {
         $this->agent();
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response($this->reply(self::PROOF))]);
         $p = app(PaymentProofReader::class)->read($this->image($this->chat()), $this->owner);
         $svc = app(PaymentProofReader::class);
@@ -205,12 +210,14 @@ class CopilotProofCallTest extends TestCase
     public function test_not_a_receipt_is_saved_but_not_listed_and_garbage_is_an_error(): void
     {
         $this->agent();
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response($this->reply('{"is_payment_proof":false,"amount":null,"confidence":"high"}'))]);
         $chat = $this->chat();
         $p = app(PaymentProofReader::class)->read($this->image($chat), $this->owner);
         $this->assertFalse($p->is_proof);
         $this->assertSame([], app(PaymentProofReader::class)->list($this->owner->id));
 
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response($this->reply('desculpe, não consigo'))]);
         $this->expectException(LlmException::class);
         app(PaymentProofReader::class)->read($this->image($chat), $this->owner);
@@ -221,6 +228,7 @@ class CopilotProofCallTest extends TestCase
         $this->agent();
         $chat = $this->chat();
         $m = $this->image($chat);
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response($this->reply(self::PROOF))]);
         (new ReadPaymentProofJob($m->id))->handle(app(PaymentProofReader::class));
         $this->assertSame(1, PaymentProof::count());
@@ -233,6 +241,7 @@ class CopilotProofCallTest extends TestCase
     public function test_chat_button_screen_and_ownership(): void
     {
         $this->agent();
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response($this->reply(self::PROOF))]);
         $chat = $this->chat();
         $deal = $this->deal($chat, 'Plano', 1234.56);
@@ -272,6 +281,7 @@ class CopilotProofCallTest extends TestCase
     public function test_text_transcript_becomes_a_note_and_only_our_items_become_tasks(): void
     {
         $this->agent();
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response($this->reply(self::NOTE))]);
         $chat = $this->chat();
         $n = app(CallSummarizer::class)->summarize($this->owner, 'Conversa sobre preço e prazo', null, 'x.mp3', ['title' => 'Ligação Ana', 'chat_id' => $chat->id, 'create_tasks' => true]);
@@ -288,6 +298,7 @@ class CopilotProofCallTest extends TestCase
     public function test_no_tasks_unless_asked(): void
     {
         $this->agent();
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response($this->reply(self::NOTE))]);
         $n = app(CallSummarizer::class)->summarize($this->owner, 'texto', null, 'x.mp3');
         $this->assertSame(0, $n->tasks_created);
@@ -297,6 +308,7 @@ class CopilotProofCallTest extends TestCase
     public function test_audio_is_transcribed_first_and_pii_is_masked_for_the_summary(): void
     {
         $this->agent();
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake([
             '*/audio/transcriptions' => Http::response(['text' => 'Meu email é ana@x.com e falamos do plano']),
             '*' => Http::response($this->reply(self::NOTE)),
@@ -340,8 +352,9 @@ class CopilotProofCallTest extends TestCase
     public function test_call_screen_upload_and_list(): void
     {
         $this->agent();
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*/audio/transcriptions' => Http::response(['text' => 'conversa gravada']), '*' => Http::response($this->reply(self::NOTE))]);
-        $this->actingAs($this->owner)->post(route('copilot.tools.call'), ['title' => 'Reunião', 'create_tasks' => 1, 'audio' => UploadedFile::fake()->create('r.mp3', 50, 'audio/mpeg')])->assertRedirect()->assertSessionHas('success');
+        $this->actingAs($this->owner)->post(route('copilot.tools.call'), ['title' => 'Reunião', 'create_tasks' => 1, 'audio' => UploadedFile::fake()->createWithContent('r.mp3', 'ID3-audio-bytes')])->assertRedirect()->assertSessionHas('success');
         $this->assertSame('audio', CallNote::first()->source);
         $this->actingAs($this->owner)->post(route('copilot.tools.call'), ['title' => 'x'])->assertSessionHasErrors('transcript');
         $this->actingAs($this->owner)->get(route('copilot.tools'))->assertOk()->assertSee('Reunião');
@@ -365,24 +378,27 @@ class CopilotProofCallTest extends TestCase
         $chat = $this->chat();
         $deal = $this->deal($chat, 'Plano', 1234.56);
         $m = $this->image($chat);
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response($this->reply(self::PROOF))]);
-        $r = $this->tool('read_payment_proof', ['chat_id' => $chat->id, 'message_id' => $m->id])->assertOk()->assertJsonPath('data.match', 'exact');
-        $id = $r->json('data.id');
-        $this->tool('list_payment_proofs')->assertOk()->assertJsonPath('data.0.id', $id);
+        $r = $this->tool('read_payment_proof', ['chat_id' => $chat->id, 'message_id' => $m->id])->assertOk()->assertJsonPath('result.data.match', 'exact');
+        $id = $r->json('result.data.id');
+        $this->tool('list_payment_proofs')->assertOk()->assertJsonPath('result.data.0.id', $id);
         $this->getJson('/api/v1/copilot/proofs?status=all')->assertOk();
-        $this->tool('review_payment_proof', ['proof_id' => $id, 'action' => 'confirm'])->assertOk()->assertJsonPath('data.status', 'confirmed');
+        $this->tool('review_payment_proof', ['proof_id' => $id, 'action' => 'confirm'])->assertOk()->assertJsonPath('result.data.status', 'confirmed');
         $this->assertSame('won', $deal->fresh()->status);
         $this->tool('review_payment_proof', ['proof_id' => $id, 'action' => 'confirm'])->assertStatus(422);
         $this->tool('review_payment_proof', ['proof_id' => $id, 'action' => 'delete'])->assertStatus(422);
 
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*' => Http::response($this->reply(self::NOTE))]);
-        $this->tool('summarize_call', ['transcript' => 'Falamos de preço', 'chat_id' => $chat->id, 'create_tasks' => true])->assertOk()->assertJsonPath('data.tasks_created', 2)->assertJsonPath('data.decisions.0', 'Enviar nova proposta');
+        $this->tool('summarize_call', ['transcript' => 'Falamos de preço', 'chat_id' => $chat->id, 'create_tasks' => true])->assertOk()->assertJsonPath('result.data.tasks_created', 2)->assertJsonPath('result.data.decisions.0', 'Enviar nova proposta');
         $this->tool('summarize_call', [])->assertStatus(422);
         $this->tool('summarize_call', ['audio_base64' => '***not base64***'])->assertStatus(422);
-        $this->tool('list_call_notes')->assertOk()->assertJsonCount(1, 'data');
+        $this->tool('list_call_notes')->assertOk()->assertJsonCount(1, 'result.data');
         $this->getJson('/api/v1/copilot/calls?contact_id=' . $chat->contact_id)->assertOk()->assertJsonCount(1, 'data');
 
+        Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(['*/audio/transcriptions' => Http::response(['text' => 'gravado']), '*' => Http::response($this->reply(self::NOTE))]);
-        $this->tool('summarize_call', ['audio_base64' => base64_encode('RIFFxxxx'), 'audio_name' => 'a.wav'])->assertOk()->assertJsonPath('data.source', 'audio');
+        $this->tool('summarize_call', ['audio_base64' => base64_encode('RIFFxxxx'), 'audio_name' => 'a.wav'])->assertOk()->assertJsonPath('result.data.source', 'audio');
     }
 }

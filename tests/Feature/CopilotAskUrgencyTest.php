@@ -131,8 +131,10 @@ class CopilotAskUrgencyTest extends TestCase
         $chat = $this->chat();
         $this->assertNull($svc->onInbound($chat, $this->owner, $this->msg($chat, 'Obrigado, até logo')));
         $closed = $this->chat('Bia');
-        $closed->update(['closed_at' => now()]);
-        $this->assertNull($svc->onInbound($closed->fresh(), $this->owner, $this->msg($closed, 'quero cancelar')));
+        $cm = $this->msg($closed, 'quero cancelar'); // an inbound message reopens a chat, so close it afterwards
+        UrgencyAlert::query()->delete();
+        $closed->forceFill(['closed_at' => now()])->save();
+        $this->assertNull($svc->onInbound($closed->fresh(), $this->owner, $cm));
         $this->assertSame(0, UrgencyAlert::count());
     }
 
@@ -141,7 +143,8 @@ class CopilotAskUrgencyTest extends TestCase
         $this->on();
         $svc = app(UrgencyWatch::class);
         $chat = $this->chat();
-        $a = $svc->onInbound($chat, $this->owner, $this->msg($chat, 'Quero cancelar, é um golpe!'));
+        $this->msg($chat, 'Quero cancelar, é um golpe!'); // the inbound hook raises the alert itself
+        $a = UrgencyAlert::where('chat_id', $chat->id)->firstOrFail();
         $rows = $svc->list($this->owner->id);
         $this->assertCount(1, $rows);
         $this->assertSame($chat->id, $rows[0]['chat_id']);
@@ -153,7 +156,7 @@ class CopilotAskUrgencyTest extends TestCase
 
         // answered by a person: needs_human cleared, the alert is no longer open
         $other = $this->chat('Bia');
-        $svc->onInbound($other, $this->owner, $this->msg($other, 'Vou processar vocês, advogado!'));
+        $this->msg($other, 'Vou processar vocês, advogado!');
         $other->fresh()->forceFill(['needs_human_at' => null])->save();
         $this->assertSame([], $svc->list($this->owner->id));
     }
@@ -348,21 +351,22 @@ class CopilotAskUrgencyTest extends TestCase
         }
         $this->on();
         $chat = $this->briefable();
-        $a = app(UrgencyWatch::class)->onInbound($chat, $this->owner, $this->msg($chat, 'Vou no Procon, absurdo!'));
+        $this->msg($chat, 'Vou no Procon, absurdo!');
+        $a = UrgencyAlert::where('chat_id', $chat->id)->firstOrFail();
 
-        $this->tool('get_customer_briefing', ['chat_id' => $chat->id])->assertOk()->assertJsonPath('data.contact.name', 'Ana');
-        $this->tool('get_customer_briefing', ['contact_id' => $chat->contact_id])->assertOk()->assertJsonPath('data.deals.won_count', 1);
+        $this->tool('get_customer_briefing', ['chat_id' => $chat->id])->assertOk()->assertJsonPath('result.data.contact.name', 'Ana');
+        $this->tool('get_customer_briefing', ['contact_id' => $chat->contact_id])->assertOk()->assertJsonPath('result.data.deals.won_count', 1);
         $this->tool('get_customer_briefing', [])->assertStatus(422);
         $this->getJson('/api/v1/copilot/briefing?chat_id=999999')->assertNotFound();
 
-        $this->tool('list_urgent_conversations')->assertOk()->assertJsonPath('data.0.chat_id', $chat->id);
+        $this->tool('list_urgent_conversations')->assertOk()->assertJsonPath('result.data.0.chat_id', $chat->id);
         $this->getJson('/api/v1/copilot/urgent')->assertOk();
-        $this->tool('resolve_urgent_alert', ['alert_id' => $a->id])->assertOk()->assertJsonPath('data.handled', true);
-        $this->tool('list_urgent_conversations')->assertOk()->assertJsonCount(0, 'data');
+        $this->tool('resolve_urgent_alert', ['alert_id' => $a->id])->assertOk()->assertJsonPath('result.data.handled', true);
+        $this->tool('list_urgent_conversations')->assertOk()->assertJsonCount(0, 'result.data');
 
         $this->agent();
         Http::fake(['*' => Http::sequence()->push($this->reply('{"queries":[{"name":"open_deals_summary"}]}'))->push($this->reply('Há 1 negócio.'))]);
-        $this->tool('ask_crm', ['question' => 'Quantos negócios?'])->assertOk()->assertJsonPath('data.answer', 'Há 1 negócio.');
+        $this->tool('ask_crm', ['question' => 'Quantos negócios?'])->assertOk()->assertJsonPath('result.data.answer', 'Há 1 negócio.');
         $this->postJson('/api/v1/copilot/ask', [])->assertStatus(422);
     }
 }

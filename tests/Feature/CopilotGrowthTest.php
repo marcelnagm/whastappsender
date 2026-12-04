@@ -408,31 +408,31 @@ class CopilotGrowthTest extends TestCase
     public function test_tools_end_to_end(): void
     {
         $this->tool('update_payment_settings', ['payment_instructions' => 'Pix: abc', 'dunning_enabled' => true, 'dunning_days' => '0,3'])->assertOk();
-        $this->tool('get_payment_settings')->assertOk()->assertJsonPath('data.payment_instructions', 'Pix: abc');
+        $this->tool('get_payment_settings')->assertOk()->assertJsonPath('result.data.payment_instructions', 'Pix: abc');
         $this->tool('update_payment_settings', ['dunning_days' => 'x'])->assertStatus(422);
         $this->tool('list_payment_reminders')->assertOk();
         $this->tool('run_payment_reminders')->assertOk();
 
-        $this->tool('list_industry_packs')->assertOk()->assertJsonCount(4, 'data');
-        $this->tool('apply_industry_pack', ['key' => 'ecommerce'])->assertOk()->assertJsonPath('data.pipeline', true);
+        $this->tool('list_industry_packs')->assertOk()->assertJsonCount(4, 'result.data');
+        $this->tool('apply_industry_pack', ['key' => 'ecommerce'])->assertOk()->assertJsonPath('result.data.pipeline', true);
 
         $this->tool('update_privacy_settings', ['message_retention_months' => 6, 'mask_pii_for_ai' => true])->assertOk();
         $this->tool('update_privacy_settings', ['message_retention_months' => 0])->assertStatus(422);
-        $this->tool('run_data_retention')->assertOk()->assertJsonPath('data.dry_run', true);
-        $this->tool('get_ai_disclosure_log')->assertOk()->assertJsonPath('data.masking_on', true);
-        $this->tool('get_campaign_roi')->assertOk()->assertJsonStructure(['data' => ['campaigns', 'totals']]);
+        $this->tool('run_data_retention')->assertOk()->assertJsonPath('result.data.dry_run', true);
+        $this->tool('get_ai_disclosure_log')->assertOk()->assertJsonPath('result.data.masking_on', true);
+        $this->tool('get_campaign_roi')->assertOk()->assertJsonStructure(['result' => ['data' => ['campaigns', 'totals']]]);
         $this->tool('get_coaching')->assertOk();
-        $this->tool('get_outcome_usage', ['month' => now()->format('Y-m')])->assertOk()->assertJsonPath('data.month', now()->format('Y-m'));
+        $this->tool('get_outcome_usage', ['month' => now()->format('Y-m')])->assertOk()->assertJsonPath('result.data.month', now()->format('Y-m'));
         $this->tool('get_identity_suggestions')->assertOk();
-        $this->tool('auto_link_identities')->assertOk()->assertJsonPath('data.linked', 0);
+        $this->tool('auto_link_identities')->assertOk()->assertJsonPath('result.data.linked', 0);
 
         $c = $this->contact('Ana Souza', '5595999990001');
         $chat = $this->chatFor($c);
         $p = Product::create(['user_id' => $this->owner->id, 'name' => 'Corte', 'price' => 50, 'active' => true]);
-        $this->tool('send_catalog', ['chat_id' => $chat->id])->assertOk()->assertJsonPath('data.sent', true);
+        $this->tool('send_catalog', ['chat_id' => $chat->id])->assertOk()->assertJsonPath('result.data.sent', true);
         $r = $this->tool('create_chat_cart', ['chat_id' => $chat->id, 'items' => [['product_id' => $p->id, 'quantity' => 2]]])->assertOk();
-        $this->assertEquals(100, $r->json('data.total'));
-        $this->tool('confirm_order_payment', ['deal_id' => $r->json('data.deal_id')])->assertOk()->assertJsonPath('data.status', 'won');
+        $this->assertEquals(100, $r->json('result.data.total'));
+        $this->tool('confirm_order_payment', ['deal_id' => $r->json('result.data.deal_id')])->assertOk()->assertJsonPath('result.data.status', 'won');
 
         $deal = $this->subscription($chat, $c, now()->addDay()->toDateString());
         $this->tool('mark_renewal_paid', ['deal_id' => $deal->id])->assertOk();

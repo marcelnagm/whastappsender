@@ -133,7 +133,7 @@ class CopilotTest extends TestCase
 
         Contact::whereKey($c->id)->update(['consent_status' => 'revoked']);
         $this->assertFalse($svc->eligible($this->owner, $cfg, $chat->fresh(['instance']), $deal, 50), 'opted out');
-        Contact::whereKey($c->id)->update(['consent_status' => null, 'ignore_me' => 1]);
+        Contact::whereKey($c->id)->update(['consent_status' => 'unknown', 'ignore_me' => 1]);
         $this->assertFalse($svc->eligible($this->owner, $cfg, $chat->fresh(['instance']), $deal, 50), 'ignored contact');
         Contact::whereKey($c->id)->update(['ignore_me' => null]);
 
@@ -377,24 +377,24 @@ class CopilotTest extends TestCase
         $this->tool('update_copilot_settings', ['followup_enabled' => true, 'max_discount_pct' => 5, 'quiet_start' => 0, 'quiet_end' => 0, 'min_chance' => 0])->assertOk();
         $this->assertTrue(CopilotSetting::for($this->owner->id)->followup_enabled);
         $this->assertTrue(CopilotSetting::for($this->owner->id)->require_approval, 'autonomy is never switched on by accident');
-        $this->tool('get_copilot_settings')->assertOk()->assertJsonPath('data.max_discount_pct', 5);
+        $this->tool('get_copilot_settings')->assertOk()->assertJsonPath('result.data.max_discount_pct', 5);
         $this->tool('update_copilot_settings', ['max_per_contact' => 99])->assertStatus(422);
 
         $this->llm('Oi Ana, tudo bem?');
-        $this->tool('run_copilot_followup')->assertOk()->assertJsonPath('data.drafted', 1);
-        $id = $this->tool('list_copilot_drafts')->assertOk()->json('data.0.id');
+        $this->tool('run_copilot_followup')->assertOk()->assertJsonPath('result.data.drafted', 1);
+        $id = $this->tool('list_copilot_drafts')->assertOk()->json('result.data.0.id');
         $this->tool('approve_copilot_draft', ['action_id' => $id, 'body' => 'Desconto de 40%'])->assertStatus(422);
-        $this->tool('approve_copilot_draft', ['action_id' => $id])->assertOk()->assertJsonPath('data.sent', true);
+        $this->tool('approve_copilot_draft', ['action_id' => $id])->assertOk()->assertJsonPath('result.data.sent', true);
         Queue::assertPushed(SendChatMessageJob::class);
 
         $d2 = CopilotAction::create(['user_id' => $this->owner->id, 'chat_id' => $chat->id, 'body' => 'x', 'status' => 'pending']);
         $this->tool('reject_copilot_draft', ['action_id' => $d2->id])->assertOk();
         $this->assertSame('rejected', $d2->fresh()->status);
 
-        $this->tool('get_lead_scores')->assertOk()->assertJsonPath('data.0.title', 'Proposta Ana');
+        $this->tool('get_lead_scores')->assertOk()->assertJsonPath('result.data.0.title', 'Proposta Ana');
         $this->tool('refresh_churn_risk', ['contact_id' => $c->id])->assertOk();
         $this->tool('get_churn_risk', ['min_risk' => 0])->assertOk();
-        $this->tool('summarize_conversation', ['chat_id' => $chat->id])->assertOk()->assertJsonStructure(['data' => ['next_action']]);
+        $this->tool('summarize_conversation', ['chat_id' => $chat->id])->assertOk()->assertJsonStructure(['result' => ['data' => ['next_action']]]);
 
         // REST twins
         Sanctum::actingAs($this->owner);

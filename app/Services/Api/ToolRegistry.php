@@ -459,7 +459,7 @@ class ToolRegistry
             'get_coaching' => [\App\Http\Controllers\Api\GrowthController::class, 'coaching'],
             'coach_agent' => [\App\Http\Controllers\Api\GrowthController::class, 'coach', 'agent_id' => 'agent'],
             'list_industry_packs' => [\App\Http\Controllers\Api\GrowthController::class, 'packs'],
-            'apply_industry_pack' => [\App\Http\Controllers\Api\GrowthController::class, 'applyPack'],
+            'apply_industry_pack' => [\App\Http\Controllers\Api\GrowthController::class, 'applyPack', 'key' => 'key'],
             'get_outcome_usage' => [\App\Http\Controllers\Api\GrowthController::class, 'outcomes'],
             'transcribe_audio' => [\App\Http\Controllers\Api\GrowthController::class, 'transcribe', 'chat_id' => 'chat', 'message_id' => 'message'],
             'create_tracked_link' => [\App\Http\Controllers\Api\GrowthController::class, 'createLink'],
