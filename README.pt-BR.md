@@ -33,6 +33,21 @@ sudo ./install.sh vps --domain sama.exemplo.com --email voce@exemplo.com --admin
 5. **Relatório:** *IA e automação → Insights do negócio → Gerar relatório*.
 6. **Equipe:** *Configurações → Equipe*, com um papel para cada pessoa.
 
+## Papéis da equipe
+
+O dono da conta (usuário contratante) tem tudo, inclusive plano e cobrança. Cada pessoa da equipe entra com o próprio login e recebe um papel; o que não está liberado para o papel responde `403`, na tela, na API e nas ferramentas MCP.
+
+| Papel | Pode fazer |
+|---|---|
+| **Administrador** (`admin`) | Tudo, exceto plano/cobrança e o perfil do dono; gerencia a equipe |
+| **Aprovador** (`approver`) | Revisa mensagens de campanha, escolhe o público, aprova ou rejeita; vê contatos e relatórios |
+| **Criador de campanhas** (`creator`) | Escreve campanhas e mensagens, gerencia contatos e formulários, envia para aprovação; não dispara |
+| **Disparador** (`sender`) | Dispara campanhas já aprovadas e refaz envios; não edita o conteúdo |
+| **Atendente** (`agent`) | Responde conversas, vê contatos, trabalha o funil de vendas e as tarefas |
+| **Analista** (`analyst`) | Somente leitura: estatísticas, ranking, relatórios de campanha e contatos |
+
+A matriz completa de permissões está no [README em inglês](README.md#-team--roles-sub-users).
+
 ## Requisitos de produção
 
 - **Fila (queue worker) e agendador (scheduler) precisam estar rodando.** `./start-local.sh --php` e `install.sh vps` já iniciam os dois. Sem eles não há envios nem tarefas automáticas.

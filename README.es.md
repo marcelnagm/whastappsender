@@ -33,6 +33,21 @@ sudo ./install.sh vps --domain sama.ejemplo.com --email tu@ejemplo.com --admin-e
 5. **Reporte:** *IA y automatización → Insights del negocio → Generar reporte*.
 6. **Equipo:** *Configuración → Equipo*, con un rol para cada persona.
 
+## Roles del equipo
+
+El dueño de la cuenta (usuario contratante) tiene todo, incluido plan y facturación. Cada persona del equipo entra con su propio login y recibe un rol; lo que el rol no tiene responde `403`, en la pantalla, en la API y en las herramientas MCP.
+
+| Rol | Puede hacer |
+|---|---|
+| **Administrador** (`admin`) | Todo, salvo plan/facturación y el perfil del dueño; gestiona el equipo |
+| **Aprobador** (`approver`) | Revisa mensajes de campaña, elige la audiencia, aprueba o rechaza; ve contactos e informes |
+| **Creador de campañas** (`creator`) | Escribe campañas y mensajes, gestiona contactos y formularios, los envía a aprobación; no lanza |
+| **Lanzador** (`sender`) | Lanza campañas ya aprobadas y reintenta envíos; no edita el contenido |
+| **Agente** (`agent`) | Responde conversaciones, ve contactos, trabaja el embudo de ventas y las tareas |
+| **Analista** (`analyst`) | Solo lectura: estadísticas, ranking, informes de campaña y contactos |
+
+La matriz completa de permisos está en el [README en inglés](README.md#-team--roles-sub-users).
+
 ## Requisitos de producción
 
 - **El worker de colas y el programador (scheduler) deben estar en ejecución.** `./start-local.sh --php` e `install.sh vps` ya inician ambos. Sin ellos no hay envíos ni tareas automáticas.

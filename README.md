@@ -1625,6 +1625,28 @@ Chatwoot, whose permissions are also split by what the person may do (conversati
 | **Attendant** (`agent`) | Helpdesk agent | Answers conversations (chat, API `/conversations`), reads contacts, works the sales pipeline and the follow-ups; nothing else |
 | **Analyst** (`analyst`) | Analyst | Read-only: statistics, ranking, campaign reports, contacts |
 
+**Permission matrix** (what each role can open; ✅ = allowed, empty = closed). The account **owner** (the contract user) has everything, including billing and the plan.
+
+| Permission (area) | Admin | Approver | Creator | Sender | Attendant | Analyst |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| `chat` — conversations, replies, quick replies, knowledge-base search, copilot helpers in the chat (translate, briefing, summary, drafts of replies, smart assignment) | ✅ | | | | ✅ | |
+| `contacts.view` — see contacts, ranking, channels of a contact | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `contacts.manage` — create, edit, delete, import, consent, audiences | ✅ | | ✅ | | | |
+| `campaigns.view` — see campaigns, messages, send jobs and reports | ✅ | ✅ | ✅ | ✅ | | ✅ |
+| `campaigns.manage` — write campaigns and messages, submit for approval | ✅ | | ✅ | | | |
+| `campaigns.approve` — choose the audience, approve or reject | ✅ | ✅ | | | | |
+| `campaigns.send` — generate and launch approved campaigns, retry sends | ✅ | | | ✅ | | |
+| `reports` — statistics, team performance, coaching, ROI, quality, forecasts, "Ask your CRM" | ✅ | ✅ | | | | ✅ |
+| `deals` — sales pipeline (Kanban), proposals, products on deals | ✅ | | | | ✅ | |
+| `tasks` — follow-up tasks | ✅ | | | | ✅ | |
+| `forms` — lead capture forms | ✅ | | ✅ | | | |
+| `automations` — automations, sequences, copilot settings and drafts, payment reminders, proofs, goals | ✅ | | | | | |
+| `channels` — connect and manage WhatsApp, Telegram, Instagram, Facebook, TikTok, e-mail, web chat | ✅ | | | | | |
+| `ai` — AI agents, prompts and keys | ✅ | | | | | |
+| `team` — members, roles, business hours, SLA, CSAT, outbound webhooks, bookings, audit log, exports | ✅ | | | | | |
+
+Typical combinations: a **sales attendant** is `agent`; a **marketing team** is `creator` (writes) + `approver` (reviews and chooses the audience) + `sender` (launches); the **boss or finance** who only wants numbers is `analyst`; a **trusted manager** is `admin`. The same matrix limits the REST API and the MCP tools: for each tool the README tables say which permission it needs, and a role that lacks it receives `403`.
+
 How it is enforced:
 
 - **Closed by default**: a screen, API route or MCP tool that is not listed for the role answers `403`. The same table drives the web menu (items the role cannot open are hidden), the REST API and `/api/v1/tools` (`TeamRoles`).
