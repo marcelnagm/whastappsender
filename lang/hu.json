@@ -2498,5 +2498,15 @@
     "Daily summary": "Napi összefoglaló",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Érzelmi riasztások: naponta figyelje aktív ügyfelei hangulatát, és figyelmeztessen, ha valaki elégedetlenné válik",
     "Competitors to watch (one per line)": "Figyelendő versenytársak (soronként egy)",
-    "Summary of the business": "A vállalkozás összefoglalója"
+    "Summary of the business": "A vállalkozás összefoglalója",
+    "Timing": "Időzítés",
+    "Needs to think": "Gondolkodni kell rajta",
+    "Someone else decides": "Más dönt",
+    "Trust": "Bizalom",
+    "No interest": "Nincs érdeklődés",
+    "No budget": "Nincs keret",
+    "No objection recorded in this conversation.": "Ebben a beszélgetésben nem rögzítettek kifogást.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "Hozzon létre és kapcsoljon be egy AI-ügynököt (API-kulccsal) válaszvázlatok készítéséhez.",
+    "The AI agent could not draft a reply.": "Az AI-ügynök nem tudott válaszvázlatot készíteni.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Kifogások rögzítése: jegyezze fel, ha az ügyfél azt mondja, hogy drága, gondolkodni szeretne, valakivel meg kell beszélnie stb."
 }

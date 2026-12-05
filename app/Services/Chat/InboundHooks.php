@@ -43,6 +43,7 @@ class InboundHooks
             }
             app(\App\Services\Copilot\UrgencyWatch::class)->onInbound($chat->fresh(), $owner, $m);
             app(\App\Services\Copilot\CompetitorWatch::class)->onInbound($chat, $owner, $m);
+            app(\App\Services\Copilot\ObjectionWatch::class)->onInbound($chat, $owner, $m);
             $deals = app(LeadDeals::class);
             $deals->fromInbound($chat->fresh(), $owner, $m);
             if ($m->body) {

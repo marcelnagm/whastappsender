@@ -2498,5 +2498,15 @@
     "Daily summary": "Rezumat zilnic",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Alerte de sentiment: urmăriți zilnic starea clienților activi și atenționați-mă când unul devine nemulțumit",
     "Competitors to watch (one per line)": "Concurenți de urmărit (unul pe linie)",
-    "Summary of the business": "Rezumatul afacerii"
+    "Summary of the business": "Rezumatul afacerii",
+    "Timing": "Momentul potrivit",
+    "Needs to think": "Trebuie să se gândească",
+    "Someone else decides": "Decide altcineva",
+    "Trust": "Încredere",
+    "No interest": "Fără interes",
+    "No budget": "Fără buget",
+    "No objection recorded in this conversation.": "Nicio obiecție înregistrată în această conversație.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "Creați și activați un agent AI (cu cheia sa API) pentru a redacta răspunsuri.",
+    "The AI agent could not draft a reply.": "Agentul AI nu a putut redacta un răspuns.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Urmăriți obiecțiile: notați când clientul spune că este scump, vrea să se gândească, trebuie să întrebe pe cineva etc."
 }

@@ -2498,5 +2498,15 @@
     "Daily summary": "দৈনিক সারসংক্ষেপ",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "সেন্টিমেন্ট সতর্কতা: প্রতিদিন সক্রিয় গ্রাহকদের মনোভাব দেখুন এবং কেউ অসন্তুষ্ট হলে আমাকে জানান",
     "Competitors to watch (one per line)": "নজর রাখার প্রতিযোগী (প্রতি লাইনে একটি)",
-    "Summary of the business": "ব্যবসার সারসংক্ষেপ"
+    "Summary of the business": "ব্যবসার সারসংক্ষেপ",
+    "Timing": "সময়",
+    "Needs to think": "ভাবার প্রয়োজন",
+    "Someone else decides": "অন্য কেউ সিদ্ধান্ত নেয়",
+    "Trust": "বিশ্বাস",
+    "No interest": "আগ্রহ নেই",
+    "No budget": "বাজেট নেই",
+    "No objection recorded in this conversation.": "এই কথোপকথনে কোনো আপত্তি রেকর্ড করা হয়নি।",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "উত্তরের খসড়া তৈরির জন্য একটি AI এজেন্ট তৈরি করুন ও চালু করুন (এর API কী সহ)।",
+    "The AI agent could not draft a reply.": "AI এজেন্ট একটি উত্তরের খসড়া তৈরি করতে পারেনি।",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "আপত্তি ট্র্যাক করুন: গ্রাহক যখন বলেন এটি দামি, তিনি ভাবতে চান, বা কারও সাথে পরামর্শ করতে হবে, তখন নোট করুন, ইত্যাদি।"
 }

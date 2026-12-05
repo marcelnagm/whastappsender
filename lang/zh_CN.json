@@ -2498,5 +2498,15 @@
     "Daily summary": "每日摘要",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "情绪提醒：每天查看活跃客户的情绪变化，当有客户变得不满时通知我",
     "Competitors to watch (one per line)": "需关注的竞争对手（每行一个）",
-    "Summary of the business": "业务摘要"
+    "Summary of the business": "业务摘要",
+    "Timing": "时机",
+    "Needs to think": "需要考虑",
+    "Someone else decides": "他人决定",
+    "Trust": "信任",
+    "No interest": "没有兴趣",
+    "No budget": "没有预算",
+    "No objection recorded in this conversation.": "此对话中未记录任何异议。",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "创建并启用 AI 代理（使用其 API 密钥）以起草回复。",
+    "The AI agent could not draft a reply.": "AI 代理无法起草回复。",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "记录异议：记下客户说价格太高、想再考虑、需要先问别人等情况"
 }

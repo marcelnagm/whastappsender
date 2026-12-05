@@ -2498,5 +2498,15 @@
     "Daily summary": "Ежедневная сводка",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Оповещения о настроении: каждый день отслеживайте настроение активных клиентов и предупреждайте меня, если кто-то расстроен",
     "Competitors to watch (one per line)": "Конкуренты для наблюдения (по одному в строке)",
-    "Summary of the business": "Сводка по бизнесу"
+    "Summary of the business": "Сводка по бизнесу",
+    "Timing": "Сроки",
+    "Needs to think": "Нужно подумать",
+    "Someone else decides": "Решает кто-то другой",
+    "Trust": "Доверие",
+    "No interest": "Нет интереса",
+    "No budget": "Нет бюджета",
+    "No objection recorded in this conversation.": "В этом разговоре возражений не зафиксировано.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "Создайте и включите ИИ-агента (с его API-ключом), чтобы он готовил черновики ответов.",
+    "The AI agent could not draft a reply.": "ИИ-агенту не удалось подготовить черновик ответа.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Фиксируйте возражения: отмечайте, когда клиент говорит, что это дорого, хочет подумать, должен с кем-то посоветоваться и т. д."
 }

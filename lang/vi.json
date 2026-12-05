@@ -2498,5 +2498,15 @@
     "Daily summary": "Tóm tắt hàng ngày",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Cảnh báo cảm xúc: theo dõi cảm xúc của khách hàng đang hoạt động mỗi ngày và cảnh báo tôi khi có khách hàng không hài lòng",
     "Competitors to watch (one per line)": "Đối thủ cần theo dõi (mỗi dòng một đối thủ)",
-    "Summary of the business": "Tóm tắt về doanh nghiệp"
+    "Summary of the business": "Tóm tắt về doanh nghiệp",
+    "Timing": "Thời điểm",
+    "Needs to think": "Cần suy nghĩ",
+    "Someone else decides": "Người khác quyết định",
+    "Trust": "Niềm tin",
+    "No interest": "Không quan tâm",
+    "No budget": "Không có ngân sách",
+    "No objection recorded in this conversation.": "Chưa ghi nhận phản đối nào trong cuộc trò chuyện này.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "Tạo và bật một AI agent (kèm khóa API) để soạn nháp trả lời.",
+    "The AI agent could not draft a reply.": "AI agent không thể soạn nháp trả lời.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Theo dõi phản đối: ghi chú khi khách hàng nói giá đắt, muốn suy nghĩ thêm, cần hỏi ý kiến người khác, v.v."
 }

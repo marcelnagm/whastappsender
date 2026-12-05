@@ -45,7 +45,7 @@ class CopilotController extends Controller
         ]);
         $d['agent_language'] = \App\Services\Copilot\ChatTranslator::normalize($d['agent_language'] ?? null);
         CopilotSetting::updateOrCreate(['user_id' => $request->user()->id], $d + [
-            'followup_enabled' => $request->boolean('followup_enabled'), 'auto_transcribe' => $request->boolean('auto_transcribe'), 'track_links' => $request->boolean('track_links'), 'smart_timing' => $request->boolean('smart_timing'), 'urgency_alerts' => $request->boolean('urgency_alerts'), 'read_proofs' => $request->boolean('read_proofs'), 'sentiment_alerts' => $request->boolean('sentiment_alerts'),
+            'followup_enabled' => $request->boolean('followup_enabled'), 'auto_transcribe' => $request->boolean('auto_transcribe'), 'track_links' => $request->boolean('track_links'), 'smart_timing' => $request->boolean('smart_timing'), 'urgency_alerts' => $request->boolean('urgency_alerts'), 'read_proofs' => $request->boolean('read_proofs'), 'sentiment_alerts' => $request->boolean('sentiment_alerts'), 'track_objections' => $request->boolean('track_objections'),
             // autonomy is a deliberate step: approval stays on unless the box is explicitly unticked
             'require_approval' => !$request->boolean('autonomous'),
         ]);

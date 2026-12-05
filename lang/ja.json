@@ -2498,5 +2498,15 @@
     "Daily summary": "日次サマリー",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "センチメント通知：アクティブな顧客の感情を毎日確認し、不満を持つ顧客が出たらお知らせします",
     "Competitors to watch (one per line)": "注目する競合他社（1行に1社）",
-    "Summary of the business": "ビジネスの概要"
+    "Summary of the business": "ビジネスの概要",
+    "Timing": "タイミング",
+    "Needs to think": "検討が必要",
+    "Someone else decides": "別の人が決める",
+    "Trust": "信頼",
+    "No interest": "興味なし",
+    "No budget": "予算なし",
+    "No objection recorded in this conversation.": "この会話では異議は記録されていません。",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "AIエージェントを作成して有効にし（APIキーを設定）、返信の下書きを作成します。",
+    "The AI agent could not draft a reply.": "AIエージェントは返信の下書きを作成できませんでした。",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "異議を記録：顧客が「高い」「検討したい」「誰かに相談する必要がある」などと言ったときにメモします。"
 }

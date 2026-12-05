@@ -2498,5 +2498,15 @@
     "Daily summary": "Dagelijkse samenvatting",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Sentimentwaarschuwingen: volg dagelijks hoe actieve klanten zich voelen en waarschuw me wanneer iemand ontevreden raakt",
     "Competitors to watch (one per line)": "Concurrenten om in de gaten te houden (één per regel)",
-    "Summary of the business": "Samenvatting van het bedrijf"
+    "Summary of the business": "Samenvatting van het bedrijf",
+    "Timing": "Timing",
+    "Needs to think": "Moet er nog over nadenken",
+    "Someone else decides": "Iemand anders beslist",
+    "Trust": "Vertrouwen",
+    "No interest": "Geen interesse",
+    "No budget": "Geen budget",
+    "No objection recorded in this conversation.": "Er is in dit gesprek geen bezwaar vastgelegd.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "Maak een AI-agent aan en zet deze aan (met de API-sleutel) om antwoorden te concipiëren.",
+    "The AI agent could not draft a reply.": "De AI-agent kon geen antwoord concipiëren.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Bezwaren bijhouden: noteer wanneer een klant zegt dat het duur is, nog wil nadenken, iemand moet raadplegen, enzovoort"
 }

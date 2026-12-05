@@ -2498,5 +2498,15 @@
     "Daily summary": "روزانہ خلاصہ",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "جذبات کے الرٹس: ہر روز فعال گاہکوں کے احساسات دیکھیں اور جب کوئی ناخوش ہو تو مجھے خبردار کریں",
     "Competitors to watch (one per line)": "نظر رکھنے کے لیے مقابلہ کار (ہر سطر میں ایک)",
-    "Summary of the business": "کاروبار کا خلاصہ"
+    "Summary of the business": "کاروبار کا خلاصہ",
+    "Timing": "وقت کا انتخاب",
+    "Needs to think": "سوچنے کی ضرورت ہے",
+    "Someone else decides": "کوئی اور فیصلہ کرتا ہے",
+    "Trust": "اعتماد",
+    "No interest": "کوئی دلچسپی نہیں",
+    "No budget": "بجٹ نہیں ہے",
+    "No objection recorded in this conversation.": "اس گفتگو میں کوئی اعتراض درج نہیں کیا گیا۔",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "جواب کا مسودہ بنانے کے لیے ایک AI ایجنٹ بنائیں اور اسے آن کریں (اس کی API کی کے ساتھ)۔",
+    "The AI agent could not draft a reply.": "AI ایجنٹ جواب کا مسودہ نہیں بنا سکا۔",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "اعتراضات درج کریں: نوٹ کریں جب گاہک کہے کہ یہ مہنگا ہے، وہ سوچنا چاہتا ہے، یا اسے کسی سے پوچھنا ہے، وغیرہ۔"
 }

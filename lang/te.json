@@ -2498,5 +2498,15 @@
     "Daily summary": "రోజువారీ సారాంశం",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "సెంటిమెంట్ హెచ్చరికలు: ప్రతిరోజూ క్రియాశీల కస్టమర్ల భావాలను చూడండి, ఎవరైనా అసంతృప్తి చెందితే నాకు హెచ్చరిక ఇవ్వండి",
     "Competitors to watch (one per line)": "గమనించవలసిన పోటీదారులు (ప్రతి వరుసలో ఒకరు)",
-    "Summary of the business": "వ్యాపార సారాంశం"
+    "Summary of the business": "వ్యాపార సారాంశం",
+    "Timing": "సమయం",
+    "Needs to think": "ఆలోచించాలి",
+    "Someone else decides": "వేరే వ్యక్తి నిర్ణయిస్తారు",
+    "Trust": "నమ్మకం",
+    "No interest": "ఆసక్తి లేదు",
+    "No budget": "బడ్జెట్ లేదు",
+    "No objection recorded in this conversation.": "ఈ సంభాషణలో ఎటువంటి అభ్యంతరం నమోదు కాలేదు.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "ప్రత్యుత్తరాల డ్రాఫ్ట్‌లు రాయడానికి AI ఏజెంట్‌ను సృష్టించి ఆన్ చేయండి (దాని API కీతో).",
+    "The AI agent could not draft a reply.": "AI ఏజెంట్ ప్రత్యుత్తరం డ్రాఫ్ట్ చేయలేకపోయింది.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "అభ్యంతరాలను నమోదు చేయండి: కస్టమర్ ఇది ఖరీదైనదని, ఆలోచించాలని, ఎవరినైనా అడగాలని చెప్పినప్పుడు గమనించండి, మొదలైనవి."
 }

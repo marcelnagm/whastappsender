@@ -2498,5 +2498,15 @@
     "Daily summary": "Resumen diario",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Alertas de sentimiento: revisa cada día cómo se sienten los clientes activos y avísame cuando alguno se moleste",
     "Competitors to watch (one per line)": "Competidores a vigilar (uno por línea)",
-    "Summary of the business": "Resumen del negocio"
+    "Summary of the business": "Resumen del negocio",
+    "Timing": "Momento",
+    "Needs to think": "Necesita pensarlo",
+    "Someone else decides": "Otra persona decide",
+    "Trust": "Confianza",
+    "No interest": "Sin interés",
+    "No budget": "Sin presupuesto",
+    "No objection recorded in this conversation.": "No se ha registrado ninguna objeción en esta conversación.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "Crea y activa un agente de IA (con su clave de API) para redactar respuestas.",
+    "The AI agent could not draft a reply.": "El agente de IA no pudo redactar una respuesta.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Registra objeciones: anota cuando un cliente dice que es caro, quiere pensarlo, tiene que consultar con alguien, etc."
 }

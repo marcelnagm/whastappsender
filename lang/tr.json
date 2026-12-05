@@ -2498,5 +2498,15 @@
     "Daily summary": "Günlük özet",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Duygu uyarıları: aktif müşterilerin duygu durumunu her gün takip edin ve biri memnuniyetsizleştiğinde beni uyarın",
     "Competitors to watch (one per line)": "Takip edilecek rakipler (satır başına bir tane)",
-    "Summary of the business": "İşletmenin özeti"
+    "Summary of the business": "İşletmenin özeti",
+    "Timing": "Zamanlama",
+    "Needs to think": "Düşünmesi gerekiyor",
+    "Someone else decides": "Karar başkası veriyor",
+    "Trust": "Güven",
+    "No interest": "İlgi yok",
+    "No budget": "Bütçe yok",
+    "No objection recorded in this conversation.": "Bu görüşmede kayıtlı bir itiraz yok.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "Yanıt taslakları hazırlamak için bir yapay zeka ajanı oluşturun ve etkinleştirin (API anahtarıyla birlikte).",
+    "The AI agent could not draft a reply.": "Yapay zeka ajanı bir yanıt taslağı hazırlayamadı.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "İtirazları takip edin: müşteri pahalı olduğunu, düşünmek istediğini, birine danışması gerektiğini söylediğinde not edin, vb."
 }

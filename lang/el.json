@@ -2498,5 +2498,15 @@
     "Daily summary": "Ημερήσια σύνοψη",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Ειδοποιήσεις συναισθήματος: παρακολουθείτε καθημερινά πώς νιώθουν οι ενεργοί πελάτες και ειδοποιήστε με όταν κάποιος δυσαρεστηθεί",
     "Competitors to watch (one per line)": "Ανταγωνιστές προς παρακολούθηση (ένας ανά γραμμή)",
-    "Summary of the business": "Σύνοψη της επιχείρησης"
+    "Summary of the business": "Σύνοψη της επιχείρησης",
+    "Timing": "Χρονισμός",
+    "Needs to think": "Χρειάζεται να σκεφτεί",
+    "Someone else decides": "Αποφασίζει κάποιος άλλος",
+    "Trust": "Εμπιστοσύνη",
+    "No interest": "Χωρίς ενδιαφέρον",
+    "No budget": "Χωρίς προϋπολογισμό",
+    "No objection recorded in this conversation.": "Δεν έχει καταγραφεί αντίρρηση σε αυτή τη συνομιλία.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "Δημιουργήστε και ενεργοποιήστε έναν πράκτορα AI (με το κλειδί API του) για τη σύνταξη απαντήσεων.",
+    "The AI agent could not draft a reply.": "Ο πράκτορας AI δεν μπόρεσε να συντάξει απάντηση.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Καταγράφετε αντιρρήσεις: σημειώνετε όταν ο πελάτης λέει ότι είναι ακριβό, θέλει να το σκεφτεί, πρέπει να ρωτήσει κάποιον κ.λπ."
 }

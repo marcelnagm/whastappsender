@@ -17,7 +17,9 @@ use App\Services\Copilot\ChatTranslator;
 use App\Services\Copilot\CallSummarizer;
 use App\Services\Copilot\ConversationQa;
 use App\Services\Copilot\CompetitorWatch;
+use App\Services\Copilot\CloseForecast;
 use App\Services\Copilot\Digest;
+use App\Services\Copilot\ObjectionWatch;
 use App\Services\Copilot\RevenueForecast;
 use App\Services\Copilot\SentimentTrend;
 use App\Services\Copilot\PaymentProofReader;
@@ -344,6 +346,31 @@ class GrowthController extends ApiController
         }
 
         return $this->success(app(Digest::class)->history(Auth::id(), min(max((int) $request->input('limit', 10), 1), 50)));
+    }
+
+    public function objections(Request $request)
+    {
+        return $this->success(app(ObjectionWatch::class)->report(Auth::id(), min(max((int) $request->input('days', 30), 1), 365)));
+    }
+
+    /** Draft (never sent) of a reply to the customer's latest objection. */
+    public function objectionReply(Chat $chat)
+    {
+        $this->authorizeOwner($chat);
+        try {
+            return $this->success(app(ObjectionWatch::class)->suggestReply($chat, Auth::user()));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+    }
+
+    public function closeForecast(Request $request)
+    {
+        $id = $request->filled('deal_id') ? (int) $request->input('deal_id') : null;
+        $rows = app(CloseForecast::class)->forecast(Auth::id(), (int) $request->input('limit', 50), $id);
+        abort_if($id && !$rows, 404);
+
+        return $this->success($id ? $rows[0] : $rows);
     }
 
     public function generateDigest(Request $request)

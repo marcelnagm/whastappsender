@@ -2498,5 +2498,15 @@
     "Daily summary": "Денне зведення",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Сповіщення про настрій: щодня стежте за настроєм активних клієнтів і попереджайте мене, коли хтось розчаровується",
     "Competitors to watch (one per line)": "Конкуренти для спостереження (по одному в рядку)",
-    "Summary of the business": "Зведення про бізнес"
+    "Summary of the business": "Зведення про бізнес",
+    "Timing": "Момент",
+    "Needs to think": "Потрібно подумати",
+    "Someone else decides": "Рішення ухвалює хтось інший",
+    "Trust": "Довіра",
+    "No interest": "Немає інтересу",
+    "No budget": "Немає бюджету",
+    "No objection recorded in this conversation.": "У цій розмові заперечень не зафіксовано.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "Створіть і увімкніть ШІ-агента (з його ключем API), щоб він готував чернетки відповідей.",
+    "The AI agent could not draft a reply.": "ШІ-агенту не вдалося підготувати чернетку відповіді.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Фіксуйте заперечення: відмічайте, коли клієнт каже, що це дорого, хоче подумати, має з кимось порадитися тощо."
 }

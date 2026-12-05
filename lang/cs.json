@@ -2498,5 +2498,15 @@
     "Daily summary": "Denní shrnutí",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Upozornění na sentiment: každý den sledujte, jak se aktivní zákazníci cítí, a upozorněte mě, když se některý zákazník rozčílí",
     "Competitors to watch (one per line)": "Konkurenti ke sledování (jeden na řádek)",
-    "Summary of the business": "Shrnutí podnikání"
+    "Summary of the business": "Shrnutí podnikání",
+    "Timing": "Načasování",
+    "Needs to think": "Potřebuje si to rozmyslet",
+    "Someone else decides": "Rozhoduje někdo jiný",
+    "Trust": "Důvěra",
+    "No interest": "Bez zájmu",
+    "No budget": "Bez rozpočtu",
+    "No objection recorded in this conversation.": "V této konverzaci nebyla zaznamenána žádná námitka.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "Vytvořte a zapněte AI agenta (s jeho API klíčem) pro návrhy odpovědí.",
+    "The AI agent could not draft a reply.": "AI agent nemohl navrhnout odpověď.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Evidujte námitky: zaznamenejte, když zákazník řekne, že je to drahé, chce o tom přemýšlet, musí se někoho zeptat apod."
 }

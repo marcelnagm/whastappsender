@@ -44,7 +44,7 @@ sudo ./install.sh vps --domain sama.ejemplo.com --email tu@ejemplo.com --admin-e
 
 - **Canales:** WhatsApp (Evolution API), Telegram, Instagram, Messenger, TikTok, correo y chat para sitio web.
 - **IA:** agentes por proveedor, base de conocimiento (RAG), resumen de conversación, previsión de negocios.
-- **Copiloto de ventas:** seguimiento autónomo con aprobación, puntuación de leads, riesgo de abandono, cobros en el chat, **transcripción de audio** y **seguimiento de clics en enlaces** (ambos desactivados por defecto), **sentimiento del cliente a lo largo del tiempo**, **competidores mencionados**, **resumen diario/semanal del negocio** y **previsión de ingresos frente a las metas** (todo también por API REST y herramientas MCP; detalles en el README en inglés, secciones 21–24).
+- **Copiloto de ventas:** seguimiento autónomo con aprobación, puntuación de leads, riesgo de abandono, cobros en el chat, **transcripción de audio** y **seguimiento de clics en enlaces** (ambos desactivados por defecto), **sentimiento del cliente a lo largo del tiempo**, **competidores mencionados**, **resumen diario/semanal del negocio** y **previsión de ingresos frente a las metas** **objeciones de los clientes** y **previsión de cierre por negocio** (todo también por API REST y herramientas MCP; detalles en el README en inglés, secciones 21–26).
 - **Privacidad:** consentimiento, baja por mensaje o enlace, retención y enmascaramiento de datos para la IA.
 - **API y MCP:** API REST (Sanctum) y herramientas MCP para agentes de IA; consulta el README en inglés.
 - **Idiomas:** interfaz en 26 idiomas, elegida por usuario en el selector.

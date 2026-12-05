@@ -2498,5 +2498,15 @@
     "Daily summary": "दैनिक सारांश",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "भावना सूचना: दररोज सक्रिय ग्राहकांच्या भावना पहा आणि कोणी नाराज झाल्यास मला सूचित करा",
     "Competitors to watch (one per line)": "लक्ष ठेवण्यासारखे स्पर्धक (प्रति ओळ एक)",
-    "Summary of the business": "व्यवसायाचा सारांश"
+    "Summary of the business": "व्यवसायाचा सारांश",
+    "Timing": "वेळ",
+    "Needs to think": "विचार करणे आवश्यक",
+    "Someone else decides": "दुसरे कोणीतरी ठरवते",
+    "Trust": "विश्वास",
+    "No interest": "स्वारस्य नाही",
+    "No budget": "बजेट नाही",
+    "No objection recorded in this conversation.": "या संभाषणात कोणताही आक्षेप नोंदवलेला नाही.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "उत्तरांचे मसुदे तयार करण्यासाठी AI एजंट तयार करा आणि सुरू करा (त्याच्या API की सह).",
+    "The AI agent could not draft a reply.": "AI एजंट उत्तराचा मसुदा तयार करू शकला नाही.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "आक्षेप नोंदवा: ग्राहक जेव्हा म्हणतो की हे महाग आहे, त्याला विचार करायचा आहे, किंवा त्याला कोणाला तरी विचारायचे आहे, तेव्हा त्याची नोंद करा, इत्यादी."
 }

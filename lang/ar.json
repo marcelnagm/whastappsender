@@ -2498,5 +2498,15 @@
     "Daily summary": "الملخص اليومي",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "تنبيهات المشاعر: اطّلع يومياً على شعور العملاء النشطين ونبّهني عندما يستاء أحدهم",
     "Competitors to watch (one per line)": "المنافسون للمتابعة (واحد في كل سطر)",
-    "Summary of the business": "ملخص النشاط التجاري"
+    "Summary of the business": "ملخص النشاط التجاري",
+    "Timing": "التوقيت",
+    "Needs to think": "يحتاج إلى التفكير",
+    "Someone else decides": "شخص آخر يقرر",
+    "Trust": "الثقة",
+    "No interest": "لا يوجد اهتمام",
+    "No budget": "لا توجد ميزانية",
+    "No objection recorded in this conversation.": "لم يتم تسجيل أي اعتراض في هذه المحادثة.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "أنشئ وفعّل وكيل ذكاء اصطناعي (مع مفتاح API الخاص به) لصياغة الردود.",
+    "The AI agent could not draft a reply.": "تعذّر على وكيل الذكاء الاصطناعي صياغة رد.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "تتبّع الاعتراضات: سجّل عندما يقول العميل إن السعر مرتفع، أو يريد التفكير، أو يحتاج إلى استشارة شخص ما، وما شابه ذلك"
 }

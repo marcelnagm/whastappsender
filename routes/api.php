@@ -189,6 +189,9 @@ Route::prefix('v1')->group(function () {
         Route::get('/copilot/competitors', [\App\Http\Controllers\Api\GrowthController::class, 'competitors']);
         Route::get('/copilot/digest', [\App\Http\Controllers\Api\GrowthController::class, 'digest']);
         Route::post('/copilot/digest', [\App\Http\Controllers\Api\GrowthController::class, 'digest']);
+        Route::get('/copilot/objections', [\App\Http\Controllers\Api\GrowthController::class, 'objections']);
+        Route::post('/copilot/conversations/{chat}/objection-reply', [\App\Http\Controllers\Api\GrowthController::class, 'objectionReply']);
+        Route::get('/copilot/deals/forecast', [\App\Http\Controllers\Api\GrowthController::class, 'closeForecast']);
         Route::get('/copilot/forecast', [\App\Http\Controllers\Api\GrowthController::class, 'forecast']);
         Route::get('/copilot/goals', [\App\Http\Controllers\Api\GrowthController::class, 'goals']);
         Route::post('/copilot/goals', [\App\Http\Controllers\Api\GrowthController::class, 'setGoal']);

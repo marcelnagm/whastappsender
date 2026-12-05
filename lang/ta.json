@@ -2498,5 +2498,15 @@
     "Daily summary": "தினசரி சுருக்கம்",
     "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "உணர்வு எச்சரிக்கைகள்: செயலில் உள்ள வாடிக்கையாளர்களின் உணர்வுகளை தினமும் பார்த்து, யாராவது அதிருப்தியடைந்தால் எனக்கு எச்சரிக்கை அனுப்பவும்",
     "Competitors to watch (one per line)": "கண்காணிக்க வேண்டிய போட்டியாளர்கள் (ஒரு வரிக்கு ஒன்று)",
-    "Summary of the business": "வணிகச் சுருக்கம்"
+    "Summary of the business": "வணிகச் சுருக்கம்",
+    "Timing": "நேரம்",
+    "Needs to think": "யோசிக்க வேண்டும்",
+    "Someone else decides": "வேறு ஒருவர் முடிவு செய்வார்",
+    "Trust": "நம்பிக்கை",
+    "No interest": "ஆர்வம் இல்லை",
+    "No budget": "பட்ஜெட் இல்லை",
+    "No objection recorded in this conversation.": "இந்த உரையாடலில் எந்த ஆட்சேபனையும் பதிவு செய்யப்படவில்லை.",
+    "Create and turn on an AI agent (with its API key) to draft replies.": "பதில்களை வரைவு செய்ய AI முகவரை (அதன் API விசையுடன்) உருவாக்கி இயக்கவும்.",
+    "The AI agent could not draft a reply.": "AI முகவரால் பதில் வரைவை உருவாக்க முடியவில்லை.",
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "ஆட்சேபனைகளைப் பதிவு செய்யுங்கள்: வாடிக்கையாளர் இது விலை அதிகம், யோசிக்க வேண்டும், யாரிடமாவது கேட்க வேண்டும் என்று சொல்லும்போது குறிப்பெடுங்கள், போன்றவை."
 }
