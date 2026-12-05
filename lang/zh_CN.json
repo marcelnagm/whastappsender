@@ -2486,5 +2486,17 @@
     "no deal matches": "没有匹配的交易",
     "several deals match": "有多笔交易匹配",
     "us": "我们",
-    "Payment proof from :name: :v": "来自 :name 的付款凭证：:v"
+    "Payment proof from :name: :v": "来自 :name 的付款凭证：:v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "客户至少需要发送 2 条消息，才能分析其情绪。",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "创建并启用 AI 代理（需配置其 API 密钥）以分析情绪。",
+    "The AI agent could not read the sentiment.": "AI 代理无法分析情绪。",
+    "Customer getting unhappy: :name": "客户情绪变差：:name",
+    ":n won": "赢得 :n",
+    ":n waiting": "等待中 :n",
+    ":n overdue": "逾期 :n",
+    "Weekly summary": "每周摘要",
+    "Daily summary": "每日摘要",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "情绪提醒：每天查看活跃客户的情绪变化，当有客户变得不满时通知我",
+    "Competitors to watch (one per line)": "需关注的竞争对手（每行一个）",
+    "Summary of the business": "业务摘要"
 }

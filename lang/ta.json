@@ -2486,5 +2486,17 @@
     "no deal matches": "பொருந்தும் ஒப்பந்தம் இல்லை",
     "several deals match": "பல ஒப்பந்தங்கள் பொருத்துகின்றன",
     "us": "நாங்கள்",
-    "Payment proof from :name: :v": ":name-இலிருந்து பணம் செலுத்தல் சான்று: :v"
+    "Payment proof from :name: :v": ":name-இலிருந்து பணம் செலுத்தல் சான்று: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "உணர்வை படிக்க வாடிக்கையாளர் குறைந்தது 2 செய்திகளை எழுதியிருக்க வேண்டும்.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "உணர்வைப் படிக்க AI முகவரை (அதன் API விசையுடன்) உருவாக்கி இயக்கவும்.",
+    "The AI agent could not read the sentiment.": "AI முகவரால் உணர்வைப் படிக்க முடியவில்லை.",
+    "Customer getting unhappy: :name": "வாடிக்கையாளர் அதிருப்தியடைகிறார்: :name",
+    ":n won": ":n வெற்றி",
+    ":n waiting": ":n காத்திருப்பு",
+    ":n overdue": ":n தாமதமானவை",
+    "Weekly summary": "வாராந்திர சுருக்கம்",
+    "Daily summary": "தினசரி சுருக்கம்",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "உணர்வு எச்சரிக்கைகள்: செயலில் உள்ள வாடிக்கையாளர்களின் உணர்வுகளை தினமும் பார்த்து, யாராவது அதிருப்தியடைந்தால் எனக்கு எச்சரிக்கை அனுப்பவும்",
+    "Competitors to watch (one per line)": "கண்காணிக்க வேண்டிய போட்டியாளர்கள் (ஒரு வரிக்கு ஒன்று)",
+    "Summary of the business": "வணிகச் சுருக்கம்"
 }

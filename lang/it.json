@@ -2486,5 +2486,17 @@
     "no deal matches": "nessuna trattativa corrispondente",
     "several deals match": "più trattative corrispondono",
     "us": "noi",
-    "Payment proof from :name: :v": "Prova di pagamento da :name: :v"
+    "Payment proof from :name: :v": "Prova di pagamento da :name: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "Il cliente deve aver scritto almeno 2 messaggi per leggere il sentiment.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Crea e attiva un agente AI (con la sua chiave API) per leggere il sentiment.",
+    "The AI agent could not read the sentiment.": "L'agente AI non è riuscito a leggere il sentiment.",
+    "Customer getting unhappy: :name": "Il cliente si sta scontentando: :name",
+    ":n won": ":n vinte",
+    ":n waiting": ":n in attesa",
+    ":n overdue": ":n scadute",
+    "Weekly summary": "Riepilogo settimanale",
+    "Daily summary": "Riepilogo giornaliero",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Avvisi sul sentiment: controlla ogni giorno come si sentono i clienti attivi e avvisami quando uno si scontenta",
+    "Competitors to watch (one per line)": "Concorrenti da monitorare (uno per riga)",
+    "Summary of the business": "Riepilogo dell'attività"
 }

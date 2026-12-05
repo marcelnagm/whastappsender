@@ -2486,5 +2486,17 @@
     "no deal matches": "कोणताही डील जुळत नाही",
     "several deals match": "अनेक डील जुळतात",
     "us": "आम्ही",
-    "Payment proof from :name: :v": ":name कडून पेमेंट पुरावा: :v"
+    "Payment proof from :name: :v": ":name कडून पेमेंट पुरावा: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "भावना वाचण्यासाठी ग्राहकाने किमान 2 संदेश लिहिलेले असणे आवश्यक आहे.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "भावना वाचण्यासाठी AI एजंट तयार करा आणि चालू करा (त्याच्या API कीसह).",
+    "The AI agent could not read the sentiment.": "AI एजंटला भावना वाचता आली नाही.",
+    "Customer getting unhappy: :name": "ग्राहक नाराज होत आहे: :name",
+    ":n won": ":n जिंकले",
+    ":n waiting": ":n प्रतीक्षेत",
+    ":n overdue": ":n मुदत उलटून गेलेले",
+    "Weekly summary": "साप्ताहिक सारांश",
+    "Daily summary": "दैनिक सारांश",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "भावना सूचना: दररोज सक्रिय ग्राहकांच्या भावना पहा आणि कोणी नाराज झाल्यास मला सूचित करा",
+    "Competitors to watch (one per line)": "लक्ष ठेवण्यासारखे स्पर्धक (प्रति ओळ एक)",
+    "Summary of the business": "व्यवसायाचा सारांश"
 }

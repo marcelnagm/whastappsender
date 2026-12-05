@@ -2486,5 +2486,17 @@
     "no deal matches": "సరిపోయే డీల్ లేదు",
     "several deals match": "అనేక డీల్స్ సరిపోతాయి",
     "us": "మేము",
-    "Payment proof from :name: :v": ":name నుండి చెల్లింపు రుజువు: :v"
+    "Payment proof from :name: :v": ":name నుండి చెల్లింపు రుజువు: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "సెంటిమెంట్ చదవడానికి కస్టమర్ కనీసం 2 సందేశాలు రాసి ఉండాలి.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "సెంటిమెంట్ చదవడానికి AI ఏజెంట్‌ను (దాని API కీతో) సృష్టించి ఆన్ చేయండి.",
+    "The AI agent could not read the sentiment.": "AI ఏజెంట్ సెంటిమెంట్‌ను చదవలేకపోయింది.",
+    "Customer getting unhappy: :name": "కస్టమర్ అసంతృప్తికి గురవుతున్నారు: :name",
+    ":n won": ":n గెలిచింది",
+    ":n waiting": ":n వేచి ఉన్నాయి",
+    ":n overdue": ":n గడువు మించినవి",
+    "Weekly summary": "వారపు సారాంశం",
+    "Daily summary": "రోజువారీ సారాంశం",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "సెంటిమెంట్ హెచ్చరికలు: ప్రతిరోజూ క్రియాశీల కస్టమర్ల భావాలను చూడండి, ఎవరైనా అసంతృప్తి చెందితే నాకు హెచ్చరిక ఇవ్వండి",
+    "Competitors to watch (one per line)": "గమనించవలసిన పోటీదారులు (ప్రతి వరుసలో ఒకరు)",
+    "Summary of the business": "వ్యాపార సారాంశం"
 }

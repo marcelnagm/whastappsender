@@ -2486,5 +2486,17 @@
     "no deal matches": "کوئی ڈیل نہیں ملتی",
     "several deals match": "کئی ڈیلز ملتی ہیں",
     "us": "ہم",
-    "Payment proof from :name: :v": ":name کی ادائیگی کا ثبوت: :v"
+    "Payment proof from :name: :v": ":name کی ادائیگی کا ثبوت: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "جذبات پڑھنے کے لیے گاہک کو کم از کم 2 پیغامات لکھنے ہوں گے۔",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "جذبات پڑھنے کے لیے ایک AI ایجنٹ بنائیں اور آن کریں (اس کی API کلید کے ساتھ)۔",
+    "The AI agent could not read the sentiment.": "AI ایجنٹ جذبات نہیں پڑھ سکا۔",
+    "Customer getting unhappy: :name": "گاہک ناخوش ہو رہا ہے: :name",
+    ":n won": ":n جیتے",
+    ":n waiting": ":n انتظار میں",
+    ":n overdue": ":n مدت گزر چکی",
+    "Weekly summary": "ہفتہ وار خلاصہ",
+    "Daily summary": "روزانہ خلاصہ",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "جذبات کے الرٹس: ہر روز فعال گاہکوں کے احساسات دیکھیں اور جب کوئی ناخوش ہو تو مجھے خبردار کریں",
+    "Competitors to watch (one per line)": "نظر رکھنے کے لیے مقابلہ کار (ہر سطر میں ایک)",
+    "Summary of the business": "کاروبار کا خلاصہ"
 }

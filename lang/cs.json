@@ -2486,5 +2486,17 @@
     "no deal matches": "žádná odpovídající příležitost",
     "several deals match": "odpovídá více příležitostem",
     "us": "my",
-    "Payment proof from :name: :v": "Doklad o platbě od :name: :v"
+    "Payment proof from :name: :v": "Doklad o platbě od :name: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "Aby bylo možné načíst sentiment, musí zákazník napsat alespoň 2 zprávy.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Vytvořte a zapněte AI agenta (s jeho API klíčem) pro načtení sentimentu.",
+    "The AI agent could not read the sentiment.": "AI agent nedokázal načíst sentiment.",
+    "Customer getting unhappy: :name": "Zákazník je stále nespokojenější: :name",
+    ":n won": ":n vyhraných",
+    ":n waiting": ":n čekajících",
+    ":n overdue": ":n po termínu",
+    "Weekly summary": "Týdenní shrnutí",
+    "Daily summary": "Denní shrnutí",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Upozornění na sentiment: každý den sledujte, jak se aktivní zákazníci cítí, a upozorněte mě, když se některý zákazník rozčílí",
+    "Competitors to watch (one per line)": "Konkurenti ke sledování (jeden na řádek)",
+    "Summary of the business": "Shrnutí podnikání"
 }

@@ -2486,5 +2486,17 @@
     "no deal matches": "eşleşen anlaşma yok",
     "several deals match": "birden fazla anlaşma eşleşiyor",
     "us": "biz",
-    "Payment proof from :name: :v": ":name kaynaklı ödeme kanıtı: :v"
+    "Payment proof from :name: :v": ":name kaynaklı ödeme kanıtı: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "Duyguyu okuyabilmek için müşterinin en az 2 mesaj yazmış olması gerekir.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Duyguyu okumak için bir yapay zeka ajanı oluşturun ve etkinleştirin (API anahtarıyla birlikte).",
+    "The AI agent could not read the sentiment.": "Yapay zeka ajanı duyguyu okuyamadı.",
+    "Customer getting unhappy: :name": "Müşteri memnuniyetsizleşiyor: :name",
+    ":n won": ":n kazanıldı",
+    ":n waiting": ":n bekliyor",
+    ":n overdue": ":n gecikmiş",
+    "Weekly summary": "Haftalık özet",
+    "Daily summary": "Günlük özet",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Duygu uyarıları: aktif müşterilerin duygu durumunu her gün takip edin ve biri memnuniyetsizleştiğinde beni uyarın",
+    "Competitors to watch (one per line)": "Takip edilecek rakipler (satır başına bir tane)",
+    "Summary of the business": "İşletmenin özeti"
 }

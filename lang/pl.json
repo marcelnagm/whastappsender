@@ -2486,5 +2486,17 @@
     "no deal matches": "brak pasujących transakcji",
     "several deals match": "pasuje kilka transakcji",
     "us": "nas",
-    "Payment proof from :name: :v": "Dowód płatności od :name: :v"
+    "Payment proof from :name: :v": "Dowód płatności od :name: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "Aby odczytać sentyment, klient musi napisać co najmniej 2 wiadomości.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Utwórz i włącz agenta AI (z jego kluczem API), aby odczytać sentyment.",
+    "The AI agent could not read the sentiment.": "Agent AI nie mógł odczytać sentymentu.",
+    "Customer getting unhappy: :name": "Klient jest coraz bardziej niezadowolony: :name",
+    ":n won": ":n wygrane",
+    ":n waiting": ":n oczekujące",
+    ":n overdue": ":n przeterminowane",
+    "Weekly summary": "Podsumowanie tygodniowe",
+    "Daily summary": "Podsumowanie dzienne",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Alerty o sentymencie: codziennie sprawdzaj nastroje aktywnych klientów i ostrzegaj mnie, gdy ktoś się zniechęci",
+    "Competitors to watch (one per line)": "Konkurenci do obserwowania (jeden w wierszu)",
+    "Summary of the business": "Podsumowanie firmy"
 }

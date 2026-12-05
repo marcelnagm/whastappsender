@@ -16,6 +16,10 @@ use App\Services\Copilot\ChatCheckout;
 use App\Services\Copilot\ChatTranslator;
 use App\Services\Copilot\CallSummarizer;
 use App\Services\Copilot\ConversationQa;
+use App\Services\Copilot\CompetitorWatch;
+use App\Services\Copilot\Digest;
+use App\Services\Copilot\RevenueForecast;
+use App\Services\Copilot\SentimentTrend;
 use App\Services\Copilot\PaymentProofReader;
 use App\Services\Copilot\CrmAsk;
 use App\Services\Copilot\CustomerBriefing;
@@ -308,6 +312,77 @@ class GrowthController extends ApiController
         app(UrgencyWatch::class)->handle($a);
 
         return $this->success(['id' => $a->id, 'handled' => true]);
+    }
+
+    // ---- sentiment, competitors, digest, revenue forecast ---------------------------------------------------------------------
+
+    public function sentiment(Request $request, Chat $chat)
+    {
+        $this->authorizeOwner($chat);
+        try {
+            return $this->success(app(SentimentTrend::class)->read($chat, Auth::user(), $request->boolean('refresh')));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+    }
+
+    public function sentimentReport(Request $request)
+    {
+        return $this->success(app(SentimentTrend::class)->report(Auth::id(), min(max((int) $request->input('days', 30), 1), 365)));
+    }
+
+    public function competitors(Request $request)
+    {
+        return $this->success(app(CompetitorWatch::class)->report(Auth::id(), min(max((int) $request->input('days', 30), 1), 365)));
+    }
+
+    /** The last summaries; generate=true makes a new one now. */
+    public function digest(Request $request)
+    {
+        if ($request->boolean('generate')) {
+            return $this->generateDigest($request);
+        }
+
+        return $this->success(app(Digest::class)->history(Auth::id(), min(max((int) $request->input('limit', 10), 1), 50)));
+    }
+
+    public function generateDigest(Request $request)
+    {
+        $row = app(Digest::class)->generate(Auth::user(), $request->input('period') === 'weekly' ? 'weekly' : 'daily', $request->boolean('notify', true));
+
+        return $this->success(['id' => $row->id, 'period' => $row->period, 'data' => $row->data]);
+    }
+
+    public function forecast(Request $request)
+    {
+        $at = $request->filled('month') && preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', (string) $request->input('month')) ? Carbon::parse($request->input('month') . '-01') : null;
+
+        return $this->success(app(RevenueForecast::class)->forecast(Auth::user(), $at));
+    }
+
+    /** Goals of the month (the same ones as Team performance): list with progress, set or remove. */
+    public function goals()
+    {
+        return $this->success(app(\App\Services\Reports\TeamReport::class)->goals(Auth::user()));
+    }
+
+    public function setGoal(Request $request)
+    {
+        $d = $request->validate(['target' => 'required|numeric|min:0.01|max:99999999', 'member_id' => 'nullable|integer|min:0', 'metric' => 'nullable|in:' . implode(',', \App\Models\TeamGoal::METRICS)]);
+        $member = (int) ($d['member_id'] ?? 0);
+        if ($member && !app(\App\Services\Chat\ChatAssignment::class)->people(Auth::user())->contains('id', $member)) {
+            return $this->success(null, 'This person is not part of the team.', 422);
+        }
+        $g = \App\Models\TeamGoal::updateOrCreate(['user_id' => Auth::id(), 'member_id' => $member, 'metric' => $d['metric'] ?? 'won_value'], ['target' => $d['target']]);
+
+        return $this->success(['id' => $g->id, 'member_id' => $member, 'metric' => $g->metric, 'target' => $g->target]);
+    }
+
+    public function deleteGoal(int $goal)
+    {
+        \App\Models\TeamGoal::where('user_id', Auth::id())->findOrFail($goal)->delete();
+
+        return $this->success(['id' => $goal, 'deleted' => true]);
     }
 
     /** A question in plain language answered from the account's own numbers (read-only queries). */

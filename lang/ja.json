@@ -2486,5 +2486,17 @@
     "no deal matches": "一致する取引なし",
     "several deals match": "複数の取引が一致",
     "us": "当チーム",
-    "Payment proof from :name: :v": ":name からの支払い証明: :v"
+    "Payment proof from :name: :v": ":name からの支払い証明: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "センチメントを読み取るには、顧客が少なくとも2件のメッセージを送信している必要があります。",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "センチメントを読み取るために、AIエージェントを（APIキーと共に）作成し、オンにしてください。",
+    "The AI agent could not read the sentiment.": "AIエージェントはセンチメントを読み取れませんでした。",
+    "Customer getting unhappy: :name": "顧客の不満が高まっています：:name",
+    ":n won": ":n 件成立",
+    ":n waiting": ":n 件 対応待ち",
+    ":n overdue": ":n 件 期限超過",
+    "Weekly summary": "週次サマリー",
+    "Daily summary": "日次サマリー",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "センチメント通知：アクティブな顧客の感情を毎日確認し、不満を持つ顧客が出たらお知らせします",
+    "Competitors to watch (one per line)": "注目する競合他社（1行に1社）",
+    "Summary of the business": "ビジネスの概要"
 }

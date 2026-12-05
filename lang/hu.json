@@ -2486,5 +2486,17 @@
     "no deal matches": "nincs egyező ügylet",
     "several deals match": "több ügylet egyezik",
     "us": "mi",
-    "Payment proof from :name: :v": ":name fizetési bizonyítéka: :v"
+    "Payment proof from :name: :v": ":name fizetési bizonyítéka: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "Az érzelmek elemzéséhez az ügyfélnek legalább 2 üzenetet kell írnia.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Hozzon létre és kapcsoljon be egy AI-ügynököt (API-kulcsával) az érzelmek elemzéséhez.",
+    "The AI agent could not read the sentiment.": "Az AI-ügynök nem tudta elemezni az érzelmeket.",
+    "Customer getting unhappy: :name": "Az ügyfél elégedetlenné válik: :name",
+    ":n won": ":n nyert",
+    ":n waiting": ":n várakozik",
+    ":n overdue": ":n lejárt",
+    "Weekly summary": "Heti összefoglaló",
+    "Daily summary": "Napi összefoglaló",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Érzelmi riasztások: naponta figyelje aktív ügyfelei hangulatát, és figyelmeztessen, ha valaki elégedetlenné válik",
+    "Competitors to watch (one per line)": "Figyelendő versenytársak (soronként egy)",
+    "Summary of the business": "A vállalkozás összefoglalója"
 }

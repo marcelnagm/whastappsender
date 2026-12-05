@@ -2486,5 +2486,17 @@
     "no deal matches": "geen deal komt overeen",
     "several deals match": "meerdere deals komen overeen",
     "us": "ons",
-    "Payment proof from :name: :v": "Betaalbewijs van :name: :v"
+    "Payment proof from :name: :v": "Betaalbewijs van :name: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "De klant moet minimaal 2 berichten hebben geschreven om de stemming te lezen.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Maak een AI-agent aan en zet deze aan (met de API-sleutel) om de stemming te lezen.",
+    "The AI agent could not read the sentiment.": "De AI-agent kon de stemming niet lezen.",
+    "Customer getting unhappy: :name": "Klant wordt ontevreden: :name",
+    ":n won": ":n gewonnen",
+    ":n waiting": ":n in afwachting",
+    ":n overdue": ":n achterstallig",
+    "Weekly summary": "Wekelijkse samenvatting",
+    "Daily summary": "Dagelijkse samenvatting",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Sentimentwaarschuwingen: volg dagelijks hoe actieve klanten zich voelen en waarschuw me wanneer iemand ontevreden raakt",
+    "Competitors to watch (one per line)": "Concurrenten om in de gaten te houden (één per regel)",
+    "Summary of the business": "Samenvatting van het bedrijf"
 }

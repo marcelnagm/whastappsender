@@ -2486,5 +2486,17 @@
     "no deal matches": "لا توجد صفقة مطابقة",
     "several deals match": "عدة صفقات مطابقة",
     "us": "فريقنا",
-    "Payment proof from :name: :v": "إثبات دفع من :name: :v"
+    "Payment proof from :name: :v": "إثبات دفع من :name: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "يجب أن يكون العميل قد كتب رسالتين على الأقل لقراءة المشاعر.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "أنشئ وفعّل وكيل ذكاء اصطناعي (مع مفتاح API الخاص به) لقراءة المشاعر.",
+    "The AI agent could not read the sentiment.": "تعذّر على وكيل الذكاء الاصطناعي قراءة المشاعر.",
+    "Customer getting unhappy: :name": "العميل يزداد استياءً: :name",
+    ":n won": "فاز :n",
+    ":n waiting": ":n في الانتظار",
+    ":n overdue": ":n متأخرة",
+    "Weekly summary": "الملخص الأسبوعي",
+    "Daily summary": "الملخص اليومي",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "تنبيهات المشاعر: اطّلع يومياً على شعور العملاء النشطين ونبّهني عندما يستاء أحدهم",
+    "Competitors to watch (one per line)": "المنافسون للمتابعة (واحد في كل سطر)",
+    "Summary of the business": "ملخص النشاط التجاري"
 }

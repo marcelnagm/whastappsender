@@ -2486,5 +2486,17 @@
     "no deal matches": "कोई डील मेल नहीं खाती",
     "several deals match": "कई डील मेल खाती हैं",
     "us": "हम",
-    "Payment proof from :name: :v": ":name से भुगतान प्रमाण: :v"
+    "Payment proof from :name: :v": ":name से भुगतान प्रमाण: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "सेंटिमेंट पढ़ने के लिए ग्राहक को कम से कम 2 संदेश लिखे होने चाहिए।",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "सेंटिमेंट पढ़ने के लिए एक AI एजेंट बनाएँ और चालू करें (उसकी API कुंजी के साथ)।",
+    "The AI agent could not read the sentiment.": "AI एजेंट सेंटिमेंट नहीं पढ़ पाया।",
+    "Customer getting unhappy: :name": "ग्राहक नाराज़ हो रहा है: :name",
+    ":n won": ":n जीते",
+    ":n waiting": ":n प्रतीक्षा में",
+    ":n overdue": ":n अतिदेय",
+    "Weekly summary": "साप्ताहिक सारांश",
+    "Daily summary": "दैनिक सारांश",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "सेंटिमेंट अलर्ट: हर दिन सक्रिय ग्राहकों की भावनाएँ देखें और किसी के नाराज़ होने पर मुझे चेतावनी दें",
+    "Competitors to watch (one per line)": "देखने योग्य प्रतिस्पर्धी (प्रति पंक्ति एक)",
+    "Summary of the business": "व्यवसाय का सारांश"
 }

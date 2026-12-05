@@ -2486,5 +2486,17 @@
     "no deal matches": "жодна угода не відповідає",
     "several deals match": "відповідає кільком угодам",
     "us": "ми",
-    "Payment proof from :name: :v": "Підтвердження оплати від :name: :v"
+    "Payment proof from :name: :v": "Підтвердження оплати від :name: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "Щоб визначити настрій, клієнт має написати щонайменше 2 повідомлення.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Створіть і увімкніть ШІ-агента (з його API-ключем), щоб визначати настрій.",
+    "The AI agent could not read the sentiment.": "ШІ-агент не зміг визначити настрій.",
+    "Customer getting unhappy: :name": "Клієнт незадоволений: :name",
+    ":n won": ":n виграно",
+    ":n waiting": ":n очікують",
+    ":n overdue": ":n прострочено",
+    "Weekly summary": "Тижневе зведення",
+    "Daily summary": "Денне зведення",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Сповіщення про настрій: щодня стежте за настроєм активних клієнтів і попереджайте мене, коли хтось розчаровується",
+    "Competitors to watch (one per line)": "Конкуренти для спостереження (по одному в рядку)",
+    "Summary of the business": "Зведення про бізнес"
 }

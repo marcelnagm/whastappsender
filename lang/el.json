@@ -2486,5 +2486,17 @@
     "no deal matches": "καμία συμφωνία δεν ταιριάζει",
     "several deals match": "πολλές συμφωνίες ταιριάζουν",
     "us": "εμείς",
-    "Payment proof from :name: :v": "Απόδειξη πληρωμής από :name: :v"
+    "Payment proof from :name: :v": "Απόδειξη πληρωμής από :name: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "Ο πελάτης πρέπει να έχει γράψει τουλάχιστον 2 μηνύματα για να διαβαστεί το συναίσθημα.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Δημιουργήστε και ενεργοποιήστε έναν πράκτορα AI (με το κλειδί API του) για την ανάγνωση του συναισθήματος.",
+    "The AI agent could not read the sentiment.": "Ο πράκτορας AI δεν μπόρεσε να διαβάσει το συναίσθημα.",
+    "Customer getting unhappy: :name": "Ο πελάτης δυσαρεστείται: :name",
+    ":n won": ":n κερδισμένες",
+    ":n waiting": ":n σε αναμονή",
+    ":n overdue": ":n εκπρόθεσμες",
+    "Weekly summary": "Εβδομαδιαία σύνοψη",
+    "Daily summary": "Ημερήσια σύνοψη",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Ειδοποιήσεις συναισθήματος: παρακολουθείτε καθημερινά πώς νιώθουν οι ενεργοί πελάτες και ειδοποιήστε με όταν κάποιος δυσαρεστηθεί",
+    "Competitors to watch (one per line)": "Ανταγωνιστές προς παρακολούθηση (ένας ανά γραμμή)",
+    "Summary of the business": "Σύνοψη της επιχείρησης"
 }

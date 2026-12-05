@@ -2486,5 +2486,17 @@
     "no deal matches": "niciun deal nu se potrivește",
     "several deals match": "mai multe deal-uri se potrivesc",
     "us": "noi",
-    "Payment proof from :name: :v": "Dovadă de plată de la :name: :v"
+    "Payment proof from :name: :v": "Dovadă de plată de la :name: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "Clientul trebuie să fi scris cel puțin 2 mesaje pentru a citi sentimentul.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Creați și activați un agent AI (cu cheia lui API) pentru a citi sentimentul.",
+    "The AI agent could not read the sentiment.": "Agentul AI nu a putut citi sentimentul.",
+    "Customer getting unhappy: :name": "Clientul devine nemulțumit: :name",
+    ":n won": ":n câștigate",
+    ":n waiting": ":n în așteptare",
+    ":n overdue": ":n restante",
+    "Weekly summary": "Rezumat săptămânal",
+    "Daily summary": "Rezumat zilnic",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Alerte de sentiment: urmăriți zilnic starea clienților activi și atenționați-mă când unul devine nemulțumit",
+    "Competitors to watch (one per line)": "Concurenți de urmărit (unul pe linie)",
+    "Summary of the business": "Rezumatul afacerii"
 }

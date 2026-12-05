@@ -2486,5 +2486,17 @@
     "no deal matches": "কোনো ডিল মেলেনি",
     "several deals match": "একাধিক ডিল মেলে",
     "us": "আমরা",
-    "Payment proof from :name: :v": ":name-এর পেমেন্ট প্রমাণ: :v"
+    "Payment proof from :name: :v": ":name-এর পেমেন্ট প্রমাণ: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "সেন্টিমেন্ট পড়ার জন্য গ্রাহককে অন্তত ২টি বার্তা লিখতে হবে।",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "সেন্টিমেন্ট পড়ার জন্য একটি AI এজেন্ট তৈরি ও চালু করুন (এর API কী সহ)।",
+    "The AI agent could not read the sentiment.": "AI এজেন্ট সেন্টিমেন্ট পড়তে পারেনি।",
+    "Customer getting unhappy: :name": "গ্রাহক অসন্তুষ্ট হচ্ছেন: :name",
+    ":n won": ":n জয়ী",
+    ":n waiting": ":n অপেক্ষমাণ",
+    ":n overdue": ":n মেয়াদোত্তীর্ণ",
+    "Weekly summary": "সাপ্তাহিক সারসংক্ষেপ",
+    "Daily summary": "দৈনিক সারসংক্ষেপ",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "সেন্টিমেন্ট সতর্কতা: প্রতিদিন সক্রিয় গ্রাহকদের মনোভাব দেখুন এবং কেউ অসন্তুষ্ট হলে আমাকে জানান",
+    "Competitors to watch (one per line)": "নজর রাখার প্রতিযোগী (প্রতি লাইনে একটি)",
+    "Summary of the business": "ব্যবসার সারসংক্ষেপ"
 }

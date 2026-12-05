@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Auth;
 /** Sales copilot over REST and MCP tools: guard-rails, drafts to approve, hottest leads, churn risk and conversation summary. */
 class CopilotController extends ApiController
 {
-    private const FIELDS = ['followup_enabled', 'require_approval', 'max_per_day', 'max_per_contact', 'min_silence_hours', 'quiet_start', 'quiet_end', 'max_discount_pct', 'min_chance', 'forbidden_words', 'instructions', 'auto_transcribe', 'track_links', 'agent_language', 'smart_timing', 'urgency_alerts', 'read_proofs'];
+    private const FIELDS = ['followup_enabled', 'require_approval', 'max_per_day', 'max_per_contact', 'min_silence_hours', 'quiet_start', 'quiet_end', 'max_discount_pct', 'min_chance', 'forbidden_words', 'instructions', 'auto_transcribe', 'track_links', 'agent_language', 'smart_timing', 'urgency_alerts', 'read_proofs', 'sentiment_alerts', 'competitors', 'digest_frequency'];
 
     public function settings()
     {
@@ -28,7 +28,7 @@ class CopilotController extends ApiController
     public function updateSettings(Request $request)
     {
         $d = $request->validate([
-            'followup_enabled' => 'sometimes|boolean', 'require_approval' => 'sometimes|boolean', 'auto_transcribe' => 'sometimes|boolean', 'track_links' => 'sometimes|boolean', 'smart_timing' => 'sometimes|boolean', 'urgency_alerts' => 'sometimes|boolean', 'read_proofs' => 'sometimes|boolean', 'agent_language' => 'nullable|string|max:12|regex:/^[a-z]{2,3}([-_][A-Za-z]{2,4})?$/',
+            'followup_enabled' => 'sometimes|boolean', 'require_approval' => 'sometimes|boolean', 'auto_transcribe' => 'sometimes|boolean', 'track_links' => 'sometimes|boolean', 'smart_timing' => 'sometimes|boolean', 'urgency_alerts' => 'sometimes|boolean', 'read_proofs' => 'sometimes|boolean', 'sentiment_alerts' => 'sometimes|boolean', 'competitors' => 'nullable|string|max:1000', 'digest_frequency' => 'nullable|in:daily,weekly', 'agent_language' => 'nullable|string|max:12|regex:/^[a-z]{2,3}([-_][A-Za-z]{2,4})?$/',
             'max_per_day' => 'sometimes|integer|min:1|max:500', 'max_per_contact' => 'sometimes|integer|min:1|max:5', 'min_silence_hours' => 'sometimes|integer|min:1|max:720',
             'quiet_start' => 'sometimes|integer|min:0|max:23', 'quiet_end' => 'sometimes|integer|min:0|max:23', 'max_discount_pct' => 'sometimes|integer|min:0|max:100',
             'min_chance' => 'sometimes|integer|min:0|max:99', 'forbidden_words' => 'nullable|string|max:1000', 'instructions' => 'nullable|string|max:1500',

@@ -2486,5 +2486,17 @@
     "no deal matches": "không có giao dịch khớp",
     "several deals match": "nhiều giao dịch khớp",
     "us": "chúng tôi",
-    "Payment proof from :name: :v": "Minh chứng thanh toán từ :name: :v"
+    "Payment proof from :name: :v": "Minh chứng thanh toán từ :name: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "Khách hàng cần viết ít nhất 2 tin nhắn để đọc cảm xúc.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Tạo và bật một tác nhân AI (kèm khóa API của tác nhân đó) để đọc cảm xúc.",
+    "The AI agent could not read the sentiment.": "Tác nhân AI không thể đọc cảm xúc.",
+    "Customer getting unhappy: :name": "Khách hàng đang không hài lòng: :name",
+    ":n won": ":n thắng",
+    ":n waiting": ":n đang chờ",
+    ":n overdue": ":n quá hạn",
+    "Weekly summary": "Tóm tắt hàng tuần",
+    "Daily summary": "Tóm tắt hàng ngày",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Cảnh báo cảm xúc: theo dõi cảm xúc của khách hàng đang hoạt động mỗi ngày và cảnh báo tôi khi có khách hàng không hài lòng",
+    "Competitors to watch (one per line)": "Đối thủ cần theo dõi (mỗi dòng một đối thủ)",
+    "Summary of the business": "Tóm tắt về doanh nghiệp"
 }

@@ -2486,5 +2486,17 @@
     "no deal matches": "нет совпадающих сделок",
     "several deals match": "совпадает несколько сделок",
     "us": "мы",
-    "Payment proof from :name: :v": "Подтверждение оплаты от :name: :v"
+    "Payment proof from :name: :v": "Подтверждение оплаты от :name: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "Чтобы определить настроение, клиент должен написать не менее 2 сообщений.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Создайте и включите ИИ-агента (с его API-ключом), чтобы определять настроение.",
+    "The AI agent could not read the sentiment.": "ИИ-агенту не удалось определить настроение.",
+    "Customer getting unhappy: :name": "Клиент недоволен: :name",
+    ":n won": ":n выиграно",
+    ":n waiting": ":n в ожидании",
+    ":n overdue": ":n просрочено",
+    "Weekly summary": "Еженедельная сводка",
+    "Daily summary": "Ежедневная сводка",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Оповещения о настроении: каждый день отслеживайте настроение активных клиентов и предупреждайте меня, если кто-то расстроен",
+    "Competitors to watch (one per line)": "Конкуренты для наблюдения (по одному в строке)",
+    "Summary of the business": "Сводка по бизнесу"
 }

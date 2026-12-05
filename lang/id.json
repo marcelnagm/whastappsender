@@ -2486,5 +2486,17 @@
     "no deal matches": "tidak ada transaksi yang cocok",
     "several deals match": "beberapa transaksi cocok",
     "us": "kami",
-    "Payment proof from :name: :v": "Bukti pembayaran dari :name: :v"
+    "Payment proof from :name: :v": "Bukti pembayaran dari :name: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "Pelanggan harus sudah menulis minimal 2 pesan untuk membaca sentimen.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Buat dan aktifkan agen AI (dengan kunci API-nya) untuk membaca sentimen.",
+    "The AI agent could not read the sentiment.": "Agen AI tidak dapat membaca sentimen.",
+    "Customer getting unhappy: :name": "Pelanggan mulai tidak puas: :name",
+    ":n won": ":n menang",
+    ":n waiting": ":n menunggu",
+    ":n overdue": ":n lewat tempo",
+    "Weekly summary": "Ringkasan mingguan",
+    "Daily summary": "Ringkasan harian",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Peringatan sentimen: pantau perasaan pelanggan aktif setiap hari dan beri tahu saya saat ada yang tidak puas",
+    "Competitors to watch (one per line)": "Pesaing yang perlu dipantau (satu per baris)",
+    "Summary of the business": "Ringkasan bisnis"
 }

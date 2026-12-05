@@ -2486,5 +2486,17 @@
     "no deal matches": "keine Transaktion passt",
     "several deals match": "mehrere Transaktionen passen",
     "us": "uns",
-    "Payment proof from :name: :v": "Zahlungsnachweis von :name: :v"
+    "Payment proof from :name: :v": "Zahlungsnachweis von :name: :v",
+    "The customer needs to have written at least 2 messages to read the sentiment.": "Der Kunde muss mindestens 2 Nachrichten geschrieben haben, um die Stimmung zu erkennen.",
+    "Create and turn on an AI agent (with its API key) to read the sentiment.": "Erstellen und aktivieren Sie einen KI-Agenten (mit seinem API-Schlüssel), um die Stimmung zu erkennen.",
+    "The AI agent could not read the sentiment.": "Der KI-Agent konnte die Stimmung nicht erkennen.",
+    "Customer getting unhappy: :name": "Kunde wird unzufrieden: :name",
+    ":n won": ":n gewonnen",
+    ":n waiting": ":n wartend",
+    ":n overdue": ":n überfällig",
+    "Weekly summary": "Wochenübersicht",
+    "Daily summary": "Tagesübersicht",
+    "Sentiment alerts: read how active customers feel every day and warn me when one gets unhappy": "Stimmungswarnungen: Verfolgen Sie täglich die Stimmung aktiver Kunden und warnen Sie mich, wenn jemand unzufrieden wird",
+    "Competitors to watch (one per line)": "Zu beobachtende Wettbewerber (einer pro Zeile)",
+    "Summary of the business": "Geschäftsübersicht"
 }

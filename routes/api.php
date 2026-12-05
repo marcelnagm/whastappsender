@@ -184,6 +184,15 @@ Route::prefix('v1')->group(function () {
         Route::post('/copilot/conversations/{chat}/qa', [\App\Http\Controllers\Api\GrowthController::class, 'qaScore']);
         Route::get('/copilot/qa', [\App\Http\Controllers\Api\GrowthController::class, 'qaReport']);
         Route::get('/copilot/briefing', [\App\Http\Controllers\Api\GrowthController::class, 'briefing']);
+        Route::post('/copilot/conversations/{chat}/sentiment', [\App\Http\Controllers\Api\GrowthController::class, 'sentiment']);
+        Route::get('/copilot/sentiment', [\App\Http\Controllers\Api\GrowthController::class, 'sentimentReport']);
+        Route::get('/copilot/competitors', [\App\Http\Controllers\Api\GrowthController::class, 'competitors']);
+        Route::get('/copilot/digest', [\App\Http\Controllers\Api\GrowthController::class, 'digest']);
+        Route::post('/copilot/digest', [\App\Http\Controllers\Api\GrowthController::class, 'digest']);
+        Route::get('/copilot/forecast', [\App\Http\Controllers\Api\GrowthController::class, 'forecast']);
+        Route::get('/copilot/goals', [\App\Http\Controllers\Api\GrowthController::class, 'goals']);
+        Route::post('/copilot/goals', [\App\Http\Controllers\Api\GrowthController::class, 'setGoal']);
+        Route::delete('/copilot/goals/{goal}', [\App\Http\Controllers\Api\GrowthController::class, 'deleteGoal'])->whereNumber('goal');
         Route::get('/copilot/urgent', [\App\Http\Controllers\Api\GrowthController::class, 'urgent']);
         Route::post('/copilot/urgent/{alert}/handle', [\App\Http\Controllers\Api\GrowthController::class, 'handleUrgent'])->whereNumber('alert');
         Route::post('/copilot/ask', [\App\Http\Controllers\Api\GrowthController::class, 'ask'])->middleware('throttle:20,1');
