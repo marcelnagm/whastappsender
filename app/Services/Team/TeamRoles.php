@@ -111,7 +111,7 @@ final class TeamRoles
     private const API = [
         ['any', ['auth/me', 'auth/logout', 'notifications*']],
         ['chat', ['conversations*']],
-        ['chat', ['copilot/conversations*', 'copilot/translate', 'copilot/briefing', 'copilot/urgent*', 'copilot/calls']],
+        ['chat', ['copilot/conversations*', 'copilot/translate', 'copilot/briefing', 'copilot/next-offer', 'copilot/urgent*', 'copilot/calls']],
         ['automations', ['copilot/goals', 'copilot/goals/*', 'copilot/digest'], 'W'],
         ['reports', ['copilot/roi*', 'copilot/coaching', 'copilot/outcomes*', 'copilot/links/stats', 'copilot/qa', 'copilot/send-time', 'copilot/ask', 'copilot/sentiment', 'copilot/competitors', 'copilot/objections', 'copilot/deals/forecast', 'copilot/digest', 'copilot/forecast', 'copilot/goals']],
         ['automations', ['copilot*']],
@@ -133,14 +133,14 @@ final class TeamRoles
     /** MCP tool => permission. Not listed = denied for members. */
     private const TOOLS = [
         'any' => ['list_notifications', 'mark_notifications_read'],
-        'chat' => ['list_conversations', 'get_conversation_messages', 'send_conversation_message', 'mark_conversation_read', 'pause_conversation_ai', 'summarize_conversation', 'send_catalog', 'create_chat_cart', 'transcribe_audio', 'translate_message', 'translate_text', 'score_conversation', 'get_customer_briefing', 'list_urgent_conversations', 'resolve_urgent_alert', 'read_payment_proof', 'summarize_call', 'list_call_notes', 'analyze_sentiment', 'suggest_objection_reply'],
+        'chat' => ['list_conversations', 'get_conversation_messages', 'send_conversation_message', 'mark_conversation_read', 'pause_conversation_ai', 'summarize_conversation', 'send_catalog', 'create_chat_cart', 'transcribe_audio', 'translate_message', 'translate_text', 'score_conversation', 'get_customer_briefing', 'list_urgent_conversations', 'resolve_urgent_alert', 'read_payment_proof', 'summarize_call', 'list_call_notes', 'analyze_sentiment', 'suggest_objection_reply', 'get_next_offer', 'suggest_reply', 'suggest_assignee', 'assign_chat_smart'],
         'contacts.view' => ['list_contacts', 'get_contact', 'get_contact_ranking', 'get_contact_channels'],
         'contacts.manage' => ['create_contact', 'update_contact', 'delete_contact', 'bulk_delete_contacts', 'bulk_update_contact_status', 'sync_contact_photo', 'rescore_contact', 'link_contacts', 'unlink_contact', 'check_unresponsive_contacts'],
         'team' => ['clear_contacts', 'list_team_members', 'add_team_member', 'update_team_member', 'remove_team_member'],
         'automations' => ['get_copilot_settings', 'update_copilot_settings', 'list_copilot_drafts', 'approve_copilot_draft', 'reject_copilot_draft', 'run_copilot_followup', 'get_lead_scores', 'get_churn_risk', 'refresh_churn_risk',
             'get_payment_settings', 'update_payment_settings', 'list_payment_reminders', 'run_payment_reminders', 'mark_renewal_paid', 'confirm_order_payment',
             'get_identity_suggestions', 'link_identities', 'auto_link_identities', 'get_privacy_settings', 'update_privacy_settings', 'get_ai_disclosure_log', 'run_data_retention',
-            'coach_agent', 'list_industry_packs', 'apply_industry_pack', 'create_tracked_link', 'list_payment_proofs', 'review_payment_proof', 'generate_digest', 'set_sales_goal', 'delete_sales_goal'],
+            'coach_agent', 'list_industry_packs', 'apply_industry_pack', 'create_tracked_link', 'list_payment_proofs', 'review_payment_proof', 'generate_digest', 'set_sales_goal', 'delete_sales_goal', 'list_inactive_customers', 'draft_reengagement'],
         'campaigns.view' => ['list_campaigns', 'get_campaign', 'get_campaign_report', 'list_campaign_items', 'get_campaign_item', 'list_send_jobs'],
         'campaigns.manage' => ['create_campaign', 'update_campaign', 'delete_campaign', 'create_campaign_item', 'update_campaign_item', 'delete_campaign_item', 'submit_campaign_item_for_approval'],
         'campaigns.send' => ['generate_test_send', 'launch_campaign', 'retry_send_job', 'bulk_retry_send_jobs', 'bulk_delete_send_jobs'],

@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "У цій розмові заперечень не зафіксовано.",
     "Create and turn on an AI agent (with its API key) to draft replies.": "Створіть і увімкніть ШІ-агента (з його ключем API), щоб він готував чернетки відповідей.",
     "The AI agent could not draft a reply.": "ШІ-агенту не вдалося підготувати чернетку відповіді.",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Фіксуйте заперечення: відмічайте, коли клієнт каже, що це дорого, хоче подумати, має з кимось порадитися тощо."
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Фіксуйте заперечення: відмічайте, коли клієнт каже, що це дорого, хоче подумати, має з кимось порадитися тощо.",
+    "Already has the conversation": "Розмова вже є",
+    "Already answered this customer": "Цьому клієнту вже відповіли",
+    "Owns a deal with this customer": "Веде угоду з цим клієнтом",
+    ":n open conversations": ":n відкритих розмов",
+    "Quality :s of 5": "Якість :s з 5",
+    "The customer has not written yet.": "Клієнт ще не написав."
 }

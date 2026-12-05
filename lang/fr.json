@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "Aucune objection enregistrée dans cette conversation.",
     "Create and turn on an AI agent (with its API key) to draft replies.": "Créez et activez un agent IA (avec sa clé API) pour rédiger des réponses.",
     "The AI agent could not draft a reply.": "L'agent IA n'a pas pu rédiger de réponse.",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Suivez les objections : notez quand un client dit que c'est trop cher, qu'il veut réfléchir, qu'il doit demander à quelqu'un, etc."
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Suivez les objections : notez quand un client dit que c'est trop cher, qu'il veut réfléchir, qu'il doit demander à quelqu'un, etc.",
+    "Already has the conversation": "La conversation existe déjà",
+    "Already answered this customer": "Ce client a déjà reçu une réponse",
+    "Owns a deal with this customer": "Possède une opportunité avec ce client",
+    ":n open conversations": ":n conversations ouvertes",
+    "Quality :s of 5": "Qualité :s sur 5",
+    "The customer has not written yet.": "Le client n'a pas encore écrit."
 }

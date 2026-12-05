@@ -19,6 +19,10 @@ use App\Services\Copilot\ConversationQa;
 use App\Services\Copilot\CompetitorWatch;
 use App\Services\Copilot\CloseForecast;
 use App\Services\Copilot\Digest;
+use App\Services\Copilot\NextOffer;
+use App\Services\Copilot\Reengage;
+use App\Services\Copilot\ReplySuggest;
+use App\Services\Copilot\SmartAssign;
 use App\Services\Copilot\ObjectionWatch;
 use App\Services\Copilot\RevenueForecast;
 use App\Services\Copilot\SentimentTrend;
@@ -371,6 +375,62 @@ class GrowthController extends ApiController
         abort_if($id && !$rows, 404);
 
         return $this->success($id ? $rows[0] : $rows);
+    }
+
+    /** Products to offer next (contact_id or chat_id). */
+    public function nextOffer(Request $request)
+    {
+        $contact = $request->integer('contact_id');
+        if (!$contact && $request->filled('chat_id')) {
+            $chat = Chat::findOrFail($request->integer('chat_id'));
+            $this->authorizeOwner($chat);
+            $contact = (int) $chat->contact_id;
+        }
+        abort_if(!$contact || !\App\Models\Contact::where('user_id', Auth::id())->whereKey($contact)->exists(), 422, 'Send a contact_id or a chat_id of a conversation with a contact.');
+
+        return $this->success(app(NextOffer::class)->forContact(Auth::id(), $contact, (int) $request->input('limit', 5)));
+    }
+
+    /** Draft (never sent) of the next reply of a conversation. */
+    public function suggestReply(Chat $chat)
+    {
+        $this->authorizeOwner($chat);
+        try {
+            return $this->success(app(ReplySuggest::class)->suggest($chat, Auth::user()));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+    }
+
+    public function suggestAssignee(Chat $chat)
+    {
+        $this->authorizeOwner($chat);
+
+        return $this->success(app(SmartAssign::class)->suggest($chat, Auth::user()));
+    }
+
+    public function assignSmart(Request $request, Chat $chat)
+    {
+        $this->authorizeOwner($chat);
+        $d = $request->validate(['member_id' => 'nullable|integer|min:1']);
+
+        return $this->success(app(SmartAssign::class)->apply($chat, Auth::user(), $d['member_id'] ?? null));
+    }
+
+    public function inactive(Request $request)
+    {
+        return $this->success(app(Reengage::class)->candidates(Auth::id(), (int) $request->input('days', 60), (int) $request->input('limit', 20)));
+    }
+
+    /** Pending drafts to bring quiet customers back; a person approves them in the drafts list. */
+    public function reengage(Request $request)
+    {
+        $d = $request->validate(['days' => 'nullable|integer|min:7|max:730', 'limit' => 'nullable|integer|min:1|max:10', 'chat_id' => 'nullable|integer']);
+        try {
+            return $this->success(app(Reengage::class)->draft(Auth::user(), (int) ($d['days'] ?? 60), (int) ($d['limit'] ?? 5), $d['chat_id'] ?? null));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
     }
 
     public function generateDigest(Request $request)

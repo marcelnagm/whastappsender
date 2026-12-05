@@ -43,7 +43,7 @@ class CopilotController extends ApiController
     {
         $status = in_array($request->input('status'), ['pending', 'sent', 'rejected', 'blocked', 'expired'], true) ? $request->input('status') : 'pending';
         $rows = CopilotAction::where('user_id', Auth::id())->where('status', $status)->latest('id')->limit(min(max((int) $request->input('limit', 20), 1), 100))->get()
-            ->map(fn ($a) => $a->only(['id', 'chat_id', 'deal_id', 'body', 'status', 'reason', 'created_at', 'decided_at']));
+            ->map(fn ($a) => $a->only(['id', 'chat_id', 'deal_id', 'kind', 'body', 'status', 'reason', 'created_at', 'decided_at']));
 
         return $this->success($rows);
     }

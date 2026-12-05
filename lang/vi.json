@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "Chưa ghi nhận phản đối nào trong cuộc trò chuyện này.",
     "Create and turn on an AI agent (with its API key) to draft replies.": "Tạo và bật một AI agent (kèm khóa API) để soạn nháp trả lời.",
     "The AI agent could not draft a reply.": "AI agent không thể soạn nháp trả lời.",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Theo dõi phản đối: ghi chú khi khách hàng nói giá đắt, muốn suy nghĩ thêm, cần hỏi ý kiến người khác, v.v."
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Theo dõi phản đối: ghi chú khi khách hàng nói giá đắt, muốn suy nghĩ thêm, cần hỏi ý kiến người khác, v.v.",
+    "Already has the conversation": "Đã có cuộc trò chuyện",
+    "Already answered this customer": "Đã trả lời khách hàng này",
+    "Owns a deal with this customer": "Đang phụ trách một giao dịch với khách hàng này",
+    ":n open conversations": ":n cuộc trò chuyện đang mở",
+    "Quality :s of 5": "Chất lượng :s trên 5",
+    "The customer has not written yet.": "Khách hàng chưa nhắn tin."
 }

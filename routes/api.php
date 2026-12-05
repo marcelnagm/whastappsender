@@ -189,6 +189,12 @@ Route::prefix('v1')->group(function () {
         Route::get('/copilot/competitors', [\App\Http\Controllers\Api\GrowthController::class, 'competitors']);
         Route::get('/copilot/digest', [\App\Http\Controllers\Api\GrowthController::class, 'digest']);
         Route::post('/copilot/digest', [\App\Http\Controllers\Api\GrowthController::class, 'digest']);
+        Route::get('/copilot/next-offer', [\App\Http\Controllers\Api\GrowthController::class, 'nextOffer']);
+        Route::post('/copilot/conversations/{chat}/suggest-reply', [\App\Http\Controllers\Api\GrowthController::class, 'suggestReply']);
+        Route::get('/copilot/conversations/{chat}/assignee', [\App\Http\Controllers\Api\GrowthController::class, 'suggestAssignee']);
+        Route::post('/copilot/conversations/{chat}/assign-smart', [\App\Http\Controllers\Api\GrowthController::class, 'assignSmart']);
+        Route::get('/copilot/inactive', [\App\Http\Controllers\Api\GrowthController::class, 'inactive']);
+        Route::post('/copilot/reengage', [\App\Http\Controllers\Api\GrowthController::class, 'reengage']);
         Route::get('/copilot/objections', [\App\Http\Controllers\Api\GrowthController::class, 'objections']);
         Route::post('/copilot/conversations/{chat}/objection-reply', [\App\Http\Controllers\Api\GrowthController::class, 'objectionReply']);
         Route::get('/copilot/deals/forecast', [\App\Http\Controllers\Api\GrowthController::class, 'closeForecast']);

@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "या संभाषणात कोणताही आक्षेप नोंदवलेला नाही.",
     "Create and turn on an AI agent (with its API key) to draft replies.": "उत्तरांचे मसुदे तयार करण्यासाठी AI एजंट तयार करा आणि सुरू करा (त्याच्या API की सह).",
     "The AI agent could not draft a reply.": "AI एजंट उत्तराचा मसुदा तयार करू शकला नाही.",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "आक्षेप नोंदवा: ग्राहक जेव्हा म्हणतो की हे महाग आहे, त्याला विचार करायचा आहे, किंवा त्याला कोणाला तरी विचारायचे आहे, तेव्हा त्याची नोंद करा, इत्यादी."
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "आक्षेप नोंदवा: ग्राहक जेव्हा म्हणतो की हे महाग आहे, त्याला विचार करायचा आहे, किंवा त्याला कोणाला तरी विचारायचे आहे, तेव्हा त्याची नोंद करा, इत्यादी.",
+    "Already has the conversation": "संभाषण आधीच आहे",
+    "Already answered this customer": "या ग्राहकाला आधीच उत्तर दिले आहे",
+    "Owns a deal with this customer": "या ग्राहकाचा एक डील यांच्याकडे आहे",
+    ":n open conversations": ":n खुली संभाषणे",
+    "Quality :s of 5": "गुणवत्ता :s पैकी 5",
+    "The customer has not written yet.": "ग्राहकाने अद्याप लिहिलेले नाही."
 }

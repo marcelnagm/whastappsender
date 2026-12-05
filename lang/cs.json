@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "V této konverzaci nebyla zaznamenána žádná námitka.",
     "Create and turn on an AI agent (with its API key) to draft replies.": "Vytvořte a zapněte AI agenta (s jeho API klíčem) pro návrhy odpovědí.",
     "The AI agent could not draft a reply.": "AI agent nemohl navrhnout odpověď.",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Evidujte námitky: zaznamenejte, když zákazník řekne, že je to drahé, chce o tom přemýšlet, musí se někoho zeptat apod."
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Evidujte námitky: zaznamenejte, když zákazník řekne, že je to drahé, chce o tom přemýšlet, musí se někoho zeptat apod.",
+    "Already has the conversation": "Konverzace již existuje",
+    "Already answered this customer": "Tomuto zákazníkovi už bylo odpovězeno",
+    "Owns a deal with this customer": "Vlastní obchod s tímto zákazníkem",
+    ":n open conversations": ":n otevřených konverzací",
+    "Quality :s of 5": "Kvalita :s z 5",
+    "The customer has not written yet.": "Zákazník zatím nenapsal."
 }

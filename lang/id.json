@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "Tidak ada keberatan yang dicatat dalam percakapan ini.",
     "Create and turn on an AI agent (with its API key) to draft replies.": "Buat dan aktifkan agen AI (dengan kunci API-nya) untuk menyusun balasan.",
     "The AI agent could not draft a reply.": "Agen AI tidak dapat menyusun balasan.",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Catat keberatan: beri catatan saat pelanggan mengatakan harganya mahal, ingin berpikir dulu, harus bertanya kepada seseorang, dan sebagainya"
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Catat keberatan: beri catatan saat pelanggan mengatakan harganya mahal, ingin berpikir dulu, harus bertanya kepada seseorang, dan sebagainya",
+    "Already has the conversation": "Sudah ada percakapannya",
+    "Already answered this customer": "Pelanggan ini sudah pernah dibalas",
+    "Owns a deal with this customer": "Memiliki deal dengan pelanggan ini",
+    ":n open conversations": ":n percakapan terbuka",
+    "Quality :s of 5": "Kualitas :s dari 5",
+    "The customer has not written yet.": "Pelanggan belum mengirim pesan."
 }

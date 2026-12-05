@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "এই কথোপকথনে কোনো আপত্তি রেকর্ড করা হয়নি।",
     "Create and turn on an AI agent (with its API key) to draft replies.": "উত্তরের খসড়া তৈরির জন্য একটি AI এজেন্ট তৈরি করুন ও চালু করুন (এর API কী সহ)।",
     "The AI agent could not draft a reply.": "AI এজেন্ট একটি উত্তরের খসড়া তৈরি করতে পারেনি।",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "আপত্তি ট্র্যাক করুন: গ্রাহক যখন বলেন এটি দামি, তিনি ভাবতে চান, বা কারও সাথে পরামর্শ করতে হবে, তখন নোট করুন, ইত্যাদি।"
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "আপত্তি ট্র্যাক করুন: গ্রাহক যখন বলেন এটি দামি, তিনি ভাবতে চান, বা কারও সাথে পরামর্শ করতে হবে, তখন নোট করুন, ইত্যাদি।",
+    "Already has the conversation": "কথোপকথন ইতিমধ্যে আছে",
+    "Already answered this customer": "এই গ্রাহককে ইতিমধ্যে উত্তর দেওয়া হয়েছে",
+    "Owns a deal with this customer": "এই গ্রাহকের সাথে একটি ডিল রয়েছে",
+    ":n open conversations": ":n টি খোলা কথোপকথন",
+    "Quality :s of 5": "মান :s / ৫",
+    "The customer has not written yet.": "গ্রাহক এখনও কিছু লেখেননি।"
 }

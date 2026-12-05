@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "В этом разговоре возражений не зафиксировано.",
     "Create and turn on an AI agent (with its API key) to draft replies.": "Создайте и включите ИИ-агента (с его API-ключом), чтобы он готовил черновики ответов.",
     "The AI agent could not draft a reply.": "ИИ-агенту не удалось подготовить черновик ответа.",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Фиксируйте возражения: отмечайте, когда клиент говорит, что это дорого, хочет подумать, должен с кем-то посоветоваться и т. д."
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Фиксируйте возражения: отмечайте, когда клиент говорит, что это дорого, хочет подумать, должен с кем-то посоветоваться и т. д.",
+    "Already has the conversation": "Диалог уже есть",
+    "Already answered this customer": "Этому клиенту уже ответили",
+    "Owns a deal with this customer": "Ведёт сделку с этим клиентом",
+    ":n open conversations": ":n открытых диалогов",
+    "Quality :s of 5": "Качество :s из 5",
+    "The customer has not written yet.": "Клиент ещё не написал."
 }

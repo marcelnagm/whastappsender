@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "この会話では異議は記録されていません。",
     "Create and turn on an AI agent (with its API key) to draft replies.": "AIエージェントを作成して有効にし（APIキーを設定）、返信の下書きを作成します。",
     "The AI agent could not draft a reply.": "AIエージェントは返信の下書きを作成できませんでした。",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "異議を記録：顧客が「高い」「検討したい」「誰かに相談する必要がある」などと言ったときにメモします。"
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "異議を記録：顧客が「高い」「検討したい」「誰かに相談する必要がある」などと言ったときにメモします。",
+    "Already has the conversation": "会話は既にあります",
+    "Already answered this customer": "このお客様には既に返信済みです",
+    "Owns a deal with this customer": "このお客様との商談を担当しています",
+    ":n open conversations": ":n 件の未対応の会話",
+    "Quality :s of 5": "品質 :s / 5",
+    "The customer has not written yet.": "お客様はまだメッセージを送っていません。"
 }

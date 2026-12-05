@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "Nicio obiecție înregistrată în această conversație.",
     "Create and turn on an AI agent (with its API key) to draft replies.": "Creați și activați un agent AI (cu cheia sa API) pentru a redacta răspunsuri.",
     "The AI agent could not draft a reply.": "Agentul AI nu a putut redacta un răspuns.",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Urmăriți obiecțiile: notați când clientul spune că este scump, vrea să se gândească, trebuie să întrebe pe cineva etc."
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Urmăriți obiecțiile: notați când clientul spune că este scump, vrea să se gândească, trebuie să întrebe pe cineva etc.",
+    "Already has the conversation": "Conversația există deja",
+    "Already answered this customer": "Acest client a primit deja un răspuns",
+    "Owns a deal with this customer": "Are o afacere cu acest client",
+    ":n open conversations": ":n conversații deschise",
+    "Quality :s of 5": "Calitate :s din 5",
+    "The customer has not written yet.": "Clientul nu a scris încă."
 }

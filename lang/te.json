@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "ఈ సంభాషణలో ఎటువంటి అభ్యంతరం నమోదు కాలేదు.",
     "Create and turn on an AI agent (with its API key) to draft replies.": "ప్రత్యుత్తరాల డ్రాఫ్ట్‌లు రాయడానికి AI ఏజెంట్‌ను సృష్టించి ఆన్ చేయండి (దాని API కీతో).",
     "The AI agent could not draft a reply.": "AI ఏజెంట్ ప్రత్యుత్తరం డ్రాఫ్ట్ చేయలేకపోయింది.",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "అభ్యంతరాలను నమోదు చేయండి: కస్టమర్ ఇది ఖరీదైనదని, ఆలోచించాలని, ఎవరినైనా అడగాలని చెప్పినప్పుడు గమనించండి, మొదలైనవి."
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "అభ్యంతరాలను నమోదు చేయండి: కస్టమర్ ఇది ఖరీదైనదని, ఆలోచించాలని, ఎవరినైనా అడగాలని చెప్పినప్పుడు గమనించండి, మొదలైనవి.",
+    "Already has the conversation": "సంభాషణ ఇప్పటికే ఉంది",
+    "Already answered this customer": "ఈ కస్టమర్‌కు ఇప్పటికే సమాధానం ఇవ్వబడింది",
+    "Owns a deal with this customer": "ఈ కస్టమర్‌తో ఒక డీల్ ఉంది",
+    ":n open conversations": ":n ఓపెన్ సంభాషణలు",
+    "Quality :s of 5": "నాణ్యత :s లో 5",
+    "The customer has not written yet.": "కస్టమర్ ఇంకా వ్రాయలేదు."
 }

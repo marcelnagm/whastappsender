@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "இந்த உரையாடலில் எந்த ஆட்சேபனையும் பதிவு செய்யப்படவில்லை.",
     "Create and turn on an AI agent (with its API key) to draft replies.": "பதில்களை வரைவு செய்ய AI முகவரை (அதன் API விசையுடன்) உருவாக்கி இயக்கவும்.",
     "The AI agent could not draft a reply.": "AI முகவரால் பதில் வரைவை உருவாக்க முடியவில்லை.",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "ஆட்சேபனைகளைப் பதிவு செய்யுங்கள்: வாடிக்கையாளர் இது விலை அதிகம், யோசிக்க வேண்டும், யாரிடமாவது கேட்க வேண்டும் என்று சொல்லும்போது குறிப்பெடுங்கள், போன்றவை."
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "ஆட்சேபனைகளைப் பதிவு செய்யுங்கள்: வாடிக்கையாளர் இது விலை அதிகம், யோசிக்க வேண்டும், யாரிடமாவது கேட்க வேண்டும் என்று சொல்லும்போது குறிப்பெடுங்கள், போன்றவை.",
+    "Already has the conversation": "உரையாடல் ஏற்கனவே உள்ளது",
+    "Already answered this customer": "இந்த வாடிக்கையாளருக்கு ஏற்கனவே பதிலளிக்கப்பட்டது",
+    "Owns a deal with this customer": "இந்த வாடிக்கையாளருடன் ஒரு ஒப்பந்தம் உள்ளது",
+    ":n open conversations": ":n திறந்த உரையாடல்கள்",
+    "Quality :s of 5": "தரம் :s இல் 5",
+    "The customer has not written yet.": "வாடிக்கையாளர் இன்னும் எழுதவில்லை."
 }

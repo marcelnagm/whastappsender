@@ -2508,5 +2508,11 @@
     "No objection recorded in this conversation.": "Δεν έχει καταγραφεί αντίρρηση σε αυτή τη συνομιλία.",
     "Create and turn on an AI agent (with its API key) to draft replies.": "Δημιουργήστε και ενεργοποιήστε έναν πράκτορα AI (με το κλειδί API του) για τη σύνταξη απαντήσεων.",
     "The AI agent could not draft a reply.": "Ο πράκτορας AI δεν μπόρεσε να συντάξει απάντηση.",
-    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Καταγράφετε αντιρρήσεις: σημειώνετε όταν ο πελάτης λέει ότι είναι ακριβό, θέλει να το σκεφτεί, πρέπει να ρωτήσει κάποιον κ.λπ."
+    "Track objections: note when a customer says it is expensive, wants to think, has to ask someone, and so on": "Καταγράφετε αντιρρήσεις: σημειώνετε όταν ο πελάτης λέει ότι είναι ακριβό, θέλει να το σκεφτεί, πρέπει να ρωτήσει κάποιον κ.λπ.",
+    "Already has the conversation": "Η συνομιλία υπάρχει ήδη",
+    "Already answered this customer": "Έχει ήδη απαντηθεί σε αυτόν τον πελάτη",
+    "Owns a deal with this customer": "Έχει μια συμφωνία με αυτόν τον πελάτη",
+    ":n open conversations": ":n ανοιχτές συνομιλίες",
+    "Quality :s of 5": "Ποιότητα :s από 5",
+    "The customer has not written yet.": "Ο πελάτης δεν έχει γράψει ακόμη."
 }
