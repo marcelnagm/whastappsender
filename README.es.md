@@ -1,6 +1,6 @@
 # 🚀 SAMA Envios — Plataforma de WhatsApp e IA para atención y ventas
 
-🌍 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español**
+🌍 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [简体中文](README.zh-CN.md)
 
 > ℹ️ **Este es un resumen con lo esencial.** La documentación completa y actualizada está en inglés en el [README.md](README.md). Si necesitas algún detalle que no está aquí (API, MCP, copiloto de ventas, protección de datos, colas), abre el README en inglés y usa el traductor del navegador.
 

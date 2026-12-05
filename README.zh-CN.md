@@ -1,0 +1,69 @@
+# 🚀 SAMA Envios — 用于客服与销售的 WhatsApp 与 AI 平台
+
+🌍 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **简体中文**
+
+> ℹ️ **这是仅包含要点的摘要。** 完整且最新的文档为英文版 [README.md](README.md)。如需此处没有的细节（API、MCP、销售助手、数据保护、队列），请打开英文 README 并使用浏览器的网页翻译功能。
+
+**SAMA Envios** 是一个基于 **Laravel** 的平台，可在 WhatsApp、Telegram、Instagram、Facebook Messenger、TikTok 和电子邮件中群发消息，并借助 **AI** 提供客服，所有渠道汇集在同一个收件箱。AI 模型可自选（Groq、OpenAI、Claude、Gemini、DeepSeek、Mistral、OpenRouter、Ollama，或任何兼容 OpenAI 的接口）。收件箱之上是完整的**销售 CRM**：看板销售漏斗、会话分配与标签、任务、自动化、自定义字段、授权/退订管理和团队报表。
+
+## ⚡ 快速开始
+
+**1. 在本机试用**（PHP 8.1+、Composer 和 Docker）。Docker 仅运行 MySQL、Evolution API（WhatsApp）、MinIO 和 Mailpit：
+
+```bash
+git clone https://github.com/marcelnagm/whastappsender.git && cd whastappsender
+cp .env.example .env && php artisan key:generate
+composer install
+./start-local.sh --fix-env --admin-email you@example.com --php
+# 打开 http://localhost:8000 并登录（管理员密码会显示在终端中）
+```
+
+**2. 部署到服务器**（全新的 Debian/Ubuntu VPS，使用 root，域名已解析）：一条命令完成 Nginx、PHP-FPM、MySQL、队列进程、计划任务和 HTTPS：
+
+```bash
+sudo ./install.sh vps --domain sama.example.com --email you@example.com --admin-email you@example.com
+```
+
+## 前 15 分钟
+
+1. **连接 WhatsApp：** *渠道 → 我的实例 → 新建实例*，扫描二维码。
+2. **教会 AI：** *AI 与自动化 → 业务知识*（常见问题、价格、网站）。然后 *AI 智能体 → 新建智能体*，选择服务商（Groq 有免费额度）并粘贴 API 密钥。
+3. **接待客户：** 打开**聊天**；可分配、打标签，输入 `/` 使用快捷回复。
+4. **销售：** *销售 → 漏斗* 把对话变成商机。
+5. **报告：** *AI 与自动化 → 业务洞察 → 生成报告*。
+6. **团队：** *设置 → 团队*，为每个人分配角色。
+
+## 演示模式
+
+用虚构数据展示系统的运行效果（一家礼品和咖啡店），请在**独立的演示环境**中使用，**切勿用于真实数据**：
+
+```bash
+DEMO_MODE=true            # 写入演示环境的 .env
+php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示例数据
+```
+
+使用 `demo@sama.demo`（账户所有者）登录，或使用每个角色对应的账号：`rafael`（管理员）、`beatriz`（审批员）、`camila`（活动创建者）、`diego`（发送员）、`fernanda` 和 `lucas`（客服）、`paulo`（分析员），均为 `@sama.demo`，密码 `demo1234`。系统中包含联系人、多渠道对话、销售漏斗、营销活动以及销售助手的全部功能数据。页面顶部有黄色提示条标明演示模式，**不会真实发送任何内容**。详情见[英文 README](README.md#-presentation-demo-mode)。
+
+## 团队角色
+
+账户所有者（签约用户）拥有全部权限，包括套餐与计费。团队成员使用各自的账号登录并被分配一个角色；角色没有的权限会返回 `403`，在界面、API 和 MCP 工具中均如此。
+
+| 角色 | 可以做什么 |
+|---|---|
+| **管理员**（`admin`） | 除套餐/计费和所有者资料外的一切；管理团队 |
+| **审批员**（`approver`） | 审核活动消息、选择受众、批准或驳回；可查看联系人和报表 |
+| **活动创建者**（`creator`） | 编写活动和消息，管理联系人和表单，提交审批；不能发送 |
+| **发送员**（`sender`） | 发送已批准的活动并重试发送；不能编辑内容 |
+| **客服**（`agent`） | 回复对话，查看联系人，处理销售漏斗和任务 |
+| **分析员**（`analyst`） | 只读：统计、排名、活动报告和联系人 |
+
+完整的权限矩阵见[英文 README](README.md#-team--roles-sub-users)。
+
+## 主要功能
+
+- **多渠道收件箱：** WhatsApp、Telegram、Instagram、Facebook、TikTok、电子邮件和网页聊天，回复始终通过客户联系的那个号码或账号。
+- **群发与审批：** 活动、受众、审批流程、公平发送队列和暖号。
+- **销售 CRM：** 看板漏斗、报价、产品、任务、自动化、授权与退订、满意度调查、响应时限（SLA）。
+- **销售助手（AI）：** 带审批的自动跟进、线索评分与流失风险、聊天内收款、语音转文字、链接点击追踪、聊天翻译、最佳发送时间、会话质量评分、紧急提醒、客户简报、向 CRM 提问、付款凭证识别、通话纪要、情绪变化、竞争对手提及、每日/每周经营摘要、收入预测与目标、客户异议、成交日期预测、下一步推荐商品、回复建议、智能分配和沉默客户唤回（全部也可通过 REST API 与 MCP 工具使用；详情见英文 README 第 1–30 节）。
+- **API 与 MCP：** 每项功能都可通过 `/api/v1` 和 MCP 工具访问，并按团队角色控制权限。
+- **多语言界面：** 26 种语言，包括简体中文；在界面中随时切换。
