@@ -45,6 +45,7 @@
     <link href="{!! url('assets/css/app.css') !!}" rel="stylesheet">
 </head>
 <body>
+    @include('layouts.partials.demo-banner')
     
     {{-- Guests have no navbar, so the language selector floats in the top-right corner --}}
     @guest

@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "इस ग्राहक का एक डील इनके पास है",
     ":n open conversations": ":n खुली बातचीत",
     "Quality :s of 5": "गुणवत्ता :s में से 5",
-    "The customer has not written yet.": "ग्राहक ने अभी तक नहीं लिखा है।"
+    "The customer has not written yet.": "ग्राहक ने अभी तक नहीं लिखा है।",
+    "Demo mode": "डेमो मोड",
+    "made-up data; nothing is sent to real customers.": "नकली डेटा; वास्तविक ग्राहकों को कुछ भी नहीं भेजा जाता।",
+    "Sign in with": "इससे साइन इन करें",
+    "one login for each team role": "हर टीम भूमिका के लिए एक लॉगिन",
+    "Not available in demo mode.": "डेमो मोड में उपलब्ध नहीं है।"
 }

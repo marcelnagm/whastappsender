@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "ఈ కస్టమర్‌తో ఒక డీల్ ఉంది",
     ":n open conversations": ":n ఓపెన్ సంభాషణలు",
     "Quality :s of 5": "నాణ్యత :s లో 5",
-    "The customer has not written yet.": "కస్టమర్ ఇంకా వ్రాయలేదు."
+    "The customer has not written yet.": "కస్టమర్ ఇంకా వ్రాయలేదు.",
+    "Demo mode": "డెమో మోడ్",
+    "made-up data; nothing is sent to real customers.": "కల్పిత డేటా; నిజమైన కస్టమర్లకు ఏదీ పంపబడదు.",
+    "Sign in with": "దీంతో సైన్ ఇన్ చేయండి",
+    "one login for each team role": "ప్రతి టీమ్ పాత్రకు ఒక లాగిన్",
+    "Not available in demo mode.": "డెమో మోడ్‌లో అందుబాటులో లేదు."
 }

@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "このお客様との商談を担当しています",
     ":n open conversations": ":n 件の未対応の会話",
     "Quality :s of 5": "品質 :s / 5",
-    "The customer has not written yet.": "お客様はまだメッセージを送っていません。"
+    "The customer has not written yet.": "お客様はまだメッセージを送っていません。",
+    "Demo mode": "デモモード",
+    "made-up data; nothing is sent to real customers.": "架空のデータです。実際の顧客には何も送信されません。",
+    "Sign in with": "次でサインイン",
+    "one login for each team role": "チームの役割ごとに1つのログイン",
+    "Not available in demo mode.": "デモモードでは利用できません。"
 }

@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "Ведёт сделку с этим клиентом",
     ":n open conversations": ":n открытых диалогов",
     "Quality :s of 5": "Качество :s из 5",
-    "The customer has not written yet.": "Клиент ещё не написал."
+    "The customer has not written yet.": "Клиент ещё не написал.",
+    "Demo mode": "Демо-режим",
+    "made-up data; nothing is sent to real customers.": "вымышленные данные; ничего не отправляется реальным клиентам.",
+    "Sign in with": "Войти через",
+    "one login for each team role": "один логин для каждой роли в команде",
+    "Not available in demo mode.": "Недоступно в демо-режиме."
 }

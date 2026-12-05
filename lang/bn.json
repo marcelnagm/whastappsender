@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "এই গ্রাহকের সাথে একটি ডিল রয়েছে",
     ":n open conversations": ":n টি খোলা কথোপকথন",
     "Quality :s of 5": "মান :s / ৫",
-    "The customer has not written yet.": "গ্রাহক এখনও কিছু লেখেননি।"
+    "The customer has not written yet.": "গ্রাহক এখনও কিছু লেখেননি।",
+    "Demo mode": "ডেমো মোড",
+    "made-up data; nothing is sent to real customers.": "কাল্পনিক ডেটা; প্রকৃত গ্রাহকদের কাছে কিছুই পাঠানো হয় না।",
+    "Sign in with": "এর মাধ্যমে সাইন ইন করুন",
+    "one login for each team role": "প্রতিটি দলের ভূমিকার জন্য একটি লগইন",
+    "Not available in demo mode.": "ডেমো মোডে উপলব্ধ নয়।"
 }

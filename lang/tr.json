@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "Bu müşteriyle ilgili bir fırsatın sahibi",
     ":n open conversations": ":n açık konuşma",
     "Quality :s of 5": "Kalite :s / 5",
-    "The customer has not written yet.": "Müşteri henüz yazmadı."
+    "The customer has not written yet.": "Müşteri henüz yazmadı.",
+    "Demo mode": "Demo modu",
+    "made-up data; nothing is sent to real customers.": "uydurma veriler; gerçek müşterilere hiçbir şey gönderilmez.",
+    "Sign in with": "Şununla giriş yap",
+    "one login for each team role": "her ekip rolü için tek bir giriş",
+    "Not available in demo mode.": "Demo modunda kullanılamaz."
 }

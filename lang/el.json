@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "Έχει μια συμφωνία με αυτόν τον πελάτη",
     ":n open conversations": ":n ανοιχτές συνομιλίες",
     "Quality :s of 5": "Ποιότητα :s από 5",
-    "The customer has not written yet.": "Ο πελάτης δεν έχει γράψει ακόμη."
+    "The customer has not written yet.": "Ο πελάτης δεν έχει γράψει ακόμη.",
+    "Demo mode": "Λειτουργία demo",
+    "made-up data; nothing is sent to real customers.": "πλασματικά δεδομένα· τίποτα δεν αποστέλλεται σε πραγματικούς πελάτες.",
+    "Sign in with": "Σύνδεση με",
+    "one login for each team role": "ένας λογαριασμός σύνδεσης για κάθε ρόλο ομάδας",
+    "Not available in demo mode.": "Μη διαθέσιμο στη λειτουργία demo."
 }

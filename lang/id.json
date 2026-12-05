@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "Memiliki deal dengan pelanggan ini",
     ":n open conversations": ":n percakapan terbuka",
     "Quality :s of 5": "Kualitas :s dari 5",
-    "The customer has not written yet.": "Pelanggan belum mengirim pesan."
+    "The customer has not written yet.": "Pelanggan belum mengirim pesan.",
+    "Demo mode": "Mode demo",
+    "made-up data; nothing is sent to real customers.": "data fiktif; tidak ada yang dikirim ke pelanggan sungguhan.",
+    "Sign in with": "Masuk dengan",
+    "one login for each team role": "satu login untuk setiap peran tim",
+    "Not available in demo mode.": "Tidak tersedia dalam mode demo."
 }

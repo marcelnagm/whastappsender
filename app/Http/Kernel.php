@@ -30,6 +30,7 @@ class Kernel extends HttpKernel
             \Illuminate\Session\Middleware\StartSession::class,
             // Defines the language of the request (user > session > cookie > browser > default)
             \App\Http\Middleware\SetLocale::class,
+            \App\Http\Middleware\DemoGuard::class,
             // \Illuminate\Session\Middleware\AuthenticateSession::class,
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,

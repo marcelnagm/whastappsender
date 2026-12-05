@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "É dono de uma negociação com este cliente",
     ":n open conversations": ":n conversas abertas",
     "Quality :s of 5": "Qualidade :s de 5",
-    "The customer has not written yet.": "O cliente ainda não escreveu."
+    "The customer has not written yet.": "O cliente ainda não escreveu.",
+    "Demo mode": "Modo demo",
+    "made-up data; nothing is sent to real customers.": "dados fictícios; nada é enviado a clientes reais.",
+    "Sign in with": "Entrar com",
+    "one login for each team role": "um login para cada função da equipe",
+    "Not available in demo mode.": "Não disponível no modo demo."
 }

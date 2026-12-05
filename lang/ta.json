@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "இந்த வாடிக்கையாளருடன் ஒரு ஒப்பந்தம் உள்ளது",
     ":n open conversations": ":n திறந்த உரையாடல்கள்",
     "Quality :s of 5": "தரம் :s இல் 5",
-    "The customer has not written yet.": "வாடிக்கையாளர் இன்னும் எழுதவில்லை."
+    "The customer has not written yet.": "வாடிக்கையாளர் இன்னும் எழுதவில்லை.",
+    "Demo mode": "demo பயன்முறை",
+    "made-up data; nothing is sent to real customers.": "கற்பனைத் தரவு; உண்மையான வாடிக்கையாளர்களுக்கு எதுவும் அனுப்பப்படாது.",
+    "Sign in with": "இதன் மூலம் உள்நுழையவும்",
+    "one login for each team role": "ஒவ்வொரு குழுப் பாத்திரத்திற்கும் ஒரு உள்நுழைவு",
+    "Not available in demo mode.": "டெமோ பயன்முறையில் கிடைக்காது."
 }

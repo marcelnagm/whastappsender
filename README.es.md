@@ -33,6 +33,17 @@ sudo ./install.sh vps --domain sama.ejemplo.com --email tu@ejemplo.com --admin-e
 5. **Reporte:** *IA y automatización → Insights del negocio → Generar reporte*.
 6. **Equipo:** *Configuración → Equipo*, con un rol para cada persona.
 
+## Modo presentación (demo)
+
+Para mostrar el sistema "funcionando" con datos ficticios (tienda de regalos y café), en una instalación **separada, nunca con datos reales**:
+
+```bash
+DEMO_MODE=true            # en el .env de la instalación de demostración
+php artisan demo:seed --fresh   # BORRA todo, migra de nuevo y crea los datos de ejemplo
+```
+
+Entra con `demo@sama.demo` (dueño) o con un login por rol: `rafael` (administrador), `beatriz` (aprobador), `camila` (creadora), `diego` (lanzador), `fernanda` y `lucas` (agentes), `paulo` (analista), todos `@sama.demo`, contraseña `demo1234`. Hay contactos, conversaciones en varios canales, embudo, campañas y todas las funciones del copiloto con datos. Un aviso amarillo indica el modo demo y **no se envía nada de verdad**. Detalles en el [README en inglés](README.md#-presentation-demo-mode).
+
 ## Roles del equipo
 
 El dueño de la cuenta (usuario contratante) tiene todo, incluido plan y facturación. Cada persona del equipo entra con su propio login y recibe un rol; lo que el rol no tiene responde `403`, en la pantalla, en la API y en las herramientas MCP.

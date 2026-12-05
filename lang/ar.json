@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "يملك صفقة مع هذا العميل",
     ":n open conversations": ":n محادثات مفتوحة",
     "Quality :s of 5": "الجودة :s من 5",
-    "The customer has not written yet.": "لم يكتب العميل بعد."
+    "The customer has not written yet.": "لم يكتب العميل بعد.",
+    "Demo mode": "وضع العرض",
+    "made-up data; nothing is sent to real customers.": "بيانات وهمية؛ لا يُرسل شيء إلى العملاء الحقيقيين.",
+    "Sign in with": "تسجيل الدخول باستخدام",
+    "one login for each team role": "تسجيل دخول واحد لكل دور في الفريق",
+    "Not available in demo mode.": "غير متاح في وضع العرض."
 }

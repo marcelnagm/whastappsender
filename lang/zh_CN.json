@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "负责该客户的一笔商机",
     ":n open conversations": ":n 个未结会话",
     "Quality :s of 5": "质量 :s/5",
-    "The customer has not written yet.": "客户尚未发送消息。"
+    "The customer has not written yet.": "客户尚未发送消息。",
+    "Demo mode": "演示模式",
+    "made-up data; nothing is sent to real customers.": "模拟数据；不会向真实客户发送任何内容。",
+    "Sign in with": "登录方式",
+    "one login for each team role": "每个团队角色一个登录账号",
+    "Not available in demo mode.": "演示模式下不可用。"
 }

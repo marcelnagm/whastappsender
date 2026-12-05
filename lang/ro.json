@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "Are o afacere cu acest client",
     ":n open conversations": ":n conversații deschise",
     "Quality :s of 5": "Calitate :s din 5",
-    "The customer has not written yet.": "Clientul nu a scris încă."
+    "The customer has not written yet.": "Clientul nu a scris încă.",
+    "Demo mode": "Mod demonstrativ",
+    "made-up data; nothing is sent to real customers.": "date fictive; nimic nu este trimis clienților reali.",
+    "Sign in with": "Conectează-te cu",
+    "one login for each team role": "un singur cont de autentificare pentru fiecare rol din echipă",
+    "Not available in demo mode.": "Indisponibil în modul demonstrativ."
 }

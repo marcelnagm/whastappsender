@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "Vlastní obchod s tímto zákazníkem",
     ":n open conversations": ":n otevřených konverzací",
     "Quality :s of 5": "Kvalita :s z 5",
-    "The customer has not written yet.": "Zákazník zatím nenapsal."
+    "The customer has not written yet.": "Zákazník zatím nenapsal.",
+    "Demo mode": "Demo režim",
+    "made-up data; nothing is sent to real customers.": "smyšlená data; žádná data nejsou odesílána skutečným zákazníkům.",
+    "Sign in with": "Přihlásit se pomocí",
+    "one login for each team role": "jedno přihlášení pro každou roli v týmu",
+    "Not available in demo mode.": "V demo režimu není k dispozici."
 }

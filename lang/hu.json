@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "Van ügylete ezzel az ügyféllel",
     ":n open conversations": ":n nyitott beszélgetés",
     "Quality :s of 5": "Minőség: :s / 5",
-    "The customer has not written yet.": "Az ügyfél még nem írt."
+    "The customer has not written yet.": "Az ügyfél még nem írt.",
+    "Demo mode": "Demó mód",
+    "made-up data; nothing is sent to real customers.": "kitalált adatok; semmi nem kerül valódi ügyfelekhez.",
+    "Sign in with": "Bejelentkezés ezzel:",
+    "one login for each team role": "egy bejelentkezés minden csapatszerepkörhöz",
+    "Not available in demo mode.": "Demó módban nem elérhető."
 }

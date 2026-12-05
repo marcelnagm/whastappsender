@@ -140,6 +140,7 @@ Real screens of the system running with **fictional demo data** (a plant shop). 
 | [Response SLA](#-response-sla) | Alert and escalation when a customer waits too long for the first answer, counting only opening hours |
 | [Scheduled messages](#-scheduled-messages) | Type now, send later from the chat: at a chosen time, in your name, cancelled if the customer answers first |
 | [Quick replies](#-quick-replies) | Canned answers shared by the team: type `/shortcut` in the chat, with variables like the customer's name |
+| [Presentation (demo) mode](#-presentation-demo-mode) | Run the system with made-up data and one login per role, with nothing sent for real |
 | [Team & roles](#-team--roles-sub-users) | Sub-users working for the contract account (admin, approver, creator, sender, attendant, analyst) |
 | [Audience & approval](#-audience--approval-of-campaigns) | Choose the audience by score and channels; approval flow before sending |
 | [Fair Send Queue](#️-fair-send-queue) | Balanced batches across users and sessions, with plan priority |
@@ -1607,6 +1608,39 @@ Open **Quick replies** in the menu to build the team's library of canned answers
 
 * * *
 
+## 🎬 Presentation (demo) mode
+
+Show the system "running" with made-up data, for a sales demo, a training or a video. **Use it only on a separate demo installation, never on real data.**
+
+```bash
+# .env of the demo installation
+DEMO_MODE=true
+DEMO_PASSWORD=demo1234        # password of every demo login (shown on the login page)
+DEMO_AUTO_RESET=false         # true = the scheduler re-creates the demo data every hour
+
+php artisan demo:seed --fresh   # DROPS every table, migrates again and fills the demo data
+```
+
+`demo:seed` refuses to run unless `DEMO_MODE=true`, and without `--fresh` it refuses a database that already has users, so it cannot touch a real account by accident.
+
+**What you get** ("Loja Aurora", a gift and coffee shop; every date is relative to today, so it always looks current): 8 products and 5 companies, **36 contacts** (scores, consent, lifecycle, churn risk, birthdays, segments), **12 conversations** on WhatsApp, Telegram, Instagram and e-mail with labels, notes, assignment, a customer asking for a person and scheduled messages, a **sales funnel with 18 deals** and their items, 3 proposals, tasks, activities, automations, a follow-up sequence, a lead form, a booking page, an outbound webhook, CSAT, SLA events and team goals, **4 campaigns** (approved, pending and draft) with sent messages, 5 knowledge-base articles and 6 quick replies, an AI agent and **every copilot feature with data**: drafts waiting for approval, summaries, sentiment, urgency alerts, objections, competitor mentions, quality scores, a payment proof, a call note, a tracked link with clicks, a daily summary, AI usage and the Business plan with invoices.
+
+**One login for each role** (password `DEMO_PASSWORD`), to show what each person sees:
+
+| Login | Role |
+|---|---|
+| `demo@sama.demo` | Account owner (everything, billing and the admin area) |
+| `rafael@sama.demo` | Administrator |
+| `beatriz@sama.demo` | Approver |
+| `camila@sama.demo` | Campaign creator |
+| `diego@sama.demo` | Sender |
+| `fernanda@sama.demo`, `lucas@sama.demo` | Attendants |
+| `paulo@sama.demo` | Analyst |
+
+**Safe by design:** a yellow banner says "Demo mode"; every outbound HTTP call (WhatsApp, AI providers, webhooks, payment gateways) gets a harmless fake answer and e-mail goes to the log, so **nothing reaches a real customer or provider**; the demo AI key is not real (AI answers are not generated); wiping the contacts (`/contact/clean`) and changing passwords are blocked. Anything else can be tried freely, and `php artisan demo:seed --fresh` (or `DEMO_AUTO_RESET`) puts everything back.
+
+**Check it:** `DEMO_SMOKE=1 DEMO_MODE=true DB_CONNECTION=mysql php vendor/bin/phpunit tests/Feature/DemoSmokeTest.php` opens every screen and every readable API route as each demo login and fails on any server error. It needs the MySQL/MariaDB database filled by `demo:seed` and is skipped in the normal test run.
+
 ## 👥 Team & roles (sub-users)
 
 A **contract user** (the account owner) can add **sub-users** who work for that account. A member signs in with **their own login**, but everything runs on the
@@ -1895,6 +1929,7 @@ All variables live in `.env` (copy `.env.example`, which carries the same commen
 | `COPILOT_PROOF_MAX_MB` | 8 | Largest image read as a payment proof |
 | `COPILOT_CALL_MAX_MB` / `COPILOT_CALL_MAX_CHARS` | 25 / 20000 | Largest recording and longest transcript summarised |
 | `AI_VISION_MODEL_GROQ` / `AI_VISION_MODEL_OPENAI` | meta-llama/llama-4-scout-17b-16e-instruct / gpt-4o-mini | Vision models that read payment proofs |
+| `DEMO_MODE` / `DEMO_PASSWORD` / `DEMO_AUTO_RESET` | false / demo1234 / false | Presentation mode (see above): banner, no real sending, demo logins, hourly reset |
 | `COPILOT_URGENCY_MIN_SCORE` / `COPILOT_URGENCY_COOLDOWN_HOURS` | 35 / 6 | Minimum score to flag a conversation and hours before the same chat is flagged again |
 | `COPILOT_ASK_MAX_DATA_CHARS` | 6000 | Largest data block sent to the AI to phrase an answer in Ask your CRM |
 | `COPILOT_QA_MIN_MESSAGES` | 4 | Fewer messages than this are not scored |

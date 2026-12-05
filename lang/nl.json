@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "Heeft een deal met deze klant",
     ":n open conversations": ":n open gesprekken",
     "Quality :s of 5": "Kwaliteit :s van 5",
-    "The customer has not written yet.": "De klant heeft nog niets geschreven."
+    "The customer has not written yet.": "De klant heeft nog niets geschreven.",
+    "Demo mode": "Demomodus",
+    "made-up data; nothing is sent to real customers.": "verzonnen gegevens; er wordt niets naar echte klanten verstuurd.",
+    "Sign in with": "Inloggen met",
+    "one login for each team role": "één login per teamrol",
+    "Not available in demo mode.": "Niet beschikbaar in demomodus."
 }

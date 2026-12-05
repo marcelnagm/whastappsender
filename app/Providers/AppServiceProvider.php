@@ -32,6 +32,12 @@ class AppServiceProvider extends ServiceProvider
         // @teamcan('chat') ... @endteamcan : true for the account owner, role-based for team members ('owner' = owner only)
         \Illuminate\Support\Facades\Blade::if('teamcan', fn ($permission) => app(\App\Services\Team\TeamContext::class)->can($permission));
 
+        // presentation mode: nothing leaves the server (every outbound HTTP call gets a harmless fake answer and e-mail goes to the log)
+        if (config('demo.enabled')) {
+            config(['mail.default' => 'log']);
+            \Illuminate\Support\Facades\Http::fake(['*' => \Illuminate\Support\Facades\Http::response(['demo' => true, 'status' => 'PENDING', 'key' => ['id' => 'demo-message'], 'text' => 'Demonstração: nenhuma mensagem real foi enviada.'], 200)]);
+        }
+
         if (config('app.env') === 'production' || env('FORCE_HTTPS', false)) {
             URL::forceScheme('https');
         }

@@ -33,6 +33,17 @@ sudo ./install.sh vps --domain sama.exemplo.com --email voce@exemplo.com --admin
 5. **Relatório:** *IA e automação → Insights do negócio → Gerar relatório*.
 6. **Equipe:** *Configurações → Equipe*, com um papel para cada pessoa.
 
+## Modo apresentação (demo)
+
+Para mostrar o sistema "rodando" com dados fictícios (loja de presentes e cafés), numa instalação **separada, nunca com dados reais**:
+
+```bash
+DEMO_MODE=true            # no .env da instalação de demonstração
+php artisan demo:seed --fresh   # APAGA tudo, migra de novo e cria os dados de exemplo
+```
+
+Entre com `demo@sama.demo` (dono) ou com um login por papel: `rafael` (administrador), `beatriz` (aprovador), `camila` (criadora), `diego` (disparador), `fernanda` e `lucas` (atendentes), `paulo` (analista), todos `@sama.demo`, senha `demo1234`. Há contatos, conversas em vários canais, funil, campanhas e todas as funções do copiloto com dados. Um aviso amarelo indica o modo demo e **nada é enviado de verdade**. Detalhes no [README em inglês](README.md#-presentation-demo-mode).
+
 ## Papéis da equipe
 
 O dono da conta (usuário contratante) tem tudo, inclusive plano e cobrança. Cada pessoa da equipe entra com o próprio login e recebe um papel; o que não está liberado para o papel responde `403`, na tela, na API e nas ferramentas MCP.

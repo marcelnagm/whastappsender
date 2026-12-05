@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "Đang phụ trách một giao dịch với khách hàng này",
     ":n open conversations": ":n cuộc trò chuyện đang mở",
     "Quality :s of 5": "Chất lượng :s trên 5",
-    "The customer has not written yet.": "Khách hàng chưa nhắn tin."
+    "The customer has not written yet.": "Khách hàng chưa nhắn tin.",
+    "Demo mode": "Chế độ demo",
+    "made-up data; nothing is sent to real customers.": "dữ liệu giả; không có gì được gửi tới khách hàng thật.",
+    "Sign in with": "Đăng nhập bằng",
+    "one login for each team role": "một tài khoản đăng nhập cho mỗi vai trò trong nhóm",
+    "Not available in demo mode.": "Không khả dụng trong chế độ demo."
 }

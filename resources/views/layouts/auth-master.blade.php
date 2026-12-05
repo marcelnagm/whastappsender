@@ -112,6 +112,7 @@
     <link href="signin.css" rel="stylesheet">
 </head>
 <body class="text-center">
+    @include('layouts.partials.demo-banner')
 
     {{-- Language selector (plain <select>: this layout does not load the Bootstrap JS) --}}
     <div style="position: fixed; top: 1rem; right: 1rem; z-index: 1050; max-width: 200px;">

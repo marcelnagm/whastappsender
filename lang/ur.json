@@ -2514,5 +2514,10 @@
     "Owns a deal with this customer": "اس گاہک کے ساتھ ایک ڈیل آپ کے پاس ہے",
     ":n open conversations": ":n کھلی گفتگوئیں",
     "Quality :s of 5": "معیار :s میں سے 5",
-    "The customer has not written yet.": "گاہک نے ابھی تک نہیں لکھا۔"
+    "The customer has not written yet.": "گاہک نے ابھی تک نہیں لکھا۔",
+    "Demo mode": "ڈیمو موڈ",
+    "made-up data; nothing is sent to real customers.": "فرضی ڈیٹا؛ حقیقی صارفین کو کچھ بھی نہیں بھیجا جاتا۔",
+    "Sign in with": "اس کے ذریعے سائن ان کریں",
+    "one login for each team role": "ہر ٹیم کردار کے لیے ایک لاگ ان",
+    "Not available in demo mode.": "ڈیمو موڈ میں دستیاب نہیں۔"
 }
