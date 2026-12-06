@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "verzonnen gegevens; er wordt niets naar echte klanten verstuurd.",
     "Sign in with": "Inloggen met",
     "one login for each team role": "één login per teamrol",
-    "Not available in demo mode.": "Niet beschikbaar in demomodus."
+    "Not available in demo mode.": "Niet beschikbaar in demomodus.",
+    "Disconnected since": "Verbroken sinds",
+    "Danger zone": "Gevarenzone",
+    "Delete every contact of the account?": "Alle contacten van het account verwijderen?",
+    "Removes every contact. Contacts with message history are kept.": "Verwijdert alle contacten. Contacten met berichtgeschiedenis blijven behouden.",
+    "Type DELETE to confirm.": "Typ DELETE om te bevestigen.",
+    "Clear all contacts": "Alle contacten wissen",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "Contacten gewist: :deleted verwijderd, :kept behouden vanwege berichtgeschiedenis."
 }

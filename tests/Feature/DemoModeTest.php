@@ -44,7 +44,7 @@ class DemoModeTest extends TestCase
     {
         $u = User::create(['name' => 'D', 'email' => 'd@t.dev', 'username' => 'd', 'password' => 'x', 'role' => 'admin']);
         config(['demo.enabled' => true]);
-        $this->actingAs($u)->get('/contact/clean')->assertRedirect();
+        $this->actingAs($u)->post('/contact/clean', ['confirm' => 'DELETE'])->assertRedirect();
         $this->assertSame(session('error'), __('Not available in demo mode.'));
     }
 

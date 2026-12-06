@@ -182,11 +182,15 @@ class ContactController extends ApiController
         return $this->success(['skipped_by_plan_limit' => $import->skipped], 'Contacts imported.');
     }
 
-    public function clean()
+    /** Destructive: needs `confirm: true`. Contacts with message history are kept (`kept`). */
+    public function clean(Request $request)
     {
-        $count = Contact::where('user_id', Auth::id())->delete();
+        if (!$request->boolean('confirm')) {
+            return $this->success(null, 'Send confirm=true to delete every contact.', 422);
+        }
+        $r = app(\App\Services\Contacts\ContactCleaner::class)->clear((int) Auth::id());
 
-        return $this->success(['deleted' => $count], 'All contacts cleared.');
+        return $this->success($r, 'Contacts cleared.');
     }
 
     public function syncPhoto(Contact $contact)

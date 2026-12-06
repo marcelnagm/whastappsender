@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "模拟数据；不会向真实客户发送任何内容。",
     "Sign in with": "登录方式",
     "one login for each team role": "每个团队角色一个登录账号",
-    "Not available in demo mode.": "演示模式下不可用。"
+    "Not available in demo mode.": "演示模式下不可用。",
+    "Disconnected since": "断开连接时间",
+    "Danger zone": "危险区域",
+    "Delete every contact of the account?": "要删除账户的所有联系人吗？",
+    "Removes every contact. Contacts with message history are kept.": "将删除所有联系人。有消息记录的联系人会被保留。",
+    "Type DELETE to confirm.": "输入 DELETE 以确认。",
+    "Clear all contacts": "清空所有联系人",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "已清空联系人：删除 :deleted 个，因有消息记录保留 :kept 个。"
 }

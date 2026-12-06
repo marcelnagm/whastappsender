@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "فرضی ڈیٹا؛ حقیقی صارفین کو کچھ بھی نہیں بھیجا جاتا۔",
     "Sign in with": "اس کے ذریعے سائن ان کریں",
     "one login for each team role": "ہر ٹیم کردار کے لیے ایک لاگ ان",
-    "Not available in demo mode.": "ڈیمو موڈ میں دستیاب نہیں۔"
+    "Not available in demo mode.": "ڈیمو موڈ میں دستیاب نہیں۔",
+    "Disconnected since": "اس وقت سے منقطع",
+    "Danger zone": "خطرے کا علاقہ",
+    "Delete every contact of the account?": "اکاؤنٹ کے تمام رابطے حذف کریں؟",
+    "Removes every contact. Contacts with message history are kept.": "تمام رابطے حذف ہو جائیں گے۔ جن رابطوں کی پیغامات کی تاریخ ہے وہ محفوظ رہیں گے۔",
+    "Type DELETE to confirm.": "تصدیق کے لیے DELETE ٹائپ کریں۔",
+    "Clear all contacts": "تمام رابطے صاف کریں",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "رابطے صاف کیے گئے: :deleted حذف ہوئے، :kept محفوظ رہے کیونکہ ان کی پیغامات کی تاریخ ہے۔"
 }

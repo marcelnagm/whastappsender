@@ -307,7 +307,7 @@ curl -X POST https://your-domain.com/api/v1/tools/chain \
 | `delete_contact` | Delete a contact |
 | `bulk_delete_contacts` | Delete multiple contacts |
 | `bulk_update_contact_status` | Update status (`ativo`, `inativo`, `no-whatsapp`) |
-| `clear_contacts` | Delete all contacts for the current user |
+| `clear_contacts` | Delete all contacts of the account; **`confirm: true` is required**, contacts with message history are kept (`kept`). REST: `DELETE /contacts` with `{"confirm": true}` |
 | `sync_contact_photo` | Sync profile photo from WhatsApp |
 | `get_contact_ranking` | Contacts ordered by score with tier and breakdown (`tier`, `limit`) |
 | `rescore_contact` | Recalculate one contact's automatic score now |
@@ -1637,7 +1637,7 @@ php artisan demo:seed --fresh   # DROPS every table, migrates again and fills th
 | `fernanda@sama.demo`, `lucas@sama.demo` | Attendants |
 | `paulo@sama.demo` | Analyst |
 
-**Safe by design:** a yellow banner says "Demo mode"; every outbound HTTP call (WhatsApp, AI providers, webhooks, payment gateways) gets a harmless fake answer and e-mail goes to the log, so **nothing reaches a real customer or provider**; the demo AI key is not real (AI answers are not generated); wiping the contacts (`/contact/clean`) and changing passwords are blocked. Anything else can be tried freely, and `php artisan demo:seed --fresh` (or `DEMO_AUTO_RESET`) puts everything back.
+**Safe by design:** a yellow banner says "Demo mode"; every outbound HTTP call (WhatsApp, AI providers, webhooks, payment gateways) gets a harmless fake answer and e-mail goes to the log, so **nothing reaches a real customer or provider**; the demo AI key is not real (AI answers are not generated); wiping the contacts (`POST /contact/clean`, which also needs the typed word `DELETE`; the API twin `DELETE /api/v1/contacts` needs `confirm=true`) and changing passwords are blocked. Anything else can be tried freely, and `php artisan demo:seed --fresh` (or `DEMO_AUTO_RESET`) puts everything back.
 
 **Check it:** `DEMO_SMOKE=1 DEMO_MODE=true DB_CONNECTION=mysql php vendor/bin/phpunit tests/Feature/DemoSmokeTest.php` opens every screen and every readable API route as each demo login and fails on any server error. It needs the MySQL/MariaDB database filled by `demo:seed` and is skipped in the normal test run.
 

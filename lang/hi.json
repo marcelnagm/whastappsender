@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "नकली डेटा; वास्तविक ग्राहकों को कुछ भी नहीं भेजा जाता।",
     "Sign in with": "इससे साइन इन करें",
     "one login for each team role": "हर टीम भूमिका के लिए एक लॉगिन",
-    "Not available in demo mode.": "डेमो मोड में उपलब्ध नहीं है।"
+    "Not available in demo mode.": "डेमो मोड में उपलब्ध नहीं है।",
+    "Disconnected since": "तब से डिस्कनेक्टेड",
+    "Danger zone": "खतरे वाला क्षेत्र",
+    "Delete every contact of the account?": "खाते के सभी संपर्क हटाएँ?",
+    "Removes every contact. Contacts with message history are kept.": "सभी संपर्क हटा दिए जाएँगे। जिन संपर्कों का संदेश इतिहास है, वे रखे जाएँगे।",
+    "Type DELETE to confirm.": "पुष्टि के लिए DELETE लिखें।",
+    "Clear all contacts": "सभी संपर्क साफ़ करें",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "संपर्क साफ़ किए गए: :deleted हटाए गए, :kept रखे गए क्योंकि उनका संदेश इतिहास है।"
 }

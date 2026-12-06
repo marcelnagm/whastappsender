@@ -242,13 +242,14 @@ class ContactController extends Controller
         return redirect()->route('contacts.index')
             ->with('success', __('Contact imported') . $note);
     }
+    /** Removes every contact of the account. Needs the word DELETE typed by the person; contacts with message history are kept. */
     public function clean(Request $request)
     {
-
-        Contact::where('user_id', Auth::user()->id)->delete();
+        $request->validate(['confirm' => ['required', 'in:DELETE']], ['confirm.in' => __('Type DELETE to confirm.'), 'confirm.required' => __('Type DELETE to confirm.')]);
+        $r = app(\App\Services\Contacts\ContactCleaner::class)->clear((int) Auth::id());
 
         return redirect()->route('contacts.index')
-            ->with('success', __('Contacts Cleared'));
+            ->with('success', $r['kept'] > 0 ? __('Contacts cleared: :deleted removed, :kept kept because they have message history.', $r) : __('Contacts Cleared'));
     }
 
     /** A contact of the logged account (admins reach any); someone else's id is a 404. */

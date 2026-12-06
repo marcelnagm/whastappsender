@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "கற்பனைத் தரவு; உண்மையான வாடிக்கையாளர்களுக்கு எதுவும் அனுப்பப்படாது.",
     "Sign in with": "இதன் மூலம் உள்நுழையவும்",
     "one login for each team role": "ஒவ்வொரு குழுப் பாத்திரத்திற்கும் ஒரு உள்நுழைவு",
-    "Not available in demo mode.": "டெமோ பயன்முறையில் கிடைக்காது."
+    "Not available in demo mode.": "டெமோ பயன்முறையில் கிடைக்காது.",
+    "Disconnected since": "அப்போதிலிருந்து துண்டிக்கப்பட்டது",
+    "Danger zone": "ஆபத்து மண்டலம்",
+    "Delete every contact of the account?": "கணக்கின் அனைத்து தொடர்புகளையும் நீக்கவா?",
+    "Removes every contact. Contacts with message history are kept.": "அனைத்து தொடர்புகளும் நீக்கப்படும். செய்தி வரலாறு உள்ள தொடர்புகள் வைக்கப்படும்.",
+    "Type DELETE to confirm.": "உறுதிப்படுத்த DELETE என தட்டச்சு செய்க.",
+    "Clear all contacts": "அனைத்து தொடர்புகளையும் அழி",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "தொடர்புகள் அழிக்கப்பட்டன: :deleted நீக்கப்பட்டன, செய்தி வரலாறு இருப்பதால் :kept வைக்கப்பட்டன."
 }

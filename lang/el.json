@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "πλασματικά δεδομένα· τίποτα δεν αποστέλλεται σε πραγματικούς πελάτες.",
     "Sign in with": "Σύνδεση με",
     "one login for each team role": "ένας λογαριασμός σύνδεσης για κάθε ρόλο ομάδας",
-    "Not available in demo mode.": "Μη διαθέσιμο στη λειτουργία demo."
+    "Not available in demo mode.": "Μη διαθέσιμο στη λειτουργία demo.",
+    "Disconnected since": "Αποσυνδέθηκε από",
+    "Danger zone": "Ζώνη κινδύνου",
+    "Delete every contact of the account?": "Διαγραφή όλων των επαφών του λογαριασμού;",
+    "Removes every contact. Contacts with message history are kept.": "Διαγράφει όλες τις επαφές. Οι επαφές με ιστορικό μηνυμάτων διατηρούνται.",
+    "Type DELETE to confirm.": "Πληκτρολογήστε DELETE για επιβεβαίωση.",
+    "Clear all contacts": "Εκκαθάριση όλων των επαφών",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "Εκκαθαρίστηκαν οι επαφές: :deleted διαγράφηκαν, :kept διατηρήθηκαν λόγω ιστορικού μηνυμάτων."
 }

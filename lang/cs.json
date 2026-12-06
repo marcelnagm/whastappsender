@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "smyšlená data; žádná data nejsou odesílána skutečným zákazníkům.",
     "Sign in with": "Přihlásit se pomocí",
     "one login for each team role": "jedno přihlášení pro každou roli v týmu",
-    "Not available in demo mode.": "V demo režimu není k dispozici."
+    "Not available in demo mode.": "V demo režimu není k dispozici.",
+    "Disconnected since": "Odpojeno od",
+    "Danger zone": "Nebezpečná zóna",
+    "Delete every contact of the account?": "Smazat všechny kontakty účtu?",
+    "Removes every contact. Contacts with message history are kept.": "Odstraní všechny kontakty. Kontakty s historií zpráv zůstanou zachovány.",
+    "Type DELETE to confirm.": "Pro potvrzení napište DELETE.",
+    "Clear all contacts": "Vymazat všechny kontakty",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "Kontakty vymazány: odstraněno :deleted, zachováno :kept kvůli historii zpráv."
 }

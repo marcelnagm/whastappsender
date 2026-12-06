@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "вигадані дані; нічого не надсилається реальним клієнтам.",
     "Sign in with": "Увійти через",
     "one login for each team role": "один логін для кожної ролі в команді",
-    "Not available in demo mode.": "Недоступно в демо-режимі."
+    "Not available in demo mode.": "Недоступно в демо-режимі.",
+    "Disconnected since": "Відключено з",
+    "Danger zone": "Небезпечна зона",
+    "Delete every contact of the account?": "Видалити всі контакти облікового запису?",
+    "Removes every contact. Contacts with message history are kept.": "Видаляє всі контакти. Контакти з історією повідомлень зберігаються.",
+    "Type DELETE to confirm.": "Введіть DELETE для підтвердження.",
+    "Clear all contacts": "Очистити всі контакти",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "Контакти очищено: видалено :deleted, збережено :kept через історію повідомлень."
 }

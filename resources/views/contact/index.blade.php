@@ -184,6 +184,19 @@
             </div>
         </div>
     </div>
+
+    @teamcan('team')
+    <details class="mt-4 border border-danger-subtle rounded p-3">
+        <summary class="text-danger fw-semibold">{{ __('Danger zone') }}</summary>
+        <form method="POST" action="{{ route('contacts.clear') }}" class="mt-3 d-flex flex-wrap gap-2 align-items-center" onsubmit="return confirm(@js(__('Delete every contact of the account?')))">
+            @csrf
+            <span class="small text-muted">{{ __('Removes every contact. Contacts with message history are kept.') }}</span>
+            <input type="text" name="confirm" class="form-control form-control-sm" style="max-width: 11rem" placeholder="{{ __('Type DELETE to confirm.') }}" autocomplete="off" required>
+            <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i> {{ __('Clear all contacts') }}</button>
+        </form>
+        @error('confirm')<div class="text-danger small mt-2">{{ $message }}</div>@enderror
+    </details>
+    @endteamcan
 </div>
 
 <script>

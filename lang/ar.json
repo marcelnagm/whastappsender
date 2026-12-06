@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "بيانات وهمية؛ لا يُرسل شيء إلى العملاء الحقيقيين.",
     "Sign in with": "تسجيل الدخول باستخدام",
     "one login for each team role": "تسجيل دخول واحد لكل دور في الفريق",
-    "Not available in demo mode.": "غير متاح في وضع العرض."
+    "Not available in demo mode.": "غير متاح في وضع العرض.",
+    "Disconnected since": "غير متصل منذ",
+    "Danger zone": "منطقة الخطر",
+    "Delete every contact of the account?": "هل تريد حذف جميع جهات الاتصال في الحساب؟",
+    "Removes every contact. Contacts with message history are kept.": "يزيل كل جهات الاتصال. يتم الاحتفاظ بجهات الاتصال التي لها سجل رسائل.",
+    "Type DELETE to confirm.": "اكتب DELETE للتأكيد.",
+    "Clear all contacts": "مسح جميع جهات الاتصال",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "تم مسح جهات الاتصال: تمت إزالة :deleted، وتم الاحتفاظ بـ :kept لوجود سجل رسائل لها."
 }

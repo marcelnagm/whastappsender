@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "вымышленные данные; ничего не отправляется реальным клиентам.",
     "Sign in with": "Войти через",
     "one login for each team role": "один логин для каждой роли в команде",
-    "Not available in demo mode.": "Недоступно в демо-режиме."
+    "Not available in demo mode.": "Недоступно в демо-режиме.",
+    "Disconnected since": "Отключено с",
+    "Danger zone": "Опасная зона",
+    "Delete every contact of the account?": "Удалить все контакты аккаунта?",
+    "Removes every contact. Contacts with message history are kept.": "Удаляет все контакты. Контакты с историей сообщений сохраняются.",
+    "Type DELETE to confirm.": "Введите DELETE для подтверждения.",
+    "Clear all contacts": "Очистить все контакты",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "Контакты очищены: удалено :deleted, сохранено :kept — у них есть история сообщений."
 }

@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "కల్పిత డేటా; నిజమైన కస్టమర్లకు ఏదీ పంపబడదు.",
     "Sign in with": "దీంతో సైన్ ఇన్ చేయండి",
     "one login for each team role": "ప్రతి టీమ్ పాత్రకు ఒక లాగిన్",
-    "Not available in demo mode.": "డెమో మోడ్‌లో అందుబాటులో లేదు."
+    "Not available in demo mode.": "డెమో మోడ్‌లో అందుబాటులో లేదు.",
+    "Disconnected since": "అప్పటి నుండి డిస్కనెక్ట్ అయింది",
+    "Danger zone": "ప్రమాద ప్రాంతం",
+    "Delete every contact of the account?": "ఖాతాలోని అన్ని కాంటాక్ట్‌లను తొలగించాలా?",
+    "Removes every contact. Contacts with message history are kept.": "అన్ని కాంటాక్ట్‌లు తొలగించబడతాయి. సందేశ చరిత్ర ఉన్న కాంటాక్ట్‌లు ఉంచబడతాయి.",
+    "Type DELETE to confirm.": "నిర్ధారించడానికి DELETE అని టైప్ చేయండి.",
+    "Clear all contacts": "అన్ని కాంటాక్ట్‌లను క్లియర్ చేయి",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "కాంటాక్ట్‌లు క్లియర్ అయ్యాయి: :deleted తొలగించబడ్డాయి, సందేశ చరిత్ర ఉన్నందున :kept ఉంచబడ్డాయి."
 }

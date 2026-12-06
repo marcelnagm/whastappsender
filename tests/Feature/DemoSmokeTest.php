@@ -74,7 +74,7 @@ class DemoSmokeTest extends TestCase
             '/companies/' . $first('companies'), '/contacts/' . $first('contacts'), '/contacts/' . $first('contacts') . '/edit', '/forms/' . $first('contact_forms') . '/edit', '/forms/' . $first('contact_forms') . '/submissions',
             '/proposals/' . $first('proposals'), '/billing/invoices/' . $first('invoices'), '/pipeline/deals/' . $first('deals') . '/items', '/pipeline/deals/' . $first('deals') . '/checklist',
             '/pipeline/deals/' . $first('deals') . '/followers', '/ai/agents/' . $first('ai_profiles') . '/edit', '/admin/users/' . $first('users') . '/edit', '/chat?chat=' . $first('chats'),
-            '/p/' . \DB::table('proposals')->value('token'), '/b/aurora', '/f/demoorcamento.js', '/l/bf2026', '/contact/' . $first('contacts') . '/data'];
+            '/p/' . \DB::table('proposals')->value('token'), '/b/aurora', '/f/demoorcamento.js', '/l/bf2026', '/contact/' . $first('contacts') . '/data', '/instances/' . $first('instances')];
         $bad = [];
         foreach ($uris as $uri) {
             $status = $this->get($uri)->getStatusCode();

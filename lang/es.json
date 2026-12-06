@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "datos ficticios; nada se envía a clientes reales.",
     "Sign in with": "Iniciar sesión con",
     "one login for each team role": "un inicio de sesión para cada rol del equipo",
-    "Not available in demo mode.": "No disponible en modo demo."
+    "Not available in demo mode.": "No disponible en modo demo.",
+    "Disconnected since": "Desconectado desde",
+    "Danger zone": "Zona de peligro",
+    "Delete every contact of the account?": "¿Eliminar todos los contactos de la cuenta?",
+    "Removes every contact. Contacts with message history are kept.": "Elimina todos los contactos. Los contactos con historial de mensajes se conservan.",
+    "Type DELETE to confirm.": "Escribe DELETE para confirmar.",
+    "Clear all contacts": "Vaciar todos los contactos",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "Contactos vaciados: :deleted eliminados, :kept conservados por tener historial de mensajes."
 }

@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "kitalált adatok; semmi nem kerül valódi ügyfelekhez.",
     "Sign in with": "Bejelentkezés ezzel:",
     "one login for each team role": "egy bejelentkezés minden csapatszerepkörhöz",
-    "Not available in demo mode.": "Demó módban nem elérhető."
+    "Not available in demo mode.": "Demó módban nem elérhető.",
+    "Disconnected since": "Kapcsolat megszakadt ekkortól",
+    "Danger zone": "Veszélyzóna",
+    "Delete every contact of the account?": "Törli a fiók összes kapcsolatát?",
+    "Removes every contact. Contacts with message history are kept.": "Eltávolítja az összes kapcsolatot. Az üzenetelőzménnyel rendelkező kapcsolatok megmaradnak.",
+    "Type DELETE to confirm.": "A megerősítéshez írja be: DELETE",
+    "Clear all contacts": "Összes kapcsolat törlése",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "Kapcsolatok törölve: :deleted eltávolítva, :kept megtartva, mert van üzenetelőzményük."
 }

@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "uydurma veriler; gerçek müşterilere hiçbir şey gönderilmez.",
     "Sign in with": "Şununla giriş yap",
     "one login for each team role": "her ekip rolü için tek bir giriş",
-    "Not available in demo mode.": "Demo modunda kullanılamaz."
+    "Not available in demo mode.": "Demo modunda kullanılamaz.",
+    "Disconnected since": "Bağlantı kesildi",
+    "Danger zone": "Tehlikeli bölge",
+    "Delete every contact of the account?": "Hesaptaki tüm kişiler silinsin mi?",
+    "Removes every contact. Contacts with message history are kept.": "Tüm kişileri kaldırır. Mesaj geçmişi olan kişiler korunur.",
+    "Type DELETE to confirm.": "Onaylamak için DELETE yazın.",
+    "Clear all contacts": "Tüm kişileri temizle",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "Kişiler temizlendi: :deleted kaldırıldı, mesaj geçmişi olduğu için :kept korundu."
 }

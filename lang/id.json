@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "data fiktif; tidak ada yang dikirim ke pelanggan sungguhan.",
     "Sign in with": "Masuk dengan",
     "one login for each team role": "satu login untuk setiap peran tim",
-    "Not available in demo mode.": "Tidak tersedia dalam mode demo."
+    "Not available in demo mode.": "Tidak tersedia dalam mode demo.",
+    "Disconnected since": "Terputus sejak",
+    "Danger zone": "Zona bahaya",
+    "Delete every contact of the account?": "Hapus semua kontak akun?",
+    "Removes every contact. Contacts with message history are kept.": "Menghapus semua kontak. Kontak yang memiliki riwayat pesan akan tetap disimpan.",
+    "Type DELETE to confirm.": "Ketik DELETE untuk mengonfirmasi.",
+    "Clear all contacts": "Hapus semua kontak",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "Kontak dihapus: :deleted dihapus, :kept disimpan karena memiliki riwayat pesan."
 }

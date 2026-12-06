@@ -79,7 +79,7 @@ class TeamAndApprovalTest extends TestCase
             $this->actingAs($agent)->get($url)->assertForbidden();
         }
         $this->actingAs($agent)->post('/contacts', ['name' => 'x', 'contact' => '5511911111111'])->assertForbidden();
-        $this->actingAs($agent)->get('/contact/clean')->assertForbidden();
+        $this->actingAs($agent)->post('/contact/clean', ['confirm' => 'DELETE'])->assertForbidden();
         $this->assertSame(1, Contact::where('user_id', $this->owner->id)->count());
     }
 

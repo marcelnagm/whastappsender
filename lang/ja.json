@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "架空のデータです。実際の顧客には何も送信されません。",
     "Sign in with": "次でサインイン",
     "one login for each team role": "チームの役割ごとに1つのログイン",
-    "Not available in demo mode.": "デモモードでは利用できません。"
+    "Not available in demo mode.": "デモモードでは利用できません。",
+    "Disconnected since": "切断日時",
+    "Danger zone": "危険ゾーン",
+    "Delete every contact of the account?": "アカウントのすべての連絡先を削除しますか？",
+    "Removes every contact. Contacts with message history are kept.": "すべての連絡先を削除します。メッセージ履歴のある連絡先は残ります。",
+    "Type DELETE to confirm.": "確認のため DELETE と入力してください。",
+    "Clear all contacts": "すべての連絡先を消去",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "連絡先を消去しました：:deleted 件削除、メッセージ履歴があるため :kept 件を保持。"
 }

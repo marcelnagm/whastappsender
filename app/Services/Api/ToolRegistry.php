@@ -65,7 +65,7 @@ class ToolRegistry
                 'ids' => ['type' => 'array', 'items' => ['type' => 'integer']],
                 'status' => ['type' => 'string', 'enum' => ['ativo', 'inativo', 'no-whatsapp']],
             ], ['ids', 'status']),
-            self::tool('clear_contacts', 'Delete all contacts for the current user.'),
+            self::tool('clear_contacts', 'Delete all contacts of the account (destructive: confirm must be true). Contacts with message history are kept and counted in `kept`.', ['confirm' => ['type' => 'boolean']], ['confirm']),
             self::tool('sync_contact_photo', 'Sync contact profile photo from WhatsApp.', [
                 'contact_id' => ['type' => 'integer'],
             ], ['contact_id']),

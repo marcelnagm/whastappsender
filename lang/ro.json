@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "date fictive; nimic nu este trimis clienților reali.",
     "Sign in with": "Conectează-te cu",
     "one login for each team role": "un singur cont de autentificare pentru fiecare rol din echipă",
-    "Not available in demo mode.": "Indisponibil în modul demonstrativ."
+    "Not available in demo mode.": "Indisponibil în modul demonstrativ.",
+    "Disconnected since": "Deconectat din",
+    "Danger zone": "Zonă periculoasă",
+    "Delete every contact of the account?": "Ștergi toate contactele din cont?",
+    "Removes every contact. Contacts with message history are kept.": "Elimină toate contactele. Contactele cu istoric de mesaje sunt păstrate.",
+    "Type DELETE to confirm.": "Scrie DELETE pentru confirmare.",
+    "Clear all contacts": "Șterge toate contactele",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "Contacte șterse: :deleted eliminate, :kept păstrate deoarece au istoric de mesaje."
 }

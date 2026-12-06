@@ -2519,5 +2519,12 @@
     "made-up data; nothing is sent to real customers.": "dữ liệu giả; không có gì được gửi tới khách hàng thật.",
     "Sign in with": "Đăng nhập bằng",
     "one login for each team role": "một tài khoản đăng nhập cho mỗi vai trò trong nhóm",
-    "Not available in demo mode.": "Không khả dụng trong chế độ demo."
+    "Not available in demo mode.": "Không khả dụng trong chế độ demo.",
+    "Disconnected since": "Đã ngắt kết nối từ",
+    "Danger zone": "Vùng nguy hiểm",
+    "Delete every contact of the account?": "Xóa tất cả liên hệ của tài khoản?",
+    "Removes every contact. Contacts with message history are kept.": "Xóa mọi liên hệ. Các liên hệ có lịch sử tin nhắn sẽ được giữ lại.",
+    "Type DELETE to confirm.": "Nhập DELETE để xác nhận.",
+    "Clear all contacts": "Xóa tất cả liên hệ",
+    "Contacts cleared: :deleted removed, :kept kept because they have message history.": "Đã xóa liên hệ: :deleted đã xóa, :kept được giữ lại vì có lịch sử tin nhắn."
 }
