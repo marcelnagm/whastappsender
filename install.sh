@@ -18,6 +18,11 @@
 #   --no-redis                  VPS: do not install Redis; keep the database queue and file cache
 #   --typebot                   VPS: prepare the self-hosted Typebot of the Docker stack (.docker/.env secrets + instructions)
 #   --groq-key KEY              Groq API key for the AI features
+#   --demo                      load made-up sample data for every section and switch on presentation (demo) mode;
+#                               asked for interactively when omitted; no real message is ever sent in this mode
+#   --demo-reset                with --demo: erase the database first when it already has data (DESTROYS all data)
+#   --demo-password PW          password of the demo logins (default demo1234)
+#   --demo-auto-reset           with --demo: put the sample data back every hour (DEMO_AUTO_RESET=true)
 #   --start                     local: start the web server, queue workers and scheduler (./start.sh) at the end
 #   --yes                       never ask questions (use defaults / flags)
 #   --skip-composer --skip-migrate   (CI / advanced)
@@ -34,9 +39,10 @@ DOMAIN=""; EMAIL=""; SSL=1
 DB_HOST=""; DB_PORT=""; DB_NAME=""; DB_USER=""; DB_PASS=""; DB_ROOT_PASS=""; CREATE_DB=0
 ADMIN_EMAIL=""; ADMIN_PASSWORD=""
 EVO_URL=""; EVO_PORT=""; EVO_KEY=""; EVO_PROTO=""; GROQ_KEY=""
+DEMO=0; DEMO_RESET=0; DEMO_PASSWORD=""; DEMO_AUTO_RESET=0
 USE_REDIS=1; TYPEBOT=0; START=0; ASSUME_YES=0; SKIP_COMPOSER=0; SKIP_MIGRATE=0
 
-usage() { sed -n '3,28p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+usage() { awk 'NR>=3 && /^#/ {print; next} NR>=3 {exit}' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -59,6 +65,10 @@ while [[ $# -gt 0 ]]; do
     --groq-key) GROQ_KEY="$2"; shift 2;;
     --no-redis) USE_REDIS=0; shift;;
     --typebot) TYPEBOT=1; shift;;
+    --demo) DEMO=1; shift;;
+    --demo-reset) DEMO=1; DEMO_RESET=1; shift;;
+    --demo-password) DEMO_PASSWORD="$2"; shift 2;;
+    --demo-auto-reset) DEMO=1; DEMO_AUTO_RESET=1; shift;;
     --start) START=1; shift;;
     --yes|-y|--non-interactive) ASSUME_YES=1; shift;;
     --skip-composer) SKIP_COMPOSER=1; shift;;
@@ -180,8 +190,39 @@ migrate_db() {
   c_ok "Database migrated (plans are seeded by the billing migration)"
 }
 
+
+# Offers the made-up sample data (every section filled, presentation mode). Asked only when no --demo flag was given.
+ask_demo() {
+  [[ $DEMO -eq 1 ]] && return 0
+  interactive || return 0
+  local a=""
+  read -r -p "Load made-up demo data and switch on presentation mode (for showing the system; nothing real is sent)? [y/N]: " a || true
+  [[ "$a" =~ ^[YySs] ]] && DEMO=1
+  return 0
+}
+
+# Runs after the migrations: DEMO_MODE in .env and the sample data (php artisan demo:seed). Refuses to touch a database that already has data
+# unless --demo-reset was passed.
+demo_setup() {
+  [[ $DEMO -eq 1 ]] || return 0
+  [[ $SKIP_MIGRATE -eq 1 ]] && { c_warn "--skip-migrate: demo data not loaded"; return 0; }
+  set_env DEMO_MODE true
+  [[ -n "$DEMO_PASSWORD" ]] && set_env DEMO_PASSWORD "$DEMO_PASSWORD"
+  [[ $DEMO_AUTO_RESET -eq 1 ]] && set_env DEMO_AUTO_RESET true
+  artisan config:clear >/dev/null 2>&1 || true
+  local args=()
+  [[ $DEMO_RESET -eq 1 ]] && args+=(--fresh)
+  if artisan demo:seed "${args[@]}"; then
+    c_ok "Demo data loaded; presentation mode is ON (DEMO_MODE=true). Logins are listed above; turn it off with DEMO_MODE=false in .env."
+  else
+    c_warn "Demo data NOT loaded (the database already has users?). To erase everything and load it:  ./install.sh ${MODE} --demo-reset"
+  fi
+  return 0
+}
+
 create_admin() {
   [[ $SKIP_MIGRATE -eq 1 ]] && return 0
+  [[ $DEMO -eq 1 && -z "$ADMIN_EMAIL" ]] && { c_info "Demo mode: the demo owner is the administrator of the sample data."; return 0; }
   ask ADMIN_EMAIL "Administrator e-mail (empty = skip)" ""
   [[ -z "$ADMIN_EMAIL" ]] && { c_warn "No administrator created. Create one later: php artisan user:admin you@example.com"; return 0; }
   local args=("$ADMIN_EMAIL")
@@ -203,6 +244,7 @@ install_local() {
   step 3/6 "Configuration (.env)"
   prefill_from_env
   ensure_env_file
+  ask_demo
   ask DB_HOST "MySQL host" "127.0.0.1"
   ask DB_PORT "MySQL port" "3306"
   ask DB_NAME "Database name" "whatsapp_sender"
@@ -237,6 +279,7 @@ install_local() {
     c_ok "Database ${DB_NAME} ready"
   fi
   migrate_db
+  demo_setup
   artisan storage:link >/dev/null 2>&1 || true
 
   step 5/6 "Administrator"
@@ -328,6 +371,7 @@ install_vps() {
   esac
 
   prefill_from_env
+  ask_demo
   ask DOMAIN "Domain pointing to this server (empty = access by IP, http only)" ""
   if [[ -n "$DOMAIN" && $SSL -eq 1 ]]; then ask EMAIL "E-mail for the SSL certificate (Let's Encrypt)" ""; fi
   [[ -n "$DOMAIN" && $SSL -eq 1 && -z "$EMAIL" ]] && { c_warn "No e-mail given: SSL will be skipped (add it with certbot later)."; SSL=0; }
@@ -429,6 +473,7 @@ SQL
 
   step 5/9 "Migrations and first administrator"
   migrate_db
+  demo_setup
   artisan storage:link >/dev/null 2>&1 || true
   create_admin
   artisan config:cache >/dev/null

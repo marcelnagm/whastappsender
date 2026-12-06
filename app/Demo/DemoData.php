@@ -255,10 +255,10 @@ class DemoData
                 $this->ins('deal_items', ['user_id' => $u, 'deal_id' => $d, 'product_id' => $p[$pi]['id'], 'name' => $p[$pi]['name'], 'unit_price' => $p[$pi]['price'], 'quantity' => $qty, 'discount_pct' => 0]);
             }
         }
-        foreach ([[3, 'Proposta — 40 cestas corporativas', 'sent'], [6, 'Proposta — 25 cestas corporativas', 'viewed'], [0, 'Proposta — Cesta Café da Manhã', 'accepted']] as $i => [$di, $title, $status]) {
+        foreach ([[3, 'Proposta — 40 cestas corporativas', 'sent', 6], [6, 'Proposta — 25 cestas corporativas', 'viewed', 4], [0, 'Proposta — Cesta Café da Manhã', 'accepted', 2], [8, 'Proposta — Kit Premium para equipe', 'sent', 5]] as $i => [$di, $title, $status, $sentAgo]) {
             $this->ins('proposals', ['user_id' => $u, 'deal_id' => $this->ids['deals'][$di], 'number' => 1001 + $i, 'token' => bin2hex(random_bytes(20)), 'title' => $title, 'intro' => 'Olá! Segue a nossa proposta.',
                 'terms' => 'Pagamento via Pix ou cartão. Validade de 7 dias.', 'items' => [['name' => 'Cesta Corporativa', 'quantity' => 10, 'unit_price' => 520, 'discount_pct' => 0, 'total' => 5200]], 'total' => 5200, 'valid_until' => now()->addDays(7)->toDateString(), 'status' => $status,
-                'sent_at' => now()->subDays(2), 'viewed_at' => in_array($status, ['viewed', 'accepted'], true) ? now()->subDay() : null, 'answered_at' => $status === 'accepted' ? now()->subHours(5) : null, 'created_by' => $team['lucas']]);
+                'sent_at' => now()->subDays($sentAgo), 'viewed_at' => in_array($status, ['viewed', 'accepted'], true) ? now()->subDays(max(1, $sentAgo - 1)) : null, 'answered_at' => $status === 'accepted' ? now()->subHours(5) : null, 'created_by' => $team['lucas']]);
         }
     }
 

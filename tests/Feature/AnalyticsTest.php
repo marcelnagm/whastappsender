@@ -112,10 +112,10 @@ class AnalyticsTest extends TestCase
     {
         $a = $this->contact('A');
         $b = $this->contact('B');
-        $this->deal($a, 'won', 800, ['source' => 'WhatsApp']);
-        $this->deal($a, 'won', 100, ['source' => 'WhatsApp']);
-        $this->deal($b, 'won', 100, ['source' => 'Site']);
-        $this->deal($b, 'lost', 100, ['source' => 'Site']);
+        $this->deal($a, 'won', 800, ['origin' => 'WhatsApp']);
+        $this->deal($a, 'won', 100, ['origin' => 'WhatsApp']);
+        $this->deal($b, 'won', 100, ['origin' => 'Site']);
+        $this->deal($b, 'lost', 100, ['origin' => 'Site']);
 
         $l = app(CustomerLtv::class)->report($this->owner->id);
         $this->assertSame(2, $l['customers']);
@@ -214,7 +214,7 @@ class AnalyticsTest extends TestCase
 
     public function test_rest_endpoints_mcp_tools_and_roles(): void
     {
-        $this->deal($this->contact(), 'won', 100, ['source' => 'Site']);
+        $this->deal($this->contact(), 'won', 100, ['origin' => 'Site']);
         Sanctum::actingAs($this->owner);
         foreach (['velocity', 'funnel', 'ltv', 'sources', 'peak-hours', 'response-times', 'workload', 'proposals/followups', 'cohorts', 'concentration'] as $path) {
             $this->getJson('/api/v1/analytics/' . $path)->assertOk()->assertJsonStructure(['data']);

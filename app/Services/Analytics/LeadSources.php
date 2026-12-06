@@ -4,13 +4,13 @@ namespace App\Services\Analytics;
 
 use App\Models\Deal;
 
-/** Which source brings the deals that close: per deal source, the volume, the win rate and the value won. */
+/** Which source brings the deals that close: per deal origin (the channel or source recorded on the deal), the volume, the win rate and the value won. */
 class LeadSources
 {
     public function report(int $userId, ?int $days = null): array
     {
-        $deals = Deal::where('user_id', $userId)->where('created_at', '>=', Period::since($days))->get(['source', 'status', 'value']);
-        $rows = $deals->groupBy(fn ($d) => trim((string) $d->source) ?: 'unknown')->map(function ($g, $src) {
+        $deals = Deal::where('user_id', $userId)->where('created_at', '>=', Period::since($days))->get(['origin', 'source', 'status', 'value']);
+        $rows = $deals->groupBy(fn ($d) => trim((string) ($d->origin ?: $d->source)) ?: 'unknown')->map(function ($g, $src) {
             $won = $g->where('status', 'won');
             $closed = $won->count() + $g->where('status', 'lost')->count();
 

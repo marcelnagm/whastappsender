@@ -2185,6 +2185,12 @@ git clone https://github.com/marcelnagm/whastappsender.git && cd whastappsender 
 sudo ./install.sh vps --domain sama.example.com --email you@example.com --admin-email you@example.com
 # add --typebot to also generate the Typebot secrets in .docker/.env (see "Typebot flows")
 
+# Want to show the system running? Add --demo: loads made-up data in every section and switches on presentation mode
+./install.sh local --create-db --demo            # also asked interactively when the flag is omitted
+sudo ./install.sh vps --domain demo.example.com --email you@example.com --demo --demo-password 'Show2026' --demo-auto-reset
+# --demo-reset erases a database that already has data before loading it (DESTROYS everything); --demo-password / --demo-auto-reset are optional.
+# Nothing real is sent in this mode. Turn it off with DEMO_MODE=false in .env. See "Presentation mode".
+
 # After every `git pull`
 ./install.sh update          # use sudo on the VPS (it also restarts the workers)
 ```
