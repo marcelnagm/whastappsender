@@ -78,3 +78,4 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 ¿Dudas o problemas? Abre un issue en https://github.com/marcelnagm/whastappsender/issues. Si el proyecto te ayudó, deja una ⭐.
 
 - **Analíticas de ventas y atención (10 informes sin IA)**: velocidad del pipeline, embudo por etapa, LTV, fuentes de leads, horas pico, ranking de tiempo de respuesta, carga por agente, propuestas sin respuesta, retención por cohorte y concentración de ingresos (`GET /api/v1/analytics/...` y herramientas MCP; permiso Informes). Detalles en la sección 31 del README en inglés.
+- **Página Informes**: 14 tarjetas en 5 secciones (pipeline e ingresos, clientes, adquisición, servicio y equipo, voz del cliente). Cada tarjeta empieza **cerrada y con la cifra borrosa**; los datos se cargan solo al hacer clic, y entonces aparecen el gráfico y la tabla. Botones "Mostrar todo"/"Ocultar todo" y periodo de 7 a 365 días. Sección 32 del README en inglés.

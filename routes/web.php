@@ -166,6 +166,8 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         Route::delete('/{instance}', [$tg, 'destroy'])->name('destroy');
     });
 
+    Route::get('/reports', [\App\Http\Controllers\ReportsController::class, 'index'])->name('reports.index');
+    Route::get('/reports/data/{key}', [\App\Http\Controllers\ReportsController::class, 'data'])->name('reports.data');
     Route::get('/stats', [\App\Http\Controllers\ChannelStatsController::class, 'index'])->name('stats.index');
 
     // TikTok Business accounts (channel = tiktok instances, OAuth)

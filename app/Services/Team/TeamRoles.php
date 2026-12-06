@@ -97,7 +97,7 @@ final class TeamRoles
         ['campaigns.manage', ['campaigns.*', 'campaign-items.*']],
         [['campaigns.approve', 'campaigns.send', 'campaigns.manage'], ['approvals.preview']],
         ['campaigns.approve', ['approvals.*']],
-        ['reports', ['stats.*', 'team-report.index']],
+        ['reports', ['stats.*', 'team-report.index', 'reports.*']],
         ['forms', ['forms.*']],
         ['deals', ['pipeline.*', 'proposals.*']],
         ['tasks', ['tasks.*']],

@@ -42,6 +42,7 @@
             ['chat', route('replies.index'), 'bi-lightning-charge', __('Quick replies'), 'replies*'],
         ]],
         ['bi-graph-up', __('Reports'), [
+            ['reports', route('reports.index'), 'bi-clipboard-data', __('Reports'), 'reports*'],
             ['reports', route('stats.index'), 'bi-bar-chart-line', __('Statistics'), 'stats*'],
             ['reports', route('team-report.index'), 'bi-trophy', __('Team performance'), 'team-report*'],
         ]],

@@ -1377,6 +1377,15 @@ Ten read-only reports that only count the account's own data (**no AI, no cost**
 | `get_cohort_retention` | `/analytics/cohorts?months=6` | Customers by month of first purchase and the % that bought again in each later month |
 | `get_revenue_concentration` | `/analytics/concentration?days=365` | Share of revenue from the top 1/5/10 customers, how many make 80%, risk level (high from 40% in one customer) |
 
+### 32. Reports page (hidden-until-opened dashboard)
+**Reports** (menu *Reports → Reports*, `/reports`, permission **Reports**) gathers the ten analytics of section 31 plus the revenue forecast, objections, competitors and customer sentiment in **14 cards grouped in 5 sections**: *Pipeline and revenue*, *Customers*, *Acquisition*, *Service and team*, *Voice of the customer*.
+
+- **Hidden by default.** Every card starts closed with its headline figure blurred (`••••`) and **no data in the page**: nothing is loaded until you click the card, so the screen can be shown in a meeting or a demo. Clicking loads the card on demand (`GET /reports/data/{key}?days=`), reveals the headline figure, draws the chart (bar, line or doughnut, Chart.js) and fills a table. *Reveal all* / *Hide all* act on every card.
+- **Period.** 7, 30, 90 (default), 180 or 365 days, for the cards that use a window.
+- **Cards (key):** `forecast`, `velocity`, `funnel`, `proposals`, `ltv`, `cohorts`, `concentration`, `sources`, `peak`, `response`, `workload`, `objections`, `competitors`, `sentiment`. Each answers the same JSON shape `{headline, chart, columns, rows, note}`. An unknown key is a 404.
+- **Same data over API/MCP.** The page is a view over the REST reports and MCP tools of sections 21 to 31 (e.g. `get_customer_ltv`, `get_revenue_forecast`); there is nothing the page shows that an integration cannot read.
+- Table headers are the field names (humanised); card titles, sections and buttons are translated in the 26 languages.
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

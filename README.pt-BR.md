@@ -78,3 +78,4 @@ A matriz completa de permissões está no [README em inglês](README.md#-team--r
 Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastappsender/issues. Se o projeto ajudou, deixe uma ⭐.
 
 - **Análises de vendas e atendimento (10 relatórios sem IA)**: velocidade do pipeline, funil por etapa, LTV, fontes de leads, horários de pico, ranking de tempo de resposta, carga por atendente, propostas sem retorno, retenção por coorte e concentração de receita (`GET /api/v1/analytics/...` e ferramentas MCP; permissão Relatórios). Detalhes na seção 31 do README em inglês.
+- **Página Relatórios**: 14 cartões em 5 seções (pipeline e receita, clientes, aquisição, atendimento e equipe, voz do cliente). Cada cartão começa **fechado e com o número borrado**; os dados só são carregados quando você clica, e aí o gráfico e a tabela aparecem. Botões "Revelar tudo"/"Ocultar tudo" e período de 7 a 365 dias. Seção 32 do README em inglês.
