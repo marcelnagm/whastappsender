@@ -198,6 +198,16 @@ Route::prefix('v1')->group(function () {
         Route::get('/copilot/objections', [\App\Http\Controllers\Api\GrowthController::class, 'objections']);
         Route::post('/copilot/conversations/{chat}/objection-reply', [\App\Http\Controllers\Api\GrowthController::class, 'objectionReply']);
         Route::get('/copilot/deals/forecast', [\App\Http\Controllers\Api\GrowthController::class, 'closeForecast']);
+        Route::get('/analytics/velocity', [\App\Http\Controllers\Api\AnalyticsController::class, 'velocity']);
+        Route::get('/analytics/funnel', [\App\Http\Controllers\Api\AnalyticsController::class, 'funnel']);
+        Route::get('/analytics/ltv', [\App\Http\Controllers\Api\AnalyticsController::class, 'ltv']);
+        Route::get('/analytics/sources', [\App\Http\Controllers\Api\AnalyticsController::class, 'sources']);
+        Route::get('/analytics/peak-hours', [\App\Http\Controllers\Api\AnalyticsController::class, 'peakHours']);
+        Route::get('/analytics/response-times', [\App\Http\Controllers\Api\AnalyticsController::class, 'responseTimes']);
+        Route::get('/analytics/workload', [\App\Http\Controllers\Api\AnalyticsController::class, 'workload']);
+        Route::get('/analytics/proposals/followups', [\App\Http\Controllers\Api\AnalyticsController::class, 'proposalFollowups']);
+        Route::get('/analytics/cohorts', [\App\Http\Controllers\Api\AnalyticsController::class, 'cohorts']);
+        Route::get('/analytics/concentration', [\App\Http\Controllers\Api\AnalyticsController::class, 'concentration']);
         Route::get('/copilot/forecast', [\App\Http\Controllers\Api\GrowthController::class, 'forecast']);
         Route::get('/copilot/goals', [\App\Http\Controllers\Api\GrowthController::class, 'goals']);
         Route::post('/copilot/goals', [\App\Http\Controllers\Api\GrowthController::class, 'setGoal']);

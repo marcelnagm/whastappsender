@@ -113,7 +113,7 @@ final class TeamRoles
         ['chat', ['conversations*']],
         ['chat', ['copilot/conversations*', 'copilot/translate', 'copilot/briefing', 'copilot/next-offer', 'copilot/urgent*', 'copilot/calls']],
         ['automations', ['copilot/goals', 'copilot/goals/*', 'copilot/digest'], 'W'],
-        ['reports', ['copilot/roi*', 'copilot/coaching', 'copilot/outcomes*', 'copilot/links/stats', 'copilot/qa', 'copilot/send-time', 'copilot/ask', 'copilot/sentiment', 'copilot/competitors', 'copilot/objections', 'copilot/deals/forecast', 'copilot/digest', 'copilot/forecast', 'copilot/goals']],
+        ['reports', ['copilot/roi*', 'copilot/coaching', 'copilot/outcomes*', 'copilot/links/stats', 'copilot/qa', 'copilot/send-time', 'copilot/ask', 'copilot/sentiment', 'copilot/competitors', 'copilot/objections', 'copilot/deals/forecast', 'copilot/digest', 'copilot/forecast', 'copilot/goals', 'analytics/*']],
         ['automations', ['copilot*']],
         ['contacts.view', ['contacts/ranking', 'contacts/*/channels'], 'R'],
         ['contacts.view', ['contacts', 'contacts/*'], 'R'],
@@ -146,7 +146,7 @@ final class TeamRoles
         'campaigns.send' => ['generate_test_send', 'launch_campaign', 'retry_send_job', 'bulk_retry_send_jobs', 'bulk_delete_send_jobs'],
         'campaigns.approve' => ['approve_campaign_item', 'reject_campaign_item', 'list_pending_approvals'],
         'any-audience' => ['preview_campaign_audience'],
-        'reports' => ['get_dashboard', 'get_channel_stats', 'get_campaign_roi', 'get_coaching', 'get_outcome_usage', 'get_link_stats', 'get_quality_report', 'get_best_send_time', 'ask_crm', 'get_sentiment_report', 'get_competitor_report', 'get_digest', 'get_revenue_forecast', 'get_sales_goals', 'get_objection_report', 'get_deal_close_forecast'],
+        'reports' => ['get_dashboard', 'get_channel_stats', 'get_campaign_roi', 'get_coaching', 'get_outcome_usage', 'get_link_stats', 'get_quality_report', 'get_best_send_time', 'ask_crm', 'get_sentiment_report', 'get_competitor_report', 'get_digest', 'get_revenue_forecast', 'get_sales_goals', 'get_objection_report', 'get_deal_close_forecast', 'get_pipeline_velocity', 'get_stage_funnel', 'get_customer_ltv', 'get_lead_sources', 'get_peak_hours', 'get_response_leaderboard', 'get_agent_workload', 'list_proposal_followups', 'get_cohort_retention', 'get_revenue_concentration'],
         'channels' => ['list_instances', 'get_instance', 'create_instance', 'delete_instance', 'get_instance_qr', 'check_instance_connection', 'toggle_instance_warmup', 'sync_instance_contacts',
             'list_channels', 'connect_telegram_bot', 'connect_instagram_account', 'connect_facebook_page', 'connect_email_account', 'get_tiktok_connect_url', 'renew_channel_connection', 'remove_channel_account'],
     ];

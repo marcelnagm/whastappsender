@@ -76,3 +76,5 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 - **Idiomas:** interfaz en 26 idiomas, elegida por usuario en el selector.
 
 ¿Dudas o problemas? Abre un issue en https://github.com/marcelnagm/whastappsender/issues. Si el proyecto te ayudó, deja una ⭐.
+
+- **Analíticas de ventas y atención (10 informes sin IA)**: velocidad del pipeline, embudo por etapa, LTV, fuentes de leads, horas pico, ranking de tiempo de respuesta, carga por agente, propuestas sin respuesta, retención por cohorte y concentración de ingresos (`GET /api/v1/analytics/...` y herramientas MCP; permiso Informes). Detalles en la sección 31 del README en inglés.

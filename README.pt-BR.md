@@ -76,3 +76,5 @@ A matriz completa de permissões está no [README em inglês](README.md#-team--r
 - **Idiomas:** interface em 26 idiomas, escolhida por usuário no seletor.
 
 Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastappsender/issues. Se o projeto ajudou, deixe uma ⭐.
+
+- **Análises de vendas e atendimento (10 relatórios sem IA)**: velocidade do pipeline, funil por etapa, LTV, fontes de leads, horários de pico, ranking de tempo de resposta, carga por atendente, propostas sem retorno, retenção por coorte e concentração de receita (`GET /api/v1/analytics/...` e ferramentas MCP; permissão Relatórios). Detalhes na seção 31 do README em inglês.
