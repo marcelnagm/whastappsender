@@ -107,6 +107,12 @@ class HardeningAndAccessTest extends TestCase
         $this->assertTrue(Hash::check('outra-senha-1', $u->fresh()->password));
     }
 
+    public function test_messages_partial_ignores_a_page_variable_named_errors(): void
+    {
+        $html = view('layouts.partials.messages', ['errors' => ['a plain array a page passes in']])->render();
+        $this->assertStringNotContainsString('plain array', $html);
+    }
+
     public function test_layout_is_navigable_by_keyboard_and_screen_reader(): void
     {
         $html = $this->actingAs($this->owner)->get('/reports')->assertOk()->getContent();
