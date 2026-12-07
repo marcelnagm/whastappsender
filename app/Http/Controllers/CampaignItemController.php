@@ -68,6 +68,7 @@ class CampaignItemController extends Controller
     {
         $request->validate(array_merge(CampaignItem::$rules, [
             'file_upload' => CampaignItem::uploadRule(),
+            'image_url' => ['nullable', 'url', 'max:2000', 'regex:#^https?://#i'], // never javascript: or data: (it is rendered as a link)
         ]));
 
         $this->ownedCampaignId($request->input('campaign_id'));
@@ -193,6 +194,7 @@ class CampaignItemController extends Controller
     {
         $request->validate(array_merge(CampaignItem::$rules, [
             'file_upload' => CampaignItem::uploadRule(),
+            'image_url' => ['nullable', 'url', 'max:2000', 'regex:#^https?://#i'], // never javascript: or data: (it is rendered as a link)
         ]));
 
         $this->owned($campaignItem);

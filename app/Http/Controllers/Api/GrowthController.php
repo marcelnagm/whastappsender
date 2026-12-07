@@ -521,7 +521,7 @@ class GrowthController extends ApiController
     /** Notes of a call or meeting from a transcript, a recording (file `audio` or `audio_base64`) and optionally follow-up tasks. */
     public function summarizeCall(Request $request)
     {
-        $d = $request->validate(['title' => 'nullable|string|max:160', 'transcript' => 'nullable|string|max:100000', 'audio' => 'nullable|file|max:25600', 'audio_base64' => 'nullable|string',
+        $d = $request->validate(['title' => 'nullable|string|max:160', 'transcript' => 'nullable|string|max:100000', 'audio' => 'nullable|file|max:25600|mimes:mp3,m4a,mp4,wav,webm,ogg,oga,mpeg,mpga,flac', 'audio_base64' => 'nullable|string|max:35000000',
             'audio_name' => ['nullable', 'string', 'max:80', 'regex:/^[\w.\- ]+\.(mp3|m4a|mp4|wav|webm|ogg|oga|mpeg|mpga|flac)$/i'], 'contact_id' => 'nullable|integer', 'chat_id' => 'nullable|integer', 'create_tasks' => 'nullable|boolean']);
         $binary = null;
         $name = $d['audio_name'] ?? 'call.mp3';

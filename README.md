@@ -1415,6 +1415,10 @@ Ten read-only reports that only count the account's own data (**no AI, no cost**
 - **Importing contacts can no longer wipe them.** "Replace" deleted every contact before the file was validated (a missing or wrong file lost the data and then failed). The file is validated first; delete + import run in one transaction, and the delete keeps contacts that have message history instead of failing on the foreign key. Applies to the web import and `POST /api/v1/contacts/import`.
 - Removed the unreachable legacy WhatsApp screens and the dead `whatsapp/delete` route.
 
+### 37. Fourth bug hunt: media links and recordings
+- **Media URLs are http(s) only.** The campaign-item form and the API stored any `image_url`, and the approval screen renders it as a link, so a team member could plant a `javascript:` link for the owner to click. Both now require `https?://` (max 2000 characters). `MediaUrlSafetyTest` covers it.
+- **Call recordings are checked.** `audio` uploads on the API now have the same type list as the web form, and `audio_base64` has a size cap, so a request can no longer push an unbounded string into memory.
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 
