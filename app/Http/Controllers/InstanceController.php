@@ -98,7 +98,7 @@ class InstanceController extends Controller
         // 2. Dispatch sync job with instance name and user id
         if ($ins->isMine())
             \App\Jobs\SyncContactsJob::dispatch(auth()->id(), $ins->instance_name);
-        else redirect()->route('instances.index')
+        else return redirect()->route('instances.index')
             ->with('error', __('This instance does not belong to you.'));
         return back()->with('success', __('Instance :id sync started.', ['id' => $id]));
     }

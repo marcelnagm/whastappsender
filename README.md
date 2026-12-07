@@ -1401,6 +1401,12 @@ Ten read-only reports that only count the account's own data (**no AI, no cost**
 - **Clearer orientation.** The current page is marked (`aria-current="page"`, and only the matching entry is highlighted: *Pipeline* no longer lights up on every pipeline sub-page); the user menu shows the person's **role** (or *Account owner*); the navigation is a labelled landmark.
 - **Fixes.** Two dead links (`#`) were removed from the Admin menu; a duplicated `href` on *PANIC!* was fixed; the plan card and the payment warnings no longer show "See plans" / "Pay now" to team members (the page is owner-only and answered 403); the **demo banner is no longer sticky**, because it covered the sticky menu when scrolling; `MenuTest` checks that no menu link, for any role, points to a missing page or to one that role cannot open.
 
+### 35. Second bug hunt: cross-account access and actions that fire from a link
+- **One account can no longer reach another account's records.** Campaigns (`show/edit/update/destroy`) and campaign messages (`show/edit/update/destroy`, test send) looked records up by id with no owner check, so any signed-in user could read, change or delete another account's campaigns and messages. They now answer **404** for records that are not yours (`ChecksOwnership`); a message can only be attached to your own campaign, and an owner can no longer hand a record to someone else through the form (`user_id` is never taken from the request).
+- **The WhatsApp QR page was open to everyone.** `/whatsapp/{id}` and `/whatsapp/{id}/qr` showed the QR code of any instance (a QR scanned by a third party links *their* phone to your session). They are now owner-only, and the QR route takes the instance id, not its name.
+- **Sending can no longer be fired by a link.** `campaign-items/{id}/send`, `/generate` and `/generateAll` were `GET`: a link preview, an image tag on any page or a prefetch could start a real campaign. They are `POST` (forms with CSRF; "Start sending" asks for confirmation) and the "Approve and send" flow calls the same action directly. **Log out** is now a `POST` too (an old `GET /logout` only redirects home), and a non-owner's instance sync used to fail silently; it now reports the error.
+- `CrossAccountAccessTest` covers all of the above with two accounts, and loops over **every API route that takes a `{chat}`, `{contact}` or `{deal}`** to prove another account gets a 4xx.
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

@@ -245,7 +245,7 @@ class TeamAndApprovalTest extends TestCase
         Sanctum::actingAs($this->member('sender'));
         $this->postJson("/api/v1/campaign-items/{$item->id}/generate-all")->assertForbidden();
         $this->tool('launch_campaign', ['campaign_item_id' => $item->id])->assertForbidden();
-        $this->actingAs($this->member('sender', 'sender2'), 'web')->get("/campaign-items/{$item->id}/generateAll")->assertSessionHas('error');
+        $this->actingAs($this->member('sender', 'sender2'), 'web')->post("/campaign-items/{$item->id}/generateAll")->assertSessionHas('error');
 
         // the owner is the final approver: launches directly, audience unset = everyone (as before)
         $this->owner->forceFill(['role' => 'admin'])->save();

@@ -86,7 +86,7 @@ final class TeamRoles
 
     /** Web route names, first match wins. A list = any of those permissions is enough. */
     private const WEB = [
-        ['any', ['logout.perform', 'notifications.clear', 'home.index', 'language.switch', 'saved-views.*', 'account.password.*']],
+        ['any', ['logout.perform', 'logout.legacy', 'notifications.clear', 'home.index', 'language.switch', 'saved-views.*', 'account.password.*']],
         ['chat', ['chat.*', 'replies.*', 'kb.search', 'kb.used']],
         ['automations', ['kb.*', 'typebot.*']],
         ['contacts.view', ['contacts.index', 'contacts.show', 'contacts.photo', 'companies.index', 'companies.show']],

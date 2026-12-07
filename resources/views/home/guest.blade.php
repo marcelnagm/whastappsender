@@ -126,7 +126,7 @@
                     <a href="{{ route('register.perform') }}" class="btn btn-sm btn-warning fw-semibold px-3">{{ __('Sign-up') }}</a>
                 @endguest
                 @auth
-                    <a href="{{ route('logout.perform') }}" class="btn btn-sm btn-outline-light px-3">{{ __('Log out') }}</a>
+                    <form method="POST" action="{{ route('logout.perform') }}" class="d-inline">@csrf<button type="submit" class="btn btn-sm btn-outline-light px-3">{{ __('Log out') }}</button></form>
                 @endauth
             </div>
         </div>

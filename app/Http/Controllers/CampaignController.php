@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Storage;
  */
 class CampaignController extends Controller
 {
+    use \App\Http\Controllers\Concerns\ChecksOwnership;
+
     /**
      * Display a listing of the resource.
      *
@@ -87,7 +89,7 @@ class CampaignController extends Controller
      */
     public function show($id)
     {
-        $campaign = Campaign::with('campaignItems')->find($id);
+        $campaign = $this->owned(Campaign::with('campaignItems')->find($id));
         $campaignItems = $campaign->campaignItems()->paginate(10);
 
         return view('campaign.show', compact('campaign', 'campaignItems'));
@@ -101,7 +103,7 @@ class CampaignController extends Controller
      */
     public function edit($id)
     {
-        $campaign = Campaign::find($id);
+        $campaign = $this->owned(Campaign::find($id));
 
         return view('campaign.edit', compact('campaign'));
     }
@@ -117,7 +119,8 @@ class CampaignController extends Controller
     {
         request()->validate(Campaign::$rules);
 
-        $campaign->update($request->all());
+        $this->owned($campaign);
+        $campaign->update(array_merge($request->only('name'), ['user_id' => $campaign->user_id]));
 
         return redirect()->route('campaigns.index')
             ->with('success', __('Campaign updated successfully'));
@@ -131,7 +134,7 @@ class CampaignController extends Controller
     public function destroy($id)
     {
         // 1. Load campaign or 404
-        $campaign = Campaign::with('campaignItems')->findOrFail($id);
+        $campaign = $this->owned(Campaign::with('campaignItems')->find($id));
 
         try {
             $campaign->delete();

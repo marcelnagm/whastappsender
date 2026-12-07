@@ -66,7 +66,7 @@ class ApprovalController extends Controller
         if ($request->boolean('launch')) {
             abort_unless($this->team->can('campaigns.send'), 403, __('Your role does not allow this action.'));
 
-            return redirect()->route('campaign-items.generateAll', $item->id);
+            return app(CampaignItemController::class)->generateAll($item->id);
         }
 
         return redirect()->route('approvals.index')->with('success', __('Approved. The audience was saved.'));

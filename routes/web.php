@@ -526,12 +526,13 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         ->middleware(['auth']); // Garanta que apenas usuários logados acessem
 
     Route::get('/campaigns/{campaign}/report', [CampaignController::class, 'report'])->name('campaigns.report');
-    Route::get('/campaign-items/{id}/send', 'CampaignItemController@send')->name('campaign-items.send');
-    Route::get('/campaign-items/{id}/generate', 'CampaignItemController@generate')->name('campaign-items.generate');
-    Route::get('/campaign-items/{id}/generateAll', 'CampaignItemController@generateAll')->name('campaign-items.generateAll');
+    Route::post('/campaign-items/{id}/send', 'CampaignItemController@send')->name('campaign-items.send');
+    Route::post('/campaign-items/{id}/generate', 'CampaignItemController@generate')->name('campaign-items.generate');
+    Route::post('/campaign-items/{id}/generateAll', 'CampaignItemController@generateAll')->name('campaign-items.generateAll');
     Route::get('/campaign-items/{id}/logs', 'WhatsappJobController@index')->name('campaign-items.logs');
     Route::get('/campaign-items/{id}/logs', 'WhatsappJobController@index')->name('whatsapp-jobs.index');
-    Route::get('/logout', 'LogoutController@perform')->name('logout.perform');
+    Route::post('/logout', 'LogoutController@perform')->name('logout.perform');
+    Route::get('/logout', fn () => redirect('/'))->name('logout.legacy');  // an old bookmark or link: signing out needs a POST (a GET could be fired by any page)
 
 
     Route::post('/whatsapp-jobs/{id}/retry', [WhatsappJobController::class, 'retry'])

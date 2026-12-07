@@ -23,6 +23,8 @@ use League\Flysystem\UnixVisibility\PortableVisibilityConverter;
  */
 class CampaignItemController extends Controller
 {
+    use \App\Http\Controllers\Concerns\ChecksOwnership;
+
     /**
      * Display a listing of the resource.
      *
@@ -68,6 +70,7 @@ class CampaignItemController extends Controller
             'file_upload' => CampaignItem::uploadRule(),
         ]));
 
+        $this->ownedCampaignId($request->input('campaign_id'));
         $data = $request->all();
         $data['user_id'] = Auth::id();
         $data['welcome_enabled'] = $request->boolean('welcome_enabled');
@@ -113,7 +116,7 @@ class CampaignItemController extends Controller
 
     public function show($id)
     {
-        $campaignItem = CampaignItem::find($id);
+        $campaignItem = $this->owned(CampaignItem::find($id));
 
         return view('campaign-item.show', compact('campaignItem'));
     }
@@ -154,7 +157,7 @@ class CampaignItemController extends Controller
     public function generate($id)
     {
 
-        $campaignItem = CampaignItem::find($id);
+        $campaignItem = $this->owned(CampaignItem::find($id)); // it used to take any id, of any account
         $job = new WhatsappJob();
         $job->endpoint = env('WHATSAPP_PROTOCOL', 'http') . '://' . env('WHATSAPP_URL', 'localhost') . ':' . env('WHATSAPP_PORT', '8080') . $campaignItem->getOperation();
         $job->payload = $campaignItem->generate(env('WHATSAPP_CONTACT_TEST'));
@@ -173,7 +176,7 @@ class CampaignItemController extends Controller
      */
     public function edit($id)
     {
-        $campaignItem = CampaignItem::find($id);
+        $campaignItem = $this->owned(CampaignItem::find($id));
         $campaigns = Campaign::where('user_id', Auth::user()->id)->pluck('name', 'id')->toArray();
 
         return view('campaign-item.edit', compact('campaignItem', 'campaigns'));
@@ -192,7 +195,10 @@ class CampaignItemController extends Controller
             'file_upload' => CampaignItem::uploadRule(),
         ]));
 
+        $this->owned($campaignItem);
+        $this->ownedCampaignId($request->input('campaign_id'));
         $data = $request->all();
+        $data['user_id'] = $campaignItem->user_id; // the owner never changes through a form
         $data['welcome_enabled'] = $request->boolean('welcome_enabled');
         if ($data['welcome_enabled']) {
             app(\App\Services\Billing\Entitlements::class)->authorizeFeature(Auth::user(), 'welcome_campaign');
@@ -232,7 +238,7 @@ class CampaignItemController extends Controller
 
     public function destroy($id)
     {
-        $campaignItem = CampaignItem::findOrFail($id);
+        $campaignItem = $this->owned(CampaignItem::find($id));
 
         try {
             $campaignItem->delete();

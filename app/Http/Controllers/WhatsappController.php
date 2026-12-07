@@ -40,8 +40,8 @@ class WhatsappController extends Controller
     {
         
         $ins = Instance::findOrFail($id);
-        
-        //    dd($result);
+        abort_unless($ins->isMine() || Auth::user()->isAdmin(), 404); // the QR code links a phone to this session: never show it to another account
+
         if (WhatsappService::isConnected($ins->instance_name)) {
             // Evolution is the source of truth: record it (the webhook may not reach this server, e.g. local dev)
             app(\App\Services\Instances\InstanceHealth::class)->report($ins, true);
@@ -75,7 +75,10 @@ class WhatsappController extends Controller
     public function qr($id)
     {
 
-        return WhatsappService::qr($id);
+        $ins = Instance::findOrFail($id);
+        abort_unless($ins->isMine() || Auth::user()->isAdmin(), 404);
+
+        return WhatsappService::qr($ins->instance_name);
     }
 
 }

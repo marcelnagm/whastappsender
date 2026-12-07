@@ -179,7 +179,7 @@
             @endteamcan
             <li><a class="dropdown-item" href="{{ route('account.password.edit') }}"><i class="bi bi-key"></i>{{ __('Change password') }}</a></li>
             <li><hr class="dropdown-divider border-secondary"></li>
-            <li><a class="dropdown-item text-danger" href="{{ route('logout.perform') }}"><i class="bi bi-box-arrow-right"></i>{{ __('Log out') }}</a></li>
+            <li><form method="POST" action="{{ route('logout.perform') }}">@csrf<button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>{{ __('Log out') }}</button></form></li>
           </ul>
         </div>
       </div>

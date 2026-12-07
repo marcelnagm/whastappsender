@@ -154,14 +154,14 @@
                                             <li><a class="dropdown-item rounded-2 py-2" href="{{ route('approvals.show',$campaignItem->id) }}"><i class="bi bi-bullseye me-2 text-muted"></i> {{ __('Audience & approval') }}</a></li>
                                             @endteamcan
                                             @teamcan('campaigns.send')
-                                            <li><a class="dropdown-item rounded-2 py-2" href="{{ route('campaign-items.generateAll',$campaignItem->id) }}"><i class="bi bi-people-fill me-2 text-muted"></i> {{ __('Generate for all') }}</a></li>
+                                            <li><form method="POST" action="{{ route('campaign-items.generateAll', $campaignItem->id) }}">@csrf<button type="submit" class="dropdown-item rounded-2 py-2 w-100 text-start border-0 bg-transparent"><i class="bi bi-people-fill me-2 text-muted"></i> {{ __('Generate for all') }}</button></form></li>
                                             @endteamcan
                                             @if(Auth::user()->role === 'admin')
-                                            <li><a class="dropdown-item rounded-2 py-2" href="{{ route('campaign-items.generate',$campaignItem->id) }}"><i class="bi bi-bug me-2 text-muted"></i> {{ __('Generate test') }}</a></li>
+                                            <li><form method="POST" action="{{ route('campaign-items.generate', $campaignItem->id) }}">@csrf<button type="submit" class="dropdown-item rounded-2 py-2 w-100 text-start border-0 bg-transparent"><i class="bi bi-bug me-2 text-muted"></i> {{ __('Generate test') }}</button></form></li>
                                             @endif
                                             <li><hr class="dropdown-divider"></li>
                                             @teamcan('campaigns.send')
-                                            <li><a class="dropdown-item rounded-2 py-2 text-success fw-bold" href="{{ route('campaign-items.send',$campaignItem->id) }}"><i class="bi bi-send-check-fill me-2"></i> {{ __('Start sending') }}</a></li>
+                                            <li><form method="POST" action="{{ route('campaign-items.send', $campaignItem->id) }}">@csrf<button type="submit" class="dropdown-item rounded-2 py-2 text-success fw-bold w-100 text-start border-0 bg-transparent"><i class="bi bi-send-check-fill me-2"></i> {{ __('Start sending') }}</button></form></li>
                                             @endteamcan
                                         </ul>
                                     </div>

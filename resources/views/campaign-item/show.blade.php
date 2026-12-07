@@ -84,9 +84,11 @@
                         <div class="row g-2">
                             <div class="col-8">
                                 <div class="btn-group w-100 shadow-sm">
-                                    <a href="{{ route('campaign-items.send', $campaignItem->id) }}" class="btn btn-primary btn-lg fw-bold flex-grow-1">
-                                        <i class="bi bi-send-check-fill me-2"></i> {{ __('START SENDING') }}
-                                    </a>
+                                    <form method="POST" action="{{ route('campaign-items.send', $campaignItem->id) }}" class="flex-grow-1 d-flex" onsubmit="return confirm(@js(__('Start sending this campaign message now?')))">@csrf
+                                        <button type="submit" class="btn btn-primary btn-lg fw-bold flex-grow-1">
+                                            <i class="bi bi-send-check-fill me-2" aria-hidden="true"></i> {{ __('START SENDING') }}
+                                        </button>
+                                    </form>
                                     <button type="button" class="btn btn-primary btn-lg dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
                                         <span class="visually-hidden">{{ __('Toggle Dropdown') }}</span>
                                     </button>
@@ -94,9 +96,9 @@
                                         <li>
                                             <h6 class="dropdown-header text-uppercase x-small fw-bold">{{ __('Prep') }}</h6>
                                         </li>
-                                        <li><a class="dropdown-item rounded-2" href="{{ route('campaign-items.generateAll',$campaignItem->id) }}"><i class="bi bi-layers me-2 text-muted"></i> {{ __('Generate for all') }}</a></li>
+                                        <li><form method="POST" action="{{ route('campaign-items.generateAll', $campaignItem->id) }}">@csrf<button type="submit" class="dropdown-item rounded-2 w-100 text-start border-0 bg-transparent"><i class="bi bi-layers me-2 text-muted"></i> {{ __('Generate for all') }}</button></form></li>
                                         @if(Auth::user()->role === 'admin')
-                                        <li><a class="dropdown-item rounded-2" href="{{ route('campaign-items.generate',$campaignItem->id) }}"><i class="bi bi-lightning-charge me-2 text-muted"></i> {{ __('Generate test') }}</a></li>
+                                        <li><form method="POST" action="{{ route('campaign-items.generate', $campaignItem->id) }}">@csrf<button type="submit" class="dropdown-item rounded-2 w-100 text-start border-0 bg-transparent"><i class="bi bi-lightning-charge me-2 text-muted"></i> {{ __('Generate test') }}</button></form></li>
                                         @endif
                                     </ul>
                                 </div>

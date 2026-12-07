@@ -154,7 +154,7 @@
         qrContainer.html('<div class="text-center text-muted"><i class="fas fa-sync fa-spin fa-2x mb-2"></i><p class="small">Generating QR code...</p></div>');
 
         $.ajax({
-            url: "{{ route('whatsapp.qr', ['id' => $instance]) }}",
+            url: "{{ route('whatsapp.qr', ['id' => $instanceId]) }}",
             type: 'GET',
             dataType: 'json',
             success: function(data) {
