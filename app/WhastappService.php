@@ -21,9 +21,9 @@ class WhastappService
 
     public static function getMobileInfo($name)
     {
-        $protocol = env("WHATSAPP_PROTOCOL", "somedefaultvalue");
-        $hostname = env("WHATSAPP_URL", "somedefaultvalue");
-        $port = env("WHATSAPP_PORT", "somedefaultvalue");
+        $protocol = config('whatsapp.protocol');
+        $hostname = config('whatsapp.url');
+        $port = config('whatsapp.port');
 
 
         //        $protocol+'://'+$hostname+':'+$port+'/getHostDevice
@@ -64,9 +64,9 @@ class WhastappService
     public static function delete($name, $status = false)
     {
 
-        $hostname = env("WHATSAPP_URL", "somedefaultvalue");
-        $port = env("WHATSAPP_PORT", "somedefaultvalue");
-        $apikey = env("WHATSAPP_APIKEY", "somedefaultvalue");
+        $hostname = config('whatsapp.url');
+        $port = config('whatsapp.port');
+        $apikey = config('whatsapp.apikey');
         try {
             $client = new Client();
             $headers = [
@@ -86,9 +86,9 @@ class WhastappService
     {
 
         // dd($name);
-        $hostname = env("WHATSAPP_URL", "localhost");
-        $port = env("WHATSAPP_PORT", "8000");
-        $apikey = env("WHATSAPP_APIKEY", "somedefaultvalue");
+        $hostname = config('whatsapp.url');
+        $port = config('whatsapp.port');
+        $apikey = config('whatsapp.apikey');
 
         try {
             $client = new Client();
@@ -168,9 +168,9 @@ class WhastappService
     public static function hasInstance($name)
     {
 
-        $hostname = env("WHATSAPP_URL", "somedefaultvalue");
-        $port = env("WHATSAPP_PORT", "somedefaultvalue");
-        $apikey = env("WHATSAPP_APIKEY", "somedefaultvalue");
+        $hostname = config('whatsapp.url');
+        $port = config('whatsapp.port');
+        $apikey = config('whatsapp.apikey');
         try {
             $client = new Client();
             $headers = [
@@ -198,9 +198,9 @@ class WhastappService
         self::hasInstance($name);
 
 
-        $hostname = env("WHATSAPP_URL", "somedefaultvalue");
-        $port = env("WHATSAPP_PORT", "somedefaultvalue");
-        $apikey = env("WHATSAPP_APIKEY", "somedefaultvalue");
+        $hostname = config('whatsapp.url');
+        $port = config('whatsapp.port');
+        $apikey = config('whatsapp.apikey');
 
         try {
             $client = new Client();
@@ -212,7 +212,7 @@ class WhastappService
             $res = json_decode($res->getBody(), true);
 
 
-            if(env('DEBUG_WHATSAPP_QR', false)) Log::debug('qr: '.json_encode($res));
+            if(config('whatsapp.debug_qr')) Log::debug('qr: '.json_encode($res));
 
             return $res;
         } catch (ConnectException $ex) {

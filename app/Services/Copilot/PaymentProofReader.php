@@ -31,7 +31,7 @@ class PaymentProofReader
         return AiProfile::where('user_id', $owner->id)->where('enabled', true)->orderBy('id')->get()->first(function (AiProfile $p) {
             $cfg = $p->providerConfig();
 
-            return LlmClient::canSee($p) && (trim((string) $p->api_key) !== '' || (!empty($cfg['key_env']) && trim((string) env($cfg['key_env'])) !== ''));
+            return LlmClient::canSee($p) && (trim((string) $p->api_key) !== '' || (!empty($cfg['key_env']) && trim((string) ($cfg['key'] ?? '')) !== ''));
         });
     }
 

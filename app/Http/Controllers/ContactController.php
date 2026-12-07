@@ -230,10 +230,15 @@ class ContactController extends Controller
 
     public function import(Request $request)
     {
-        if ($request->input('renover'))
-            Contact::where('user_id', Auth::user()->id)->delete();
+        // validate BEFORE touching anything: a missing or wrong file used to wipe the contacts and then fail
+        $request->validate(['importer' => 'required|file|mimes:csv,xlsx,xls,txt|max:20480']);
         $import = new ContactsImport($request->boolean('consent') ? 'import' : null);
-        Excel::import($import, $request->file('importer'));
+        \Illuminate\Support\Facades\DB::transaction(function () use ($request, $import) {
+            if ($request->boolean('renover')) {
+                app(\App\Services\Contacts\ContactCleaner::class)->clear((int) Auth::id()); // keeps contacts that have message history instead of failing
+            }
+            Excel::import($import, $request->file('importer'));
+        });
 
         $note = $import->skipped > 0
             ? ' ' . __(':n contact(s) were not imported: plan limit reached.', ['n' => $import->skipped])

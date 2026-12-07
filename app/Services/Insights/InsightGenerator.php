@@ -52,7 +52,7 @@ class InsightGenerator
                 return true;
             }
 
-            return !empty($cfg['key_env']) && trim((string) env($cfg['key_env'])) !== '';
+            return !empty($cfg['key_env']) && trim((string) ($cfg['key'] ?? '')) !== '';
         });
     }
 

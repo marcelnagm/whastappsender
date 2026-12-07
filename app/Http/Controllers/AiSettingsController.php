@@ -122,7 +122,7 @@ class AiSettingsController extends Controller
                 'needs_key' => (bool) ($p['needs_key'] ?? true),
                 'base_url' => $p['base_url'] ?? '',
                 'docs' => $p['docs'] ?? null,
-                'platform_key' => !empty($p['key_env']) && trim((string) env($p['key_env'])) !== '',
+                'platform_key' => !empty($p['key_env']) && trim((string) ($p['key'] ?? '')) !== '',
             ])->values(),
             'defaultPrompt' => AgentResponder::DEFAULT_PROMPT,
             'hoursDefaults' => config('ai.business_hours'),

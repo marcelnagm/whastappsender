@@ -48,6 +48,7 @@ return [
             'protocol' => 'openai',
             'base_url' => 'https://api.groq.com/openai/v1',
             'key_env' => 'GROQ_API_KEY',
+            'key' => env('GROQ_API_KEY'), // read here: env() returns null outside config files once config is cached
             'max_tokens_param' => 'max_completion_tokens',
             'models' => ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b'],
             'docs' => 'https://console.groq.com/keys',
@@ -59,6 +60,7 @@ return [
             'protocol' => 'openai',
             'base_url' => 'https://api.openai.com/v1',
             'key_env' => 'OPENAI_API_KEY',
+            'key' => env('OPENAI_API_KEY'), // read here: env() returns null outside config files once config is cached
             'max_tokens_param' => 'max_completion_tokens',
             'models' => ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1-mini', 'gpt-4.1'],
             'docs' => 'https://platform.openai.com/api-keys',
@@ -70,6 +72,7 @@ return [
             'protocol' => 'anthropic',
             'base_url' => 'https://api.anthropic.com/v1',
             'key_env' => 'ANTHROPIC_API_KEY',
+            'key' => env('ANTHROPIC_API_KEY'), // read here: env() returns null outside config files once config is cached
             'models' => ['claude-haiku-5-5', 'claude-sonnet-5-5', 'claude-opus-5-5'],
             'docs' => 'https://console.anthropic.com/settings/keys',
         ],
@@ -78,6 +81,7 @@ return [
             'protocol' => 'gemini',
             'base_url' => 'https://generativelanguage.googleapis.com/v1beta',
             'key_env' => 'GEMINI_API_KEY',
+            'key' => env('GEMINI_API_KEY'), // read here: env() returns null outside config files once config is cached
             'models' => ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
             'docs' => 'https://aistudio.google.com/apikey',
         ],
@@ -86,6 +90,7 @@ return [
             'protocol' => 'openai',
             'base_url' => 'https://api.deepseek.com/v1',
             'key_env' => 'DEEPSEEK_API_KEY',
+            'key' => env('DEEPSEEK_API_KEY'), // read here: env() returns null outside config files once config is cached
             'models' => ['deepseek-chat', 'deepseek-reasoner'],
             'docs' => 'https://platform.deepseek.com/api_keys',
         ],
@@ -94,6 +99,7 @@ return [
             'protocol' => 'openai',
             'base_url' => 'https://api.mistral.ai/v1',
             'key_env' => 'MISTRAL_API_KEY',
+            'key' => env('MISTRAL_API_KEY'), // read here: env() returns null outside config files once config is cached
             'models' => ['mistral-small-latest', 'mistral-medium-latest', 'mistral-large-latest'],
             'docs' => 'https://console.mistral.ai/api-keys',
         ],
@@ -102,6 +108,7 @@ return [
             'protocol' => 'openai',
             'base_url' => 'https://openrouter.ai/api/v1',
             'key_env' => 'OPENROUTER_API_KEY',
+            'key' => env('OPENROUTER_API_KEY'), // read here: env() returns null outside config files once config is cached
             'models' => ['openai/gpt-4o-mini', 'anthropic/claude-3.5-haiku', 'meta-llama/llama-3.3-70b-instruct', 'google/gemini-2.0-flash-001'],
             'docs' => 'https://openrouter.ai/keys',
         ],

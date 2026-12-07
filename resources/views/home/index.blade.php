@@ -236,7 +236,7 @@
                 <div class="card-body text-center py-4">
                     <i class="bi bi-headset fs-1 text-primary mb-3"></i>
                     <p>{{ __('Questions or license upgrade?') }}</p>
-                    <a href="https://wa.me/{{ env('WHATSAPP_CONTACT_TEST') }}" target="_blank" rel="noopener" class="btn btn-success w-100"><i class="bi bi-whatsapp"></i> {{ __('Contact support') }}</a>
+                    <a href="https://wa.me/{{ config('whatsapp.contact_test') }}" target="_blank" rel="noopener" class="btn btn-success w-100"><i class="bi bi-whatsapp"></i> {{ __('Contact support') }}</a>
                 </div>
             </div>
         </div>

@@ -500,8 +500,6 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         Route::get('/{id}', 'App\Http\Controllers\WhatsappController@index')->name('index');
         Route::get('/{id}/qr', 'App\Http\Controllers\WhatsappController@qr')->name('qr');
         Route::get('/{id}/status', 'App\Http\Controllers\WhatsappController@status')->name('status');
-        Route::get('/delete', 'WhatsappController@delete')->name('delete');
-        Route::get('/delete', 'WhatsappController@delete')->name('delete');
     });
 
     Route::resource('/campaigns', 'App\Http\Controllers\CampaignController')->middleware(['auth']);

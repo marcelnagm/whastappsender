@@ -20,7 +20,7 @@ class EmbedderFactory
         // 2) the platform key from .env
         foreach ($models as $provider => $model) {
             $cfg = config('ai.providers.' . $provider);
-            if ($cfg && !empty($cfg['key_env']) && ($key = trim((string) env($cfg['key_env']))) !== '') {
+            if ($cfg && !empty($cfg['key_env']) && ($key = trim((string) ($cfg['key'] ?? ''))) !== '') {
                 return new HostedEmbedder($provider, (string) $cfg['base_url'], $model, $key);
             }
         }

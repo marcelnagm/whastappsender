@@ -159,8 +159,8 @@ class CampaignItemController extends Controller
 
         $campaignItem = $this->owned(CampaignItem::find($id)); // it used to take any id, of any account
         $job = new WhatsappJob();
-        $job->endpoint = env('WHATSAPP_PROTOCOL', 'http') . '://' . env('WHATSAPP_URL', 'localhost') . ':' . env('WHATSAPP_PORT', '8080') . $campaignItem->getOperation();
-        $job->payload = $campaignItem->generate(env('WHATSAPP_CONTACT_TEST'));
+        $job->endpoint = config('whatsapp.protocol') . '://' . config('whatsapp.url') . ':' . config('whatsapp.port') . $campaignItem->getOperation();
+        $job->payload = $campaignItem->generate(config('whatsapp.contact_test'));
         $job->campaign_id = $campaignItem->campaign_id;
         $job->campaign_item_id = $campaignItem->id;
         $job->user_id = Auth::user()->id;

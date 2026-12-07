@@ -17,7 +17,7 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
-        if (env('WHATSAPP_AUTOSEND'))
+        if (config('whatsapp.autosend'))
             $schedule->command('whatsapp:queue')
                 ->cron(config('whatsapp_queue.cron', '0 * * * *'))
                 ->withoutOverlapping()

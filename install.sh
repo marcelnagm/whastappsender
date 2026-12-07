@@ -174,6 +174,11 @@ apply_integrations() {
   [[ -n "$EVO_PORT"  ]] && set_env WHATSAPP_PORT "$EVO_PORT"
   [[ -n "$EVO_KEY"   ]] && set_env WHATSAPP_APIKEY "$EVO_KEY"
   [[ -n "$GROQ_KEY"  ]] && set_env GROQ_API_KEY "$GROQ_KEY"
+  # the endpoint Evolution calls is closed without a shared secret: create one the first time
+  if [[ -z "$(env_get EVOLUTION_WEBHOOK_SECRET 2>/dev/null || true)" ]]; then
+    set_env EVOLUTION_WEBHOOK_SECRET "$(rand 40)"
+    c_ok "EVOLUTION_WEBHOOK_SECRET generated in .env. Evolution must call:  <your-url>/api/webhook/whatsapp?secret=<that value>"
+  fi
   return 0
 }
 
@@ -295,7 +300,8 @@ install_local() {
   Open:  http://localhost:8000
 
   Still to do by hand:
-    • Evolution API: set WHATSAPP_URL / WHATSAPP_PORT / WHATSAPP_APIKEY in .env (or re-run with --evolution-* flags)
+    • Evolution API: set WHATSAPP_URL / WHATSAPP_PORT / WHATSAPP_APIKEY in .env (or re-run with --evolution-* flags);
+      its WEBHOOK_GLOBAL_URL must end in /api/webhook/whatsapp?secret=<EVOLUTION_WEBHOOK_SECRET from .env>
     • GROQ_API_KEY in .env for the AI features
     • Plans and payments (optional): BILLING_ENABLED=true, then Admin → Payment gateway
 EOM
@@ -588,6 +594,7 @@ SUP
   Still to do:
     • Evolution API: point WHATSAPP_PROTOCOL / WHATSAPP_URL / WHATSAPP_PORT / WHATSAPP_APIKEY in ${APP_DIR}/.env to your instance
       (then:  php artisan config:cache && supervisorctl restart 'sama:*'). The Docker stack in .docker/ can host it.
+      Its WEBHOOK_GLOBAL_URL must be  https://${DOMAIN:-your-domain}/api/webhook/whatsapp?secret=<EVOLUTION_WEBHOOK_SECRET from .env>
     • GROQ_API_KEY in .env for the AI features, and the SMTP settings (MAIL_*) for e-mails.
     • Plans and payments (optional): BILLING_ENABLED=true, then Admin → Payment gateway; register the webhook
       ${url}/api/webhooks/mercadopago

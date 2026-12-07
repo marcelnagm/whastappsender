@@ -279,7 +279,7 @@ class LlmClient
     {
         $key = trim((string) $profile->api_key);
         if ($key === '' && !empty($provider['key_env'])) {
-            $key = trim((string) env($provider['key_env']));
+            $key = trim((string) ($provider['key'] ?? ''));
         }
 
         if ($key === '' && ($provider['needs_key'] ?? true)) {

@@ -56,6 +56,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // serve every link over https even when the app is not in production (read with config(), never env())
+    'force_https' => (bool) env('FORCE_HTTPS', false),
+
     'asset_url' => env('ASSET_URL'),
 
     /*

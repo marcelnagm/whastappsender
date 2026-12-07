@@ -168,16 +168,17 @@ class ContactController extends ApiController
     public function import(Request $request)
     {
         $request->validate([
-            'file' => 'required|file|mimes:csv,xlsx,xls,txt',
+            'file' => 'required|file|mimes:csv,xlsx,xls,txt|max:20480',
             'replace' => 'nullable|boolean',
         ]);
 
-        if ($request->boolean('replace')) {
-            Contact::where('user_id', Auth::id())->delete();
-        }
-
         $import = new ContactsImport;
-        Excel::import($import, $request->file('file'));
+        \Illuminate\Support\Facades\DB::transaction(function () use ($request, $import) {
+            if ($request->boolean('replace')) {
+                app(\App\Services\Contacts\ContactCleaner::class)->clear((int) Auth::id());
+            }
+            Excel::import($import, $request->file('file'));
+        });
 
         return $this->success(['skipped_by_plan_limit' => $import->skipped], 'Contacts imported.');
     }

@@ -98,7 +98,7 @@ class ProcessEvolutionWebhookJob implements ShouldQueue
      */
     private function handleMessageStatus(array $data)
     {
-if(env("DEBUG_WEBHOOK_STATUS"))
+if(config('whatsapp.debug_webhook_status'))
 Log::info(json_encode($data));
         // Direct extraction of message id and status (uppercase keys in map)
         $msgId = $data['keyId'] ?? null;

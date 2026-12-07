@@ -667,10 +667,12 @@ SAMA is fully asynchronous. Evolution API must have **webhooks** pointing back t
 
 ```env
 # .docker/.env.docker
-WEBHOOK_GLOBAL_URL=https://your-domain.com/api/webhook/whatsapp
+WEBHOOK_GLOBAL_URL=https://your-domain.com/api/webhook/whatsapp?secret=<EVOLUTION_WEBHOOK_SECRET>
 WEBHOOK_EVENTS_MESSAGES_UPSERT=true
 WEBHOOK_EVENTS_MESSAGES_UPDATE=true
 ```
+
+The endpoint **refuses every call (503) until `EVOLUTION_WEBHOOK_SECRET` is set** in the Laravel `.env` (the installers generate it) and the same value is in the URL above (`?secret=`, or the header `X-Webhook-Secret`). A wrong secret is a 401. `EVOLUTION_WEBHOOK_ALLOW_UNSIGNED=true` turns the check off for a closed private network only.
 
 When Evolution reports delivery errors (e.g. number not on WhatsApp), `ProcessEvolutionWebhookJob` updates `WhatsappJob` status, enabling **Bulk Retry** from the panel or Tool Call API.
 
@@ -1406,6 +1408,12 @@ Ten read-only reports that only count the account's own data (**no AI, no cost**
 - **The WhatsApp QR page was open to everyone.** `/whatsapp/{id}` and `/whatsapp/{id}/qr` showed the QR code of any instance (a QR scanned by a third party links *their* phone to your session). They are now owner-only, and the QR route takes the instance id, not its name.
 - **Sending can no longer be fired by a link.** `campaign-items/{id}/send`, `/generate` and `/generateAll` were `GET`: a link preview, an image tag on any page or a prefetch could start a real campaign. They are `POST` (forms with CSRF; "Start sending" asks for confirmation) and the "Approve and send" flow calls the same action directly. **Log out** is now a `POST` too (an old `GET /logout` only redirects home), and a non-owner's instance sync used to fail silently; it now reports the error.
 - `CrossAccountAccessTest` covers all of the above with two accounts, and loops over **every API route that takes a `{chat}`, `{contact}` or `{deal}`** to prove another account gets a 4xx.
+
+### 36. Third bug hunt: forged webhooks, cached config, safe imports
+- **The Evolution webhook is authenticated.** `/api/webhook/whatsapp` accepted any request from the internet (forged customer messages, paid AI replies, fake connection states). It now needs `EVOLUTION_WEBHOOK_SECRET` (`?secret=` in the URL Evolution calls, or the header `X-Webhook-Secret`): none configured = **503**, wrong = **401**. The installers generate the secret and print the URL; `.env.example`, the Docker files and section D above show where it goes. Existing installs must add the secret on both sides when they update. `EVOLUTION_WEBHOOK_ALLOW_UNSIGNED=true` is an explicit opt-out for closed networks.
+- **`env()` no longer used outside `config/`.** After `config:cache` (which the VPS installer runs) `env()` returns null, so the Evolution address, port and key and the platform AI keys (GROQ, OpenAI, Anthropic...) silently became defaults. They are now read from `config/whatsapp.php`, `config/ai.php` (`providers.*.key`) and `config/app.php` (`force_https`); `NoEnvOutsideConfigTest` fails if `env(` appears in `app/`, `routes/`, `resources/views/` or `bootstrap/`.
+- **Importing contacts can no longer wipe them.** "Replace" deleted every contact before the file was validated (a missing or wrong file lost the data and then failed). The file is validated first; delete + import run in one transaction, and the delete keeps contacts that have message history instead of failing on the foreign key. Applies to the web import and `POST /api/v1/contacts/import`.
+- Removed the unreachable legacy WhatsApp screens and the dead `whatsapp/delete` route.
 
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):

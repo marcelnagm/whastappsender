@@ -32,7 +32,7 @@ class AudioTranscriber
     {
         $cfg = $p->providerConfig();
 
-        return trim((string) $p->api_key) !== '' || (!empty($cfg['key_env']) && trim((string) env($cfg['key_env'])) !== '');
+        return trim((string) $p->api_key) !== '' || (!empty($cfg['key_env']) && trim((string) ($cfg['key'] ?? '')) !== '');
     }
 
     /**

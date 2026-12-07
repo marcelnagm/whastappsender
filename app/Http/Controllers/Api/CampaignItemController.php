@@ -117,13 +117,13 @@ class CampaignItemController extends ApiController
     {
         $this->authorizeOwner($campaignItem);
 
-        $testContactId = env('WHATSAPP_CONTACT_TEST');
+        $testContactId = config('whatsapp.contact_test');
         if (!$testContactId) {
             return $this->error('WHATSAPP_CONTACT_TEST is not configured.', 422);
         }
 
         $job = new WhatsappJob();
-        $job->endpoint = env('WHATSAPP_PROTOCOL', 'http') . '://' . env('WHATSAPP_URL', 'localhost') . ':' . env('WHATSAPP_PORT', '8080') . $campaignItem->getOperation();
+        $job->endpoint = config('whatsapp.protocol') . '://' . config('whatsapp.url') . ':' . config('whatsapp.port') . $campaignItem->getOperation();
         $job->payload = $campaignItem->generate($testContactId);
         $job->campaign_id = $campaignItem->campaign_id;
         $job->campaign_item_id = $campaignItem->id;

@@ -38,7 +38,7 @@ class AppServiceProvider extends ServiceProvider
             \Illuminate\Support\Facades\Http::fake(['*' => \Illuminate\Support\Facades\Http::response(['demo' => true, 'status' => 'PENDING', 'key' => ['id' => 'demo-message'], 'text' => 'Demonstração: nenhuma mensagem real foi enviada.'], 200)]);
         }
 
-        if (config('app.env') === 'production' || env('FORCE_HTTPS', false)) {
+        if (config('app.env') === 'production' || config('app.force_https')) {
             URL::forceScheme('https');
         }
     }
