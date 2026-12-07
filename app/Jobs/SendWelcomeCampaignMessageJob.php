@@ -47,6 +47,11 @@ class SendWelcomeCampaignMessageJob implements ShouldQueue
             return;
         }
 
+        // opted out (or consent withdrawn) after the launch: do not greet
+        if ($contact->ignore_me !== null || ($user->consent_required && $contact->consent_status !== 'granted')) {
+            return;
+        }
+
         $entitlements = app(\App\Services\Billing\Entitlements::class);
         if (!$entitlements->can($user, 'welcome_campaign') || !$entitlements->allows($user, 'messages_per_month')) {
             return; // plan feature missing, blocked account or monthly quota used up

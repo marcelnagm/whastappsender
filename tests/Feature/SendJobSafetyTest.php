@@ -52,6 +52,16 @@ class SendJobSafetyTest extends TestCase
         $this->assertSame('erro', $job->fresh()->status);
     }
 
+    public function test_contact_who_opted_out_after_queueing_is_not_messaged(): void
+    {
+        $job = $this->make('ativo', 'pendente');
+        $job->contact->forceFill(['ignore_me' => 1])->save();
+        (new EnviarMensagemJob($job))->handle();
+
+        Http::assertNothingSent();
+        $this->assertSame('erro', $job->fresh()->status);
+    }
+
     public function test_a_job_that_was_already_sent_is_not_sent_again(): void
     {
         $job = $this->make('ativo', 'processado');

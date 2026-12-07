@@ -87,3 +87,4 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 - **Quarta caça a bugs (seção 37)**: `image_url` só aceita http(s) (antes um `javascript:` virava link na tela de aprovação); áudios da API têm lista de tipos e limite de tamanho.
 - **Quinta caça a bugs (seção 38)**: lançar a mesma mensagem duas vezes não duplica mais os envios; contatos "sem WhatsApp" são pulados de verdade; mensagem já enviada não é reenviada em retry; a fila da madrugada espera até 09:00 (antes esgotava as tentativas); webhooks reenviados pelo Evolution geram uma só resposta da IA.
 - Seção 38 (complemento): a campanha de boas-vindas e os envios para Telegram/Instagram/Facebook/TikTok também não repetem a mensagem para a mesma pessoa ao relançar.
+- Seção 38 (complemento): quem pediu para sair (STOP) ou perdeu o consentimento depois do lançamento não recebe mais a mensagem: a checagem é refeita na hora do envio.

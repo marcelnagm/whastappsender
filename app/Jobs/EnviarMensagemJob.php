@@ -82,6 +82,12 @@ class EnviarMensagemJob implements ShouldQueue
                 $this->registrarErro("Contact not found for this job.", $instance);
                 return;
             }
+            // the queue can be hours old: someone who opted out (STOP, unsubscribe) or lost consent since must not be messaged
+            if ($contact->ignore_me !== null || ($user->consent_required && $contact->consent_status !== 'granted')) {
+                $this->jobModel->update(['instance_id' => $instance->id, 'status' => 'erro', 'tentativas' => -4, 'erro_mensagem' => 'Contact opted out or has no consent - not sent']);
+
+                return;
+            }
             if ($contact->status === "no-whatsapp") {
                 $this->jobModel->update([
                     'status' => 'erro',
