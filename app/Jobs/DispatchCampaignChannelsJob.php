@@ -58,6 +58,13 @@ class DispatchCampaignChannelsJob implements ShouldQueue
         foreach (array_diff(CampaignAudience::normalize($item->audience)['channels'], ['whatsapp']) as $channel) {
             $audiences->query((int) $item->user_id, $item->audience, $channel)->chunkById(200, function ($contacts) use ($channel, $item, $owner, $entitlements, $recorder, $step, &$sent, &$skipped) {
                 foreach ($contacts as $contact) {
+                    // already queued for this person by an earlier launch of the same message
+                    $sentKey = "campaign:channel:{$item->id}:{$contact->id}";
+                    if (Cache::has($sentKey)) {
+                        $skipped++;
+                        continue;
+                    }
+
                     if (!$entitlements->allows($owner, 'messages_per_month')) {
                         $skipped++;
                         continue;
@@ -79,6 +86,7 @@ class DispatchCampaignChannelsJob implements ShouldQueue
                     ]);
                     $recorder->touchChat($chat, $message, true);
                     $entitlements->consume($owner, 'messages');
+                    Cache::put($sentKey, 1, now()->addDays(30));
 
                     SendChatMessageJob::dispatch($message->id)->onQueue('default')->delay(now()->addSeconds($sent * $step));
                     $sent++;

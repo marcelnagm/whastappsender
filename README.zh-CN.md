@@ -77,3 +77,4 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 - **第三轮查错（第 36 节）**：Evolution Webhook 现在需要密钥（`EVOLUTION_WEBHOOK_SECRET`，URL 中的 `?secret=`；安装程序会自动生成）；`config/` 之外使用 `env()` 会在 `config:cache`（VPS 安装）后使 WhatsApp 与 AI 密钥失效，已改用 `config()` 并加测试；导入联系人选择“替换”时不再在校验文件前清空数据。
 - **第四轮查错（第 37 节）**：`image_url` 只接受 http(s)（此前 `javascript:` 会成为审批页面的链接）；API 录音增加类型白名单与大小上限。
 - **第五轮查错（第 38 节）**：同一消息重复发起不再重复发送；“无 WhatsApp”的联系人确实被跳过；重试不会重发已发送的消息；夜间队列等到 09:00（此前会耗尽重试次数）；Evolution 重发的 Webhook 只产生一次 AI 回复。
+- 第 38 节（补充）：欢迎活动以及 Telegram/Instagram/Facebook/TikTok 的发送在重新发起时也不会向同一人重复发送。

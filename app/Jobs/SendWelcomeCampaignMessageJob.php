@@ -57,6 +57,12 @@ class SendWelcomeCampaignMessageJob implements ShouldQueue
             return;
         }
 
+        // one welcome per person and message: a relaunch or a retried job must not greet the same lead twice
+        $sentKey = "welcome:sent:{$this->campaignItemId}:{$this->contactId}";
+        if (Cache::has($sentKey)) {
+            return;
+        }
+
         $message = $this->nextWelcomeMessage($campaignItem);
 
         $config = config('services.whatsapp');
@@ -96,6 +102,7 @@ class SendWelcomeCampaignMessageJob implements ShouldQueue
             }
 
             $entitlements->consume($user, 'messages');
+            Cache::put($sentKey, 1, now()->addDays(30));
 
             Redis::sadd("welcome:pending_reply:user:{$this->userId}", $contact->contact);
             Redis::hset("welcome:contact_campaign:user:{$this->userId}", $contact->contact, (string) $campaignItem->id);

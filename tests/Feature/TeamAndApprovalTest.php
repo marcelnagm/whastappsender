@@ -393,5 +393,10 @@ class TeamAndApprovalTest extends TestCase
         $this->assertSame($bot->id, (int) $sent[0]->instance_id, 'goes through the channel the person used');
         Queue::assertPushed(SendChatMessageJob::class, 1);
         $this->assertSame(1, (int) DB::table('usage_counters')->where('user_id', $uid)->where('metric', 'messages')->value('used'));
+
+        // launching the same message again does not message the same person (or charge the quota) twice
+        (new DispatchCampaignChannelsJob($item->id))->handle(app(CampaignAudience::class), app(\App\Services\Billing\Entitlements::class), app(\App\Services\Chat\ChatMessageRecorder::class));
+        $this->assertCount(1, ChatMessage::where('from_me', true)->get());
+        $this->assertSame(1, (int) DB::table('usage_counters')->where('user_id', $uid)->where('metric', 'messages')->value('used'));
     }
 }
