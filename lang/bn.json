@@ -2564,5 +2564,9 @@
     "Disable warmup": "ওয়ার্মআপ বন্ধ করুন",
     "Enable warmup": "ওয়ার্মআপ চালু করুন",
     "Test e-mail sent. Check your inbox (and spam).": "টেস্ট ই-মেইল পাঠানো হয়েছে। আপনার ইনবক্স (এবং স্প্যাম) দেখুন।",
-    "The test e-mail could not be sent. See the application log.": "টেস্ট ই-মেইল পাঠানো যায়নি। অ্যাপ্লিকেশন লগ দেখুন।"
+    "The test e-mail could not be sent. See the application log.": "টেস্ট ই-মেইল পাঠানো যায়নি। অ্যাপ্লিকেশন লগ দেখুন।",
+    "Stale deals": "স্থবির ডিল",
+    "Main menu": "প্রধান মেনু",
+    "Search menu…": "মেনু খুঁজুন…",
+    "Go to…": "যান…"
 }

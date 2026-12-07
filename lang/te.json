@@ -2564,5 +2564,9 @@
     "Disable warmup": "వార్మప్ నిలిపివేయి",
     "Enable warmup": "వార్మప్ ప్రారంభించు",
     "Test e-mail sent. Check your inbox (and spam).": "పరీక్ష ఈ-మెయిల్ పంపబడింది. మీ ఇన్‌బాక్స్ (మరియు స్పామ్) తనిఖీ చేయండి.",
-    "The test e-mail could not be sent. See the application log.": "పరీక్ష ఈ-మెయిల్ పంపడం సాధ్యం కాలేదు. అప్లికేషన్ లాగ్ చూడండి."
+    "The test e-mail could not be sent. See the application log.": "పరీక్ష ఈ-మెయిల్ పంపడం సాధ్యం కాలేదు. అప్లికేషన్ లాగ్ చూడండి.",
+    "Stale deals": "నిలిచిపోయిన డీల్స్",
+    "Main menu": "ప్రధాన మెనూ",
+    "Search menu…": "మెనూ వెతకండి…",
+    "Go to…": "వెళ్లు…"
 }

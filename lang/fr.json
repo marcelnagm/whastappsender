@@ -2564,5 +2564,9 @@
     "Disable warmup": "Désactiver le préchauffage",
     "Enable warmup": "Activer le préchauffage",
     "Test e-mail sent. Check your inbox (and spam).": "E-mail de test envoyé. Vérifiez votre boîte de réception (et vos spams).",
-    "The test e-mail could not be sent. See the application log.": "L'e-mail de test n'a pas pu être envoyé. Consultez le journal de l'application."
+    "The test e-mail could not be sent. See the application log.": "L'e-mail de test n'a pas pu être envoyé. Consultez le journal de l'application.",
+    "Stale deals": "Affaires en suspens",
+    "Main menu": "Menu principal",
+    "Search menu…": "Rechercher dans le menu…",
+    "Go to…": "Aller à…"
 }

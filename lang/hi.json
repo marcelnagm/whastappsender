@@ -2564,5 +2564,9 @@
     "Disable warmup": "वार्मअप बंद करें",
     "Enable warmup": "वार्मअप चालू करें",
     "Test e-mail sent. Check your inbox (and spam).": "परीक्षण ई-मेल भेजा गया। अपना इनबॉक्स (और स्पैम) जाँचें।",
-    "The test e-mail could not be sent. See the application log.": "परीक्षण ई-मेल नहीं भेजा जा सका। एप्लिकेशन लॉग देखें।"
+    "The test e-mail could not be sent. See the application log.": "परीक्षण ई-मेल नहीं भेजा जा सका। एप्लिकेशन लॉग देखें।",
+    "Stale deals": "रुके हुए सौदे",
+    "Main menu": "मुख्य मेनू",
+    "Search menu…": "मेनू खोजें…",
+    "Go to…": "पर जाएँ…"
 }

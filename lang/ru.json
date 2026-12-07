@@ -2564,5 +2564,9 @@
     "Disable warmup": "Отключить прогрев",
     "Enable warmup": "Включить прогрев",
     "Test e-mail sent. Check your inbox (and spam).": "Тестовое письмо отправлено. Проверьте входящие (и спам).",
-    "The test e-mail could not be sent. See the application log.": "Не удалось отправить тестовое письмо. См. журнал приложения."
+    "The test e-mail could not be sent. See the application log.": "Не удалось отправить тестовое письмо. См. журнал приложения.",
+    "Stale deals": "Застопорившиеся сделки",
+    "Main menu": "Главное меню",
+    "Search menu…": "Поиск по меню…",
+    "Go to…": "Перейти к…"
 }

@@ -2564,5 +2564,9 @@
     "Disable warmup": "வார்ம்அப்பை முடக்கு",
     "Enable warmup": "வார்ம்அப்பை இயக்கு",
     "Test e-mail sent. Check your inbox (and spam).": "சோதனை மின்னஞ்சல் அனுப்பப்பட்டது. உங்கள் இன்பாக்ஸையும் (மற்றும் ஸ்பேமையும்) சரிபார்க்கவும்.",
-    "The test e-mail could not be sent. See the application log.": "சோதனை மின்னஞ்சலை அனுப்ப முடியவில்லை. பயன்பாட்டுப் பதிவைப் பார்க்கவும்."
+    "The test e-mail could not be sent. See the application log.": "சோதனை மின்னஞ்சலை அனுப்ப முடியவில்லை. பயன்பாட்டுப் பதிவைப் பார்க்கவும்.",
+    "Stale deals": "தேங்கிய ஒப்பந்தங்கள்",
+    "Main menu": "முதன்மை பட்டியல்",
+    "Search menu…": "பட்டியலில் தேடு…",
+    "Go to…": "செல்ல…"
 }

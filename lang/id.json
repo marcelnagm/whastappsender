@@ -2564,5 +2564,9 @@
     "Disable warmup": "Nonaktifkan warmup",
     "Enable warmup": "Aktifkan warmup",
     "Test e-mail sent. Check your inbox (and spam).": "Email uji telah dikirim. Periksa kotak masuk (dan spam) Anda.",
-    "The test e-mail could not be sent. See the application log.": "Email uji tidak dapat dikirim. Lihat log aplikasi."
+    "The test e-mail could not be sent. See the application log.": "Email uji tidak dapat dikirim. Lihat log aplikasi.",
+    "Stale deals": "Transaksi mandek",
+    "Main menu": "Menu utama",
+    "Search menu…": "Cari menu…",
+    "Go to…": "Buka…"
 }

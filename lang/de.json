@@ -2564,5 +2564,9 @@
     "Disable warmup": "Warmup deaktivieren",
     "Enable warmup": "Warmup aktivieren",
     "Test e-mail sent. Check your inbox (and spam).": "Test-E-Mail gesendet. Prüfen Sie Ihren Posteingang (und den Spam-Ordner).",
-    "The test e-mail could not be sent. See the application log.": "Die Test-E-Mail konnte nicht gesendet werden. Siehe Anwendungsprotokoll."
+    "The test e-mail could not be sent. See the application log.": "Die Test-E-Mail konnte nicht gesendet werden. Siehe Anwendungsprotokoll.",
+    "Stale deals": "Stagnierende Deals",
+    "Main menu": "Hauptmenü",
+    "Search menu…": "Menü durchsuchen…",
+    "Go to…": "Gehe zu…"
 }

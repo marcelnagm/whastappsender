@@ -49,7 +49,9 @@
             </div>
         @endif
     </div>
+    @teamcan('owner')
     <div class="card-footer bg-white border-0 pb-3">
         <a href="{{ route('billing.index') }}" class="btn btn-sm btn-primary">{{ __('See plans') }}</a>
     </div>
+    @endteamcan
 </div>

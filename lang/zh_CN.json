@@ -2564,5 +2564,9 @@
     "Disable warmup": "禁用预热",
     "Enable warmup": "启用预热",
     "Test e-mail sent. Check your inbox (and spam).": "测试邮件已发送，请检查收件箱（及垃圾邮件）。",
-    "The test e-mail could not be sent. See the application log.": "无法发送测试邮件，请查看应用日志。"
+    "The test e-mail could not be sent. See the application log.": "无法发送测试邮件，请查看应用日志。",
+    "Stale deals": "停滞的商机",
+    "Main menu": "主菜单",
+    "Search menu…": "搜索菜单…",
+    "Go to…": "转到…"
 }

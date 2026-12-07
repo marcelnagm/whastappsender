@@ -2564,5 +2564,9 @@
     "Disable warmup": "Απενεργοποίηση προθέρμανσης",
     "Enable warmup": "Ενεργοποίηση προθέρμανσης",
     "Test e-mail sent. Check your inbox (and spam).": "Το δοκιμαστικό e-mail στάλθηκε. Ελέγξτε τα εισερχόμενα (και το spam).",
-    "The test e-mail could not be sent. See the application log.": "Δεν ήταν δυνατή η αποστολή του δοκιμαστικού e-mail. Δείτε το αρχείο καταγραφής της εφαρμογής."
+    "The test e-mail could not be sent. See the application log.": "Δεν ήταν δυνατή η αποστολή του δοκιμαστικού e-mail. Δείτε το αρχείο καταγραφής της εφαρμογής.",
+    "Stale deals": "Στάσιμες συμφωνίες",
+    "Main menu": "Κύριο μενού",
+    "Search menu…": "Αναζήτηση μενού…",
+    "Go to…": "Μετάβαση σε…"
 }

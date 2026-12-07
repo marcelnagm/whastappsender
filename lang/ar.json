@@ -2564,5 +2564,9 @@
     "Disable warmup": "تعطيل الإحماء",
     "Enable warmup": "تفعيل الإحماء",
     "Test e-mail sent. Check your inbox (and spam).": "تم إرسال البريد التجريبي. تحقق من صندوق الوارد (والرسائل غير المرغوب فيها).",
-    "The test e-mail could not be sent. See the application log.": "تعذر إرسال البريد التجريبي. راجع سجل التطبيق."
+    "The test e-mail could not be sent. See the application log.": "تعذر إرسال البريد التجريبي. راجع سجل التطبيق.",
+    "Stale deals": "الصفقات الراكدة",
+    "Main menu": "القائمة الرئيسية",
+    "Search menu…": "ابحث في القائمة…",
+    "Go to…": "انتقل إلى…"
 }

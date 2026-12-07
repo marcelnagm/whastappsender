@@ -1395,6 +1395,12 @@ Ten read-only reports that only count the account's own data (**no AI, no cost**
 - **Accessibility.** "Skip to content" link and a `main` landmark; each page sets its own `<title>`; success messages are `role="status"` (green) and errors `role="alert"`, and they now appear on every page (they were only shown on pages that included the partial); icon-only buttons and links and fields without a label get a spoken name (translated), decorative icons are hidden from screen readers, images get `alt`. The enhancer is `layouts/partials/a11y.blade.php` and also covers parts drawn by scripts.
 - **Reports hardening.** The response-time report streams messages in one pass (no per-reply query), revenue concentration uses the close date of each won deal, and every report card is tested on an empty account.
 
+### 34. Menu and presentation
+- **Every page is reachable from the menu.** *Sales* now lists Pipeline, Follow-ups, Bookings, **Proposals, Products, Priorities, Renewals and Stale deals**; *Customers* adds **Birthdays** and **Duplicates**; *Reports* adds **Funnel conversion, Win/loss and Lead sources** next to the Reports page. These pages existed but had no menu entry. Entries follow the role matrix: a role only sees what it can open.
+- **Quick search (Ctrl+K, or `/`).** The magnifier in the top bar opens "Go to…": type part of a page or group name (accents ignored), Enter opens the first match, arrow keys move through the list. It lists exactly the entries of the menu for that role.
+- **Clearer orientation.** The current page is marked (`aria-current="page"`, and only the matching entry is highlighted: *Pipeline* no longer lights up on every pipeline sub-page); the user menu shows the person's **role** (or *Account owner*); the navigation is a labelled landmark.
+- **Fixes.** Two dead links (`#`) were removed from the Admin menu; a duplicated `href` on *PANIC!* was fixed; the plan card and the payment warnings no longer show "See plans" / "Pay now" to team members (the page is owner-only and answered 403); the **demo banner is no longer sticky**, because it covered the sticky menu when scrolling; `MenuTest` checks that no menu link, for any role, points to a missing page or to one that role cannot open.
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 
