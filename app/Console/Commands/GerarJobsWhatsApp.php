@@ -58,6 +58,15 @@ class GerarJobsWhatsApp extends Command
             return self::SUCCESS;
         }
 
+        // Idempotent: a double click, a second launch or a retried job must not queue the same person twice
+        $itemId = (int) $campaignItem->id;
+        $contactsTable = $recipients->getModel()->getTable();
+        $recipients = $recipients->whereNotExists(function ($q) use ($itemId, $contactsTable) {
+            $q->selectRaw('1')->from('whatsapp_job')
+                ->whereColumn('whatsapp_job.contact_id', $contactsTable . '.id')
+                ->where('whatsapp_job.campaign_item_id', $itemId);
+        });
+
         $recipients
             ->chunkById(1000, function ($contacts) use ($campaignItem) {
 

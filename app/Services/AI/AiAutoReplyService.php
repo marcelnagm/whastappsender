@@ -37,6 +37,12 @@ class AiAutoReplyService
             return;
         }
 
+        // the same WhatsApp message delivered twice by the webhook gets one reply, not two (and one AI charge)
+        if (($mid = $data['key']['id'] ?? null) && !\Illuminate\Support\Facades\Cache::add('ai:inbound:' . $instanceName . ':' . $mid, 1, now()->addDay())) {
+            $this->debugFlow('Aborted: message already handled', ['messageId' => $mid]);
+            return;
+        }
+
         $instance = Instance::where('instance_name', $instanceName)->first();
         if (!$instance) {
             $this->debugFlow('Aborted: instance not found', ['instance' => $instanceName]);

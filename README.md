@@ -1419,6 +1419,14 @@ Ten read-only reports that only count the account's own data (**no AI, no cost**
 - **Media URLs are http(s) only.** The campaign-item form and the API stored any `image_url`, and the approval screen renders it as a link, so a team member could plant a `javascript:` link for the owner to click. Both now require `https?://` (max 2000 characters). `MediaUrlSafetyTest` covers it.
 - **Call recordings are checked.** `audio` uploads on the API now have the same type list as the web form, and `audio_base64` has a size cap, so a request can no longer push an unbounded string into memory.
 
+### 38. Fifth bug hunt: sending flow and redelivered webhooks
+- **Launching a message twice no longer sends it twice.** `whatsapp:gerar` (what the "send" button, the API and the MCP tool run) now skips every contact that already has a queued send for that message, so a double click, a second launch or a retried job queues nobody twice. Contacts added since the first launch are picked up by the next launch.
+- **Contacts marked "no WhatsApp" are really skipped.** The send job logged the error but kept going and sent anyway.
+- **A sent message is never sent again.** A retry after a timeout (Evolution accepted the message, the answer got lost) used to resend it; the job now stops when its row is already `processado`.
+- **Overnight queue works.** The wait for the next window pointed to 08:00 while sending opens at 09:00, so queued jobs woke up, were put back again and again and ran out of attempts. The wait now ends at 09:00 on the next weekday.
+- **Redelivered webhooks are harmless.** Evolution resends events after a timeout or restart; the same WhatsApp message id is recorded once in the AI history and gets one auto-reply (one AI charge), not two.
+- Verified, no change needed: plan limits already apply to bulk contact import (`skipped_by_plan_limit`).
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

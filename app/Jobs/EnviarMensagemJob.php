@@ -41,6 +41,11 @@ class EnviarMensagemJob implements ShouldQueue
             return 1;
         }
 
+        // A retry after a timeout, or the same job queued twice, must not send a message that already left
+        if ($job->status === 'processado' || $job->fresh()?->status === 'processado') {
+            return;
+        }
+
         if (!$this->isAllowedNow()) {
             // 1. Re-queue after the next allowed window
             $this->release(
@@ -83,6 +88,8 @@ class EnviarMensagemJob implements ShouldQueue
                     'tentativas' => -3,
                     'erro_mensagem' => 'Contact has no WhatsApp — stopping'
                 ]);
+
+                return; // it used to fall through and send anyway
             }
 
             $payload = is_array($job->payload) ? $job->payload : null;
@@ -232,19 +239,18 @@ class EnviarMensagemJob implements ShouldQueue
 
     public function secondsUntilNextWindow(): int
     {
+        // the window opens at 09:00 on weekdays (same as isAllowedNow): waking up earlier only released the job again and again
+        // until its attempts ran out
         $now = Carbon::now('America/Sao_Paulo');
-        $nextWindow = Carbon::now('America/Sao_Paulo')->setTime(8, 0, 0);
+        $next = $now->copy()->setTime(9, 0, 0);
 
-        if ($now->hour >= 18) {
-            $nextWindow->addDay();
+        if ($now->greaterThanOrEqualTo($next)) {
+            $next->addDay();
+        }
+        while ($next->isWeekend()) {
+            $next->addDay();
         }
 
-        if ($nextWindow->isSaturday()) {
-            $nextWindow->addDays(2);
-        } elseif ($nextWindow->isSunday()) {
-            $nextWindow->addDay();
-        }
-
-        return $now->diffInSeconds($nextWindow);
+        return max(1, $now->diffInSeconds($next, false));
     }
 }

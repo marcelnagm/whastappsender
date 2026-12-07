@@ -53,6 +53,12 @@ class AiInboundMessageRecorder
             ]
         );
 
+        // Evolution redelivers webhooks (timeouts, restarts): the same WhatsApp message id is recorded once
+        $mid = $data['key']['id'] ?? null;
+        if ($mid && AiMessage::where('ai_session_id', $session->id)->where('channel_message_id', $mid)->exists()) {
+            return;
+        }
+
         AiMessage::create([
             'ai_session_id' => $session->id,
             'direction' => 'inbound',
