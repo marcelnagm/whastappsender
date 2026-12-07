@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "కార్డు తెరిచే వరకు గణాంకాలు దాగి ఉంటాయి, కాబట్టి స్క్రీన్‌ను సురక్షితంగా చూపవచ్చు. అంతవరకు ఏదీ లోడ్ కాదు.",
     "Loading…": "లోడ్ అవుతోంది…",
     "No data in this period.": "ఈ వ్యవధిలో డేటా లేదు.",
-    "Could not load this report.": "ఈ నివేదికను లోడ్ చేయలేకపోయాం."
+    "Could not load this report.": "ఈ నివేదికను లోడ్ చేయలేకపోయాం.",
+    "Your role does not allow this tool.": "మీ పాత్రకు ఈ సాధనాన్ని ఉపయోగించే అనుమతి లేదు.",
+    "The current password is incorrect.": "ప్రస్తుత పాస్‌వర్డ్ తప్పు.",
+    "Password updated.": "పాస్‌వర్డ్ అప్‌డేట్ అయింది.",
+    "Skip to content": "కంటెంట్‌కు వెళ్లు",
+    "Upload": "అప్‌లోడ్",
+    "More actions": "మరిన్ని చర్యలు",
+    "Confirm": "నిర్ధారించు",
+    "Stop": "ఆపు",
+    "Share": "షేర్ చేయి",
+    "Print": "ప్రింట్ చేయి",
+    "Archive": "ఆర్కైవ్ చేయి",
+    "Change password": "పాస్‌వర్డ్ మార్చు",
+    "Current password": "ప్రస్తుత పాస్‌వర్డ్",
+    "Disable warmup": "వార్మప్ నిలిపివేయి",
+    "Enable warmup": "వార్మప్ ప్రారంభించు",
+    "Test e-mail sent. Check your inbox (and spam).": "పరీక్ష ఈ-మెయిల్ పంపబడింది. మీ ఇన్‌బాక్స్ (మరియు స్పామ్) తనిఖీ చేయండి.",
+    "The test e-mail could not be sent. See the application log.": "పరీక్ష ఈ-మెయిల్ పంపడం సాధ్యం కాలేదు. అప్లికేషన్ లాగ్ చూడండి."
 }

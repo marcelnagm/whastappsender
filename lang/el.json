@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "Τα στοιχεία παραμένουν κρυφά μέχρι να ανοίξετε μια κάρτα, ώστε η οθόνη να μπορεί να προβάλλεται με ασφάλεια. Τίποτα δεν φορτώνεται πριν από αυτό.",
     "Loading…": "Φόρτωση…",
     "No data in this period.": "Δεν υπάρχουν δεδομένα για αυτή την περίοδο.",
-    "Could not load this report.": "Δεν ήταν δυνατή η φόρτωση αυτής της αναφοράς."
+    "Could not load this report.": "Δεν ήταν δυνατή η φόρτωση αυτής της αναφοράς.",
+    "Your role does not allow this tool.": "Ο ρόλος σας δεν επιτρέπει τη χρήση αυτού του εργαλείου.",
+    "The current password is incorrect.": "Ο τρέχων κωδικός πρόσβασης είναι λανθασμένος.",
+    "Password updated.": "Ο κωδικός πρόσβασης ενημερώθηκε.",
+    "Skip to content": "Μετάβαση στο περιεχόμενο",
+    "Upload": "Μεταφόρτωση",
+    "More actions": "Περισσότερες ενέργειες",
+    "Confirm": "Επιβεβαίωση",
+    "Stop": "Διακοπή",
+    "Share": "Κοινοποίηση",
+    "Print": "Εκτύπωση",
+    "Archive": "Αρχειοθέτηση",
+    "Change password": "Αλλαγή κωδικού πρόσβασης",
+    "Current password": "Τρέχων κωδικός πρόσβασης",
+    "Disable warmup": "Απενεργοποίηση προθέρμανσης",
+    "Enable warmup": "Ενεργοποίηση προθέρμανσης",
+    "Test e-mail sent. Check your inbox (and spam).": "Το δοκιμαστικό e-mail στάλθηκε. Ελέγξτε τα εισερχόμενα (και το spam).",
+    "The test e-mail could not be sent. See the application log.": "Δεν ήταν δυνατή η αποστολή του δοκιμαστικού e-mail. Δείτε το αρχείο καταγραφής της εφαρμογής."
 }

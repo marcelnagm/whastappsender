@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "কার্ড না খোলা পর্যন্ত সংখ্যাগুলো লুকানো থাকে, তাই স্ক্রিন দেখানো নিরাপদ। এর আগে কিছুই লোড হয় না।",
     "Loading…": "লোড হচ্ছে…",
     "No data in this period.": "এই সময়কালে কোনো ডেটা নেই।",
-    "Could not load this report.": "এই প্রতিবেদনটি লোড করা যায়নি।"
+    "Could not load this report.": "এই প্রতিবেদনটি লোড করা যায়নি।",
+    "Your role does not allow this tool.": "আপনার ভূমিকায় এই টুলটি ব্যবহারের অনুমতি নেই।",
+    "The current password is incorrect.": "বর্তমান পাসওয়ার্ডটি ভুল।",
+    "Password updated.": "পাসওয়ার্ড আপডেট হয়েছে।",
+    "Skip to content": "কন্টেন্টে যান",
+    "Upload": "আপলোড",
+    "More actions": "আরও কাজ",
+    "Confirm": "নিশ্চিত করুন",
+    "Stop": "থামুন",
+    "Share": "শেয়ার করুন",
+    "Print": "প্রিন্ট করুন",
+    "Archive": "আর্কাইভ করুন",
+    "Change password": "পাসওয়ার্ড পরিবর্তন",
+    "Current password": "বর্তমান পাসওয়ার্ড",
+    "Disable warmup": "ওয়ার্মআপ বন্ধ করুন",
+    "Enable warmup": "ওয়ার্মআপ চালু করুন",
+    "Test e-mail sent. Check your inbox (and spam).": "টেস্ট ই-মেইল পাঠানো হয়েছে। আপনার ইনবক্স (এবং স্প্যাম) দেখুন।",
+    "The test e-mail could not be sent. See the application log.": "টেস্ট ই-মেইল পাঠানো যায়নি। অ্যাপ্লিকেশন লগ দেখুন।"
 }

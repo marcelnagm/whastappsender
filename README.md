@@ -1386,6 +1386,15 @@ Ten read-only reports that only count the account's own data (**no AI, no cost**
 - **Same data over API/MCP.** The page is a view over the REST reports and MCP tools of sections 21 to 31 (e.g. `get_customer_ltv`, `get_revenue_forecast`); there is nothing the page shows that an integration cannot read.
 - Table headers are the field names (humanised); card titles, sections and buttons are translated in the 26 languages.
 
+### 33. Bug-hunt hardening: permissions you can verify, safer routes, accessibility
+- **Verify what you may do.** `GET /api/v1/auth/permissions` (and the MCP tool `get_my_permissions`) returns your team role, your permission list and, on request, whether one thing is allowed: `?tool=get_customer_ltv`, `?api_path=contacts/5&method=DELETE`, `?route=billing.index`. Each check answers `{required, allowed}` using the same rules as the middleware (`required: "owner"` = billing, own profile, tokens and user administration are never open to members). `GET /api/v1/auth/me` now returns the **member** (with `team_role` and `permissions`), not the account owner as before.
+- **Nothing escapes the matrix.** `PermissionCoverageTest` fails when any route behind a login, or any MCP tool, is neither mapped to a permission in `TeamRoles` nor declared owner-only (`OWNER_ONLY_WEB / _API / _TOOLS`), so a new feature cannot silently be left closed or open for a role.
+- **Members can change their own password** (`Change password` in the user menu, `/me/password`): the ordinary profile page edits the account owner, so it stays owner-only.
+- **Bug fixed: changed passwords could not log in.** The profile page, the admin user screen and their API twins stored `bcrypt(Hash::make(password))`. The `User` model now keeps an already-hashed bcrypt value as is. Accounts that changed their password with an older version must set it again (forgot-password or admin edit).
+- **Safer routes.** `instances/{id}/sync` and `instances/{id}/warmup` are now `POST` (they changed state on a GET, so a link or an image tag could trigger them); `/test-email` is admin-only and logs the SMTP error instead of showing it.
+- **Accessibility.** "Skip to content" link and a `main` landmark; each page sets its own `<title>`; success messages are `role="status"` (green) and errors `role="alert"`, and they now appear on every page (they were only shown on pages that included the partial); icon-only buttons and links and fields without a label get a spoken name (translated), decorative icons are hidden from screen readers, images get `alt`. The enhancer is `layouts/partials/a11y.blade.php` and also covers parts drawn by scripts.
+- **Reports hardening.** The response-time report streams messages in one pass (no per-reply query), revenue concentration uses the close date of each won deal, and every report card is tested on an empty account.
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

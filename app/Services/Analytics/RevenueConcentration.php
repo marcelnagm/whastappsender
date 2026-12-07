@@ -9,7 +9,8 @@ class RevenueConcentration
 {
     public function report(int $userId, ?int $days = null): array
     {
-        $per = Deal::where('user_id', $userId)->where('status', 'won')->whereNotNull('contact_id')->where('created_at', '>=', Period::since($days, 365))->get(['contact_id', 'value'])
+        $per = Deal::where('user_id', $userId)->where('status', 'won')->whereNotNull('contact_id')
+            ->where(fn ($q) => $q->where('closed_at', '>=', Period::since($days, 365))->orWhere(fn ($w) => $w->whereNull('closed_at')->where('created_at', '>=', Period::since($days, 365))))->get(['contact_id', 'value'])
             ->groupBy('contact_id')->map(fn ($g) => (float) $g->sum('value'))->sortDesc()->values();
         $total = (float) $per->sum();
         $share = fn (int $n) => $total > 0 ? round($per->take($n)->sum() / $total * 100, 1) : null;

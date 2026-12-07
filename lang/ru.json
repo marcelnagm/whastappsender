@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "Показатели остаются скрытыми, пока вы не откроете карточку, поэтому экран можно безопасно показывать. До этого ничего не загружается.",
     "Loading…": "Загрузка…",
     "No data in this period.": "Нет данных за этот период.",
-    "Could not load this report.": "Не удалось загрузить отчёт."
+    "Could not load this report.": "Не удалось загрузить отчёт.",
+    "Your role does not allow this tool.": "Ваша роль не позволяет использовать этот инструмент.",
+    "The current password is incorrect.": "Текущий пароль неверен.",
+    "Password updated.": "Пароль обновлён.",
+    "Skip to content": "Перейти к содержимому",
+    "Upload": "Загрузить",
+    "More actions": "Другие действия",
+    "Confirm": "Подтвердить",
+    "Stop": "Остановить",
+    "Share": "Поделиться",
+    "Print": "Распечатать",
+    "Archive": "Архивировать",
+    "Change password": "Сменить пароль",
+    "Current password": "Текущий пароль",
+    "Disable warmup": "Отключить прогрев",
+    "Enable warmup": "Включить прогрев",
+    "Test e-mail sent. Check your inbox (and spam).": "Тестовое письмо отправлено. Проверьте входящие (и спам).",
+    "The test e-mail could not be sent. See the application log.": "Не удалось отправить тестовое письмо. См. журнал приложения."
 }

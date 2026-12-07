@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('app.name', 'Sender System') }}</title>
+    <title>@hasSection('template_title'){{ trim(strip_tags($__env->yieldContent("template_title"))) }} · @endif{{ config('app.name', 'Sender System') }}</title>
 
     <link href="{!! url('assets/bootstrap/css/bootstrap.min.css') !!}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
@@ -45,6 +45,7 @@
     <link href="{!! url('assets/css/app.css') !!}" rel="stylesheet">
 </head>
 <body>
+    <a href="#main-content" class="visually-hidden-focusable position-absolute m-2 p-2 bg-white border rounded" style="z-index:2000">{{ __('Skip to content') }}</a>
     @include('layouts.partials.demo-banner')
     
     {{-- Guests have no navbar, so the language selector floats in the top-right corner --}}
@@ -59,10 +60,11 @@
     {{-- Navbar is included dynamically --}}
     @include('layouts.partials.navbar')
 
-    <main class="container main-content fade-in">
+    <main id="main-content" tabindex="-1" class="container main-content fade-in">
         @auth
             @include('billing.partials.banner')
         @endauth
+        @include('layouts.partials.messages')
         @yield('content')
     </main>
 
@@ -71,5 +73,6 @@
     <script src="{{ url('assets/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     
     @yield('js')
+    @include('layouts.partials.a11y')
 </body>
 </html>

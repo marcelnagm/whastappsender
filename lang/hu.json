@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "Az adatok a kártya megnyitásáig rejtve maradnak, így a képernyő biztonsággal megmutatható. Addig semmi sem töltődik be.",
     "Loading…": "Betöltés…",
     "No data in this period.": "Nincs adat ebben az időszakban.",
-    "Could not load this report.": "Ez a jelentés nem tölthető be."
+    "Could not load this report.": "Ez a jelentés nem tölthető be.",
+    "Your role does not allow this tool.": "Az Ön szerepköre nem engedélyezi ennek az eszköznek a használatát.",
+    "The current password is incorrect.": "A jelenlegi jelszó helytelen.",
+    "Password updated.": "A jelszó frissítve.",
+    "Skip to content": "Ugrás a tartalomra",
+    "Upload": "Feltöltés",
+    "More actions": "További műveletek",
+    "Confirm": "Megerősítés",
+    "Stop": "Leállítás",
+    "Share": "Megosztás",
+    "Print": "Nyomtatás",
+    "Archive": "Archiválás",
+    "Change password": "Jelszó módosítása",
+    "Current password": "Jelenlegi jelszó",
+    "Disable warmup": "Felmelegítés letiltása",
+    "Enable warmup": "Felmelegítés engedélyezése",
+    "Test e-mail sent. Check your inbox (and spam).": "A teszt e-mail elküldve. Ellenőrizze a beérkező leveleket (és a spam mappát).",
+    "The test e-mail could not be sent. See the application log.": "A teszt e-mailt nem sikerült elküldeni. Nézze meg az alkalmazás naplóját."
 }

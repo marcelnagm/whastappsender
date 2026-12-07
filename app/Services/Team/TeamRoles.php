@@ -86,7 +86,7 @@ final class TeamRoles
 
     /** Web route names, first match wins. A list = any of those permissions is enough. */
     private const WEB = [
-        ['any', ['logout.perform', 'notifications.clear', 'home.index', 'language.switch', 'saved-views.*']],
+        ['any', ['logout.perform', 'notifications.clear', 'home.index', 'language.switch', 'saved-views.*', 'account.password.*']],
         ['chat', ['chat.*', 'replies.*', 'kb.search', 'kb.used']],
         ['automations', ['kb.*', 'typebot.*']],
         ['contacts.view', ['contacts.index', 'contacts.show', 'contacts.photo', 'companies.index', 'companies.show']],
@@ -109,7 +109,7 @@ final class TeamRoles
 
     /** API paths (after "api/v1/"), by method kind: R = read, W = write. First match wins. */
     private const API = [
-        ['any', ['auth/me', 'auth/logout', 'notifications*']],
+        ['any', ['auth/me', 'auth/permissions', 'auth/logout', 'notifications*']],
         ['chat', ['conversations*']],
         ['chat', ['copilot/conversations*', 'copilot/translate', 'copilot/briefing', 'copilot/next-offer', 'copilot/urgent*', 'copilot/calls']],
         ['automations', ['copilot/goals', 'copilot/goals/*', 'copilot/digest'], 'W'],
@@ -132,7 +132,7 @@ final class TeamRoles
 
     /** MCP tool => permission. Not listed = denied for members. */
     private const TOOLS = [
-        'any' => ['list_notifications', 'mark_notifications_read'],
+        'any' => ['list_notifications', 'mark_notifications_read', 'get_my_permissions'],
         'chat' => ['list_conversations', 'get_conversation_messages', 'send_conversation_message', 'mark_conversation_read', 'pause_conversation_ai', 'summarize_conversation', 'send_catalog', 'create_chat_cart', 'transcribe_audio', 'translate_message', 'translate_text', 'score_conversation', 'get_customer_briefing', 'list_urgent_conversations', 'resolve_urgent_alert', 'read_payment_proof', 'summarize_call', 'list_call_notes', 'analyze_sentiment', 'suggest_objection_reply', 'get_next_offer', 'suggest_reply', 'suggest_assignee', 'assign_chat_smart'],
         'contacts.view' => ['list_contacts', 'get_contact', 'get_contact_ranking', 'get_contact_channels'],
         'contacts.manage' => ['create_contact', 'update_contact', 'delete_contact', 'bulk_delete_contacts', 'bulk_update_contact_status', 'sync_contact_photo', 'rescore_contact', 'link_contacts', 'unlink_contact', 'check_unresponsive_contacts'],
@@ -167,21 +167,67 @@ final class TeamRoles
 
         $path = trim($request->path(), '/');
         if (str_starts_with($path, 'api/v1/')) {
-            $path = substr($path, 7);
-            $kind = $request->isMethodSafe() ? 'R' : 'W';
-            foreach (self::API as $row) {
-                [$perm, $patterns] = $row;
-                if (isset($row[2]) && $row[2] !== $kind) {
-                    continue;
-                }
-                if (Str::is($patterns, $path)) {
-                    return $perm;
-                }
+            return self::requiredForApiPath(substr($path, 7), $request->isMethodSafe());
+        }
+
+        return null;
+    }
+
+    /** What an API path (after "api/v1/") needs; $safe = a read (GET/HEAD) rather than a write. */
+    public static function requiredForApiPath(string $path, bool $safe = true): string|array|null
+    {
+        $path = trim($path, '/');
+        $kind = $safe ? 'R' : 'W';
+        foreach (self::API as $row) {
+            [$perm, $patterns] = $row;
+            if (isset($row[2]) && $row[2] !== $kind) {
+                continue;
+            }
+            if (Str::is($patterns, $path)) {
+                return $perm;
             }
         }
 
         return null;
     }
+
+    /** What a web route (by name) needs. */
+    public static function requiredForRouteName(string $name): string|array|null
+    {
+        foreach (self::WEB as [$perm, $patterns]) {
+            if (Str::is($patterns, $name)) {
+                return $perm;
+            }
+        }
+
+        return null;
+    }
+
+    /** Permissions a role holds; null = the account owner, who holds all of them. */
+    public static function permissionsFor(?string $role): array
+    {
+        return $role === null ? self::matrix()[self::ADMIN] : (self::matrix()[$role] ?? []);
+    }
+
+    /** Whether a role (null = owner) may use a requirement as returned by the requiredFor* methods. null = closed to members. */
+    public static function satisfies(?string $role, string|array|null $required): bool
+    {
+        if ($role === null || $required === 'any') {
+            return true;
+        }
+        foreach ((array) $required as $p) {
+            if (self::allows($role, $p)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** Routes and tools that only the account owner (or a platform admin) may use, and never a team member: billing, own profile and tokens, user administration. */
+    public const OWNER_ONLY_WEB = ['billing.*', 'profile.*', 'users.*', 'admin.*', 'panic.*'];
+    public const OWNER_ONLY_API = ['auth/tokens*', 'profile', 'admin/*'];
+    public const OWNER_ONLY_TOOLS = ['get_profile', 'update_profile', 'admin_*'];
 
     /** @return string|string[]|null */
     public static function requiredForTool(string $tool): string|array|null

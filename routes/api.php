@@ -65,6 +65,7 @@ Route::prefix('v1')->group(function () {
     Route::middleware(['auth:sanctum', 'api.active', 'subscription.writable', 'plan.feature:api_access'])->group(function () {
         // Auth
         Route::get('/auth/me', [AuthController::class, 'me']);
+        Route::get('/auth/permissions', [AuthController::class, 'permissions']);
         Route::post('/auth/logout', [AuthController::class, 'logout']);
         Route::get('/auth/tokens', [AuthController::class, 'tokens']);
         Route::post('/auth/tokens', [AuthController::class, 'createToken']);

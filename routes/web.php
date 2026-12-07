@@ -489,6 +489,8 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         });
     });
 
+    Route::get('/me/password', [\App\Http\Controllers\AccountPasswordController::class, 'edit'])->name('account.password.edit');
+    Route::post('/me/password', [\App\Http\Controllers\AccountPasswordController::class, 'update'])->name('account.password.update');
     Route::get('/me/profile', [UserController::class, 'editProfile'])->name('profile.edit');
     Route::post('/me/profile', [UserController::class, 'updateProfile'])->name('profile.update');
     Route::post('/me/api-tokens', [UserController::class, 'createApiToken'])->name('profile.api-tokens.create')->middleware('plan.feature:api_access');
@@ -594,7 +596,7 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
 
         // Ver detalhes / Escanear QR Code
         Route::get('/{instance}', [InstanceController::class, 'show'])->name('instances.show');
-        Route::get('/{instance}/warmup', [InstanceController::class, 'warmup'])->name('instances.warmup');
+        Route::post('/{instance}/warmup', [InstanceController::class, 'warmup'])->name('instances.warmup');
 
         // Deletar instância
         Route::delete('/{instance}', [InstanceController::class, 'destroy'])->name('instances.destroy');
@@ -603,7 +605,7 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
          * Rota Estratégica: Atualizar Status via API
          * (Para quando o usuário clicar em "Atualizar" na tela de listagem)
          */
-        Route::get('/{instance}/sync', [InstanceController::class, 'sync'])->name('instances.sync');
+        Route::post('/{instance}/sync', [InstanceController::class, 'sync'])->name('instances.sync');
     });
 
     Route::get('/test-email', function () {
@@ -617,11 +619,13 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
                     ->subject('Teste de Conexão SMTP');
             });
 
-            return "E-mail enviado com sucesso! Verifique sua caixa de entrada (e o Spam).";
+            return __('Test e-mail sent. Check your inbox (and spam).');
         } catch (\Exception $e) {
-            return "Erro ao enviar e-mail: " . $e->getMessage();
+            report($e); // the SMTP error can carry host and user names: it goes to the log, not to the screen
+
+            return response(__('The test e-mail could not be sent. See the application log.'), 500);
         }
-    });
+    })->middleware('admin');
 });
 
 Route::get('/instagram-media/{message}', [\App\Http\Controllers\InstagramMediaController::class, 'show'])->middleware('signed')->name('instagram.media');

@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "数据在您打开卡片前保持隐藏，因此可以安全地展示此屏幕。在此之前不会加载任何内容。",
     "Loading…": "加载中…",
     "No data in this period.": "此时间段内没有数据。",
-    "Could not load this report.": "无法加载此报告。"
+    "Could not load this report.": "无法加载此报告。",
+    "Your role does not allow this tool.": "您的角色无权使用此工具。",
+    "The current password is incorrect.": "当前密码不正确。",
+    "Password updated.": "密码已更新。",
+    "Skip to content": "跳至内容",
+    "Upload": "上传",
+    "More actions": "更多操作",
+    "Confirm": "确认",
+    "Stop": "停止",
+    "Share": "分享",
+    "Print": "打印",
+    "Archive": "归档",
+    "Change password": "修改密码",
+    "Current password": "当前密码",
+    "Disable warmup": "禁用预热",
+    "Enable warmup": "启用预热",
+    "Test e-mail sent. Check your inbox (and spam).": "测试邮件已发送，请检查收件箱（及垃圾邮件）。",
+    "The test e-mail could not be sent. See the application log.": "无法发送测试邮件，请查看应用日志。"
 }

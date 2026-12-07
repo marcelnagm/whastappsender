@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "Cifrele rămân ascunse până deschideți un card, astfel încât ecranul poate fi afișat în siguranță. Nimic nu se încarcă înainte de asta.",
     "Loading…": "Se încarcă…",
     "No data in this period.": "Nu există date în această perioadă.",
-    "Could not load this report.": "Raportul nu a putut fi încărcat."
+    "Could not load this report.": "Raportul nu a putut fi încărcat.",
+    "Your role does not allow this tool.": "Rolul dvs. nu permite utilizarea acestui instrument.",
+    "The current password is incorrect.": "Parola curentă este incorectă.",
+    "Password updated.": "Parola a fost actualizată.",
+    "Skip to content": "Treceți la conținut",
+    "Upload": "Încărcați",
+    "More actions": "Mai multe acțiuni",
+    "Confirm": "Confirmați",
+    "Stop": "Opriți",
+    "Share": "Partajați",
+    "Print": "Imprimați",
+    "Archive": "Arhivați",
+    "Change password": "Schimbați parola",
+    "Current password": "Parola curentă",
+    "Disable warmup": "Dezactivați încălzirea",
+    "Enable warmup": "Activați încălzirea",
+    "Test e-mail sent. Check your inbox (and spam).": "E-mailul de test a fost trimis. Verificați căsuța de intrare (și spam-ul).",
+    "The test e-mail could not be sent. See the application log.": "E-mailul de test nu a putut fi trimis. Consultați jurnalul aplicației."
 }

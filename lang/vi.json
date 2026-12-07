@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "Số liệu được ẩn cho đến khi bạn mở một thẻ, nên có thể hiển thị màn hình an toàn. Không có gì được tải trước đó.",
     "Loading…": "Đang tải…",
     "No data in this period.": "Không có dữ liệu trong giai đoạn này.",
-    "Could not load this report.": "Không thể tải báo cáo này."
+    "Could not load this report.": "Không thể tải báo cáo này.",
+    "Your role does not allow this tool.": "Vai trò của bạn không được phép sử dụng công cụ này.",
+    "The current password is incorrect.": "Mật khẩu hiện tại không đúng.",
+    "Password updated.": "Đã cập nhật mật khẩu.",
+    "Skip to content": "Chuyển đến nội dung",
+    "Upload": "Tải lên",
+    "More actions": "Thao tác khác",
+    "Confirm": "Xác nhận",
+    "Stop": "Dừng",
+    "Share": "Chia sẻ",
+    "Print": "In",
+    "Archive": "Lưu trữ",
+    "Change password": "Đổi mật khẩu",
+    "Current password": "Mật khẩu hiện tại",
+    "Disable warmup": "Tắt làm nóng",
+    "Enable warmup": "Bật làm nóng",
+    "Test e-mail sent. Check your inbox (and spam).": "Đã gửi email thử nghiệm. Hãy kiểm tra hộp thư đến (và thư rác).",
+    "The test e-mail could not be sent. See the application log.": "Không thể gửi email thử nghiệm. Xem nhật ký ứng dụng."
 }

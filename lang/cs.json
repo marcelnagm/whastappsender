@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "Hodnoty zůstanou skryté, dokud neotevřete kartu, takže obrazovku lze bezpečně ukázat. Dříve se nic nenačte.",
     "Loading…": "Načítání…",
     "No data in this period.": "V tomto období nejsou žádná data.",
-    "Could not load this report.": "Tento report se nepodařilo načíst."
+    "Could not load this report.": "Tento report se nepodařilo načíst.",
+    "Your role does not allow this tool.": "Vaše role nepovoluje použití tohoto nástroje.",
+    "The current password is incorrect.": "Aktuální heslo je nesprávné.",
+    "Password updated.": "Heslo bylo aktualizováno.",
+    "Skip to content": "Přejít na obsah",
+    "Upload": "Nahrát",
+    "More actions": "Další akce",
+    "Confirm": "Potvrdit",
+    "Stop": "Zastavit",
+    "Share": "Sdílet",
+    "Print": "Tisk",
+    "Archive": "Archivovat",
+    "Change password": "Změnit heslo",
+    "Current password": "Aktuální heslo",
+    "Disable warmup": "Zakázat zahřívání",
+    "Enable warmup": "Povolit zahřívání",
+    "Test e-mail sent. Check your inbox (and spam).": "Testovací e-mail byl odeslán. Zkontrolujte doručenou poštu (a spam).",
+    "The test e-mail could not be sent. See the application log.": "Testovací e-mail se nepodařilo odeslat. Podívejte se do protokolu aplikace."
 }

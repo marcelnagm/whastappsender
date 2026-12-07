@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "Las cifras permanecen ocultas hasta que abra una tarjeta, así que la pantalla se puede mostrar sin riesgo. Antes de eso no se carga nada.",
     "Loading…": "Cargando…",
     "No data in this period.": "No hay datos en este período.",
-    "Could not load this report.": "No se pudo cargar este informe."
+    "Could not load this report.": "No se pudo cargar este informe.",
+    "Your role does not allow this tool.": "Su rol no permite usar esta herramienta.",
+    "The current password is incorrect.": "La contraseña actual es incorrecta.",
+    "Password updated.": "Contraseña actualizada.",
+    "Skip to content": "Ir al contenido",
+    "Upload": "Subir",
+    "More actions": "Más acciones",
+    "Confirm": "Confirmar",
+    "Stop": "Detener",
+    "Share": "Compartir",
+    "Print": "Imprimir",
+    "Archive": "Archivar",
+    "Change password": "Cambiar contraseña",
+    "Current password": "Contraseña actual",
+    "Disable warmup": "Desactivar calentamiento",
+    "Enable warmup": "Activar calentamiento",
+    "Test e-mail sent. Check your inbox (and spam).": "Correo de prueba enviado. Revisa tu bandeja de entrada (y el spam).",
+    "The test e-mail could not be sent. See the application log.": "No se pudo enviar el correo de prueba. Consulta el registro de la aplicación."
 }

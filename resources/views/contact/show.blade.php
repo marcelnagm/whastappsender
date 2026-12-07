@@ -35,7 +35,7 @@
                     <div class="position-relative d-inline-block cursor-pointer" onclick="syncProfile({{ $contact->id }})" style="cursor: pointer;" title="Click to refresh photo">
                         <div id="avatarContainer">
                             @if($contact->profile_url)
-                                <img src="{{ $contact->profile_url }}" 
+                                <img alt="" src="{{ $contact->profile_url }}" 
                                      id="profileImage"
                                      alt="{{ $contact->name }}" 
                                      class="rounded-circle shadow border border-4 border-white" 
@@ -244,7 +244,7 @@ async function syncProfile(id) {
 
         if (photoUrl && photoUrl !== '') {
             // Atualiza a imagem na tela sem refresh
-            container.innerHTML = `<img src="${photoUrl}" id="profileImage" class="rounded-circle shadow border border-4 border-white" style="width: 120px; height: 120px; object-fit: cover;">`;
+            container.innerHTML = `<img alt="" src="${photoUrl}" id="profileImage" class="rounded-circle shadow border border-4 border-white" style="width: 120px; height: 120px; object-fit: cover;">`;
             
             // Atualiza o badge para ativo
             const badge = document.getElementById('statusBadge');

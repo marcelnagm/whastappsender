@@ -51,16 +51,20 @@
                             </a>
                         </div>
                         <div class="col-6">
-                            <a href="{{ route('instances.sync', $instance->id) }}" class="btn btn-light border btn-sm w-100 py-2 fw-semibold text-primary">
-                                <i class="bi bi-arrow-repeat d-block mb-1"></i> {{ __('Sync') }}
-                            </a>
+                            <form method="POST" action="{{ route('instances.sync', $instance->id) }}">@csrf
+                                <button type="submit" class="btn btn-light border btn-sm w-100 py-2 fw-semibold text-primary">
+                                    <i class="bi bi-arrow-repeat d-block mb-1" aria-hidden="true"></i> {{ __('Sync') }}
+                                </button>
+                            </form>
                         </div>
                         <div class="col-12 mt-2">
-                            <a href="{{ route('instances.warmup', $instance->id) }}"
+                            <form method="POST" action="{{ route('instances.warmup', $instance->id) }}">@csrf
+<button type="submit"
                                 class="btn {{ $instance->warmup ? 'btn-danger' : 'btn-outline-danger' }} btn-sm w-100 py-2 fw-semibold">
                                 <i class="bi bi-fire me-1"></i>
-                                {{ $instance->warmup ? 'Disable warmup' : 'Enable warmup' }}
-                            </a>
+                                {{ $instance->warmup ? __('Disable warmup') : __('Enable warmup') }}
+                            </button>
+</form>
                         </div>
                     </div>
                 </div>

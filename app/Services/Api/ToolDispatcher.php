@@ -43,7 +43,7 @@ class ToolDispatcher
         if ($team->isMember()) {
             $needed = \App\Services\Team\TeamRoles::requiredForTool($toolName);
             if ($needed === null || ($needed !== 'any' && !$team->can($needed))) {
-                return response()->json(['success' => false, 'message' => 'Your role does not allow this tool.'], 403);
+                return response()->json(['success' => false, 'message' => __('Your role does not allow this tool.')], 403);
             }
         }
 

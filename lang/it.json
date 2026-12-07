@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "I valori restano nascosti finché non apri una scheda, quindi la schermata può essere mostrata in sicurezza. Prima di allora non viene caricato nulla.",
     "Loading…": "Caricamento…",
     "No data in this period.": "Nessun dato in questo periodo.",
-    "Could not load this report.": "Impossibile caricare questo report."
+    "Could not load this report.": "Impossibile caricare questo report.",
+    "Your role does not allow this tool.": "Il suo ruolo non consente l'uso di questo strumento.",
+    "The current password is incorrect.": "La password attuale non è corretta.",
+    "Password updated.": "Password aggiornata.",
+    "Skip to content": "Vai al contenuto",
+    "Upload": "Carica",
+    "More actions": "Altre azioni",
+    "Confirm": "Conferma",
+    "Stop": "Interrompi",
+    "Share": "Condividi",
+    "Print": "Stampa",
+    "Archive": "Archivia",
+    "Change password": "Cambia password",
+    "Current password": "Password attuale",
+    "Disable warmup": "Disattiva warmup",
+    "Enable warmup": "Attiva warmup",
+    "Test e-mail sent. Check your inbox (and spam).": "Email di prova inviata. Controlla la posta in arrivo (e lo spam).",
+    "The test e-mail could not be sent. See the application log.": "Impossibile inviare l'email di prova. Consulta il log dell'applicazione."
 }

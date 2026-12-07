@@ -170,6 +170,7 @@
             <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person-lines-fill"></i>{{ __('My Profile') }}</a></li>
             <li><a class="dropdown-item" href="{{ route('billing.index') }}"><i class="bi bi-credit-card"></i>{{ __('Plan') }}</a></li>
             @endteamcan
+            <li><a class="dropdown-item" href="{{ route('account.password.edit') }}"><i class="bi bi-key"></i>{{ __('Change password') }}</a></li>
             <li><hr class="dropdown-divider border-secondary"></li>
             <li><a class="dropdown-item text-danger" href="{{ route('logout.perform') }}"><i class="bi bi-box-arrow-right"></i>{{ __('Log out') }}</a></li>
           </ul>

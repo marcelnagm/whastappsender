@@ -12,6 +12,7 @@ class ToolRegistry
         $tools = [
             // Dashboard & Profile
             self::tool('get_dashboard', 'Get dashboard stats: contacts count, delivery rate, error rate, connected instances.'),
+            self::tool('get_my_permissions', 'What the signed-in person may do: team role, permission list and, optionally, whether one tool, API path (with method) or web route is allowed. Use it before attempting an action.', ['tool' => ['type' => 'string'], 'api_path' => ['type' => 'string'], 'method' => ['type' => 'string'], 'route' => ['type' => 'string']]),
             self::tool('get_profile', 'Get current user profile and AI agent settings.'),
             self::tool('update_profile', 'Update user profile and AI agent settings.', [
                 'name' => ['type' => 'string', 'description' => 'Display name'],
@@ -434,6 +435,7 @@ class ToolRegistry
     {
         return [
             'get_dashboard' => [\App\Http\Controllers\Api\DashboardController::class, 'index'],
+            'get_my_permissions' => [\App\Http\Controllers\Api\AuthController::class, 'permissions'],
             'get_profile' => [\App\Http\Controllers\Api\ProfileController::class, 'show'],
             'update_profile' => [\App\Http\Controllers\Api\ProfileController::class, 'update'],
 

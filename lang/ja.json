@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "数値はカードを開くまで非表示のままなので、画面を安全に表示できます。それまでは何も読み込まれません。",
     "Loading…": "読み込み中…",
     "No data in this period.": "この期間のデータはありません。",
-    "Could not load this report.": "このレポートを読み込めませんでした。"
+    "Could not load this report.": "このレポートを読み込めませんでした。",
+    "Your role does not allow this tool.": "お使いの役割ではこのツールを使用できません。",
+    "The current password is incorrect.": "現在のパスワードが正しくありません。",
+    "Password updated.": "パスワードを更新しました。",
+    "Skip to content": "コンテンツへスキップ",
+    "Upload": "アップロード",
+    "More actions": "その他の操作",
+    "Confirm": "確認",
+    "Stop": "停止",
+    "Share": "共有",
+    "Print": "印刷",
+    "Archive": "アーカイブ",
+    "Change password": "パスワードを変更",
+    "Current password": "現在のパスワード",
+    "Disable warmup": "ウォームアップを無効にする",
+    "Enable warmup": "ウォームアップを有効にする",
+    "Test e-mail sent. Check your inbox (and spam).": "テストメールを送信しました。受信トレイ（迷惑メールフォルダも）をご確認ください。",
+    "The test e-mail could not be sent. See the application log.": "テストメールを送信できませんでした。アプリケーションのログを確認してください。"
 }

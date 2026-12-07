@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "Angka tetap disembunyikan sampai Anda membuka kartu, sehingga layar aman untuk ditampilkan. Tidak ada yang dimuat sebelum itu.",
     "Loading…": "Memuat…",
     "No data in this period.": "Tidak ada data pada periode ini.",
-    "Could not load this report.": "Laporan ini tidak dapat dimuat."
+    "Could not load this report.": "Laporan ini tidak dapat dimuat.",
+    "Your role does not allow this tool.": "Peran Anda tidak mengizinkan penggunaan alat ini.",
+    "The current password is incorrect.": "Kata sandi saat ini salah.",
+    "Password updated.": "Kata sandi diperbarui.",
+    "Skip to content": "Lewati ke konten",
+    "Upload": "Unggah",
+    "More actions": "Tindakan lainnya",
+    "Confirm": "Konfirmasi",
+    "Stop": "Hentikan",
+    "Share": "Bagikan",
+    "Print": "Cetak",
+    "Archive": "Arsipkan",
+    "Change password": "Ubah kata sandi",
+    "Current password": "Kata sandi saat ini",
+    "Disable warmup": "Nonaktifkan warmup",
+    "Enable warmup": "Aktifkan warmup",
+    "Test e-mail sent. Check your inbox (and spam).": "Email uji telah dikirim. Periksa kotak masuk (dan spam) Anda.",
+    "The test e-mail could not be sent. See the application log.": "Email uji tidak dapat dikirim. Lihat log aplikasi."
 }

@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "Cijfers blijven verborgen totdat u een kaart opent, zodat het scherm veilig kan worden getoond. Er wordt niets geladen voordat dat gebeurt.",
     "Loading…": "Laden…",
     "No data in this period.": "Geen gegevens in deze periode.",
-    "Could not load this report.": "Dit rapport kon niet worden geladen."
+    "Could not load this report.": "Dit rapport kon niet worden geladen.",
+    "Your role does not allow this tool.": "Uw rol staat dit gebruik van deze tool niet toe.",
+    "The current password is incorrect.": "Het huidige wachtwoord is onjuist.",
+    "Password updated.": "Wachtwoord bijgewerkt.",
+    "Skip to content": "Naar inhoud springen",
+    "Upload": "Uploaden",
+    "More actions": "Meer acties",
+    "Confirm": "Bevestigen",
+    "Stop": "Stoppen",
+    "Share": "Delen",
+    "Print": "Afdrukken",
+    "Archive": "Archiveren",
+    "Change password": "Wachtwoord wijzigen",
+    "Current password": "Huidig wachtwoord",
+    "Disable warmup": "Opwarmen uitschakelen",
+    "Enable warmup": "Opwarmen inschakelen",
+    "Test e-mail sent. Check your inbox (and spam).": "Testmail verzonden. Controleer uw inbox (en spam).",
+    "The test e-mail could not be sent. See the application log.": "De testmail kon niet worden verzonden. Zie het applicatielogboek."
 }

@@ -1,3 +1,4 @@
+@once
 @if(isset ($errors) && count($errors) > 0)
     <div class="alert alert-warning" role="alert">
         <ul class="list-unstyled mb-0">
@@ -12,15 +13,16 @@
     <?php $data = Session::get('success'); ?>
     @if (is_array($data))
         @foreach ($data as $msg)
-            <div class="alert alert-warning" role="alert">
-                <i class="fa fa-check"></i>
+            <div class="alert alert-success" role="status">
+                <i class="fa fa-check" aria-hidden="true"></i>
                 {{ $msg }}
             </div>
         @endforeach
     @else
-        <div class="alert alert-warning" role="alert">
-            <i class="fa fa-check"></i>
+        <div class="alert alert-success" role="status">
+            <i class="fa fa-check" aria-hidden="true"></i>
             {{ $data }}
         </div>
     @endif
 @endif
+@endonce

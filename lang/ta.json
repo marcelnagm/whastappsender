@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "ஒரு அட்டையைத் திறக்கும் வரை எண்கள் மறைந்திருக்கும், எனவே திரையைப் பாதுகாப்பாகக் காட்டலாம். அதற்கு முன் எதுவும் ஏற்றப்படாது.",
     "Loading…": "ஏற்றுகிறது…",
     "No data in this period.": "இந்தக் காலகட்டத்தில் தரவு இல்லை.",
-    "Could not load this report.": "இந்த அறிக்கையை ஏற்ற முடியவில்லை."
+    "Could not load this report.": "இந்த அறிக்கையை ஏற்ற முடியவில்லை.",
+    "Your role does not allow this tool.": "உங்கள் பங்கிற்கு இந்தக் கருவியைப் பயன்படுத்த அனுமதி இல்லை.",
+    "The current password is incorrect.": "தற்போதைய கடவுச்சொல் தவறானது.",
+    "Password updated.": "கடவுச்சொல் புதுப்பிக்கப்பட்டது.",
+    "Skip to content": "உள்ளடக்கத்திற்குச் செல்",
+    "Upload": "பதிவேற்று",
+    "More actions": "மேலும் செயல்கள்",
+    "Confirm": "உறுதிசெய்",
+    "Stop": "நிறுத்து",
+    "Share": "பகிர்",
+    "Print": "அச்சிடு",
+    "Archive": "காப்பகப்படுத்து",
+    "Change password": "கடவுச்சொல்லை மாற்று",
+    "Current password": "தற்போதைய கடவுச்சொல்",
+    "Disable warmup": "வார்ம்அப்பை முடக்கு",
+    "Enable warmup": "வார்ம்அப்பை இயக்கு",
+    "Test e-mail sent. Check your inbox (and spam).": "சோதனை மின்னஞ்சல் அனுப்பப்பட்டது. உங்கள் இன்பாக்ஸையும் (மற்றும் ஸ்பேமையும்) சரிபார்க்கவும்.",
+    "The test e-mail could not be sent. See the application log.": "சோதனை மின்னஞ்சலை அனுப்ப முடியவில்லை. பயன்பாட்டுப் பதிவைப் பார்க்கவும்."
 }

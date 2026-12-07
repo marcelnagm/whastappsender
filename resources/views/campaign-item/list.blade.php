@@ -112,10 +112,10 @@
                                 @elseif($campaignItem->image)
                                 <div class="media-tooltip-container">
                                     <div class="avatar-preview shadow-sm border">
-                                        <img src="{{ $campaignItem->image }}" alt="Media" style="width: 32px; height: 32px; object-fit: cover; border-radius: 6px;">
+                                        <img alt="" src="{{ $campaignItem->image }}" alt="Media" style="width: 32px; height: 32px; object-fit: cover; border-radius: 6px;">
                                     </div>
                                     <div class="media-tooltip-content">
-                                        <img src="{{ $campaignItem->image }}" alt="Preview">
+                                        <img alt="" src="{{ $campaignItem->image }}" alt="Preview">
                                         <div class="p-2 text-center small fw-bold text-dark border-top bg-light">{{ __('Media preview') }}</div>
                                     </div>
                                 </div>

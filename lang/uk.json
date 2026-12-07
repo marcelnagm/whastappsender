@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "Показники залишаються прихованими, доки ви не відкриєте картку, тож екран можна безпечно показувати. До цього нічого не завантажується.",
     "Loading…": "Завантаження…",
     "No data in this period.": "Немає даних за цей період.",
-    "Could not load this report.": "Не вдалося завантажити звіт."
+    "Could not load this report.": "Не вдалося завантажити звіт.",
+    "Your role does not allow this tool.": "Ваша роль не дозволяє використовувати цей інструмент.",
+    "The current password is incorrect.": "Поточний пароль невірний.",
+    "Password updated.": "Пароль оновлено.",
+    "Skip to content": "Перейти до вмісту",
+    "Upload": "Завантажити",
+    "More actions": "Інші дії",
+    "Confirm": "Підтвердити",
+    "Stop": "Зупинити",
+    "Share": "Поділитися",
+    "Print": "Друкувати",
+    "Archive": "Архівувати",
+    "Change password": "Змінити пароль",
+    "Current password": "Поточний пароль",
+    "Disable warmup": "Вимкнути прогрів",
+    "Enable warmup": "Увімкнути прогрів",
+    "Test e-mail sent. Check your inbox (and spam).": "Тестового листа надіслано. Перевірте вхідні (і спам).",
+    "The test e-mail could not be sent. See the application log.": "Не вдалося надіслати тестовий лист. Див. журнал застосунку."
 }

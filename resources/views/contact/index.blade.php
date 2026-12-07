@@ -116,7 +116,7 @@
                                         {{-- Avatar cell + sync --}}
                                         <div class="position-relative d-inline-block" style="cursor: pointer;" onclick="syncProfileRow({{ $contact->id }})" id="avatar-container-{{ $contact->id }}">
                                             @if($contact->profile_url)
-                                                <img src="{{ $contact->profile_url }}" id="img-{{ $contact->id }}" class="rounded-circle shadow-sm border" style="width: 40px; height: 40px; object-fit: cover;">
+                                                <img alt="" src="{{ $contact->profile_url }}" id="img-{{ $contact->id }}" class="rounded-circle shadow-sm border" style="width: 40px; height: 40px; object-fit: cover;">
                                             @else
                                                 <div class="bg-light rounded-circle d-flex align-items-center justify-content-center border" style="width: 40px; height: 40px;" id="placeholder-{{ $contact->id }}">
                                                     <i class="bi bi-person text-secondary" style="font-size: 1.2rem;"></i>
@@ -214,7 +214,7 @@
             const photoUrl = await response.text();
 
             if (photoUrl && photoUrl !== '') {
-                container.innerHTML = `<img src="${photoUrl}" class="rounded-circle shadow-sm border" style="width: 40px; height: 40px; object-fit: cover;">`;
+                container.innerHTML = `<img alt="" src="${photoUrl}" class="rounded-circle shadow-sm border" style="width: 40px; height: 40px; object-fit: cover;">`;
                 statusCell.innerHTML = `<span class="badge bg-success-soft text-success rounded-pill px-3">Active</span>`;
             } else {
                 statusCell.innerHTML = `<span class="badge bg-danger-soft text-danger rounded-pill px-3">No-WA</span>`;

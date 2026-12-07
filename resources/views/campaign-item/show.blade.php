@@ -138,7 +138,7 @@
                                 @if($campaignItem->image)
                                 <div class="mb-2 bubble-media">
                                     @if($campaignItem->imageType() == 'image')
-                                    <img src="{{ $campaignItem->image }}" class="img-fluid w-100 h-auto">
+                                    <img alt="" src="{{ $campaignItem->image }}" class="img-fluid w-100 h-auto">
                                     @elseif($campaignItem->imageType() == 'video')
                                     <video controls src="{{ $campaignItem->image }}" class="w-100"></video>
                                     @endif

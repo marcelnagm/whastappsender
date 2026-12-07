@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "Bir kartı açana kadar rakamlar gizli kalır, bu nedenle ekran güvenle gösterilebilir. Bundan önce hiçbir şey yüklenmez.",
     "Loading…": "Yükleniyor…",
     "No data in this period.": "Bu dönemde veri yok.",
-    "Could not load this report.": "Bu rapor yüklenemedi."
+    "Could not load this report.": "Bu rapor yüklenemedi.",
+    "Your role does not allow this tool.": "Rolünüz bu aracı kullanmanıza izin vermiyor.",
+    "The current password is incorrect.": "Mevcut şifre yanlış.",
+    "Password updated.": "Şifre güncellendi.",
+    "Skip to content": "İçeriğe atla",
+    "Upload": "Yükle",
+    "More actions": "Diğer işlemler",
+    "Confirm": "Onayla",
+    "Stop": "Durdur",
+    "Share": "Paylaş",
+    "Print": "Yazdır",
+    "Archive": "Arşivle",
+    "Change password": "Şifreyi değiştir",
+    "Current password": "Mevcut şifre",
+    "Disable warmup": "Isınmayı devre dışı bırak",
+    "Enable warmup": "Isınmayı etkinleştir",
+    "Test e-mail sent. Check your inbox (and spam).": "Test e-postası gönderildi. Gelen kutunuzu (ve spam klasörünü) kontrol edin.",
+    "The test e-mail could not be sent. See the application log.": "Test e-postası gönderilemedi. Uygulama günlüğüne bakın."
 }

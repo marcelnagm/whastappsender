@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "تبقى الأرقام مخفية حتى تفتح بطاقة، لذا يمكن عرض الشاشة بأمان. لا يتم تحميل أي شيء قبل ذلك.",
     "Loading…": "جارٍ التحميل…",
     "No data in this period.": "لا توجد بيانات في هذه الفترة.",
-    "Could not load this report.": "تعذّر تحميل هذا التقرير."
+    "Could not load this report.": "تعذّر تحميل هذا التقرير.",
+    "Your role does not allow this tool.": "دورك الوظيفي لا يسمح باستخدام هذه الأداة.",
+    "The current password is incorrect.": "كلمة المرور الحالية غير صحيحة.",
+    "Password updated.": "تم تحديث كلمة المرور.",
+    "Skip to content": "انتقل إلى المحتوى",
+    "Upload": "رفع",
+    "More actions": "إجراءات أخرى",
+    "Confirm": "تأكيد",
+    "Stop": "إيقاف",
+    "Share": "مشاركة",
+    "Print": "طباعة",
+    "Archive": "أرشفة",
+    "Change password": "تغيير كلمة المرور",
+    "Current password": "كلمة المرور الحالية",
+    "Disable warmup": "تعطيل الإحماء",
+    "Enable warmup": "تفعيل الإحماء",
+    "Test e-mail sent. Check your inbox (and spam).": "تم إرسال البريد التجريبي. تحقق من صندوق الوارد (والرسائل غير المرغوب فيها).",
+    "The test e-mail could not be sent. See the application log.": "تعذر إرسال البريد التجريبي. راجع سجل التطبيق."
 }

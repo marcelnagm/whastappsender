@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -89,7 +90,8 @@ class User extends Authenticatable implements \Illuminate\Contracts\Translation\
      */
     public function setPasswordAttribute($value)
     {
-        $this->attributes['password'] = bcrypt($value);
+        // several controllers already pass Hash::make(...): hashing a hash again made every changed password impossible to log in with
+        $this->attributes['password'] = is_string($value) && strlen($value) === 60 && Hash::info($value)['algoName'] === 'bcrypt' ? $value : bcrypt($value);
         return $this;
     }
 

@@ -243,11 +243,11 @@ class BillingEnforcementTest extends TestCase
         $starter = $this->user('st', 'starter');
         $inst = $this->connect($starter, '5595004');
 
-        $this->actingAs($starter)->get(route('instances.warmup', $inst->id))->assertRedirect(route('billing.index'));
+        $this->actingAs($starter)->post(route('instances.warmup', $inst->id))->assertRedirect(route('billing.index'));
         $this->assertSame(0, (int) $inst->fresh()->warmup);
 
         $inst->update(['warmup' => 1]);
-        $this->actingAs($starter)->get(route('instances.warmup', $inst->id))->assertRedirect(route('instances.index'));
+        $this->actingAs($starter)->post(route('instances.warmup', $inst->id))->assertRedirect(route('instances.index'));
         $this->assertSame(0, (int) $inst->fresh()->warmup);
     }
 

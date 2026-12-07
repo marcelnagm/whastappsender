@@ -31,6 +31,6 @@ class EnsureSubscriptionWritable
     private function isExempt(Request $request): bool
     {
         // Logging out, changing language and the billing screens must keep working to be able to pay
-        return $request->is('billing*', 'logout', 'language/*', 'api/v1/auth/logout');
+        return $request->is('billing*', 'logout', 'language/*', 'me/password', 'api/v1/auth/logout');
     }
 }

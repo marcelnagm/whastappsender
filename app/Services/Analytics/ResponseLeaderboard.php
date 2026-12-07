@@ -10,25 +10,31 @@ class ResponseLeaderboard
 {
     public function report(int $userId, ?int $days = null): array
     {
-        $msgs = ChatMessage::where('user_id', $userId)->where('created_at', '>=', Period::since($days))->orderBy('chat_id')->orderBy('id')->get(['chat_id', 'from_me', 'created_at', 'sent_by', 'source']);
+        // streamed in chat order (one pass, no list in memory) and the assignee of each chat read once, not once per reply
+        $assignee = \App\Models\Chat::where('user_id', $userId)->pluck('assigned_to', 'id');
         $waits = [];
         $unanswered = 0;
-        foreach ($msgs->groupBy('chat_id') as $chatId => $list) {
-            $open = null;
-            foreach ($list as $m) {
-                if (!$m->from_me) {
-                    $open ??= $m;
-                } elseif ($open) {
-                    $who = (int) ($m->sent_by ?: 0);
-                    if (!$who) {
-                        $who = (int) (\App\Models\Chat::whereKey($chatId)->value('assigned_to') ?: 0);
-                    }
-                    $waits[$who][] = max(0, $open->created_at->diffInSeconds($m->created_at) / 60);
-                    $open = null;
-                }
-            }
+        $chat = null;
+        $open = null;
+        $close = function () use (&$open, &$unanswered) {
             $unanswered += $open ? 1 : 0;
+            $open = null;
+        };
+        $rows = ChatMessage::where('user_id', $userId)->where('created_at', '>=', Period::since($days))->orderBy('chat_id')->orderBy('id')->select('chat_id', 'from_me', 'created_at', 'sent_by')->cursor();
+        foreach ($rows as $m) {
+            if ($m->chat_id !== $chat) {
+                $close();
+                $chat = $m->chat_id;
+            }
+            if (!$m->from_me) {
+                $open ??= $m;
+            } elseif ($open) {
+                $who = (int) ($m->sent_by ?: ($assignee[$m->chat_id] ?? 0));
+                $waits[$who][] = max(0, $open->created_at->diffInSeconds($m->created_at) / 60);
+                $open = null;
+            }
         }
+        $close();
         $names = User::whereIn('id', array_keys($waits))->pluck('name', 'id');
         $rows = [];
         foreach ($waits as $id => $w) {

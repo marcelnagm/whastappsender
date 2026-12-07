@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "कार्ड उघडेपर्यंत आकडे लपलेले राहतात, त्यामुळे स्क्रीन दाखवणे सुरक्षित आहे. त्याआधी काहीही लोड होत नाही.",
     "Loading…": "लोड होत आहे…",
     "No data in this period.": "या कालावधीत डेटा नाही.",
-    "Could not load this report.": "हा अहवाल लोड करता आला नाही."
+    "Could not load this report.": "हा अहवाल लोड करता आला नाही.",
+    "Your role does not allow this tool.": "तुमच्या भूमिकेला हे साधन वापरण्याची परवानगी नाही.",
+    "The current password is incorrect.": "सध्याचा पासवर्ड चुकीचा आहे.",
+    "Password updated.": "पासवर्ड अपडेट केला.",
+    "Skip to content": "मजकुरावर जा",
+    "Upload": "अपलोड करा",
+    "More actions": "अधिक कृती",
+    "Confirm": "पुष्टी करा",
+    "Stop": "थांबवा",
+    "Share": "शेअर करा",
+    "Print": "प्रिंट करा",
+    "Archive": "आर्काइव्ह करा",
+    "Change password": "पासवर्ड बदला",
+    "Current password": "सध्याचा पासवर्ड",
+    "Disable warmup": "वॉर्मअप बंद करा",
+    "Enable warmup": "वॉर्मअप सुरू करा",
+    "Test e-mail sent. Check your inbox (and spam).": "चाचणी ई-मेल पाठवला. इनबॉक्स (आणि स्पॅम) तपासा.",
+    "The test e-mail could not be sent. See the application log.": "चाचणी ई-मेल पाठवता आला नाही. ॲप्लिकेशन लॉग पहा."
 }

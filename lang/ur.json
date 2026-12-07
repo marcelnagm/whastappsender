@@ -2547,5 +2547,22 @@
     "Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.": "کارڈ کھولنے تک اعداد و شمار چھپے رہتے ہیں، اس لیے اسکرین دکھانا محفوظ ہے۔ اس سے پہلے کچھ لوڈ نہیں ہوتا۔",
     "Loading…": "لوڈ ہو رہا ہے…",
     "No data in this period.": "اس مدت میں کوئی ڈیٹا نہیں ہے۔",
-    "Could not load this report.": "یہ رپورٹ لوڈ نہیں ہو سکی۔"
+    "Could not load this report.": "یہ رپورٹ لوڈ نہیں ہو سکی۔",
+    "Your role does not allow this tool.": "آپ کے کردار کو اس ٹول کے استعمال کی اجازت نہیں ہے۔",
+    "The current password is incorrect.": "موجودہ پاس ورڈ درست نہیں ہے۔",
+    "Password updated.": "پاس ورڈ اپ ڈیٹ ہو گیا۔",
+    "Skip to content": "مواد پر جائیں",
+    "Upload": "اپ لوڈ کریں",
+    "More actions": "مزید اقدامات",
+    "Confirm": "تصدیق کریں",
+    "Stop": "روکیں",
+    "Share": "شیئر کریں",
+    "Print": "پرنٹ کریں",
+    "Archive": "آرکائیو کریں",
+    "Change password": "پاس ورڈ تبدیل کریں",
+    "Current password": "موجودہ پاس ورڈ",
+    "Disable warmup": "وارم اپ بند کریں",
+    "Enable warmup": "وارم اپ فعال کریں",
+    "Test e-mail sent. Check your inbox (and spam).": "ٹیسٹ ای میل بھیج دی گئی۔ اپنا ان باکس (اور اسپام) چیک کریں۔",
+    "The test e-mail could not be sent. See the application log.": "ٹیسٹ ای میل نہیں بھیجی جا سکی۔ ایپلیکیشن لاگ دیکھیں۔"
 }
