@@ -41,7 +41,7 @@
                         {{ __('Keep me signed in') }}
                     </label>
                 </div>
-                {{-- Forgot password link can be added here later --}}
+                <a href="{{ route('password.request') }}" class="small">{{ __('Forgot your password?') }}</a>
             </div>
 
             <button class="btn btn-primary btn-lg w-100 shadow-sm fw-bold py-3" type="submit">

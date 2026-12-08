@@ -2569,5 +2569,20 @@
     "Main menu": "Menu principal",
     "Search menu…": "Rechercher dans le menu…",
     "Go to…": "Aller à…",
-    "Start sending this campaign message now?": "Commencer l'envoi de ce message de campagne maintenant ?"
+    "Start sending this campaign message now?": "Commencer l'envoi de ce message de campagne maintenant ?",
+    "Forgot your password?": "Mot de passe oublié ?",
+    "Enter your account email and we will send you a link to choose a new password.": "Saisissez l'adresse e-mail de votre compte et nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+    "Send reset link": "Envoyer le lien de réinitialisation",
+    "Back to sign in": "Retour à la connexion",
+    "If that email belongs to an account, a reset link is on its way.": "Si cette adresse e-mail correspond à un compte, un lien de réinitialisation vous a été envoyé.",
+    "Choose a new password": "Choisissez un nouveau mot de passe",
+    "Reset password": "Réinitialiser le mot de passe",
+    "This reset link is invalid or has expired. Request a new one.": "Ce lien de réinitialisation est invalide ou a expiré. Demandez-en un nouveau.",
+    "Your password was changed. Sign in with the new one.": "Votre mot de passe a été modifié. Connectez-vous avec le nouveau.",
+    "Password reset is turned off in presentation mode.": "La réinitialisation du mot de passe est désactivée en mode présentation.",
+    "Reset your password": "Réinitialisez votre mot de passe",
+    "We received a request to reset the password of your account.": "Nous avons reçu une demande de réinitialisation du mot de passe de votre compte.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Ce lien expire dans :count minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : votre mot de passe reste inchangé.",
+    "Hello :name,": "Bonjour :name,",
+    "Thanks, :app": "Merci, :app"
 }

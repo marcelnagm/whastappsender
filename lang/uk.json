@@ -2569,5 +2569,20 @@
     "Main menu": "Головне меню",
     "Search menu…": "Пошук у меню…",
     "Go to…": "Перейти до…",
-    "Start sending this campaign message now?": "Почати надсилання цього повідомлення кампанії зараз?"
+    "Start sending this campaign message now?": "Почати надсилання цього повідомлення кампанії зараз?",
+    "Forgot your password?": "Забули пароль?",
+    "Enter your account email and we will send you a link to choose a new password.": "Введіть електронну пошту свого облікового запису, і ми надішлемо посилання для вибору нового пароля.",
+    "Send reset link": "Надіслати посилання для скидання",
+    "Back to sign in": "Повернутися до входу",
+    "If that email belongs to an account, a reset link is on its way.": "Якщо ця електронна адреса належить обліковому запису, посилання для скидання вже надсилається.",
+    "Choose a new password": "Виберіть новий пароль",
+    "Reset password": "Скинути пароль",
+    "This reset link is invalid or has expired. Request a new one.": "Це посилання для скидання недійсне або строк його дії минув. Запросіть нове.",
+    "Your password was changed. Sign in with the new one.": "Пароль змінено. Увійдіть за допомогою нового пароля.",
+    "Password reset is turned off in presentation mode.": "Скидання пароля вимкнено в режимі презентації.",
+    "Reset your password": "Скиньте свій пароль",
+    "We received a request to reset the password of your account.": "Ми отримали запит на скидання пароля для вашого облікового запису.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Строк дії цього посилання минає через :count хв. Якщо ви не запитували його, проігноруйте цей лист: ваш пароль залишиться незмінним.",
+    "Hello :name,": "Доброго дня, :name,",
+    "Thanks, :app": "Дякуємо, :app"
 }

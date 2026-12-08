@@ -2569,5 +2569,20 @@
     "Main menu": "メインメニュー",
     "Search menu…": "メニューを検索…",
     "Go to…": "移動…",
-    "Start sending this campaign message now?": "このキャンペーンメッセージの送信を今すぐ開始しますか？"
+    "Start sending this campaign message now?": "このキャンペーンメッセージの送信を今すぐ開始しますか？",
+    "Forgot your password?": "パスワードをお忘れですか？",
+    "Enter your account email and we will send you a link to choose a new password.": "アカウントのメールアドレスを入力してください。新しいパスワードを設定するためのリンクをお送りします。",
+    "Send reset link": "再設定リンクを送信",
+    "Back to sign in": "サインインに戻る",
+    "If that email belongs to an account, a reset link is on its way.": "このメールアドレスのアカウントが存在する場合、再設定リンクをお送りしています。",
+    "Choose a new password": "新しいパスワードを設定",
+    "Reset password": "パスワードを再設定",
+    "This reset link is invalid or has expired. Request a new one.": "この再設定リンクは無効か、有効期限が切れています。新しいリンクをリクエストしてください。",
+    "Your password was changed. Sign in with the new one.": "パスワードが変更されました。新しいパスワードでサインインしてください。",
+    "Password reset is turned off in presentation mode.": "プレゼンテーションモードでは、パスワードの再設定は無効になっています。",
+    "Reset your password": "パスワードの再設定",
+    "We received a request to reset the password of your account.": "お客様のアカウントのパスワード再設定のリクエストを受け付けました。",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "このリンクは :count 分後に期限切れになります。このリクエストに心当たりがない場合は、このメールを無視してください。パスワードは変更されません。",
+    "Hello :name,": ":name 様",
+    "Thanks, :app": "ありがとうございます、:app"
 }

@@ -2569,5 +2569,20 @@
     "Main menu": "Menu chính",
     "Search menu…": "Tìm trong menu…",
     "Go to…": "Chuyển đến…",
-    "Start sending this campaign message now?": "Bắt đầu gửi tin nhắn chiến dịch này ngay bây giờ?"
+    "Start sending this campaign message now?": "Bắt đầu gửi tin nhắn chiến dịch này ngay bây giờ?",
+    "Forgot your password?": "Quên mật khẩu?",
+    "Enter your account email and we will send you a link to choose a new password.": "Nhập email tài khoản của bạn, chúng tôi sẽ gửi liên kết để bạn chọn mật khẩu mới.",
+    "Send reset link": "Gửi liên kết đặt lại",
+    "Back to sign in": "Quay lại đăng nhập",
+    "If that email belongs to an account, a reset link is on its way.": "Nếu email này thuộc về một tài khoản, liên kết đặt lại sẽ được gửi đến đó.",
+    "Choose a new password": "Chọn mật khẩu mới",
+    "Reset password": "Đặt lại mật khẩu",
+    "This reset link is invalid or has expired. Request a new one.": "Liên kết đặt lại này không hợp lệ hoặc đã hết hạn. Hãy yêu cầu liên kết mới.",
+    "Your password was changed. Sign in with the new one.": "Mật khẩu của bạn đã được thay đổi. Hãy đăng nhập bằng mật khẩu mới.",
+    "Password reset is turned off in presentation mode.": "Tính năng đặt lại mật khẩu bị tắt trong chế độ trình chiếu.",
+    "Reset your password": "Đặt lại mật khẩu của bạn",
+    "We received a request to reset the password of your account.": "Chúng tôi đã nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Liên kết này sẽ hết hạn sau :count phút. Nếu bạn không yêu cầu, hãy bỏ qua email này: mật khẩu của bạn vẫn giữ nguyên.",
+    "Hello :name,": "Xin chào :name,",
+    "Thanks, :app": "Cảm ơn, :app"
 }

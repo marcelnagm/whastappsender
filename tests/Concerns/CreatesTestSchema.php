@@ -14,6 +14,11 @@ trait CreatesTestSchema
 {
     protected function createTestSchema(): void
     {
+        Schema::create('password_resets', function (Blueprint $t) {
+            $t->string('email')->index();
+            $t->string('token');
+            $t->timestamp('created_at')->nullable();
+        });
         Schema::create('users', function (Blueprint $t) {
             $t->id();
             $t->string('name')->nullable();

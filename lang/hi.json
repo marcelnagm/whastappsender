@@ -2569,5 +2569,20 @@
     "Main menu": "मुख्य मेनू",
     "Search menu…": "मेनू खोजें…",
     "Go to…": "पर जाएँ…",
-    "Start sending this campaign message now?": "क्या अभी यह अभियान संदेश भेजना शुरू करें?"
+    "Start sending this campaign message now?": "क्या अभी यह अभियान संदेश भेजना शुरू करें?",
+    "Forgot your password?": "अपना पासवर्ड भूल गए?",
+    "Enter your account email and we will send you a link to choose a new password.": "अपने खाते का ईमेल दर्ज करें, हम आपको नया पासवर्ड चुनने के लिए एक लिंक भेजेंगे।",
+    "Send reset link": "रीसेट लिंक भेजें",
+    "Back to sign in": "साइन इन पर वापस जाएँ",
+    "If that email belongs to an account, a reset link is on its way.": "यदि वह ईमेल किसी खाते का है, तो रीसेट लिंक भेजा जा रहा है।",
+    "Choose a new password": "नया पासवर्ड चुनें",
+    "Reset password": "पासवर्ड रीसेट करें",
+    "This reset link is invalid or has expired. Request a new one.": "यह रीसेट लिंक अमान्य है या इसकी समय सीमा समाप्त हो चुकी है। नया लिंक माँगें।",
+    "Your password was changed. Sign in with the new one.": "आपका पासवर्ड बदल दिया गया है। नए पासवर्ड से साइन इन करें।",
+    "Password reset is turned off in presentation mode.": "प्रेज़ेंटेशन मोड में पासवर्ड रीसेट बंद है।",
+    "Reset your password": "अपना पासवर्ड रीसेट करें",
+    "We received a request to reset the password of your account.": "हमें आपके खाते का पासवर्ड रीसेट करने का अनुरोध मिला है।",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "यह लिंक :count मिनट में समाप्त हो जाएगा। यदि आपने यह अनुरोध नहीं किया, तो इस ईमेल को अनदेखा करें: आपका पासवर्ड वही रहेगा।",
+    "Hello :name,": "नमस्ते :name,",
+    "Thanks, :app": "धन्यवाद, :app"
 }

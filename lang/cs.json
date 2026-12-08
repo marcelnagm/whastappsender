@@ -2569,5 +2569,20 @@
     "Main menu": "Hlavní nabídka",
     "Search menu…": "Hledat v nabídce…",
     "Go to…": "Přejít na…",
-    "Start sending this campaign message now?": "Spustit nyní odesílání této kampaňové zprávy?"
+    "Start sending this campaign message now?": "Spustit nyní odesílání této kampaňové zprávy?",
+    "Forgot your password?": "Zapomněli jste heslo?",
+    "Enter your account email and we will send you a link to choose a new password.": "Zadejte e-mail svého účtu a pošleme vám odkaz pro nastavení nového hesla.",
+    "Send reset link": "Odeslat odkaz pro obnovení",
+    "Back to sign in": "Zpět na přihlášení",
+    "If that email belongs to an account, a reset link is on its way.": "Pokud tento e-mail patří k účtu, odkaz pro obnovení je už na cestě.",
+    "Choose a new password": "Zvolte nové heslo",
+    "Reset password": "Obnovit heslo",
+    "This reset link is invalid or has expired. Request a new one.": "Tento odkaz pro obnovení je neplatný nebo jeho platnost vypršela. Požádejte o nový.",
+    "Your password was changed. Sign in with the new one.": "Vaše heslo bylo změněno. Přihlaste se novým heslem.",
+    "Password reset is turned off in presentation mode.": "Obnovení hesla je v režimu prezentace vypnuto.",
+    "Reset your password": "Obnovte své heslo",
+    "We received a request to reset the password of your account.": "Obdrželi jsme žádost o obnovení hesla k vašemu účtu.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Platnost tohoto odkazu vyprší za :count min. Pokud jste o něj nežádali, tento e-mail ignorujte: vaše heslo zůstane beze změny.",
+    "Hello :name,": "Dobrý den, :name,",
+    "Thanks, :app": "Děkujeme, :app"
 }

@@ -2569,5 +2569,20 @@
     "Main menu": "Menu principal",
     "Search menu…": "Pesquisar no menu…",
     "Go to…": "Ir para…",
-    "Start sending this campaign message now?": "Iniciar o envio desta mensagem de campanha agora?"
+    "Start sending this campaign message now?": "Iniciar o envio desta mensagem de campanha agora?",
+    "Forgot your password?": "Esqueceu sua senha?",
+    "Enter your account email and we will send you a link to choose a new password.": "Informe o e-mail da sua conta e enviaremos um link para você escolher uma nova senha.",
+    "Send reset link": "Enviar link de redefinição",
+    "Back to sign in": "Voltar para o login",
+    "If that email belongs to an account, a reset link is on its way.": "Se esse e-mail pertencer a uma conta, um link de redefinição já está a caminho.",
+    "Choose a new password": "Escolha uma nova senha",
+    "Reset password": "Redefinir senha",
+    "This reset link is invalid or has expired. Request a new one.": "Este link de redefinição é inválido ou expirou. Solicite um novo.",
+    "Your password was changed. Sign in with the new one.": "Sua senha foi alterada. Entre com a nova senha.",
+    "Password reset is turned off in presentation mode.": "A redefinição de senha está desativada no modo de apresentação.",
+    "Reset your password": "Redefina sua senha",
+    "We received a request to reset the password of your account.": "Recebemos uma solicitação para redefinir a senha da sua conta.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Este link expira em :count minutos. Se você não solicitou, ignore este e-mail: sua senha continua a mesma.",
+    "Hello :name,": "Olá, :name,",
+    "Thanks, :app": "Obrigado, :app"
 }

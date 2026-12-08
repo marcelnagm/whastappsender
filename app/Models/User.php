@@ -150,4 +150,10 @@ class User extends Authenticatable implements \Illuminate\Contracts\Translation\
     {
         return $this->locale ?: config('languages.default');
     }
+
+    /** Used by Laravel's password broker: the link goes out in the user's own language. */
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new \App\Notifications\ResetPasswordLink($token));
+    }
 }

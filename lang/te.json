@@ -2569,5 +2569,20 @@
     "Main menu": "ప్రధాన మెనూ",
     "Search menu…": "మెనూ వెతకండి…",
     "Go to…": "వెళ్లు…",
-    "Start sending this campaign message now?": "ఈ క్యాంపెయిన్ సందేశాన్ని ఇప్పుడే పంపడం ప్రారంభించాలా?"
+    "Start sending this campaign message now?": "ఈ క్యాంపెయిన్ సందేశాన్ని ఇప్పుడే పంపడం ప్రారంభించాలా?",
+    "Forgot your password?": "మీ పాస్‌వర్డ్ మర్చిపోయారా?",
+    "Enter your account email and we will send you a link to choose a new password.": "మీ ఖాతా ఇమెయిల్‌ను నమోదు చేయండి, కొత్త పాస్‌వర్డ్ ఎంచుకోవడానికి మేము మీకు ఒక లింక్ పంపుతాము.",
+    "Send reset link": "రీసెట్ లింక్ పంపండి",
+    "Back to sign in": "సైన్ ఇన్‌కి తిరిగి వెళ్ళండి",
+    "If that email belongs to an account, a reset link is on its way.": "ఆ ఇమెయిల్ ఏదైనా ఖాతాకు చెందినదైతే, రీసెట్ లింక్ పంపబడుతోంది.",
+    "Choose a new password": "కొత్త పాస్‌వర్డ్ ఎంచుకోండి",
+    "Reset password": "పాస్‌వర్డ్ రీసెట్ చేయండి",
+    "This reset link is invalid or has expired. Request a new one.": "ఈ రీసెట్ లింక్ చెల్లనిది లేదా గడువు ముగిసింది. కొత్తది అభ్యర్థించండి.",
+    "Your password was changed. Sign in with the new one.": "మీ పాస్‌వర్డ్ మార్చబడింది. కొత్త పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి.",
+    "Password reset is turned off in presentation mode.": "ప్రెజెంటేషన్ మోడ్‌లో పాస్‌వర్డ్ రీసెట్ ఆఫ్ చేయబడింది.",
+    "Reset your password": "మీ పాస్‌వర్డ్ రీసెట్ చేయండి",
+    "We received a request to reset the password of your account.": "మీ ఖాతా పాస్‌వర్డ్‌ను రీసెట్ చేయడానికి మాకు అభ్యర్థన వచ్చింది.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "ఈ లింక్ :count నిమిషాల్లో గడువు ముగుస్తుంది. మీరు అభ్యర్థించకపోతే, ఈ ఇమెయిల్‌ను విస్మరించండి: మీ పాస్‌వర్డ్ మారదు.",
+    "Hello :name,": "హలో :name,",
+    "Thanks, :app": "ధన్యవాదాలు, :app"
 }

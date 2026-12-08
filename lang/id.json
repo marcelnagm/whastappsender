@@ -2569,5 +2569,20 @@
     "Main menu": "Menu utama",
     "Search menu…": "Cari menu…",
     "Go to…": "Buka…",
-    "Start sending this campaign message now?": "Mulai kirim pesan kampanye ini sekarang?"
+    "Start sending this campaign message now?": "Mulai kirim pesan kampanye ini sekarang?",
+    "Forgot your password?": "Lupa kata sandi?",
+    "Enter your account email and we will send you a link to choose a new password.": "Masukkan email akun Anda, dan kami akan mengirimkan tautan untuk memilih kata sandi baru.",
+    "Send reset link": "Kirim tautan atur ulang",
+    "Back to sign in": "Kembali ke halaman masuk",
+    "If that email belongs to an account, a reset link is on its way.": "Jika email tersebut terdaftar pada sebuah akun, tautan atur ulang sedang dikirim.",
+    "Choose a new password": "Pilih kata sandi baru",
+    "Reset password": "Atur ulang kata sandi",
+    "This reset link is invalid or has expired. Request a new one.": "Tautan atur ulang ini tidak valid atau sudah kedaluwarsa. Minta tautan baru.",
+    "Your password was changed. Sign in with the new one.": "Kata sandi Anda telah diubah. Masuk dengan kata sandi baru.",
+    "Password reset is turned off in presentation mode.": "Pengaturan ulang kata sandi dinonaktifkan dalam mode presentasi.",
+    "Reset your password": "Atur ulang kata sandi Anda",
+    "We received a request to reset the password of your account.": "Kami menerima permintaan untuk mengatur ulang kata sandi akun Anda.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Tautan ini kedaluwarsa dalam :count menit. Jika Anda tidak memintanya, abaikan email ini: kata sandi Anda tetap sama.",
+    "Hello :name,": "Halo :name,",
+    "Thanks, :app": "Terima kasih, :app"
 }

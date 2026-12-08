@@ -2569,5 +2569,20 @@
     "Main menu": "主菜单",
     "Search menu…": "搜索菜单…",
     "Go to…": "转到…",
-    "Start sending this campaign message now?": "现在开始发送此营销消息吗？"
+    "Start sending this campaign message now?": "现在开始发送此营销消息吗？",
+    "Forgot your password?": "忘记密码？",
+    "Enter your account email and we will send you a link to choose a new password.": "请输入您的账户邮箱，我们会向您发送一个用于设置新密码的链接。",
+    "Send reset link": "发送重置链接",
+    "Back to sign in": "返回登录",
+    "If that email belongs to an account, a reset link is on its way.": "如果该邮箱属于某个账户，重置链接即将发送。",
+    "Choose a new password": "选择新密码",
+    "Reset password": "重置密码",
+    "This reset link is invalid or has expired. Request a new one.": "此重置链接无效或已过期，请重新申请。",
+    "Your password was changed. Sign in with the new one.": "您的密码已更改，请使用新密码登录。",
+    "Password reset is turned off in presentation mode.": "演示模式下已关闭密码重置功能。",
+    "Reset your password": "重置您的密码",
+    "We received a request to reset the password of your account.": "我们收到了重置您账户密码的请求。",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "此链接将在 :count 分钟后失效。如果这不是您的操作，请忽略此邮件：您的密码保持不变。",
+    "Hello :name,": ":name，您好：",
+    "Thanks, :app": "谢谢，:app"
 }

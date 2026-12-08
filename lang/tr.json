@@ -2569,5 +2569,20 @@
     "Main menu": "Ana menü",
     "Search menu…": "Menüde ara…",
     "Go to…": "Git…",
-    "Start sending this campaign message now?": "Bu kampanya mesajının gönderimi şimdi başlatılsın mı?"
+    "Start sending this campaign message now?": "Bu kampanya mesajının gönderimi şimdi başlatılsın mı?",
+    "Forgot your password?": "Şifrenizi mi unuttunuz?",
+    "Enter your account email and we will send you a link to choose a new password.": "Hesabınızın e-posta adresini girin, yeni bir şifre seçmeniz için size bir bağlantı göndereceğiz.",
+    "Send reset link": "Sıfırlama bağlantısı gönder",
+    "Back to sign in": "Girişe dön",
+    "If that email belongs to an account, a reset link is on its way.": "Bu e-posta adresi bir hesaba aitse, sıfırlama bağlantısı yolda.",
+    "Choose a new password": "Yeni bir şifre seçin",
+    "Reset password": "Şifreyi sıfırla",
+    "This reset link is invalid or has expired. Request a new one.": "Bu sıfırlama bağlantısı geçersiz veya süresi dolmuş. Yeni bir bağlantı isteyin.",
+    "Your password was changed. Sign in with the new one.": "Şifreniz değiştirildi. Yeni şifrenizle giriş yapın.",
+    "Password reset is turned off in presentation mode.": "Sunum modunda şifre sıfırlama kapalıdır.",
+    "Reset your password": "Şifrenizi sıfırlayın",
+    "We received a request to reset the password of your account.": "Hesabınızın şifresini sıfırlamak için bir istek aldık.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Bu bağlantının süresi :count dakika içinde dolacak. Bu isteği siz yapmadıysanız bu e-postayı yok sayın: şifreniz değişmeyecek.",
+    "Hello :name,": "Merhaba :name,",
+    "Thanks, :app": "Teşekkürler, :app"
 }

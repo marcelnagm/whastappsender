@@ -2569,5 +2569,20 @@
     "Main menu": "முதன்மை பட்டியல்",
     "Search menu…": "பட்டியலில் தேடு…",
     "Go to…": "செல்ல…",
-    "Start sending this campaign message now?": "இந்த பிரச்சார செய்தியை இப்போதே அனுப்பத் தொடங்கவா?"
+    "Start sending this campaign message now?": "இந்த பிரச்சார செய்தியை இப்போதே அனுப்பத் தொடங்கவா?",
+    "Forgot your password?": "உங்கள் கடவுச்சொல்லை மறந்துவிட்டீர்களா?",
+    "Enter your account email and we will send you a link to choose a new password.": "உங்கள் கணக்கின் மின்னஞ்சலை உள்ளிடுங்கள், புதிய கடவுச்சொல்லைத் தேர்ந்தெடுக்க ஓர் இணைப்பை அனுப்புவோம்.",
+    "Send reset link": "மீட்டமைப்பு இணைப்பை அனுப்பு",
+    "Back to sign in": "உள்நுழைவுக்குத் திரும்பு",
+    "If that email belongs to an account, a reset link is on its way.": "அந்த மின்னஞ்சல் ஒரு கணக்குக்குச் சொந்தமானதாக இருந்தால், மீட்டமைப்பு இணைப்பு அனுப்பப்படுகிறது.",
+    "Choose a new password": "புதிய கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்",
+    "Reset password": "கடவுச்சொல்லை மீட்டமை",
+    "This reset link is invalid or has expired. Request a new one.": "இந்த மீட்டமைப்பு இணைப்பு தவறானது அல்லது காலாவதியாகிவிட்டது. புதியதைக் கோருங்கள்.",
+    "Your password was changed. Sign in with the new one.": "உங்கள் கடவுச்சொல் மாற்றப்பட்டது. புதிய கடவுச்சொல்லால் உள்நுழையுங்கள்.",
+    "Password reset is turned off in presentation mode.": "விளக்கக்காட்சி பயன்முறையில் கடவுச்சொல் மீட்டமைப்பு முடக்கப்பட்டுள்ளது.",
+    "Reset your password": "உங்கள் கடவுச்சொல்லை மீட்டமையுங்கள்",
+    "We received a request to reset the password of your account.": "உங்கள் கணக்கின் கடவுச்சொல்லை மீட்டமைக்கும் கோரிக்கை எங்களுக்கு வந்துள்ளது.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "இந்த இணைப்பு :count நிமிடங்களில் காலாவதியாகும். நீங்கள் கோராதிருந்தால் இந்த மின்னஞ்சலைப் புறக்கணியுங்கள்: உங்கள் கடவுச்சொல் அப்படியே இருக்கும்.",
+    "Hello :name,": "வணக்கம் :name,",
+    "Thanks, :app": "நன்றி, :app"
 }

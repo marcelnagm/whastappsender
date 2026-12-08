@@ -2569,5 +2569,20 @@
     "Main menu": "القائمة الرئيسية",
     "Search menu…": "ابحث في القائمة…",
     "Go to…": "انتقل إلى…",
-    "Start sending this campaign message now?": "هل تريد بدء إرسال رسالة الحملة الآن؟"
+    "Start sending this campaign message now?": "هل تريد بدء إرسال رسالة الحملة الآن؟",
+    "Forgot your password?": "هل نسيت كلمة المرور؟",
+    "Enter your account email and we will send you a link to choose a new password.": "أدخل البريد الإلكتروني لحسابك وسنرسل لك رابطًا لاختيار كلمة مرور جديدة.",
+    "Send reset link": "إرسال رابط إعادة التعيين",
+    "Back to sign in": "العودة إلى تسجيل الدخول",
+    "If that email belongs to an account, a reset link is on its way.": "إذا كان هذا البريد الإلكتروني مرتبطًا بحساب، فرابط إعادة التعيين في الطريق إليه.",
+    "Choose a new password": "اختر كلمة مرور جديدة",
+    "Reset password": "إعادة تعيين كلمة المرور",
+    "This reset link is invalid or has expired. Request a new one.": "رابط إعادة التعيين هذا غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا.",
+    "Your password was changed. Sign in with the new one.": "تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.",
+    "Password reset is turned off in presentation mode.": "إعادة تعيين كلمة المرور معطّلة في وضع العرض التقديمي.",
+    "Reset your password": "أعد تعيين كلمة المرور",
+    "We received a request to reset the password of your account.": "تلقّينا طلبًا لإعادة تعيين كلمة مرور حسابك.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "تنتهي صلاحية هذا الرابط خلال :count دقيقة. إذا لم تطلبه، فتجاهل هذا البريد: ستبقى كلمة المرور الخاصة بك كما هي.",
+    "Hello :name,": "مرحبًا :name،",
+    "Thanks, :app": "شكرًا، :app"
 }

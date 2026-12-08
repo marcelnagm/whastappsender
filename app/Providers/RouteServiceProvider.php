@@ -73,6 +73,12 @@ class RouteServiceProvider extends ServiceProvider
         RateLimiter::for('payment-webhooks', function (Request $request) {
             return Limit::perMinute(max(1, (int) config('auth_limits.payment_webhooks_per_minute', 300)))->by('pay-wh|' . $request->ip());
         });
+        RateLimiter::for('password-reset', function (Request $request) {
+            return [
+                Limit::perHour(max(1, (int) config('auth_limits.password_reset_per_hour', 5)))->by('pw-reset|' . mb_strtolower((string) $request->input('email', '')) . '|' . $request->ip()),
+                Limit::perHour(max(1, (int) config('auth_limits.password_reset_per_ip', 20)))->by('pw-reset-ip|' . $request->ip()),
+            ];
+        });
         RateLimiter::for('register', function (Request $request) {
             return Limit::perHour(max(1, (int) config('auth_limits.register_per_hour', 10)))->by($request->ip());
         });

@@ -2569,5 +2569,20 @@
     "Main menu": "Κύριο μενού",
     "Search menu…": "Αναζήτηση μενού…",
     "Go to…": "Μετάβαση σε…",
-    "Start sending this campaign message now?": "Να ξεκινήσει τώρα η αποστολή αυτού του μηνύματος καμπάνιας;"
+    "Start sending this campaign message now?": "Να ξεκινήσει τώρα η αποστολή αυτού του μηνύματος καμπάνιας;",
+    "Forgot your password?": "Ξεχάσατε τον κωδικό σας;",
+    "Enter your account email and we will send you a link to choose a new password.": "Εισαγάγετε το email του λογαριασμού σας και θα σας στείλουμε έναν σύνδεσμο για να επιλέξετε νέο κωδικό πρόσβασης.",
+    "Send reset link": "Αποστολή συνδέσμου επαναφοράς",
+    "Back to sign in": "Επιστροφή στη σύνδεση",
+    "If that email belongs to an account, a reset link is on its way.": "Εάν αυτό το email ανήκει σε λογαριασμό, ένας σύνδεσμος επαναφοράς είναι καθ' οδόν.",
+    "Choose a new password": "Επιλέξτε νέο κωδικό πρόσβασης",
+    "Reset password": "Επαναφορά κωδικού πρόσβασης",
+    "This reset link is invalid or has expired. Request a new one.": "Αυτός ο σύνδεσμος επαναφοράς δεν είναι έγκυρος ή έχει λήξει. Ζητήστε νέο.",
+    "Your password was changed. Sign in with the new one.": "Ο κωδικός πρόσβασής σας άλλαξε. Συνδεθείτε με τον νέο κωδικό.",
+    "Password reset is turned off in presentation mode.": "Η επαναφορά κωδικού πρόσβασης είναι απενεργοποιημένη στη λειτουργία παρουσίασης.",
+    "Reset your password": "Επαναφέρετε τον κωδικό σας",
+    "We received a request to reset the password of your account.": "Λάβαμε αίτημα για επαναφορά του κωδικού πρόσβασης του λογαριασμού σας.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Αυτός ο σύνδεσμος λήγει σε :count λεπτά. Αν δεν το ζητήσατε εσείς, αγνοήστε αυτό το email: ο κωδικός σας παραμένει ίδιος.",
+    "Hello :name,": "Γεια σας, :name,",
+    "Thanks, :app": "Ευχαριστούμε, :app"
 }

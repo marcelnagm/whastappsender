@@ -2569,5 +2569,20 @@
     "Main menu": "Főmenü",
     "Search menu…": "Menü keresése…",
     "Go to…": "Ugrás…",
-    "Start sending this campaign message now?": "Elindítja most ennek a kampányüzenetnek a küldését?"
+    "Start sending this campaign message now?": "Elindítja most ennek a kampányüzenetnek a küldését?",
+    "Forgot your password?": "Elfelejtette a jelszavát?",
+    "Enter your account email and we will send you a link to choose a new password.": "Adja meg fiókja e-mail-címét, és küldünk egy linket, amellyel új jelszót állíthat be.",
+    "Send reset link": "Visszaállító link küldése",
+    "Back to sign in": "Vissza a bejelentkezéshez",
+    "If that email belongs to an account, a reset link is on its way.": "Ha ez az e-mail-cím egy fiókhoz tartozik, a visszaállító link már úton van.",
+    "Choose a new password": "Új jelszó megadása",
+    "Reset password": "Jelszó visszaállítása",
+    "This reset link is invalid or has expired. Request a new one.": "Ez a visszaállító link érvénytelen vagy lejárt. Kérjen újat.",
+    "Your password was changed. Sign in with the new one.": "A jelszava megváltozott. Jelentkezzen be az új jelszavával.",
+    "Password reset is turned off in presentation mode.": "A jelszó-visszaállítás prezentációs módban ki van kapcsolva.",
+    "Reset your password": "Állítsa vissza a jelszavát",
+    "We received a request to reset the password of your account.": "Kérést kaptunk fiókja jelszavának visszaállítására.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Ez a link :count perc múlva lejár. Ha nem Ön kérte, hagyja figyelmen kívül ezt az e-mailt: jelszava nem változik.",
+    "Hello :name,": "Kedves :name,",
+    "Thanks, :app": "Köszönjük, :app"
 }

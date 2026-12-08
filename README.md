@@ -1441,6 +1441,15 @@ Ten read-only reports that only count the account's own data (**no AI, no cost**
 - **Rejected callbacks cannot fill the database.** A wrong secret or signature is recorded at most once per address and minute, with the address only; the forged body is no longer stored.
 - **Renewals are serialized.** Two simultaneous deliveries of the same card renewal can no longer issue two renewal invoices (a short lock per charge id).
 
+### 41. Forgot my password
+There was no such flow (no auth package is installed and the sign-in screen only had a placeholder), so it is built on **Laravel's own password broker** (`config/auth.php` → `passwords`, table `password_resets`): no new dependency.
+- **Screens:** "Forgot your password?" on the sign-in page → `/forgot-password` (email) → link in the e-mail → `/reset-password/{token}` (new password + confirmation, minimum 8 characters).
+- **Safe by design:** the answer is the same whether or not the address has an account (no way to list who is registered); tokens are stored hashed, single use and expire after 60 minutes (`config/auth.php`); requests are throttled (`PASSWORD_RESET_PER_HOUR`, default 5 per address+account, and `PASSWORD_RESET_PER_IP`, default 20; **429** above it) and the broker also refuses repeated requests for the same account within 60 seconds.
+- **After a reset:** the remember-me token is rotated and **every API / MCP token of that account is revoked**, so whoever knew the old password loses access. The person signs in again with the new password.
+- **E-mail:** sent through the configured mailer (`MAIL_*`, see "Email"), in the user's own language (26 languages).
+- **Presentation (demo) mode:** the screen explains that reset is off and nothing is sent.
+- Tests: `PasswordResetTest`. A signed-in user changes the password at **Account → Password** (section 33).
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

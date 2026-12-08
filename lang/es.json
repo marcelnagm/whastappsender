@@ -2569,5 +2569,20 @@
     "Main menu": "Menú principal",
     "Search menu…": "Buscar en el menú…",
     "Go to…": "Ir a…",
-    "Start sending this campaign message now?": "¿Iniciar el envío de este mensaje de campaña ahora?"
+    "Start sending this campaign message now?": "¿Iniciar el envío de este mensaje de campaña ahora?",
+    "Forgot your password?": "¿Olvidaste tu contraseña?",
+    "Enter your account email and we will send you a link to choose a new password.": "Introduce el correo electrónico de tu cuenta y te enviaremos un enlace para elegir una nueva contraseña.",
+    "Send reset link": "Enviar enlace de restablecimiento",
+    "Back to sign in": "Volver a iniciar sesión",
+    "If that email belongs to an account, a reset link is on its way.": "Si ese correo pertenece a una cuenta, ya está en camino un enlace de restablecimiento.",
+    "Choose a new password": "Elige una nueva contraseña",
+    "Reset password": "Restablecer contraseña",
+    "This reset link is invalid or has expired. Request a new one.": "Este enlace de restablecimiento no es válido o ha caducado. Solicita uno nuevo.",
+    "Your password was changed. Sign in with the new one.": "Tu contraseña se ha cambiado. Inicia sesión con la nueva.",
+    "Password reset is turned off in presentation mode.": "El restablecimiento de contraseña está desactivado en el modo de presentación.",
+    "Reset your password": "Restablece tu contraseña",
+    "We received a request to reset the password of your account.": "Recibimos una solicitud para restablecer la contraseña de tu cuenta.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Este enlace caduca en :count minutos. Si no lo solicitaste, ignora este correo: tu contraseña no cambia.",
+    "Hello :name,": "Hola, :name,",
+    "Thanks, :app": "Gracias, :app"
 }

@@ -38,6 +38,12 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['guest']],
      */
     Route::get('/login', 'LoginController@show')->name('login');
     Route::post('/login', 'LoginController@login')->middleware('throttle:login')->name('login.perform');
+
+    // Forgot password (Laravel's password broker; the link in the e-mail is the named route `password.reset`)
+    Route::get('/forgot-password', 'PasswordResetController@request')->name('password.request');
+    Route::post('/forgot-password', 'PasswordResetController@email')->middleware('throttle:password-reset')->name('password.email');
+    Route::get('/reset-password/{token}', 'PasswordResetController@form')->name('password.reset');
+    Route::post('/reset-password', 'PasswordResetController@reset')->middleware('throttle:password-reset')->name('password.store');
 });
 
 Route::get('/', 'App\Http\Controllers\HomeController@index')->name('home.index');

@@ -2569,5 +2569,20 @@
     "Main menu": "Главное меню",
     "Search menu…": "Поиск по меню…",
     "Go to…": "Перейти к…",
-    "Start sending this campaign message now?": "Начать отправку этого сообщения кампании сейчас?"
+    "Start sending this campaign message now?": "Начать отправку этого сообщения кампании сейчас?",
+    "Forgot your password?": "Забыли пароль?",
+    "Enter your account email and we will send you a link to choose a new password.": "Введите адрес электронной почты, привязанный к вашей учётной записи, и мы отправим ссылку для создания нового пароля.",
+    "Send reset link": "Отправить ссылку для сброса",
+    "Back to sign in": "Вернуться ко входу",
+    "If that email belongs to an account, a reset link is on its way.": "Если этот адрес электронной почты привязан к учётной записи, ссылка для сброса уже отправлена.",
+    "Choose a new password": "Выберите новый пароль",
+    "Reset password": "Сбросить пароль",
+    "This reset link is invalid or has expired. Request a new one.": "Эта ссылка для сброса недействительна или срок её действия истёк. Запросите новую.",
+    "Your password was changed. Sign in with the new one.": "Пароль изменён. Войдите с новым паролем.",
+    "Password reset is turned off in presentation mode.": "Сброс пароля отключён в режиме презентации.",
+    "Reset your password": "Сбросьте ваш пароль",
+    "We received a request to reset the password of your account.": "Мы получили запрос на сброс пароля для вашей учётной записи.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Срок действия этой ссылки истекает через :count мин. Если вы не запрашивали сброс, проигнорируйте это письмо: ваш пароль останется прежним.",
+    "Hello :name,": "Здравствуйте, :name,",
+    "Thanks, :app": "Спасибо, :app"
 }

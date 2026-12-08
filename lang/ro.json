@@ -2569,5 +2569,20 @@
     "Main menu": "Meniu principal",
     "Search menu…": "Caută în meniu…",
     "Go to…": "Mergi la…",
-    "Start sending this campaign message now?": "Începeți acum trimiterea acestui mesaj de campanie?"
+    "Start sending this campaign message now?": "Începeți acum trimiterea acestui mesaj de campanie?",
+    "Forgot your password?": "Ați uitat parola?",
+    "Enter your account email and we will send you a link to choose a new password.": "Introduceți adresa de e-mail a contului dumneavoastră și vă vom trimite un link pentru a alege o parolă nouă.",
+    "Send reset link": "Trimiteți linkul de resetare",
+    "Back to sign in": "Înapoi la autentificare",
+    "If that email belongs to an account, a reset link is on its way.": "Dacă adresa de e-mail aparține unui cont, un link de resetare este deja pe drum.",
+    "Choose a new password": "Alegeți o parolă nouă",
+    "Reset password": "Resetați parola",
+    "This reset link is invalid or has expired. Request a new one.": "Acest link de resetare nu este valid sau a expirat. Solicitați unul nou.",
+    "Your password was changed. Sign in with the new one.": "Parola dumneavoastră a fost schimbată. Autentificați-vă cu noua parolă.",
+    "Password reset is turned off in presentation mode.": "Resetarea parolei este dezactivată în modul prezentare.",
+    "Reset your password": "Resetați-vă parola",
+    "We received a request to reset the password of your account.": "Am primit o solicitare de resetare a parolei contului dumneavoastră.",
+    "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Acest link expiră în :count minute. Dacă nu ați solicitat acest lucru, ignorați acest e-mail: parola dumneavoastră rămâne neschimbată.",
+    "Hello :name,": "Bună ziua, :name,",
+    "Thanks, :app": "Mulțumim, :app"
 }
