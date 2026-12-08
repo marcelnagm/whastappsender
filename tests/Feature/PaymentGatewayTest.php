@@ -438,7 +438,7 @@ class PaymentGatewayTest extends TestCase
         $this->notify('payment', '9001')->assertStatus(401);
         $this->notify('payment', '9001', ['x-signature' => 'ts=1,v1=deadbeef', 'x-request-id' => 'r1'])->assertStatus(401);
         $this->assertTrue($invoice->fresh()->isOpen());
-        $this->assertSame(2, WebhookEvent::where('status', 'rejected')->count());
+        $this->assertSame(1, WebhookEvent::where('status', 'rejected')->count(), 'one rejected row per address and minute');
 
         $ts = '1700000000';
         $v1 = hash_hmac('sha256', "id:9001;request-id:req-42;ts:{$ts};", 'whsec');
