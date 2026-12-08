@@ -42,6 +42,7 @@ class LoginController extends Controller
         ->withErrors(__('Account is disabled.'));
 
         Auth::login($user, $request->get('remember'));
+        $request->session()->regenerate(); // a session id planted before sign-in is useless afterwards
 
         if($request->get('remember')):
             $this->setRememberMeExpiration($user);

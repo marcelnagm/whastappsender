@@ -31,13 +31,13 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['guest']],
      * Register Routes
      */
     Route::get('/register', 'RegisterController@show')->name('register.show');
-    Route::post('/register', 'RegisterController@register')->name('register.perform');
+    Route::post('/register', 'RegisterController@register')->middleware('throttle:register')->name('register.perform');
 
     /**
      * Login Routes
      */
     Route::get('/login', 'LoginController@show')->name('login');
-    Route::post('/login', 'LoginController@login')->name('login.perform');
+    Route::post('/login', 'LoginController@login')->middleware('throttle:login')->name('login.perform');
 });
 
 Route::get('/', 'App\Http\Controllers\HomeController@index')->name('home.index');

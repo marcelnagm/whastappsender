@@ -13,11 +13,11 @@ class LogoutController extends Controller
      *
      * @return \Illuminate\Routing\Redirector
      */
-    public function perform()
+    public function perform(Request $request)
     {
-        Session::flush();
-        
-        Auth::logout();
+        Auth::logout(); // also rotates the remember-me token
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect('login');
     }

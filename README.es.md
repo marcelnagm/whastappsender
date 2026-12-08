@@ -89,3 +89,4 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 - Sección 38 (complemento): la campaña de bienvenida y los envíos a Telegram/Instagram/Facebook/TikTok tampoco repiten el mensaje a la misma persona al relanzar.
 - Sección 38 (complemento): quien pidió salir (STOP) o perdió el consentimiento después del lanzamiento ya no recibe el mensaje: se revisa justo antes de enviar.
 - Sección 38 (complemento): las respuestas de la IA y los mensajes de campaña de los canales de chat que estaban en cola también se cancelan si la persona salió de la lista; lo que escribe un agente nunca se bloquea.
+- **Sexta caza de bugs (sección 39)**: el inicio de sesión web, el de la API y el registro público ahora tienen límite de intentos (429; `LOGIN_PER_MINUTE`, `LOGIN_PER_IP`, `REGISTER_PER_HOUR`); la sesión se regenera al entrar y se invalida al salir; `SANCTUM_TOKEN_EXPIRATION_MINUTES` define una caducidad opcional de los tokens de la API.

@@ -80,3 +80,4 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 - 第 38 节（补充）：欢迎活动以及 Telegram/Instagram/Facebook/TikTok 的发送在重新发起时也不会向同一人重复发送。
 - 第 38 节（补充）：发起后选择退订（STOP）或撤回同意的联系人不再收到消息，发送前会重新检查。
 - 第 38 节（补充）：排队中的 AI 回复和聊天渠道的活动消息，若对方已退订也会被取消；客服手动输入的消息从不被拦截。
+- **第六轮查错（第 39 节）**：网页登录、API 登录和公开注册现在有尝试次数限制（429；`LOGIN_PER_MINUTE`、`LOGIN_PER_IP`、`REGISTER_PER_HOUR`）；登录时重新生成会话，退出时使会话失效；`SANCTUM_TOKEN_EXPIRATION_MINUTES` 可设置 API 令牌有效期。

@@ -89,3 +89,4 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 - Seção 38 (complemento): a campanha de boas-vindas e os envios para Telegram/Instagram/Facebook/TikTok também não repetem a mensagem para a mesma pessoa ao relançar.
 - Seção 38 (complemento): quem pediu para sair (STOP) ou perdeu o consentimento depois do lançamento não recebe mais a mensagem: a checagem é refeita na hora do envio.
 - Seção 38 (complemento): respostas da IA e mensagens de campanha dos canais de chat que estavam na fila também são canceladas se a pessoa saiu da lista; o que um atendente digita nunca é bloqueado.
+- **Sexta caça a bugs (seção 39)**: login web, login da API e cadastro público agora têm limite de tentativas (429; `LOGIN_PER_MINUTE`, `LOGIN_PER_IP`, `REGISTER_PER_HOUR`); a sessão é regenerada no login e invalidada no logout; `SANCTUM_TOKEN_EXPIRATION_MINUTES` define validade opcional dos tokens da API.

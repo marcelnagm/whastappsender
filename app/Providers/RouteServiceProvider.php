@@ -62,6 +62,17 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perMinute(max(1, (int) config('forms.throttle_per_minute', 10)))->by($request->ip());
         });
 
+        // password guessing: per account+address and per address (a wrong password still counts, a right one too: it is a cheap, safe cap)
+        RateLimiter::for('login', function (Request $request) {
+            return [
+                Limit::perMinute(max(1, (int) config('auth_limits.login_per_minute', 6)))->by('login|' . mb_strtolower((string) $request->input('username', $request->input('email', ''))) . '|' . $request->ip()),
+                Limit::perMinute(max(1, (int) config('auth_limits.login_per_ip', 30)))->by('login-ip|' . $request->ip()),
+            ];
+        });
+        RateLimiter::for('register', function (Request $request) {
+            return Limit::perHour(max(1, (int) config('auth_limits.register_per_hour', 10)))->by($request->ip());
+        });
+
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });

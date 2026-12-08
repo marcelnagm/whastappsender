@@ -1430,6 +1430,11 @@ Ten read-only reports that only count the account's own data (**no AI, no cost**
 - The same protection covers the **welcome campaign** and the **Telegram / Instagram / Facebook / TikTok** sends: each person receives a given message once (a mark is kept for 30 days), so relaunching it neither repeats the message nor spends the monthly quota again.
 - Verified, no change needed: plan limits already apply to bulk contact import (`skipped_by_plan_limit`).
 
+### 39. Sixth bug hunt: sign-in hardening
+- **Password guessing is capped.** Web sign-in, `POST /api/v1/auth/login` and public sign-up had no limit at all. Sign-in now allows 6 attempts per minute per account and address (30 per address), answering **429** afterwards; sign-up allows 10 per hour per address. Tune with `LOGIN_PER_MINUTE`, `LOGIN_PER_IP` and `REGISTER_PER_HOUR` (`config/auth_limits.php`).
+- **Session fixation closed.** The session id is regenerated at sign-in, and sign-out now invalidates the session, rotates the CSRF token and the remember-me token.
+- **Optional API token expiry.** Set `SANCTUM_TOKEN_EXPIRATION_MINUTES` to make personal access tokens expire; empty keeps today's behaviour (no expiry).
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

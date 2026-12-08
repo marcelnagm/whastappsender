@@ -60,7 +60,7 @@ Route::prefix('public/webchat')->group(function () {
 Route::post('/public/typebot/handoff/{chat}/{sig}', [\App\Http\Controllers\TypebotController::class, 'handoff'])->whereNumber('chat')->where('sig', '[a-f0-9]{32}')->middleware('throttle:30,1')->name('typebot.handoff');
 
 Route::prefix('v1')->group(function () {
-    Route::post('/auth/login', [AuthController::class, 'login']);
+    Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
 
     Route::middleware(['auth:sanctum', 'api.active', 'subscription.writable', 'plan.feature:api_access'])->group(function () {
         // Auth
