@@ -6,6 +6,7 @@ use App\Jobs\ProcessMercadoPagoEventJob;
 use App\Models\WebhookEvent;
 use App\Services\Payments\GatewayManager;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Public endpoint called by Mercado Pago. Answers 200 quickly (it retries after 22 s) and does the work on the queue.
@@ -21,10 +22,12 @@ class MercadoPagoWebhookController extends Controller
         $id = (string) ($request->input('data.id') ?? $request->query('data.id') ?? $request->query('id') ?? '');
 
         if (!$gateway->verifySignature($request)) {
-            WebhookEvent::create([
-                'provider' => 'mercadopago', 'type' => $type ?: null, 'resource_id' => $id ?: null,
-                'status' => 'rejected', 'note' => 'invalid signature', 'payload' => $request->all(),
-            ]);
+            if (Cache::add('webhook-rejected:mercadopago:' . $request->ip(), 1, 60)) { // one row per address and minute
+                WebhookEvent::create([
+                    'provider' => 'mercadopago', 'type' => $type ?: null, 'resource_id' => $id ?: null,
+                    'status' => 'rejected', 'note' => 'invalid signature', 'payload' => ['ip' => $request->ip()],
+                ]);
+            }
 
             return response()->json(['status' => 'invalid signature'], 401);
         }

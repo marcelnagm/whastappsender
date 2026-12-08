@@ -69,6 +69,10 @@ class RouteServiceProvider extends ServiceProvider
                 Limit::perMinute(max(1, (int) config('auth_limits.login_per_ip', 30)))->by('login-ip|' . $request->ip()),
             ];
         });
+        // gateways retry from a few addresses; this only stops a flood from the open internet
+        RateLimiter::for('payment-webhooks', function (Request $request) {
+            return Limit::perMinute(max(1, (int) config('auth_limits.payment_webhooks_per_minute', 300)))->by('pay-wh|' . $request->ip());
+        });
         RateLimiter::for('register', function (Request $request) {
             return Limit::perHour(max(1, (int) config('auth_limits.register_per_hour', 10)))->by($request->ip());
         });

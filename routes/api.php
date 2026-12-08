@@ -36,10 +36,10 @@ Route::post('/webhooks/tiktok', [\App\Http\Controllers\TikTokWebhookController::
 Route::get('/webhooks/instagram', [\App\Http\Controllers\InstagramWebhookController::class, 'verify'])->name('webhooks.instagram.verify');
 Route::post('/webhooks/instagram', [\App\Http\Controllers\InstagramWebhookController::class, 'receive'])->name('webhooks.instagram');
 Route::post('/webhooks/telegram/{instance}', [\App\Http\Controllers\TelegramWebhookController::class, 'receive'])->whereNumber('instance')->name('webhooks.telegram');
-Route::post('/webhooks/mercadopago', [\App\Http\Controllers\MercadoPagoWebhookController::class, 'receive'])->name('webhooks.mercadopago');
+Route::post('/webhooks/mercadopago', [\App\Http\Controllers\MercadoPagoWebhookController::class, 'receive'])->middleware('throttle:payment-webhooks')->name('webhooks.mercadopago');
 // Asaas / Efí (appends /pix to the registered URL) / AbacatePay
 Route::post('/webhooks/{provider}/{path?}', [\App\Http\Controllers\GatewayWebhookController::class, 'receive'])
-    ->where('provider', 'asaas|efi|abacatepay|pagarme|stripe|paypal|pagbank')->where('path', '.*')->name('webhooks.gateway');
+    ->where('provider', 'asaas|efi|abacatepay|pagarme|stripe|paypal|pagbank')->where('path', '.*')->middleware('throttle:payment-webhooks')->name('webhooks.gateway');
 
 // Public contact form endpoints (used by the embeddable script on the owner's website; no login)
 Route::prefix('public/forms')->group(function () {

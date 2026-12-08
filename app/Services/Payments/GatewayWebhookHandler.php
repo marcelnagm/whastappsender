@@ -8,6 +8,7 @@ use App\Models\SubscriptionEvent;
 use App\Models\User;
 use App\Notifications\BillingNotice;
 use App\Services\Billing\SubscriptionService;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -61,7 +62,8 @@ class GatewayWebhookHandler
         }
 
         if ($event === 'renewal') {
-            return $this->applyRenewal($provider, $r);
+            // two deliveries of the same charge at once must not issue two renewal invoices
+            return Cache::lock('gateway-renewal:' . $provider . ':' . $r['gateway_id'], 30)->block(10, fn () => $this->applyRenewal($provider, $r));
         }
 
         $invoice = $this->findInvoice($r);

@@ -1435,6 +1435,12 @@ Ten read-only reports that only count the account's own data (**no AI, no cost**
 - **Session fixation closed.** The session id is regenerated at sign-in, and sign-out now invalidates the session, rotates the CSRF token and the remember-me token.
 - **Optional API token expiry.** Set `SANCTUM_TOKEN_EXPIRATION_MINUTES` to make personal access tokens expire; empty keeps today's behaviour (no expiry).
 
+### 40. Seventh bug hunt: payment-gateway callbacks
+- **What was already safe** (checked, unchanged): a callback only carries an id; the app re-reads the payment from the gateway's own API and settles the invoice only when it is paid and covers the amount, and `markInvoicePaid` runs under a row lock, so repeated or concurrent deliveries pay an invoice once. A forged callback cannot mark anything as paid.
+- **Callbacks are rate limited.** `/api/webhooks/mercadopago` and `/api/webhooks/{provider}` answer **429** above `PAYMENT_WEBHOOKS_PER_MINUTE` (default 300) per address.
+- **Rejected callbacks cannot fill the database.** A wrong secret or signature is recorded at most once per address and minute, with the address only; the forged body is no longer stored.
+- **Renewals are serialized.** Two simultaneous deliveries of the same card renewal can no longer issue two renewal invoices (a short lock per charge id).
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

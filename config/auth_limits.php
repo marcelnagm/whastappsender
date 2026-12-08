@@ -6,4 +6,6 @@ return [
     'login_per_ip' => (int) env('LOGIN_PER_IP', 30),
     // public sign-ups per hour from one address
     'register_per_hour' => (int) env('REGISTER_PER_HOUR', 10),
+    // payment-gateway callbacks per minute from one address
+    'payment_webhooks_per_minute' => (int) env('PAYMENT_WEBHOOKS_PER_MINUTE', 300),
 ];

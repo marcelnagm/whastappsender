@@ -7,6 +7,7 @@ use App\Models\WebhookEvent;
 use App\Services\Payments\GatewayManager;
 use App\Services\Payments\WebhookGateway;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 /** Public endpoint for Asaas / Efí / AbacatePay. Stores what was received, answers 200 fast, applies it on the queue. */
 class GatewayWebhookController extends Controller
@@ -17,7 +18,10 @@ class GatewayWebhookController extends Controller
         abort_unless($gateway instanceof WebhookGateway, 404);
 
         if (!$gateway->verifyWebhook($request)) {
-            WebhookEvent::create(['provider' => $provider, 'type' => null, 'resource_id' => null, 'status' => 'rejected', 'note' => 'invalid secret', 'payload' => $this->safePayload($request)]);
+            // unauthenticated callers must not be able to grow the table: one rejected row per address and minute
+            if (Cache::add('webhook-rejected:' . $provider . ':' . $request->ip(), 1, 60)) {
+                WebhookEvent::create(['provider' => $provider, 'type' => null, 'resource_id' => null, 'status' => 'rejected', 'note' => 'invalid secret', 'payload' => ['ip' => $request->ip()]]);
+            }
 
             return response()->json(['status' => 'invalid secret'], 401);
         }
