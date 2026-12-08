@@ -79,4 +79,19 @@ class SendJobSafetyTest extends TestCase
         $this->assertSame('processado', $job->fresh()->status);
         Http::assertSent(fn ($r) => str_contains($r->url(), 'message/sendText'));
     }
+
+    public function test_queued_campaign_chat_message_and_ai_reply_skip_someone_who_opted_out(): void
+    {
+        $job = $this->make('ativo', 'pendente');
+        $contact = $job->contact;
+        $contact->forceFill(['ignore_me' => 1])->save();
+        $inst = Instance::first();
+        $chat = \App\Models\Chat::create(['user_id' => $contact->user_id, 'instance_id' => $inst->id, 'remote_jid' => $contact->contact, 'contact_id' => $contact->id]);
+        $m = \App\Models\ChatMessage::create(['chat_id' => $chat->id, 'instance_id' => $inst->id, 'user_id' => $contact->user_id, 'from_me' => true, 'source' => 'campaign', 'type' => 'text', 'body' => 'x', 'status' => 'pending', 'message_timestamp' => now()]);
+
+        app()->call([new \App\Jobs\SendChatMessageJob($m->id), 'handle']);
+
+        Http::assertNothingSent();
+        $this->assertSame('error', $m->fresh()->status);
+    }
 }

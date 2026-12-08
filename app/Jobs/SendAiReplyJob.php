@@ -53,6 +53,12 @@ class SendAiReplyJob implements ShouldQueue
             return;
         }
 
+        // the customer may have said STOP (or consent was withdrawn) while this reply waited in the queue
+        if ((int) $contact->ignore_me === 1 || $contact->consent_status === 'revoked') {
+            $aiMessage->update(['status' => 'error', 'error' => 'Contact opted out - reply not sent']);
+            return;
+        }
+
         if ($contact->status === 'no-whatsapp') {
             $aiMessage->update([
                 'status' => 'error',

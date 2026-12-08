@@ -42,6 +42,14 @@ class SendChatMessageJob implements ShouldQueue
 
         $chat = $message->chat;
 
+        // a campaign message that waited in the queue is not sent to someone who opted out meanwhile (a person typing in the chat is not blocked)
+        if ($message->source === 'campaign' && ($contact = $chat->contact)
+            && ((int) $contact->ignore_me === 1 || $contact->consent_status === 'revoked')) {
+            $message->update(['status' => 'error']);
+
+            return;
+        }
+
         if ($message->instance->isTelegram()) {
             $this->sendViaTelegram($message, $chat);
 

@@ -88,3 +88,4 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 - **Quinta caza de bugs (sección 38)**: lanzar el mismo mensaje dos veces ya no duplica los envíos; los contactos "sin WhatsApp" se omiten de verdad; un mensaje ya enviado no se reenvía en un reintento; la cola de la madrugada espera hasta las 09:00 (antes agotaba los intentos); los webhooks reenviados por Evolution generan una sola respuesta de la IA.
 - Sección 38 (complemento): la campaña de bienvenida y los envíos a Telegram/Instagram/Facebook/TikTok tampoco repiten el mensaje a la misma persona al relanzar.
 - Sección 38 (complemento): quien pidió salir (STOP) o perdió el consentimiento después del lanzamiento ya no recibe el mensaje: se revisa justo antes de enviar.
+- Sección 38 (complemento): las respuestas de la IA y los mensajes de campaña de los canales de chat que estaban en cola también se cancelan si la persona salió de la lista; lo que escribe un agente nunca se bloquea.

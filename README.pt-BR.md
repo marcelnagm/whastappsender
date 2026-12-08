@@ -88,3 +88,4 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 - **Quinta caça a bugs (seção 38)**: lançar a mesma mensagem duas vezes não duplica mais os envios; contatos "sem WhatsApp" são pulados de verdade; mensagem já enviada não é reenviada em retry; a fila da madrugada espera até 09:00 (antes esgotava as tentativas); webhooks reenviados pelo Evolution geram uma só resposta da IA.
 - Seção 38 (complemento): a campanha de boas-vindas e os envios para Telegram/Instagram/Facebook/TikTok também não repetem a mensagem para a mesma pessoa ao relançar.
 - Seção 38 (complemento): quem pediu para sair (STOP) ou perdeu o consentimento depois do lançamento não recebe mais a mensagem: a checagem é refeita na hora do envio.
+- Seção 38 (complemento): respostas da IA e mensagens de campanha dos canais de chat que estavam na fila também são canceladas se a pessoa saiu da lista; o que um atendente digita nunca é bloqueado.
