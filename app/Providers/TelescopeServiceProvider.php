@@ -36,11 +36,8 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
      */
     protected function hideSensitiveRequestDetails(): void
     {
-        if ($this->app->environment('local')) {
-            return;
-        }
-
-        Telescope::hideRequestParameters(['_token']);
+        // always, also on a local / demo install that is reachable from the network
+        Telescope::hideRequestParameters(['_token', 'password', 'password_confirmation', 'current_password', 'token', 'secret', 'api_key']);
 
         Telescope::hideRequestHeaders([
             'cookie',
@@ -57,9 +54,20 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
     protected function gate(): void
     {
         Gate::define('viewTelescope', function (User $user) {
-            return in_array($user->email, [
-                //
-            ]);
+            return $user->role === 'admin';
+        });
+    }
+
+    /**
+     * Telescope's default lets everybody in when APP_ENV=local, and the installer's local mode and the demo run with
+     * APP_ENV=local on a published port. Here the gate always applies: only an administrator signed in can open it.
+     */
+    protected function authorization(): void
+    {
+        $this->gate();
+
+        Telescope::auth(function ($request) {
+            return $request->user() && Gate::check('viewTelescope', [$request->user()]);
         });
     }
 }

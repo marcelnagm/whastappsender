@@ -83,3 +83,4 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 - **第六轮查错（第 39 节）**：网页登录、API 登录和公开注册现在有尝试次数限制（429；`LOGIN_PER_MINUTE`、`LOGIN_PER_IP`、`REGISTER_PER_HOUR`）；登录时重新生成会话，退出时使会话失效；`SANCTUM_TOKEN_EXPIRATION_MINUTES` 可设置 API 令牌有效期。
 - **第七轮查错（第 40 节）**：支付网关回调按地址限流（429；`PAYMENT_WEBHOOKS_PER_MINUTE`），被拒绝的回调每个地址每分钟最多记录一行且不保存伪造内容，同一笔续费的并发回调不再生成两张账单。结算本身此前已安全（向网关 API 复核并加锁）。
 - **忘记密码（第 41 节）**：此前不存在；基于 Laravel 自带的密码代理实现（无需新增依赖）。登录页链接 → 带一次性链接的邮件（60 分钟过期）→ 设置新密码。无论邮箱是否存在，返回相同提示；请求有频率限制（`PASSWORD_RESET_PER_HOUR`、`PASSWORD_RESET_PER_IP`）；重置后该账户所有 API/MCP 令牌将被撤销。邮件支持 26 种语言；演示模式下关闭。需要已配置邮件（`MAIL_*`）。
+- **第八轮查错（第 42 节）**：审查了所有公开路由。Telescope 默认开启，在本地安装/演示模式（`APP_ENV=local`）下任何人都能打开 `/telescope`，并记录密码和 Cookie。现在默认关闭（`TELESCOPE_ENABLED=false`），仅已登录管理员可访问（包括 `local` 环境），密码/令牌始终被屏蔽。其余公开接口此前已正确。

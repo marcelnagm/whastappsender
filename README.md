@@ -1450,6 +1450,10 @@ There was no such flow (no auth package is installed and the sign-in screen only
 - **Presentation (demo) mode:** the screen explains that reset is off and nothing is sent.
 - Tests: `PasswordResetTest`. A signed-in user changes the password at **Account → Password** (section 33).
 
+### 42. Eighth bug hunt: public surface review
+Every route reachable without signing in was listed and checked. What was already right (no change): payment and messaging webhooks (Facebook, Instagram, Telegram, TikTok) refuse unsigned calls and fail closed when no secret is configured; the Instagram media link is a signed URL; the short-link redirect validates the target; the public booking page books inside a transaction with a lock, so two people cannot take the same time; proposals, booking, opt-out and forms are rate limited.
+- **Telescope is off by default and admin-only.** `laravel/telescope` was enabled by default, and on a local install (`APP_ENV=local`, which the installer's local mode and the presentation mode use on a published port) it lets **anyone** open `/telescope` and it recorded passwords and cookies. Now `TELESCOPE_ENABLED=false` unless you turn it on, the gate always applies (even in `local`) and only a signed-in **administrator** passes it, and `password`, `password_confirmation`, `current_password`, `token`, `secret` and `api_key` are always masked. Test: `TelescopeAccessTest`.
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 
