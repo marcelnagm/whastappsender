@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "Am primit o solicitare de resetare a parolei contului dumneavoastră.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Acest link expiră în :count minute. Dacă nu ați solicitat acest lucru, ignorați acest e-mail: parola dumneavoastră rămâne neschimbată.",
     "Hello :name,": "Bună ziua, :name,",
-    "Thanks, :app": "Mulțumim, :app"
+    "Thanks, :app": "Mulțumim, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "Sincronizarea contactelor s-a încheiat: :count salvate, :skipped erau deja actualizate.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed nu au putut fi procesate: rulați din nou sincronizarea, vor fi adăugate doar cele lipsă."
 }

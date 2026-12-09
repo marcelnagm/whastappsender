@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "உங்கள் கணக்கின் கடவுச்சொல்லை மீட்டமைக்கும் கோரிக்கை எங்களுக்கு வந்துள்ளது.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "இந்த இணைப்பு :count நிமிடங்களில் காலாவதியாகும். நீங்கள் கோராதிருந்தால் இந்த மின்னஞ்சலைப் புறக்கணியுங்கள்: உங்கள் கடவுச்சொல் அப்படியே இருக்கும்.",
     "Hello :name,": "வணக்கம் :name,",
-    "Thanks, :app": "நன்றி, :app"
+    "Thanks, :app": "நன்றி, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "தொடர்பு ஒத்திசைவு முடிந்தது: :count சேமிக்கப்பட்டன, :skipped ஏற்கெனவே புதுப்பிக்கப்பட்டவை.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed செயலாக்க முடியவில்லை: ஒத்திசைவை மீண்டும் இயக்குங்கள், விடுபட்டவை மட்டுமே சேர்க்கப்படும்."
 }

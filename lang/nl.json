@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "We hebben een verzoek ontvangen om het wachtwoord van je account te resetten.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Deze link verloopt over :count minuten. Heb je dit niet aangevraagd, negeer dan deze e-mail: je wachtwoord blijft hetzelfde.",
     "Hello :name,": "Hallo :name,",
-    "Thanks, :app": "Bedankt, :app"
+    "Thanks, :app": "Bedankt, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "Contactsynchronisatie voltooid: :count opgeslagen, :skipped al up-to-date.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed konden niet worden verwerkt: voer de synchronisatie opnieuw uit, alleen de ontbrekende worden toegevoegd."
 }

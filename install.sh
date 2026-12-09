@@ -531,7 +531,9 @@ stdout_logfile=${APP_DIR}/storage/logs/worker_disparos.log
 stderr_logfile=${APP_DIR}/storage/logs/worker_disparos.err.log
 
 [program:sama-default]
+process_name=%(program_name)s_%(process_num)02d
 command=php ${APP_DIR}/artisan queue:work --queue=default --sleep=3 --tries=3
+numprocs=${QUEUE_DEFAULT_WORKERS:-3}
 user=www-data
 autostart=true
 autorestart=true

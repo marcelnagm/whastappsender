@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "మీ ఖాతా పాస్‌వర్డ్‌ను రీసెట్ చేయడానికి మాకు అభ్యర్థన వచ్చింది.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "ఈ లింక్ :count నిమిషాల్లో గడువు ముగుస్తుంది. మీరు అభ్యర్థించకపోతే, ఈ ఇమెయిల్‌ను విస్మరించండి: మీ పాస్‌వర్డ్ మారదు.",
     "Hello :name,": "హలో :name,",
-    "Thanks, :app": "ధన్యవాదాలు, :app"
+    "Thanks, :app": "ధన్యవాదాలు, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "కాంటాక్ట్ సింక్ పూర్తయింది: :count సేవ్ చేయబడ్డాయి, :skipped ఇప్పటికే తాజాగా ఉన్నాయి.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed ప్రాసెస్ చేయడం సాధ్యం కాలేదు: సింక్‌ను మళ్లీ రన్ చేయండి, లేనివి మాత్రమే జోడించబడతాయి."
 }

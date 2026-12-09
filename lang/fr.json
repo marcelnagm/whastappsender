@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "Nous avons reçu une demande de réinitialisation du mot de passe de votre compte.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Ce lien expire dans :count minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : votre mot de passe reste inchangé.",
     "Hello :name,": "Bonjour :name,",
-    "Thanks, :app": "Merci, :app"
+    "Thanks, :app": "Merci, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "Synchronisation des contacts terminée : :count enregistrés, :skipped déjà à jour.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed n'ont pas pu être traités : relancez la synchronisation, seuls les éléments manquants seront ajoutés."
 }

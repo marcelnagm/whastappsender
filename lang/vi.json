@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "Chúng tôi đã nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Liên kết này sẽ hết hạn sau :count phút. Nếu bạn không yêu cầu, hãy bỏ qua email này: mật khẩu của bạn vẫn giữ nguyên.",
     "Hello :name,": "Xin chào :name,",
-    "Thanks, :app": "Cảm ơn, :app"
+    "Thanks, :app": "Cảm ơn, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "Đồng bộ danh bạ hoàn tất: đã lưu :count, :skipped đã được cập nhật trước đó.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed không thể xử lý: hãy chạy lại đồng bộ, chỉ những mục còn thiếu sẽ được thêm."
 }

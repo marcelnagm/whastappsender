@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "Obdrželi jsme žádost o obnovení hesla k vašemu účtu.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Platnost tohoto odkazu vyprší za :count min. Pokud jste o něj nežádali, tento e-mail ignorujte: vaše heslo zůstane beze změny.",
     "Hello :name,": "Dobrý den, :name,",
-    "Thanks, :app": "Děkujeme, :app"
+    "Thanks, :app": "Děkujeme, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "Synchronizace kontaktů dokončena: uloženo :count, :skipped už bylo aktuálních.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed se nepodařilo zpracovat: spusťte synchronizaci znovu, přidají se pouze chybějící."
 }

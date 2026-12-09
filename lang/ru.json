@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "Мы получили запрос на сброс пароля для вашей учётной записи.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Срок действия этой ссылки истекает через :count мин. Если вы не запрашивали сброс, проигнорируйте это письмо: ваш пароль останется прежним.",
     "Hello :name,": "Здравствуйте, :name,",
-    "Thanks, :app": "Спасибо, :app"
+    "Thanks, :app": "Спасибо, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "Синхронизация контактов завершена: сохранено :count, :skipped уже были актуальны.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed не удалось обработать: запустите синхронизацию снова, будут добавлены только отсутствующие."
 }

@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "我们收到了重置您账户密码的请求。",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "此链接将在 :count 分钟后失效。如果这不是您的操作，请忽略此邮件：您的密码保持不变。",
     "Hello :name,": ":name，您好：",
-    "Thanks, :app": "谢谢，:app"
+    "Thanks, :app": "谢谢，:app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "联系人同步完成：已保存 :count 个，:skipped 个已是最新。",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed 个无法处理：请重新运行同步，只会添加缺失的部分。"
 }

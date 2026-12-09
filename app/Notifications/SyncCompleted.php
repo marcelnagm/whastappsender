@@ -19,9 +19,19 @@ class SyncCompleted extends Notification
 
     private $count;
 
-    public function __construct($count)
+    private $skipped;
+    private $failed;
+
+    /**
+     * @param int $count   contacts created or updated
+     * @param int $skipped contacts that were already saved and unchanged
+     * @param int $failed  contacts in blocks that could not be processed (the sync can simply be run again)
+     */
+    public function __construct($count, $skipped = 0, $failed = 0)
     {
         $this->count = $count;
+        $this->skipped = $skipped;
+        $this->failed = $failed;
     }
 
     /**
@@ -61,6 +71,8 @@ class SyncCompleted extends Notification
             'title' => 'Sync completed',
             'message' => "Successfully synced {$this->count} contacts.",
             'count' => $this->count,
+            'skipped' => $this->skipped,
+            'failed' => $this->failed,
             'icon' => 'fas fa-user-check'
         ];
     }
@@ -68,8 +80,21 @@ class SyncCompleted extends Notification
     public function toDatabase($notifiable)
     {
         return [
-            'message' => "Sync of {$this->count} contacts completed successfully.",
+            'message' => $this->summary(),
+            'count' => $this->count,
+            'skipped' => $this->skipped,
+            'failed' => $this->failed,
             'finished_at' => now()->toDateTimeString(),
         ];
+    }
+
+    private function summary(): string
+    {
+        $text = __('Contact sync finished: :count saved, :skipped already up to date.', ['count' => $this->count, 'skipped' => $this->skipped]);
+        if ($this->failed > 0) {
+            $text .= ' ' . __(':failed could not be processed: run the sync again, only the missing ones are added.', ['failed' => $this->failed]);
+        }
+
+        return $text;
     }
 }

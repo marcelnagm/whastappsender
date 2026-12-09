@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "Kérést kaptunk fiókja jelszavának visszaállítására.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Ez a link :count perc múlva lejár. Ha nem Ön kérte, hagyja figyelmen kívül ezt az e-mailt: jelszava nem változik.",
     "Hello :name,": "Kedves :name,",
-    "Thanks, :app": "Köszönjük, :app"
+    "Thanks, :app": "Köszönjük, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "A névjegysynchronizálás befejeződött: :count mentve, :skipped már naprakész volt.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed nem dolgozható fel: futtassa újra a szinkronizálást, csak a hiányzók kerülnek hozzáadásra."
 }

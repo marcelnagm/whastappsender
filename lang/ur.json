@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "ہمیں آپ کے اکاؤنٹ کا پاس ورڈ ری سیٹ کرنے کی درخواست موصول ہوئی ہے۔",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "یہ لنک :count منٹ میں ختم ہو جائے گا۔ اگر آپ نے یہ درخواست نہیں کی تو اس ای میل کو نظرانداز کریں: آپ کا پاس ورڈ وہی رہے گا۔",
     "Hello :name,": "ہیلو :name،",
-    "Thanks, :app": "شکریہ، :app"
+    "Thanks, :app": "شکریہ، :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "رابطہ ہم آہنگی مکمل ہوئی: :count محفوظ ہوئے، :skipped پہلے سے تازہ تھے۔",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed پر کارروائی نہ ہو سکی: ہم آہنگی دوبارہ چلائیں، صرف غائب شدہ شامل ہوں گے۔"
 }

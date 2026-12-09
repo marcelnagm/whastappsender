@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "Hesabınızın şifresini sıfırlamak için bir istek aldık.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Bu bağlantının süresi :count dakika içinde dolacak. Bu isteği siz yapmadıysanız bu e-postayı yok sayın: şifreniz değişmeyecek.",
     "Hello :name,": "Merhaba :name,",
-    "Thanks, :app": "Teşekkürler, :app"
+    "Thanks, :app": "Teşekkürler, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "Kişi senkronizasyonu tamamlandı: :count kaydedildi, :skipped zaten günceldi.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed işlenemedi: senkronizasyonu yeniden çalıştırın, yalnızca eksikler eklenecek."
 }

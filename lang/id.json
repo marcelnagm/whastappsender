@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "Kami menerima permintaan untuk mengatur ulang kata sandi akun Anda.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Tautan ini kedaluwarsa dalam :count menit. Jika Anda tidak memintanya, abaikan email ini: kata sandi Anda tetap sama.",
     "Hello :name,": "Halo :name,",
-    "Thanks, :app": "Terima kasih, :app"
+    "Thanks, :app": "Terima kasih, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "Sinkronisasi kontak selesai: :count disimpan, :skipped sudah mutakhir.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed tidak dapat diproses: jalankan sinkronisasi lagi, hanya yang belum ada yang akan ditambahkan."
 }

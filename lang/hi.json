@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "हमें आपके खाते का पासवर्ड रीसेट करने का अनुरोध मिला है।",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "यह लिंक :count मिनट में समाप्त हो जाएगा। यदि आपने यह अनुरोध नहीं किया, तो इस ईमेल को अनदेखा करें: आपका पासवर्ड वही रहेगा।",
     "Hello :name,": "नमस्ते :name,",
-    "Thanks, :app": "धन्यवाद, :app"
+    "Thanks, :app": "धन्यवाद, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "संपर्क सिंक पूरा हुआ: :count सहेजे गए, :skipped पहले से अद्यतन थे।",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed को संसाधित नहीं किया जा सका: सिंक फिर से चलाएँ, केवल छूटे हुए ही जोड़े जाएँगे।"
 }

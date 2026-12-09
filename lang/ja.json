@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "お客様のアカウントのパスワード再設定のリクエストを受け付けました。",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "このリンクは :count 分後に期限切れになります。このリクエストに心当たりがない場合は、このメールを無視してください。パスワードは変更されません。",
     "Hello :name,": ":name 様",
-    "Thanks, :app": "ありがとうございます、:app"
+    "Thanks, :app": "ありがとうございます、:app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "連絡先の同期が完了しました：:count 件保存、:skipped 件は最新の状態でした。",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed 件を処理できませんでした：同期を再実行してください。不足分のみ追加されます。"
 }

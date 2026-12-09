@@ -2,21 +2,34 @@
 
 namespace App\Jobs;
 
+use App\Models\User;
+use App\Notifications\SyncCompleted;
+use Exception;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use App\Models\Contact;
-use App\Models\User;
-use App\Notifications\SyncCompleted;
-use Exception;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
-class SyncContactsJob implements ShouldQueue
+/**
+ * Contact synchronisation with WhatsApp, in two steps so the size of the address book does not matter:
+ *  1. this job reads the list from Evolution once and splits it into blocks (config sync.contacts_chunk);
+ *  2. every block is its own short job (SyncContactsChunkJob) that any `default` worker can take, in parallel.
+ * Nothing here loops over the whole list inside one job, so there is no 10-minute wall; and a block only writes what is
+ * missing or changed, so running the synchronisation again (or retrying a block) skips what is already saved.
+ */
+class SyncContactsJob implements ShouldQueue, ShouldBeUnique
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $tries = 2;
+    public int $timeout = 280;   // reading a very large list from Evolution can take a while
+    public int $uniqueFor = 900; // a second click while one run is going does nothing
 
     protected $userId;
     protected $instanceName;
@@ -25,6 +38,11 @@ class SyncContactsJob implements ShouldQueue
     {
         $this->userId = $userId;
         $this->instanceName = $instanceName;
+    }
+
+    public function uniqueId(): string
+    {
+        return $this->userId . ':' . $this->instanceName;
     }
 
     public function handle()
@@ -44,6 +62,7 @@ class SyncContactsJob implements ShouldQueue
                 'apikey' => $apiKey,
                 'Content-Type' => 'application/json'
             ])
+                ->timeout(240)
                 ->withBody($jsonPayload, 'application/json')
                 ->post($url);
         } catch (Exception $ex) {
@@ -56,29 +75,36 @@ class SyncContactsJob implements ShouldQueue
             return;
         }
 
-        $contacts = $response->json();
-        $count = 0;
-
-        foreach ($contacts as $contact) {
+        $rows = [];
+        foreach ((array) $response->json() as $contact) {
             // Mapeamento baseado no seu dump da v2.3
             $jid = $contact['remoteJid'] ?? $contact['id'] ?? null;
 
-            if (!$jid || str_contains($jid, '@g.us')) continue;
+            if (!is_string($jid) || $jid === '' || str_contains($jid, '@g.us') || isset($rows[$jid])) continue;
 
-            Contact::updateOrCreate(
-                ['lid' => $jid, 'user_id' => $this->userId],
-                [
-                    'name' => $contact['pushName'] ?? $contact['name'] ?? 'Sem Nome',
-                    'contact' => explode('@', $jid)[0],
-                    'profile_url' => $contact['profilePicUrl'] ?? null,
-                ]
-            );
-            $count++;
+            $rows[$jid] = [
+                'lid' => $jid,
+                'name' => mb_substr((string) ($contact['pushName'] ?? $contact['name'] ?? 'Sem Nome'), 0, 250),
+                'contact' => explode('@', $jid)[0],
+                'profile_url' => $contact['profilePicUrl'] ?? null,
+            ];
         }
 
         $user = User::find($this->userId);
-        if ($user) {
-            $user->notify(new SyncCompleted($count));
+        $blocks = array_chunk(array_values($rows), (int) config('sync.contacts_chunk', 300));
+
+        if (!$blocks) {
+            $user?->notify(new SyncCompleted(0));
+
+            return;
+        }
+
+        $run = (string) Str::uuid();
+        // No plan limit here: the synchronisation always brings in every contact WhatsApp has
+        Cache::put(SyncContactsChunkJob::key($run), ['pending' => count($blocks), 'saved' => 0, 'skipped' => 0, 'failed' => 0, 'user' => $this->userId], now()->addHours(12));
+
+        foreach ($blocks as $block) {
+            SyncContactsChunkJob::dispatch($run, $this->userId, $block)->onQueue('default');
         }
     }
 }

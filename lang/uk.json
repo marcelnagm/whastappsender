@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "Ми отримали запит на скидання пароля для вашого облікового запису.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Строк дії цього посилання минає через :count хв. Якщо ви не запитували його, проігноруйте цей лист: ваш пароль залишиться незмінним.",
     "Hello :name,": "Доброго дня, :name,",
-    "Thanks, :app": "Дякуємо, :app"
+    "Thanks, :app": "Дякуємо, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "Синхронізація контактів завершена: збережено :count, :skipped вже були актуальні.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed не вдалося обробити: запустіть синхронізацію знову, буде додано лише відсутні."
 }

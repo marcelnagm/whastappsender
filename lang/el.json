@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "Λάβαμε αίτημα για επαναφορά του κωδικού πρόσβασης του λογαριασμού σας.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "Αυτός ο σύνδεσμος λήγει σε :count λεπτά. Αν δεν το ζητήσατε εσείς, αγνοήστε αυτό το email: ο κωδικός σας παραμένει ίδιος.",
     "Hello :name,": "Γεια σας, :name,",
-    "Thanks, :app": "Ευχαριστούμε, :app"
+    "Thanks, :app": "Ευχαριστούμε, :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "Ο συγχρονισμός επαφών ολοκληρώθηκε: :count αποθηκεύτηκαν, :skipped ήταν ήδη ενημερωμένες.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": "Δεν ήταν δυνατή η επεξεργασία των :failed: εκτελέστε ξανά τον συγχρονισμό, θα προστεθούν μόνο όσες λείπουν."
 }

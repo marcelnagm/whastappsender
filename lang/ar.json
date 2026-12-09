@@ -2584,5 +2584,7 @@
     "We received a request to reset the password of your account.": "تلقّينا طلبًا لإعادة تعيين كلمة مرور حسابك.",
     "This link expires in :count minutes. If you did not ask for it, ignore this email: your password stays the same.": "تنتهي صلاحية هذا الرابط خلال :count دقيقة. إذا لم تطلبه، فتجاهل هذا البريد: ستبقى كلمة المرور الخاصة بك كما هي.",
     "Hello :name,": "مرحبًا :name،",
-    "Thanks, :app": "شكرًا، :app"
+    "Thanks, :app": "شكرًا، :app",
+    "Contact sync finished: :count saved, :skipped already up to date.": "انتهت مزامنة جهات الاتصال: تم حفظ :count، و:skipped كانت محدّثة مسبقًا.",
+    ":failed could not be processed: run the sync again, only the missing ones are added.": "تعذّرت معالجة :failed: أعد تشغيل المزامنة، وستُضاف العناصر المفقودة فقط."
 }
