@@ -2586,5 +2586,16 @@
     "Hello :name,": "Kedves :name,",
     "Thanks, :app": "Köszönjük, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "A névjegysynchronizálás befejeződött: :count mentve, :skipped már naprakész volt.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed nem dolgozható fel: futtassa újra a szinkronizálást, csak a hiányzók kerülnek hozzáadásra."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed nem dolgozható fel: futtassa újra a szinkronizálást, csak a hiányzók kerülnek hozzáadásra.",
+    "Campaign performance": "Kampányteljesítmény",
+    "Sending health": "Küldések állapota",
+    "Best time to send": "Legjobb küldési időpont",
+    "Contact base health": "Kontaktbázis állapota",
+    "Leads waiting for an answer": "Válaszra váró lead-ek",
+    "Why deals are lost": "Miért vesznek el az üzletek",
+    "Salesperson ranking": "Értékesítők rangsora",
+    "AI resolution": "AI-megoldás",
+    "Platform revenue": "Platform bevétele",
+    "Campaigns and sending": "Kampányok és küldések",
+    "Billing (administrators)": "Számlázás (adminisztrátorok)"
 }

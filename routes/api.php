@@ -209,6 +209,15 @@ Route::prefix('v1')->group(function () {
         Route::get('/analytics/proposals/followups', [\App\Http\Controllers\Api\AnalyticsController::class, 'proposalFollowups']);
         Route::get('/analytics/cohorts', [\App\Http\Controllers\Api\AnalyticsController::class, 'cohorts']);
         Route::get('/analytics/concentration', [\App\Http\Controllers\Api\AnalyticsController::class, 'concentration']);
+        Route::get('/analytics/ai-resolution', [\App\Http\Controllers\Api\AnalyticsController::class, 'aiResolution']);
+        Route::get('/analytics/sellers', [\App\Http\Controllers\Api\AnalyticsController::class, 'sellerRanking']);
+        Route::get('/analytics/sales-cycle', [\App\Http\Controllers\Api\AnalyticsController::class, 'salesCycle']);
+        Route::get('/analytics/lost-reasons', [\App\Http\Controllers\Api\AnalyticsController::class, 'lostReasons']);
+        Route::get('/analytics/cold-leads', [\App\Http\Controllers\Api\AnalyticsController::class, 'coldLeads']);
+        Route::get('/analytics/contact-base', [\App\Http\Controllers\Api\AnalyticsController::class, 'contactBase']);
+        Route::get('/analytics/send-window', [\App\Http\Controllers\Api\AnalyticsController::class, 'sendWindow']);
+        Route::get('/analytics/send-health', [\App\Http\Controllers\Api\AnalyticsController::class, 'sendHealth']);
+        Route::get('/analytics/campaigns', [\App\Http\Controllers\Api\AnalyticsController::class, 'campaignPerformance']);
         Route::get('/copilot/forecast', [\App\Http\Controllers\Api\GrowthController::class, 'forecast']);
         Route::get('/copilot/goals', [\App\Http\Controllers\Api\GrowthController::class, 'goals']);
         Route::post('/copilot/goals', [\App\Http\Controllers\Api\GrowthController::class, 'setGoal']);
@@ -252,6 +261,7 @@ Route::prefix('v1')->group(function () {
 
         // Admin
         Route::middleware('admin.api')->prefix('admin')->group(function () {
+            Route::get('/revenue', [\App\Http\Controllers\Api\Admin\RevenueController::class, 'report']);
             Route::get('/users', [AdminUserController::class, 'index']);
             Route::get('/users/{user}', [AdminUserController::class, 'show']);
             Route::put('/users/{user}', [AdminUserController::class, 'update']);

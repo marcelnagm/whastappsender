@@ -2586,5 +2586,16 @@
     "Hello :name,": "Здравствуйте, :name,",
     "Thanks, :app": "Спасибо, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "Синхронизация контактов завершена: сохранено :count, :skipped уже были актуальны.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed не удалось обработать: запустите синхронизацию снова, будут добавлены только отсутствующие."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed не удалось обработать: запустите синхронизацию снова, будут добавлены только отсутствующие.",
+    "Campaign performance": "Эффективность кампаний",
+    "Sending health": "Состояние рассылок",
+    "Best time to send": "Лучшее время для отправки",
+    "Contact base health": "Состояние базы контактов",
+    "Leads waiting for an answer": "Лиды, ожидающие ответа",
+    "Why deals are lost": "Причины потери сделок",
+    "Salesperson ranking": "Рейтинг менеджеров по продажам",
+    "AI resolution": "Решение AI",
+    "Platform revenue": "Доход платформы",
+    "Campaigns and sending": "Кампании и рассылки",
+    "Billing (administrators)": "Биллинг (администраторы)"
 }

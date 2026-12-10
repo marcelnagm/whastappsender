@@ -2586,5 +2586,16 @@
     "Hello :name,": ":name，您好：",
     "Thanks, :app": "谢谢，:app",
     "Contact sync finished: :count saved, :skipped already up to date.": "联系人同步完成：已保存 :count 个，:skipped 个已是最新。",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed 个无法处理：请重新运行同步，只会添加缺失的部分。"
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed 个无法处理：请重新运行同步，只会添加缺失的部分。",
+    "Campaign performance": "活动表现",
+    "Sending health": "发送健康度",
+    "Best time to send": "最佳发送时间",
+    "Contact base health": "联系人库健康度",
+    "Leads waiting for an answer": "等待回复的线索",
+    "Why deals are lost": "交易丢失原因",
+    "Salesperson ranking": "销售人员排名",
+    "AI resolution": "AI 解决率",
+    "Platform revenue": "平台收入",
+    "Campaigns and sending": "活动与发送",
+    "Billing (administrators)": "账单（管理员）"
 }

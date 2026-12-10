@@ -2586,5 +2586,16 @@
     "Hello :name,": "Hallo :name,",
     "Thanks, :app": "Bedankt, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "Contactsynchronisatie voltooid: :count opgeslagen, :skipped al up-to-date.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed konden niet worden verwerkt: voer de synchronisatie opnieuw uit, alleen de ontbrekende worden toegevoegd."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed konden niet worden verwerkt: voer de synchronisatie opnieuw uit, alleen de ontbrekende worden toegevoegd.",
+    "Campaign performance": "Campagneprestaties",
+    "Sending health": "Gezondheid van verzendingen",
+    "Best time to send": "Beste moment om te verzenden",
+    "Contact base health": "Gezondheid van contactenbestand",
+    "Leads waiting for an answer": "Leads die op antwoord wachten",
+    "Why deals are lost": "Waarom deals verloren gaan",
+    "Salesperson ranking": "Ranglijst verkopers",
+    "AI resolution": "AI-oplossing",
+    "Platform revenue": "Platformomzet",
+    "Campaigns and sending": "Campagnes en verzendingen",
+    "Billing (administrators)": "Facturering (beheerders)"
 }

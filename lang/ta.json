@@ -2586,5 +2586,16 @@
     "Hello :name,": "வணக்கம் :name,",
     "Thanks, :app": "நன்றி, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "தொடர்பு ஒத்திசைவு முடிந்தது: :count சேமிக்கப்பட்டன, :skipped ஏற்கெனவே புதுப்பிக்கப்பட்டவை.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed செயலாக்க முடியவில்லை: ஒத்திசைவை மீண்டும் இயக்குங்கள், விடுபட்டவை மட்டுமே சேர்க்கப்படும்."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed செயலாக்க முடியவில்லை: ஒத்திசைவை மீண்டும் இயக்குங்கள், விடுபட்டவை மட்டுமே சேர்க்கப்படும்.",
+    "Campaign performance": "பிரச்சார செயல்திறன்",
+    "Sending health": "அனுப்புதலின் நிலை",
+    "Best time to send": "அனுப்ப சிறந்த நேரம்",
+    "Contact base health": "தொடர்புப் பட்டியலின் நிலை",
+    "Leads waiting for an answer": "பதிலுக்காகக் காத்திருக்கும் லீடுகள்",
+    "Why deals are lost": "டீல்கள் இழக்கப்படும் காரணங்கள்",
+    "Salesperson ranking": "விற்பனையாளர் தரவரிசை",
+    "AI resolution": "AI தீர்வு",
+    "Platform revenue": "தளத்தின் வருவாய்",
+    "Campaigns and sending": "பிரச்சாரங்களும் அனுப்புதலும்",
+    "Billing (administrators)": "பில்லிங் (நிர்வாகிகள்)"
 }

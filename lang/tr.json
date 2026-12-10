@@ -2586,5 +2586,16 @@
     "Hello :name,": "Merhaba :name,",
     "Thanks, :app": "Teşekkürler, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "Kişi senkronizasyonu tamamlandı: :count kaydedildi, :skipped zaten günceldi.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed işlenemedi: senkronizasyonu yeniden çalıştırın, yalnızca eksikler eklenecek."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed işlenemedi: senkronizasyonu yeniden çalıştırın, yalnızca eksikler eklenecek.",
+    "Campaign performance": "Kampanya performansı",
+    "Sending health": "Gönderim sağlığı",
+    "Best time to send": "Göndermek için en iyi zaman",
+    "Contact base health": "Kişi listesi sağlığı",
+    "Leads waiting for an answer": "Yanıt bekleyen potansiyel müşteriler",
+    "Why deals are lost": "Fırsatlar neden kaybedildi",
+    "Salesperson ranking": "Satış temsilcisi sıralaması",
+    "AI resolution": "YZ çözümü",
+    "Platform revenue": "Platform geliri",
+    "Campaigns and sending": "Kampanyalar ve gönderimler",
+    "Billing (administrators)": "Faturalandırma (yöneticiler)"
 }

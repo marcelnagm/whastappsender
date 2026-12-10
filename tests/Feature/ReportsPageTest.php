@@ -45,11 +45,11 @@ class ReportsPageTest extends TestCase
         $d->forceFill(['status' => 'won', 'closed_at' => now()])->save();
 
         $html = $this->actingAs($this->owner)->get('/reports')->assertOk()->getContent();
-        foreach (array_keys(ReportCatalog::CARDS) as $key) {
+        foreach (array_keys(ReportCatalog::visibleTo($this->owner)) as $key) {
             $this->assertStringContainsString('data-key="' . $key . '"', $html);
         }
-        $this->assertSame(count(ReportCatalog::CARDS), substr_count($html, 'rep-toggle" aria-expanded="false"'));
-        $this->assertSame(count(ReportCatalog::CARDS), substr_count($html, 'card-body pt-0 d-none rep-body'), 'every card body is collapsed until it is opened');
+        $this->assertSame(count(ReportCatalog::visibleTo($this->owner)), substr_count($html, 'rep-toggle" aria-expanded="false"'));
+        $this->assertSame(count(ReportCatalog::visibleTo($this->owner)), substr_count($html, 'card-body pt-0 d-none rep-body'), 'every card body is collapsed until it is opened');
         $this->assertStringNotContainsString('SegredoCliente', $html);
         $this->assertStringNotContainsString('98765', $html);
         $this->assertStringContainsString('••••', $html);
@@ -62,7 +62,7 @@ class ReportsPageTest extends TestCase
         $d = $f->open($f->defaultFor($this->owner), ['title' => 'D', 'value' => 500, 'contact_id' => $c->id, 'source' => 'Site']);
         $d->forceFill(['status' => 'won', 'closed_at' => now()])->save();
 
-        foreach (array_keys(ReportCatalog::CARDS) as $key) {
+        foreach (array_keys(ReportCatalog::visibleTo($this->owner)) as $key) {
             $j = $this->actingAs($this->owner)->getJson('/reports/data/' . $key . '?days=30')->assertOk()->json();
             $this->assertArrayHasKey('headline', $j, $key);
             $this->assertArrayHasKey('columns', $j, $key);

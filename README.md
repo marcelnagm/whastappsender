@@ -1463,6 +1463,27 @@ The WhatsApp contact synchronisation used to be one job that read the whole list
 - **Workers.** The installer now starts 3 `default` workers (`QUEUE_DEFAULT_WORKERS`, default 3) and the Docker supervisor file runs 3; add more for faster syncs. The database queue's `retry_after` is now 330 s (`DB_QUEUE_RETRY_AFTER`), longer than the slowest job, so a running job is never handed to a second worker.
 - Tests: `ContactSyncScaleTest` (including 10,500 contacts, a re-run, hand-typed contacts and a failed block).
 
+### 44. Ten more reports
+Ten new cards on the **Reports** page, each also over REST (`GET /api/v1/analytics/...`) and as an MCP tool. Same rules as the first ones: they only count the account's own data (no AI, no cost), take `days` (7 to 365) where a window makes sense, need the **Reports** permission, and every card shows one big number first, a simple chart and a plain table.
+
+| # | Card | MCP tool | REST | What it tells you |
+|---|---|---|---|---|
+| 1 | Campaign performance | `get_campaign_performance` | `/analytics/campaigns?days=&limit=` | Per campaign: messages, delivered, read, answered, failed, with rates; best answer rate first |
+| 2 | Sending health | `get_send_health` | `/analytics/send-health?days=` | Weekly failure rate, contacts without WhatsApp, held back for opt-out, people who asked to stop; trend (worsening/improving/stable) and risk (low under 5%, medium from 5%, high from 10%) |
+| 3 | Best time to send | `get_best_send_window` | `/analytics/send-window?days=` | Answer rate by hour and weekday of the send; recommends the best hour and weekday among slots with at least 3 messages |
+| 4 | Contact base health | `get_contact_base_health` | `/analytics/contact-base?months=` | New contacts and opt-outs per month, net growth, and how many are active (talked in 90 days), dormant or opted out |
+| 5 | Leads waiting for an answer | `list_cold_leads` | `/analytics/cold-leads?days=&after_hours=&limit=` | Chats where the customer wrote last and nobody answered (not archived or snoozed), longest wait first: who to call back now |
+| 6 | Why deals are lost | `get_lost_reasons` | `/analytics/lost-reasons?days=` | Lost deals by reason (case-insensitive), count, value and share; deals closed without a reason are shown apart |
+| 7 | Sales cycle | `get_sales_cycle` | `/analytics/sales-cycle?days=` | Median and average days from creation to win, by month, and the change against the previous period (faster/slower/stable, 5% margin) |
+| 8 | Salesperson ranking | `get_seller_ranking` | `/analytics/sellers?days=` | Won, lost, value won, conversion and average ticket per person; deals nobody owns on their own line |
+| 9 | AI resolution | `get_ai_resolution` | `/analytics/ai-resolution?days=` | Conversations the AI handled vs handed to a person, replies sent and failed, follow-up drafts sent/rejected/blocked/pending and the approval rate |
+| 10 | Platform revenue | `admin_get_revenue_report` | `/admin/revenue?months=` | **Administrators only.** Monthly recurring revenue, cash received per month and change, new and canceled subscriptions, overdue invoices by gateway |
+
+Notes
+- "Answered" means the contact wrote back in the chat after the message went out (a message sent before does not count, and neither does our own).
+- Platform revenue describes the whole platform, so it is hidden from the page and refused by REST and MCP for anyone who is not an administrator. Figures are in the currency with the most revenue; others are listed in `other_currencies`.
+- Tests: `NewReportsTest`, checked with mutation testing (every boundary above has a test that fails when the comparison is changed).
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

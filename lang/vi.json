@@ -2586,5 +2586,16 @@
     "Hello :name,": "Xin chào :name,",
     "Thanks, :app": "Cảm ơn, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "Đồng bộ danh bạ hoàn tất: đã lưu :count, :skipped đã được cập nhật trước đó.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed không thể xử lý: hãy chạy lại đồng bộ, chỉ những mục còn thiếu sẽ được thêm."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed không thể xử lý: hãy chạy lại đồng bộ, chỉ những mục còn thiếu sẽ được thêm.",
+    "Campaign performance": "Hiệu quả chiến dịch",
+    "Sending health": "Tình trạng gửi tin",
+    "Best time to send": "Thời điểm gửi tốt nhất",
+    "Contact base health": "Tình trạng danh sách liên hệ",
+    "Leads waiting for an answer": "Khách hàng tiềm năng chờ phản hồi",
+    "Why deals are lost": "Lý do mất cơ hội",
+    "Salesperson ranking": "Xếp hạng nhân viên bán hàng",
+    "AI resolution": "Giải quyết bằng AI",
+    "Platform revenue": "Doanh thu nền tảng",
+    "Campaigns and sending": "Chiến dịch và gửi tin",
+    "Billing (administrators)": "Thanh toán (quản trị viên)"
 }

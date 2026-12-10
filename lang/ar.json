@@ -2586,5 +2586,16 @@
     "Hello :name,": "مرحبًا :name،",
     "Thanks, :app": "شكرًا، :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "انتهت مزامنة جهات الاتصال: تم حفظ :count، و:skipped كانت محدّثة مسبقًا.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": "تعذّرت معالجة :failed: أعد تشغيل المزامنة، وستُضاف العناصر المفقودة فقط."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": "تعذّرت معالجة :failed: أعد تشغيل المزامنة، وستُضاف العناصر المفقودة فقط.",
+    "Campaign performance": "أداء الحملات",
+    "Sending health": "صحة الإرسال",
+    "Best time to send": "أفضل وقت للإرسال",
+    "Contact base health": "صحة قاعدة جهات الاتصال",
+    "Leads waiting for an answer": "عملاء محتملون بانتظار الرد",
+    "Why deals are lost": "أسباب خسارة الصفقات",
+    "Salesperson ranking": "ترتيب مندوبي المبيعات",
+    "AI resolution": "حل الذكاء الاصطناعي",
+    "Platform revenue": "إيرادات المنصة",
+    "Campaigns and sending": "الحملات والإرسال",
+    "Billing (administrators)": "الفوترة (المسؤولون)"
 }

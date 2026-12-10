@@ -2586,5 +2586,16 @@
     "Hello :name,": "Доброго дня, :name,",
     "Thanks, :app": "Дякуємо, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "Синхронізація контактів завершена: збережено :count, :skipped вже були актуальні.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed не вдалося обробити: запустіть синхронізацію знову, буде додано лише відсутні."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed не вдалося обробити: запустіть синхронізацію знову, буде додано лише відсутні.",
+    "Campaign performance": "Ефективність кампаній",
+    "Sending health": "Стан розсилок",
+    "Best time to send": "Найкращий час для надсилання",
+    "Contact base health": "Стан бази контактів",
+    "Leads waiting for an answer": "Ліди, що чекають на відповідь",
+    "Why deals are lost": "Причини втрачених угод",
+    "Salesperson ranking": "Рейтинг менеджерів з продажу",
+    "AI resolution": "Вирішення через ШІ",
+    "Platform revenue": "Дохід платформи",
+    "Campaigns and sending": "Кампанії та розсилки",
+    "Billing (administrators)": "Білінг (адміністратори)"
 }

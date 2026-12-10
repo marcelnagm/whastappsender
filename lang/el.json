@@ -2586,5 +2586,16 @@
     "Hello :name,": "Γεια σας, :name,",
     "Thanks, :app": "Ευχαριστούμε, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "Ο συγχρονισμός επαφών ολοκληρώθηκε: :count αποθηκεύτηκαν, :skipped ήταν ήδη ενημερωμένες.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": "Δεν ήταν δυνατή η επεξεργασία των :failed: εκτελέστε ξανά τον συγχρονισμό, θα προστεθούν μόνο όσες λείπουν."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": "Δεν ήταν δυνατή η επεξεργασία των :failed: εκτελέστε ξανά τον συγχρονισμό, θα προστεθούν μόνο όσες λείπουν.",
+    "Campaign performance": "Απόδοση καμπανιών",
+    "Sending health": "Κατάσταση αποστολών",
+    "Best time to send": "Καλύτερη ώρα για αποστολή",
+    "Contact base health": "Κατάσταση βάσης επαφών",
+    "Leads waiting for an answer": "Leads που περιμένουν απάντηση",
+    "Why deals are lost": "Γιατί χάνονται οι συμφωνίες",
+    "Salesperson ranking": "Κατάταξη πωλητών",
+    "AI resolution": "Επίλυση από AI",
+    "Platform revenue": "Έσοδα πλατφόρμας",
+    "Campaigns and sending": "Καμπάνιες και αποστολές",
+    "Billing (administrators)": "Χρεώσεις (διαχειριστές)"
 }

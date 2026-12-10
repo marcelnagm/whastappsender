@@ -30,13 +30,32 @@ class ReportCatalog
         'objections' => ['voice', 'Objections', 'bi-chat-left-dots'],
         'competitors' => ['voice', 'Competitors mentioned', 'bi-flag'],
         'sentiment' => ['voice', 'Customer sentiment', 'bi-emoji-smile'],
+        'campaigns' => ['campaigns', 'Campaign performance', 'bi-megaphone'],
+        'health' => ['campaigns', 'Sending health', 'bi-heart-pulse'],
+        'window' => ['campaigns', 'Best time to send', 'bi-alarm'],
+        'base' => ['customers', 'Contact base health', 'bi-person-lines-fill'],
+        'cold' => ['service', 'Leads waiting for an answer', 'bi-hourglass-split'],
+        'lost' => ['pipeline', 'Why deals are lost', 'bi-x-octagon'],
+        'cycle' => ['pipeline', 'Sales cycle', 'bi-calendar-range'],
+        'revenue' => ['billing', 'Platform revenue', 'bi-cash-coin'],
+        'sellers' => ['pipeline', 'Salesperson ranking', 'bi-trophy'],
+        'ai' => ['service', 'AI resolution', 'bi-robot'],
     ];
 
-    public const SECTIONS = ['pipeline' => 'Pipeline and revenue', 'customers' => 'Customers', 'acquisition' => 'Acquisition', 'service' => 'Service and team', 'voice' => 'Voice of the customer'];
+    public const SECTIONS = ['pipeline' => 'Pipeline and revenue', 'customers' => 'Customers', 'acquisition' => 'Acquisition', 'service' => 'Service and team', 'voice' => 'Voice of the customer', 'campaigns' => 'Campaigns and sending', 'billing' => 'Billing (administrators)'];
+
+    /** cards only administrators can see (they describe the whole platform, not one account) */
+    public const ADMIN_ONLY = ['revenue'];
 
     public static function has(string $key): bool
     {
         return isset(self::CARDS[$key]);
+    }
+
+    /** the cards a person may see */
+    public static function visibleTo(User $user): array
+    {
+        return $user->isAdmin() ? self::CARDS : array_diff_key(self::CARDS, array_flip(self::ADMIN_ONLY));
     }
 
     public function build(string $key, User $user, ?int $days = null): array
@@ -59,6 +78,16 @@ class ReportCatalog
             'objections' => $this->objections($id, $d),
             'competitors' => $this->competitors($id, $d),
             'sentiment' => $this->sentiment($id, $d),
+            'ai' => $this->ai($id, $days),
+            'sellers' => $this->sellers($id, $days),
+            'revenue' => $user->isAdmin() ? $this->revenue() : abort(403),
+            'cycle' => $this->cycle($id, $days),
+            'lost' => $this->lost($id, $days),
+            'cold' => $this->cold($id, $days),
+            'base' => $this->base($id, $days),
+            'window' => $this->window($id, $days),
+            'health' => $this->health($id, $days),
+            'campaigns' => $this->campaigns($id, $days),
         };
     }
 
@@ -192,5 +221,104 @@ class ReportCatalog
 
         return $this->out($r['average'] === null ? '—' : (string) $r['average'], $this->chart('bar', ['negative', 'worsening', 'improving'], [['label' => 'conversations', 'data' => [$n, count($r['worsening']), count($r['improving'])]]]),
             ['group', 'conversations'], [['negative', $n], ['worsening', count($r['worsening'])], ['improving', count($r['improving'])]], (string) $r['read']);
+    }
+
+    private function campaigns(int $id, ?int $days): array
+    {
+        $r = app(CampaignPerformance::class)->report($id, $days, 10);
+        $p = fn ($v) => $v === null ? '—' : $v . '%';
+
+        return $this->out($p($r['answer_pct']), $this->chart('bar', array_column($r['list'], 'name'), [['label' => '% answered', 'data' => array_map(fn ($c) => (float) ($c['answer_pct'] ?? 0), $r['list'])]]),
+            ['campaign', 'messages', 'delivered', 'read', 'answered', 'failed', 'answered_pct'], array_map(fn ($c) => [$c['name'], $c['messages'], $c['delivered'], $c['read'], $c['answered'], $c['failed'], $p($c['answer_pct'])], $r['list']),
+            $r['best'] ? $r['best'] : null);
+    }
+
+    private function health(int $id, ?int $days): array
+    {
+        $r = app(SendHealth::class)->report($id, $days);
+
+        return $this->out($r['latest_failure_pct'] === null ? '—' : $r['latest_failure_pct'] . '%', $this->chart('line', array_column($r['weeks'], 'week'), [['label' => '% failed', 'data' => array_map(fn ($w) => (float) ($w['failure_pct'] ?? 0), $r['weeks'])]]),
+            ['week', 'messages', 'failed', 'no_whatsapp', 'opted_out', 'revoked', 'failure_pct'], array_map(fn ($w) => [$w['week'], $w['messages'], $w['failed'], $w['no_whatsapp'], $w['opted_out'], $w['revoked'], $w['failure_pct'] === null ? null : $w['failure_pct'] . '%'], $r['weeks']),
+            $r['risk'] === null ? null : $r['risk'] . ($r['trend'] ? ' · ' . $r['trend'] : ''));
+    }
+
+    private function window(int $id, ?int $days): array
+    {
+        $r = app(BestSendWindow::class)->report($id, $days);
+        $day = [1 => 'Mon', 2 => 'Tue', 3 => 'Wed', 4 => 'Thu', 5 => 'Fri', 6 => 'Sat', 7 => 'Sun'];
+        $hour = $r['best_hour'] === null ? null : sprintf('%02d:00', $r['best_hour']);
+        $headline = $hour === null ? '—' : (($r['best_weekday'] ? $day[$r['best_weekday']] . ' ' : '') . $hour);
+        $slots = array_values(array_filter($r['by_hour'], fn ($h) => $h['sent'] > 0));
+
+        return $this->out($headline, $this->chart('bar', array_map(fn ($h) => sprintf('%02d:00', $h['hour']), $slots), [['label' => '% answered', 'data' => array_map(fn ($h) => (float) $h['answer_pct'], $slots)]]),
+            ['hour', 'sent', 'answered', 'answered_pct'], array_map(fn ($h) => [sprintf('%02d:00', $h['hour']), $h['sent'], $h['answered'], $h['answer_pct'] . '%'], $slots),
+            $hour === null ? null : '≥ ' . $r['min_sample']);
+    }
+
+    private function base(int $id, ?int $days): array
+    {
+        $r = app(ContactBaseHealth::class)->report($id, 6);
+        $net = $r['net_this_month'];
+
+        return $this->out(($net > 0 ? '+' : '') . $net, $this->chart('bar', array_column($r['months'], 'month'), [['label' => 'new', 'data' => array_column($r['months'], 'new')], ['label' => 'opted out', 'data' => array_column($r['months'], 'opted_out')]]),
+            ['month', 'new', 'opted_out', 'net'], array_map(fn ($m) => [$m['month'], $m['new'], $m['opted_out'], $m['net']], $r['months']),
+            $r['total'] . ' · ' . ($r['active_pct'] === null ? '—' : $r['active_pct'] . '%') . ' · ' . $r['dormant'] . ' · ' . $r['opted_out']);
+    }
+
+    private function cold(int $id, ?int $days): array
+    {
+        $r = app(ColdLeads::class)->report($id, $days, 24, 25);
+
+        return $this->out((string) $r['count'], null, ['customer', 'phone', 'hours_waiting', 'assigned_to', 'last_message'],
+            array_map(fn ($l) => [$l['name'], $l['phone'], $l['hours_waiting'], $l['assigned_to'], $l['last_message']], $r['leads']),
+            $r['longest_wait_hours'] === null ? null : (string) $r['longest_wait_hours']);
+    }
+
+    private function lost(int $id, ?int $days): array
+    {
+        $r = app(LostReasons::class)->report($id, $days);
+        $name = fn ($x) => $x['reason'] ?? '—';
+
+        return $this->out($r['top_reason'] ?? '—', $this->chart('bar', array_map($name, $r['reasons']), [['label' => 'deals', 'data' => array_column($r['reasons'], 'deals')]]),
+            ['reason', 'deals', 'value', 'share_pct'], array_map(fn ($x) => [$name($x), $x['deals'], $x['value'], $x['share_pct'] . '%'], $r['reasons']),
+            number_format($r['value_lost'], 2));
+    }
+
+    private function cycle(int $id, ?int $days): array
+    {
+        $r = app(SalesCycle::class)->report($id, $days);
+
+        return $this->out($r['median_days'] === null ? '—' : $r['median_days'] . ' d', $this->chart('line', array_column($r['months'], 'month'), [['label' => 'median days', 'data' => array_map(fn ($m) => (float) $m['median_days'], $r['months'])]]),
+            ['month', 'won', 'median_days', 'avg_days'], array_map(fn ($m) => [$m['month'], $m['won'], $m['median_days'], $m['avg_days']], $r['months']),
+            $r['change_pct'] === null ? null : ($r['change_pct'] > 0 ? '+' : '') . $r['change_pct'] . '% · ' . $r['trend']);
+    }
+
+    private function sellers(int $id, ?int $days): array
+    {
+        $r = app(SellerRanking::class)->report($id, $days);
+        $name = fn ($m) => $m['name'] ?? '—';
+
+        return $this->out($r['top'] ?? '—', $this->chart('bar', array_map($name, $r['members']), [['label' => 'value won', 'data' => array_column($r['members'], 'value_won')]]),
+            ['person', 'won', 'lost', 'value_won', 'conversion_pct', 'avg_ticket'], array_map(fn ($m) => [$name($m), $m['won'], $m['lost'], $m['value_won'], $m['conversion_pct'] . '%', $m['avg_ticket']], $r['members']),
+            number_format($r['value_won'], 2));
+    }
+
+    private function ai(int $id, ?int $days): array
+    {
+        $r = app(AiResolution::class)->report($id, $days);
+        $f = $r['followups'];
+
+        return $this->out($r['resolved_pct'] === null ? '—' : $r['resolved_pct'] . '%', $this->chart('doughnut', ['handled by AI', 'handed to a person'], [['label' => 'conversations', 'data' => [$r['handled_by_ai'], $r['handed_to_human']]]]),
+            ['measure', 'value'], [['conversations', $r['conversations']], ['ai_replies', $r['ai_replies']], ['ai_failures', $r['ai_failures']], ['followups_sent', $f['sent']], ['followups_rejected', $f['rejected']], ['followups_blocked', $f['blocked']], ['followups_pending', $f['pending']]],
+            $f['approval_pct'] === null ? null : $f['approval_pct'] . '%');
+    }
+
+    private function revenue(): array
+    {
+        $r = app(PlatformRevenue::class)->report();
+
+        return $this->out(number_format($r['mrr'], 2) . ' ' . $r['currency'], $this->chart('bar', array_column($r['months'], 'month'), [['label' => 'revenue', 'data' => array_column($r['months'], 'revenue')]]),
+            ['month', 'revenue', 'invoices', 'new_subscriptions', 'canceled'], array_map(fn ($m) => [$m['month'], $m['revenue'], $m['invoices'], $m['new_subscriptions'], $m['canceled']], $r['months']),
+            $r['change_pct'] === null ? null : ($r['change_pct'] > 0 ? '+' : '') . $r['change_pct'] . '% · ' . $r['trend']);
     }
 }

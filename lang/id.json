@@ -2586,5 +2586,16 @@
     "Hello :name,": "Halo :name,",
     "Thanks, :app": "Terima kasih, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "Sinkronisasi kontak selesai: :count disimpan, :skipped sudah mutakhir.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed tidak dapat diproses: jalankan sinkronisasi lagi, hanya yang belum ada yang akan ditambahkan."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed tidak dapat diproses: jalankan sinkronisasi lagi, hanya yang belum ada yang akan ditambahkan.",
+    "Campaign performance": "Performa kampanye",
+    "Sending health": "Kesehatan pengiriman",
+    "Best time to send": "Waktu terbaik untuk mengirim",
+    "Contact base health": "Kesehatan basis kontak",
+    "Leads waiting for an answer": "Prospek menunggu balasan",
+    "Why deals are lost": "Alasan kesepakatan gagal",
+    "Salesperson ranking": "Peringkat tenaga penjual",
+    "AI resolution": "Penyelesaian AI",
+    "Platform revenue": "Pendapatan platform",
+    "Campaigns and sending": "Kampanye dan pengiriman",
+    "Billing (administrators)": "Penagihan (administrator)"
 }

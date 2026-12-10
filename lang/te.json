@@ -2586,5 +2586,16 @@
     "Hello :name,": "హలో :name,",
     "Thanks, :app": "ధన్యవాదాలు, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "కాంటాక్ట్ సింక్ పూర్తయింది: :count సేవ్ చేయబడ్డాయి, :skipped ఇప్పటికే తాజాగా ఉన్నాయి.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed ప్రాసెస్ చేయడం సాధ్యం కాలేదు: సింక్‌ను మళ్లీ రన్ చేయండి, లేనివి మాత్రమే జోడించబడతాయి."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed ప్రాసెస్ చేయడం సాధ్యం కాలేదు: సింక్‌ను మళ్లీ రన్ చేయండి, లేనివి మాత్రమే జోడించబడతాయి.",
+    "Campaign performance": "ప్రచార పనితీరు",
+    "Sending health": "పంపే ఆరోగ్యం",
+    "Best time to send": "పంపడానికి ఉత్తమ సమయం",
+    "Contact base health": "కాంటాక్ట్ జాబితా ఆరోగ్యం",
+    "Leads waiting for an answer": "సమాధానం కోసం వేచి ఉన్న లీడ్స్",
+    "Why deals are lost": "డీల్స్ ఎందుకు పోయాయి",
+    "Salesperson ranking": "సేల్స్‌పర్సన్ ర్యాంకింగ్",
+    "AI resolution": "AI పరిష్కారం",
+    "Platform revenue": "ప్లాట్‌ఫామ్ ఆదాయం",
+    "Campaigns and sending": "ప్రచారాలు మరియు పంపడం",
+    "Billing (administrators)": "బిల్లింగ్ (నిర్వాహకులు)"
 }

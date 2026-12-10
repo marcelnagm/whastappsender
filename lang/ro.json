@@ -2586,5 +2586,16 @@
     "Hello :name,": "Bună ziua, :name,",
     "Thanks, :app": "Mulțumim, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "Sincronizarea contactelor s-a încheiat: :count salvate, :skipped erau deja actualizate.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed nu au putut fi procesate: rulați din nou sincronizarea, vor fi adăugate doar cele lipsă."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed nu au putut fi procesate: rulați din nou sincronizarea, vor fi adăugate doar cele lipsă.",
+    "Campaign performance": "Performanța campaniilor",
+    "Sending health": "Starea trimiterilor",
+    "Best time to send": "Cel mai bun moment pentru trimitere",
+    "Contact base health": "Starea bazei de contacte",
+    "Leads waiting for an answer": "Lead-uri în așteptarea unui răspuns",
+    "Why deals are lost": "De ce se pierd oportunitățile",
+    "Salesperson ranking": "Clasamentul vânzătorilor",
+    "AI resolution": "Rezolvare prin AI",
+    "Platform revenue": "Veniturile platformei",
+    "Campaigns and sending": "Campanii și trimiteri",
+    "Billing (administrators)": "Facturare (administratori)"
 }

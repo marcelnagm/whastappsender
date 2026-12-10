@@ -2586,5 +2586,16 @@
     "Hello :name,": "ہیلو :name،",
     "Thanks, :app": "شکریہ، :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "رابطہ ہم آہنگی مکمل ہوئی: :count محفوظ ہوئے، :skipped پہلے سے تازہ تھے۔",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed پر کارروائی نہ ہو سکی: ہم آہنگی دوبارہ چلائیں، صرف غائب شدہ شامل ہوں گے۔"
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed پر کارروائی نہ ہو سکی: ہم آہنگی دوبارہ چلائیں، صرف غائب شدہ شامل ہوں گے۔",
+    "Campaign performance": "مہم کی کارکردگی",
+    "Sending health": "ارسال کی صحت",
+    "Best time to send": "ارسال کا بہترین وقت",
+    "Contact base health": "رابطہ فہرست کی صحت",
+    "Leads waiting for an answer": "جواب کے منتظر لیڈز",
+    "Why deals are lost": "ڈیلز کیوں ضائع ہوئیں",
+    "Salesperson ranking": "سیلزپرسن رینکنگ",
+    "AI resolution": "AI حل",
+    "Platform revenue": "پلیٹ فارم کی آمدنی",
+    "Campaigns and sending": "مہمات اور ارسال",
+    "Billing (administrators)": "بلنگ (ایڈمنسٹریٹرز)"
 }

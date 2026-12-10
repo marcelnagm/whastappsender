@@ -2586,5 +2586,16 @@
     "Hello :name,": ":name 様",
     "Thanks, :app": "ありがとうございます、:app",
     "Contact sync finished: :count saved, :skipped already up to date.": "連絡先の同期が完了しました：:count 件保存、:skipped 件は最新の状態でした。",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed 件を処理できませんでした：同期を再実行してください。不足分のみ追加されます。"
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed 件を処理できませんでした：同期を再実行してください。不足分のみ追加されます。",
+    "Campaign performance": "キャンペーンのパフォーマンス",
+    "Sending health": "送信の状態",
+    "Best time to send": "送信に最適な時間帯",
+    "Contact base health": "連絡先リストの状態",
+    "Leads waiting for an answer": "返信待ちのリード",
+    "Why deals are lost": "商談が失注した理由",
+    "Salesperson ranking": "営業担当者ランキング",
+    "AI resolution": "AI による解決",
+    "Platform revenue": "プラットフォーム売上",
+    "Campaigns and sending": "キャンペーンと送信",
+    "Billing (administrators)": "請求（管理者）"
 }

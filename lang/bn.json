@@ -2586,5 +2586,16 @@
     "Hello :name,": "হ্যালো :name,",
     "Thanks, :app": "ধন্যবাদ, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "পরিচিতি সিঙ্ক সম্পন্ন: :count সংরক্ষিত, :skipped ইতিমধ্যে হালনাগাদ ছিল।",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed প্রক্রিয়া করা যায়নি: সিঙ্কটি আবার চালান, শুধু অনুপস্থিতগুলো যোগ হবে।"
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed প্রক্রিয়া করা যায়নি: সিঙ্কটি আবার চালান, শুধু অনুপস্থিতগুলো যোগ হবে।",
+    "Campaign performance": "ক্যাম্পেইনের কর্মক্ষমতা",
+    "Sending health": "বার্তা পাঠানোর অবস্থা",
+    "Best time to send": "পাঠানোর সেরা সময়",
+    "Contact base health": "কন্টাক্ট তালিকার অবস্থা",
+    "Leads waiting for an answer": "উত্তরের অপেক্ষায় থাকা লিড",
+    "Why deals are lost": "ডিল হারানোর কারণ",
+    "Salesperson ranking": "সেলসপারসন র‍্যাঙ্কিং",
+    "AI resolution": "AI সমাধান",
+    "Platform revenue": "প্ল্যাটফর্মের আয়",
+    "Campaigns and sending": "ক্যাম্পেইন ও পাঠানো",
+    "Billing (administrators)": "বিলিং (প্রশাসক)"
 }

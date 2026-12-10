@@ -20,6 +20,7 @@
     <p class="text-muted small">{{ __('Figures stay hidden until you open a card, so the screen is safe to show. Nothing is loaded before that.') }}</p>
 
     @foreach ($sections as $skey => $stitle)
+      @continue(! collect($cards)->contains(fn ($c) => $c[0] === $skey))
       <h2 class="h6 text-uppercase text-muted fw-bold mt-4 mb-2">{{ __($stitle) }}</h2>
       <div class="row g-3">
         @foreach ($cards as $key => [$section, $title, $icon])

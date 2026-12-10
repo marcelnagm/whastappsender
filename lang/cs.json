@@ -2586,5 +2586,16 @@
     "Hello :name,": "Dobrý den, :name,",
     "Thanks, :app": "Děkujeme, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "Synchronizace kontaktů dokončena: uloženo :count, :skipped už bylo aktuálních.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed se nepodařilo zpracovat: spusťte synchronizaci znovu, přidají se pouze chybějící."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed se nepodařilo zpracovat: spusťte synchronizaci znovu, přidají se pouze chybějící.",
+    "Campaign performance": "Výkon kampaní",
+    "Sending health": "Stav odesílání",
+    "Best time to send": "Nejlepší čas k odeslání",
+    "Contact base health": "Stav kontaktní báze",
+    "Leads waiting for an answer": "Leady čekající na odpověď",
+    "Why deals are lost": "Proč se obchody ztrácejí",
+    "Salesperson ranking": "Žebříček obchodníků",
+    "AI resolution": "Řešení pomocí AI",
+    "Platform revenue": "Příjmy platformy",
+    "Campaigns and sending": "Kampaně a odesílání",
+    "Billing (administrators)": "Fakturace (administrátoři)"
 }

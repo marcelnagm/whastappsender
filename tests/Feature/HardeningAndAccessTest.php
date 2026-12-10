@@ -130,7 +130,7 @@ class HardeningAndAccessTest extends TestCase
 
     public function test_every_report_card_survives_an_empty_account(): void
     {
-        foreach (array_keys(ReportCatalog::CARDS) as $key) {
+        foreach (array_keys(ReportCatalog::visibleTo($this->owner)) as $key) {
             $j = $this->actingAs($this->owner)->getJson('/reports/data/' . $key . '?days=7')->assertOk()->json();
             $this->assertArrayHasKey('headline', $j, $key);
             $this->assertIsString($j['headline'], $key);

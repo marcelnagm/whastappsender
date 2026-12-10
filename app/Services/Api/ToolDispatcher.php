@@ -16,7 +16,7 @@ class ToolDispatcher
 {
     private const ADMIN_TOOLS = [
         'admin_list_users', 'admin_get_user', 'admin_update_user', 'admin_delete_user',
-        'admin_toggle_user_active', 'admin_toggle_user_admin',
+        'admin_toggle_user_active', 'admin_toggle_user_admin', 'admin_get_revenue_report',
         'admin_panic_status', 'admin_toggle_panic', 'admin_clear_send_queue', 'admin_clear_warmup_queue',
     ];
 

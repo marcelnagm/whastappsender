@@ -2586,5 +2586,16 @@
     "Hello :name,": "Bonjour :name,",
     "Thanks, :app": "Merci, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "Synchronisation des contacts terminée : :count enregistrés, :skipped déjà à jour.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed n'ont pas pu être traités : relancez la synchronisation, seuls les éléments manquants seront ajoutés."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed n'ont pas pu être traités : relancez la synchronisation, seuls les éléments manquants seront ajoutés.",
+    "Campaign performance": "Performance des campagnes",
+    "Sending health": "Santé des envois",
+    "Best time to send": "Meilleur moment pour envoyer",
+    "Contact base health": "Santé de la base de contacts",
+    "Leads waiting for an answer": "Prospects en attente de réponse",
+    "Why deals are lost": "Raisons des affaires perdues",
+    "Salesperson ranking": "Classement des commerciaux",
+    "AI resolution": "Résolution par IA",
+    "Platform revenue": "Revenus de la plateforme",
+    "Campaigns and sending": "Campagnes et envois",
+    "Billing (administrators)": "Facturation (administrateurs)"
 }

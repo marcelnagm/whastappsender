@@ -2586,5 +2586,16 @@
     "Hello :name,": "नमस्ते :name,",
     "Thanks, :app": "धन्यवाद, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "संपर्क सिंक पूरा हुआ: :count सहेजे गए, :skipped पहले से अद्यतन थे।",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed को संसाधित नहीं किया जा सका: सिंक फिर से चलाएँ, केवल छूटे हुए ही जोड़े जाएँगे।"
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed को संसाधित नहीं किया जा सका: सिंक फिर से चलाएँ, केवल छूटे हुए ही जोड़े जाएँगे।",
+    "Campaign performance": "अभियान प्रदर्शन",
+    "Sending health": "भेजने की स्थिति",
+    "Best time to send": "भेजने का सबसे अच्छा समय",
+    "Contact base health": "संपर्क सूची की स्थिति",
+    "Leads waiting for an answer": "जवाब का इंतज़ार कर रहे लीड",
+    "Why deals are lost": "सौदे क्यों खोए",
+    "Salesperson ranking": "सेल्सपर्सन रैंकिंग",
+    "AI resolution": "AI समाधान",
+    "Platform revenue": "प्लेटफ़ॉर्म राजस्व",
+    "Campaigns and sending": "अभियान और भेजना",
+    "Billing (administrators)": "बिलिंग (प्रशासक)"
 }

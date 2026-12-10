@@ -2586,5 +2586,16 @@
     "Hello :name,": "नमस्कार :name,",
     "Thanks, :app": "धन्यवाद, :app",
     "Contact sync finished: :count saved, :skipped already up to date.": "संपर्क समक्रमण पूर्ण: :count जतन केले, :skipped आधीपासून अद्ययावत होते.",
-    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed यांवर प्रक्रिया करता आली नाही: समक्रमण पुन्हा चालवा, फक्त गहाळ असलेले जोडले जातील."
+    ":failed could not be processed: run the sync again, only the missing ones are added.": ":failed यांवर प्रक्रिया करता आली नाही: समक्रमण पुन्हा चालवा, फक्त गहाळ असलेले जोडले जातील.",
+    "Campaign performance": "मोहिम कामगिरी",
+    "Sending health": "पाठवणुकीची स्थिती",
+    "Best time to send": "पाठवण्याची सर्वोत्तम वेळ",
+    "Contact base health": "संपर्क यादीची स्थिती",
+    "Leads waiting for an answer": "उत्तराची वाट पाहणारे लीड",
+    "Why deals are lost": "डील का गमावले",
+    "Salesperson ranking": "सेल्सपर्सन क्रमवारी",
+    "AI resolution": "AI निराकरण",
+    "Platform revenue": "प्लॅटफॉर्म महसूल",
+    "Campaigns and sending": "मोहिमा आणि पाठवणूक",
+    "Billing (administrators)": "बिलिंग (प्रशासक)"
 }

@@ -72,4 +72,49 @@ class AnalyticsController extends ApiController
     {
         return $this->success(app(RevenueConcentration::class)->report(Auth::id(), $this->days($r)));
     }
+
+    public function campaignPerformance(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\CampaignPerformance::class)->report(Auth::id(), $this->days($r), (int) $r->input('limit', 20)));
+    }
+
+    public function sendHealth(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\SendHealth::class)->report(Auth::id(), $this->days($r)));
+    }
+
+    public function sendWindow(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\BestSendWindow::class)->report(Auth::id(), $this->days($r)));
+    }
+
+    public function contactBase(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\ContactBaseHealth::class)->report(Auth::id(), (int) $r->input('months', 6)));
+    }
+
+    public function coldLeads(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\ColdLeads::class)->report(Auth::id(), $this->days($r), (int) $r->input('after_hours', 24), (int) $r->input('limit', 50)));
+    }
+
+    public function lostReasons(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\LostReasons::class)->report(Auth::id(), $this->days($r)));
+    }
+
+    public function salesCycle(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\SalesCycle::class)->report(Auth::id(), $this->days($r)));
+    }
+
+    public function sellerRanking(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\SellerRanking::class)->report(Auth::id(), $this->days($r)));
+    }
+
+    public function aiResolution(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\AiResolution::class)->report(Auth::id(), $this->days($r)));
+    }
 }
