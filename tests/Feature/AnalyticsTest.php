@@ -294,6 +294,13 @@ class AnalyticsTest extends TestCase
         $card = app(\App\Services\Analytics\ReportCatalog::class)->build('cohorts', $this->owner);
         $this->assertSame('50%', $card['headline'], 'one of the two customers of last month came back');
         $this->assertSame(['0', '1', '2', '3', '4', '5'], array_map('strval', $card['chart']['labels']), 'one point per month of the 6-month window');
+        $last = collect($card['rows'])->first(fn ($r) => (int) $r[1] === 2);
+        $this->assertSame('100% / 50%', $last[2], 'months that have not happened yet are not listed as 0%');
+        $this->assertSame(
+            '—',
+            app(\App\Services\Analytics\ReportCatalog::class)->build('cohorts', User::create(['name' => 'Vazio', 'email' => 'v@t.dev', 'username' => 'v', 'password' => 'x', 'role' => 'admin'])->fresh())['headline'],
+            'no customers: no headline'
+        );
     }
 
     public function test_ltv_card_names_customers_and_reports_the_repeat_rate(): void
