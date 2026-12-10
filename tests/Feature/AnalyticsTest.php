@@ -108,6 +108,25 @@ class AnalyticsTest extends TestCase
         $this->assertSame(2, $f['created']);
     }
 
+    public function test_ltv_reports_the_latest_purchase_and_clamps_the_ranking_size(): void
+    {
+        $a = $this->contact('A');
+        $this->deal($a, 'won', 100, ['closed_at' => now()->subDays(40)]);
+        $this->deal($a, 'won', 100, ['closed_at' => now()->subDays(2)]);
+        foreach (range(1, 60) as $i) {
+            $this->deal($this->contact("C$i"), 'won', 10 + $i);
+        }
+
+        $l = app(CustomerLtv::class);
+        $this->assertSame(now()->subDays(2)->toDateString(), collect($l->report($this->owner->id, 100)['top'])->firstWhere('name', 'A')['last_purchase'], 'the newest purchase, not the oldest');
+        $this->assertCount(50, $l->report($this->owner->id, 100)['top'], 'at most 50 customers are listed');
+        $this->assertNotContains(null, array_column($l->report($this->owner->id, 100)['top'], 'name'), 'every listed customer has its name');
+        $this->assertNotContains(null, array_column($l->report($this->owner->id, 5)['top'], 'name'));
+        $this->assertCount(1, $l->report($this->owner->id, 0)['top'], 'at least one customer is listed');
+        $this->assertCount(5, $l->report($this->owner->id, 5)['top']);
+        $this->assertSame(61, $l->report($this->owner->id)['customers'], 'the totals always cover every customer');
+    }
+
     public function test_ltv_sources_and_concentration(): void
     {
         $a = $this->contact('A');
@@ -160,6 +179,7 @@ class AnalyticsTest extends TestCase
         $this->assertSame('Bia', $r['fastest']);
         $this->assertSame(2, $r['members'][0]['replies']);
         $this->assertSame(6.0, $r['members'][0]['avg_minutes']);
+        $this->assertSame(2.0, $r['members'][0]['median_minutes'], 'waits of 2 and 10 minutes: the lower middle one');
 
         $w = app(AgentWorkload::class)->report($this->owner->id);
         $this->assertSame(2, $w['unassigned']['open_chats']);
@@ -179,6 +199,128 @@ class AnalyticsTest extends TestCase
         $this->assertSame(3, $bia['unread']);
         $this->assertSame(500.0, $bia['open_value']);
         $this->assertSame('Bia', $w['busiest']);
+    }
+
+    public function test_workload_leaves_out_team_members_who_are_switched_off(): void
+    {
+        $off = User::create(['name' => 'Off', 'email' => 'o@t.dev', 'username' => 'o', 'password' => 'x'])->fresh();
+        $off->forceFill(['parent_user_id' => $this->owner->id, 'team_role' => 'agent', 'active' => false])->save();
+        $on = User::create(['name' => 'On', 'email' => 'n@t.dev', 'username' => 'n', 'password' => 'x'])->fresh();
+        $on->forceFill(['parent_user_id' => $this->owner->id, 'team_role' => 'agent', 'active' => true])->save();
+
+        $names = collect(app(AgentWorkload::class)->report($this->owner->id)['members'])->pluck('name')->all();
+        $this->assertContains('On', $names);
+        $this->assertContains('Dono', $names, 'the owner is always listed');
+        $this->assertNotContains('Off', $names);
+    }
+
+    /** Exactly on the lines: 40 % is already "high", 20 % already "medium", and the 80 % mark counts when it is reached, not only when passed. */
+    public function test_revenue_concentration_boundaries(): void
+    {
+        $mk = function (array $values) {
+            foreach ($values as $v) {
+                $this->deal($this->contact(), 'won', $v);
+            }
+        };
+        $c = app(RevenueConcentration::class);
+
+        $mk([40, 40, 20]);
+        $r = $c->report($this->owner->id);
+        $this->assertSame(40.0, $r['top1_pct']);
+        $this->assertSame('high', $r['risk'], '40 % is the first high value');
+        $this->assertSame(2, $r['customers_for_80pct'], 'two customers reach exactly 80 %');
+
+        DB::table('deals')->delete();
+        $mk([20, 20, 20, 20, 20]);
+        $r = $c->report($this->owner->id);
+        $this->assertSame('medium', $r['risk'], '20 % is the first medium value');
+        $this->assertSame(4, $r['customers_for_80pct']);
+
+        DB::table('deals')->delete();
+        $mk([10, 10, 10, 10, 10, 10, 10, 10, 10, 10]);
+        $this->assertSame('low', $c->report($this->owner->id)['risk']);
+
+        DB::table('deals')->delete();
+        $this->assertNull($c->report($this->owner->id)['risk']);
+        $this->assertNull($c->report($this->owner->id)['customers_for_80pct'], 'no revenue, no number');
+    }
+
+    public function test_proposal_followups_respect_the_requested_size(): void
+    {
+        $d = $this->deal($this->contact(), 'open', 300);
+        foreach ([6, 5, 4, 3, 2] as $days) {
+            Proposal::create(['user_id' => $this->owner->id, 'deal_id' => $d->id, 'number' => random_int(1, 99999), 'token' => bin2hex(random_bytes(20)), 'title' => 'P', 'items' => [], 'total' => 100, 'status' => 'sent', 'sent_at' => now()->subDays($days)]);
+        }
+        $f = app(ProposalFollowups::class);
+        $this->assertCount(2, $f->list($this->owner->id, 1, 2)['proposals'], 'limit 2 of the 5 waiting');
+        $this->assertCount(1, $f->list($this->owner->id, 1, 0)['proposals'], 'at least one is listed');
+        $this->assertSame(5, $f->list($this->owner->id, 1, 50)['count']);
+        $this->assertSame(3, $f->list($this->owner->id, 4)['count'], 'waiting at least 4 days: the ones sent 6, 5 and 4 days ago');
+        $this->assertSame(1, $f->list($this->owner->id, 0)['after_days'], 'the number of days is kept between 1 and 90');
+        $this->assertSame(90, $f->list($this->owner->id, 500)['after_days']);
+    }
+
+    public function test_report_cards_say_so_when_there_is_nothing_to_show_instead_of_printing_zeros(): void
+    {
+        $cat = app(\App\Services\Analytics\ReportCatalog::class);
+        foreach (['velocity', 'funnel', 'cohorts', 'concentration', 'peak', 'sentiment'] as $key) {
+            $this->assertSame('—', $cat->build($key, $this->owner)['headline'], "$key with no data");
+        }
+    }
+
+    public function test_concentration_card_splits_the_revenue_into_consistent_slices(): void
+    {
+        foreach ([50, 30, 10, 5, 3, 2] as $v) {
+            $this->deal($this->contact(), 'won', $v);
+        }
+        $card = app(\App\Services\Analytics\ReportCatalog::class)->build('concentration', $this->owner);
+
+        $this->assertSame('50%', $card['headline']);
+        $this->assertSame(['top 1', 'top 2-5', 'top 6-10', 'others'], $card['chart']['labels']);
+        $data = $card['chart']['datasets'][0]['data'];
+        $this->assertEqualsWithDelta([50.0, 48.0, 2.0, 0.0], $data, 0.11, 'top 1, the next four, the 6th to 10th, the rest');
+        $this->assertEqualsWithDelta(100.0, array_sum($data), 0.2, 'the slices add up to the whole');
+        $this->assertGreaterThanOrEqual(0, min($data));
+    }
+
+    public function test_cohort_card_shows_the_retention_of_the_latest_cohort_over_the_whole_window(): void
+    {
+        $a = $this->contact('A');
+        $b = $this->contact('B');
+        $this->deal($a, 'won', 10, ['closed_at' => now()->subMonthNoOverflow()]);
+        $this->deal($a, 'won', 10, ['closed_at' => now()]);
+        $this->deal($b, 'won', 10, ['closed_at' => now()->subMonthNoOverflow()]);
+
+        $card = app(\App\Services\Analytics\ReportCatalog::class)->build('cohorts', $this->owner);
+        $this->assertSame('50%', $card['headline'], 'one of the two customers of last month came back');
+        $this->assertSame(['0', '1', '2', '3', '4', '5'], array_map('strval', $card['chart']['labels']), 'one point per month of the 6-month window');
+    }
+
+    public function test_ltv_card_names_customers_and_reports_the_repeat_rate(): void
+    {
+        $this->assertNull(app(\App\Services\Analytics\ReportCatalog::class)->build('ltv', $this->owner)['note'], 'nobody bought yet: no rate to quote');
+
+        $a = $this->contact('Ana');
+        $this->deal($a, 'won', 100);
+        $this->deal($a, 'won', 100);
+        $this->deal($this->contact('Bob'), 'won', 50);
+        $card = app(\App\Services\Analytics\ReportCatalog::class)->build('ltv', $this->owner);
+
+        $this->assertSame('50%', $card['note']);
+        $this->assertSame(['Ana', 'Bob'], $card['chart']['labels']);
+        $this->assertSame('Ana', $card['rows'][0][0]);
+    }
+
+    public function test_concentration_card_others_slice_is_what_is_left_after_the_top_ten(): void
+    {
+        foreach (array_merge([20], array_fill(0, 8, 10), [5, 5, 5]) as $v) { // 12 customers, 115 in total
+            $this->deal($this->contact(), 'won', $v);
+        }
+        $card = app(\App\Services\Analytics\ReportCatalog::class)->build('concentration', $this->owner);
+        $data = $card['chart']['datasets'][0]['data'];
+
+        $this->assertEqualsWithDelta(8.7, $data[3], 0.2, 'the two smallest customers are 10 of 115');
+        $this->assertEqualsWithDelta(100.0, array_sum($data), 0.3);
     }
 
     public function test_proposal_followups(): void

@@ -27,7 +27,8 @@ class MediaUrlSafetyTest extends TestCase
         $u = $this->user();
         $c = Campaign::create(['name' => 'C', 'user_id' => $u->id]);
 
-        foreach (['javascript:alert(1)', 'data:text/html;base64,AAAA'] as $bad) {
+        // ftp:// and file:// pass Laravel's own `url` rule, so only the http(s) rule keeps them out
+        foreach (['javascript:alert(1)', 'data:text/html;base64,AAAA', 'ftp://example.com/a.png', 'file:///etc/passwd'] as $bad) {
             $this->actingAs($u)->post(route('campaign-items.store'), ['name' => 'n', 'text' => 't', 'campaign_id' => $c->id, 'image_url' => $bad])
                 ->assertSessionHasErrors('image_url');
         }

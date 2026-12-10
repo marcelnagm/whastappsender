@@ -44,4 +44,33 @@ class ContactImportSafetyTest extends TestCase
         $this->postJson('/api/v1/contacts/import', ['replace' => true, 'file' => UploadedFile::fake()->create('x.png', 10)])->assertStatus(422);
         $this->assertSame(1, Contact::where('user_id', $this->u->id)->count());
     }
+
+    public function test_web_import_that_blows_up_midway_gives_the_contacts_back(): void
+    {
+        \Maatwebsite\Excel\Facades\Excel::shouldReceive('import')->once()->andThrow(new \RuntimeException('corrupt spreadsheet'));
+
+        try {
+            $this->actingAs($this->u)->withoutExceptionHandling()->post('/contact/import', ['renover' => 1, 'importer' => UploadedFile::fake()->create('c.csv', 10, 'text/csv')]);
+            $this->fail('the import error should have surfaced');
+        } catch (\RuntimeException $e) {
+            $this->assertSame('corrupt spreadsheet', $e->getMessage());
+        }
+
+        $this->assertSame(1, Contact::where('user_id', $this->u->id)->count(), 'the wipe was rolled back together with the failed import');
+    }
+
+    public function test_api_import_that_blows_up_midway_gives_the_contacts_back(): void
+    {
+        Sanctum::actingAs($this->u);
+        \Maatwebsite\Excel\Facades\Excel::shouldReceive('import')->once()->andThrow(new \RuntimeException('corrupt spreadsheet'));
+
+        try {
+            $this->withoutExceptionHandling()->postJson('/api/v1/contacts/import', ['replace' => true, 'file' => UploadedFile::fake()->create('c.csv', 10, 'text/csv')]);
+            $this->fail('the import error should have surfaced');
+        } catch (\RuntimeException $e) {
+            $this->assertSame('corrupt spreadsheet', $e->getMessage());
+        }
+
+        $this->assertSame(1, Contact::where('user_id', $this->u->id)->count());
+    }
 }

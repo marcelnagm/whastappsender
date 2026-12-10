@@ -49,6 +49,7 @@ class ReportsPageTest extends TestCase
             $this->assertStringContainsString('data-key="' . $key . '"', $html);
         }
         $this->assertSame(count(ReportCatalog::CARDS), substr_count($html, 'rep-toggle" aria-expanded="false"'));
+        $this->assertSame(count(ReportCatalog::CARDS), substr_count($html, 'card-body pt-0 d-none rep-body'), 'every card body is collapsed until it is opened');
         $this->assertStringNotContainsString('SegredoCliente', $html);
         $this->assertStringNotContainsString('98765', $html);
         $this->assertStringContainsString('••••', $html);

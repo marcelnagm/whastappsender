@@ -1432,7 +1432,7 @@ Ten read-only reports that only count the account's own data (**no AI, no cost**
 
 ### 39. Sixth bug hunt: sign-in hardening
 - **Password guessing is capped.** Web sign-in, `POST /api/v1/auth/login` and public sign-up had no limit at all. Sign-in now allows 6 attempts per minute per account and address (30 per address), answering **429** afterwards; sign-up allows 10 per hour per address. Tune with `LOGIN_PER_MINUTE`, `LOGIN_PER_IP` and `REGISTER_PER_HOUR` (`config/auth_limits.php`).
-- **Session fixation closed.** The session id is regenerated at sign-in, and sign-out now invalidates the session, rotates the CSRF token and the remember-me token.
+- **Sign-out hardening.** Laravel already rotates the session id at sign-in (a regenerate call of our own was redundant and was removed). The real change: sign-out now invalidates the session and rotates the CSRF token and the remember-me token.
 - **Optional API token expiry.** Set `SANCTUM_TOKEN_EXPIRATION_MINUTES` to make personal access tokens expire; empty keeps today's behaviour (no expiry).
 
 ### 40. Seventh bug hunt: payment-gateway callbacks

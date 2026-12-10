@@ -96,4 +96,23 @@ class PasswordResetTest extends TestCase
         $this->post(route('password.email'), ['email' => 'ana@t.dev'])->assertSessionHasErrors('email');
         Notification::assertNothingSent();
     }
+
+    public function test_reset_submissions_are_throttled_too(): void
+    {
+        config(['auth_limits.password_reset_per_hour' => 2]);
+        $bad = ['token' => 'nope', 'email' => 'ana@t.dev', 'password' => 'brand-new-pass', 'password_confirmation' => 'brand-new-pass'];
+        $this->post(route('password.store'), $bad)->assertSessionHasErrors('email');
+        $this->post(route('password.store'), $bad)->assertSessionHasErrors('email');
+        $this->post(route('password.store'), $bad)->assertStatus(429); // guessing tokens is capped
+    }
+
+    public function test_presentation_mode_does_not_change_passwords_even_with_a_valid_token(): void
+    {
+        $token = Password::createToken($this->user);
+        config(['demo.enabled' => true]);
+
+        $this->post(route('password.store'), ['token' => $token, 'email' => 'ana@t.dev', 'password' => 'brand-new-pass', 'password_confirmation' => 'brand-new-pass'])
+            ->assertSessionHasErrors('email');
+        $this->assertTrue(Hash::check('old-password-1', $this->user->fresh()->password));
+    }
 }

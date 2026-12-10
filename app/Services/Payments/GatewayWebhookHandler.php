@@ -63,7 +63,7 @@ class GatewayWebhookHandler
 
         if ($event === 'renewal') {
             // two deliveries of the same charge at once must not issue two renewal invoices
-            return Cache::lock('gateway-renewal:' . $provider . ':' . $r['gateway_id'], 30)->block(10, fn () => $this->applyRenewal($provider, $r));
+            return Cache::lock('gateway-renewal:' . $provider . ':' . $r['gateway_id'], 30)->block(max(1, (int) config('billing.renewal_lock_wait', 10)), fn () => $this->applyRenewal($provider, $r));
         }
 
         $invoice = $this->findInvoice($r);

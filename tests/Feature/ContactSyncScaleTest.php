@@ -61,6 +61,7 @@ class ContactSyncScaleTest extends TestCase
         $this->assertSame(4, $blocks, '1000 contacts in blocks of 300');
         $this->assertSame(1000, Contact::where('user_id', $this->user->id)->count());
         $this->assertSame(1, Contact::where('lid', '55119' . '00000001@s.whatsapp.net')->count(), 'the repeated id is saved once');
+        $this->assertSame('Person 1', Contact::where('lid', '55119' . '00000001@s.whatsapp.net')->value('name'), 'the first one in the list wins, the repeat is dropped');
         $this->assertDatabaseMissing('contacts', ['lid' => '120363@g.us']);
     }
 
@@ -131,5 +132,6 @@ class ContactSyncScaleTest extends TestCase
         $this->assertLessThan((int) config('queue.connections.database.retry_after'), (new SyncContactsJob(1, 's'))->timeout);
         $this->assertLessThan((int) config('queue.connections.database.retry_after'), (new SyncContactsChunkJob('r', 1, []))->timeout);
         $this->assertSame('1:sess', (new SyncContactsJob(1, 'sess'))->uniqueId());
+        $this->assertInstanceOf(\Illuminate\Contracts\Queue\ShouldBeUnique::class, new SyncContactsJob(1, 'sess'), 'a second click while a sync runs is ignored');
     }
 }

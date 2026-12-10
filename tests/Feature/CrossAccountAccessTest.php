@@ -50,6 +50,14 @@ class CrossAccountAccessTest extends TestCase
         $this->assertNotNull(Campaign::find($this->camp->id));
     }
 
+    public function test_a_record_that_does_not_exist_is_a_404_not_a_server_error(): void
+    {
+        $this->actingAs($this->a);
+        $this->get('/campaigns/999999')->assertNotFound();
+        $this->get('/campaign-items/999999')->assertNotFound();
+        $this->delete('/campaigns/999999')->assertNotFound();
+    }
+
     public function test_other_account_cannot_see_edit_send_or_delete_a_message(): void
     {
         $this->actingAs($this->b);
