@@ -109,7 +109,7 @@ final class TeamRoles
 
     /** API paths (after "api/v1/"), by method kind: R = read, W = write. First match wins. */
     private const API = [
-        ['any', ['auth/me', 'auth/permissions', 'auth/logout', 'notifications*']],
+        ['any', ['auth/me', 'auth/permissions', 'auth/logout', 'notifications*', 'dashboard/overview']],
         ['chat', ['conversations*']],
         ['chat', ['copilot/conversations*', 'copilot/translate', 'copilot/briefing', 'copilot/next-offer', 'copilot/urgent*', 'copilot/calls']],
         ['automations', ['copilot/goals', 'copilot/goals/*', 'copilot/digest'], 'W'],
@@ -132,7 +132,7 @@ final class TeamRoles
 
     /** MCP tool => permission. Not listed = denied for members. */
     private const TOOLS = [
-        'any' => ['list_notifications', 'mark_notifications_read', 'get_my_permissions'],
+        'any' => ['get_dashboard_overview', 'list_notifications', 'mark_notifications_read', 'get_my_permissions'],
         'chat' => ['list_conversations', 'get_conversation_messages', 'send_conversation_message', 'mark_conversation_read', 'pause_conversation_ai', 'summarize_conversation', 'send_catalog', 'create_chat_cart', 'transcribe_audio', 'translate_message', 'translate_text', 'score_conversation', 'get_customer_briefing', 'list_urgent_conversations', 'resolve_urgent_alert', 'read_payment_proof', 'summarize_call', 'list_call_notes', 'analyze_sentiment', 'suggest_objection_reply', 'get_next_offer', 'suggest_reply', 'suggest_assignee', 'assign_chat_smart'],
         'contacts.view' => ['list_contacts', 'get_contact', 'get_contact_ranking', 'get_contact_channels'],
         'contacts.manage' => ['create_contact', 'update_contact', 'delete_contact', 'bulk_delete_contacts', 'bulk_update_contact_status', 'sync_contact_photo', 'rescore_contact', 'link_contacts', 'unlink_contact', 'check_unresponsive_contacts'],

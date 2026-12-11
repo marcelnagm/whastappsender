@@ -20,4 +20,13 @@ class DashboardController extends ApiController
             'connected_instances' => Instance::where('user_id', $userId)->where('status', 'connected')->count(),
         ]);
     }
+
+    /** The whole dashboard (what needs attention now, health score, key numbers, goal, deals going cold, agenda, recent events), limited to what the role may see. */
+    public function overview(Request $request)
+    {
+        $mc = app(\App\Services\Dashboard\Overview::class)->for($request->user());
+        $mc['generated_at'] = $mc['generated_at']->toIso8601String();
+
+        return $this->success($mc);
+    }
 }

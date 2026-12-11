@@ -53,6 +53,8 @@
         </a>
     @endforeach
 
+    @include('home.partials.insights')
+
     {{-- what needs attention --}}
     @teamcan('chat')
     <div class="row g-3 mb-4">

@@ -12,10 +12,7 @@ class HomeController extends Controller
     public function index(MissionControl $control)
     {
         if ($owner = Auth::user()) {
-            $team = app(TeamContext::class);
-            $mc = $control->build($owner, app(ChatAssignment::class)->restrictedTo($owner), [
-                'chat' => $team->can('chat'), 'deals' => $team->can('deals'), 'tasks' => $team->can('tasks'),
-            ]);
+            $mc = app(\App\Services\Dashboard\Overview::class)->for($owner);
 
             return view('home.index', compact('mc'));
         }

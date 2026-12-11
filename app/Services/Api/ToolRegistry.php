@@ -11,6 +11,7 @@ class ToolRegistry
     {
         $tools = [
             // Dashboard & Profile
+            self::tool('get_dashboard_overview', 'The dashboard in one call: what needs attention now (people asked for, late replies, channels offline), a plain-language briefing, health score 0-100 with its reasons, key numbers with trend, month revenue pace and goal, deals going cold, funnel, agenda and recent events. Sections are limited to what the role may see.'),
             self::tool('get_dashboard', 'Get dashboard stats: contacts count, delivery rate, error rate, connected instances.'),
             self::tool('get_my_permissions', 'What the signed-in person may do: team role, permission list and, optionally, whether one tool, API path (with method) or web route is allowed. Use it before attempting an action.', ['tool' => ['type' => 'string'], 'api_path' => ['type' => 'string'], 'method' => ['type' => 'string'], 'route' => ['type' => 'string']]),
             self::tool('get_profile', 'Get current user profile and AI agent settings.'),
@@ -443,6 +444,7 @@ class ToolRegistry
     public static function handlers(): array
     {
         return [
+            'get_dashboard_overview' => [\App\Http\Controllers\Api\DashboardController::class, 'overview'],
             'get_dashboard' => [\App\Http\Controllers\Api\DashboardController::class, 'index'],
             'get_my_permissions' => [\App\Http\Controllers\Api\AuthController::class, 'permissions'],
             'get_profile' => [\App\Http\Controllers\Api\ProfileController::class, 'show'],

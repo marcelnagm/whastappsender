@@ -1484,6 +1484,17 @@ Notes
 - Platform revenue describes the whole platform, so it is hidden from the page and refused by REST and MCP for anyone who is not an administrator. Figures are in the currency with the most revenue; others are listed in `other_currencies`.
 - Tests: `NewReportsTest`, checked with mutation testing (every boundary above has a test that fails when the comparison is changed).
 
+### 45. A dashboard that tells you what to do
+The home page (Mission control) now opens with a reading layer on top of the live numbers, built by `DashboardInsights`. Everything is counted from the account's own data (no AI, no cost) and each block only appears when the person's role may see it.
+
+- **Greeting and briefing.** "Good morning, Marcel" and the day in a few lines, most urgent first, each one a link to where it is fixed: leads waiting more than a day, overdue tasks, today's agenda, deals idle too long, sending failures, month goal behind (and how much per day is needed), deals won today, the best time to send. When nothing needs attention it says so.
+- **CRM health, 0 to 100.** A ring with a weighted score and the four weakest reasons: answering on time (30), leads not left waiting (25), channels online (15), tasks up to date (15), deals moving (15), healthy sending (10). Parts that do not apply to the person are left out. 85 or more is great, 65 good, 40 needs attention, below that critical.
+- **Key numbers with trend.** Revenue won, deals won, new contacts and messages received: the last 14 days against the 14 before, with a daily sparkline.
+- **This month.** Won so far, where the month is heading at this pace, change against the same point last month, and progress against the team goal (the existing `won_value` team goal, set in the team report) with the amount needed per day.
+- **Open pipeline** (deals per stage), **deals going cold** (idle for the account's stale-deal days, 14 when not set; the biggest five), **agenda for today** (tasks and confirmed bookings by time, plus what is overdue) and **what just happened** (deals won or lost, new contacts and calls in the last 7 days).
+- **REST and MCP.** `GET /api/v1/dashboard/overview` and the tool `get_dashboard_overview` return Mission control plus these insights in one call (`insights.briefing`, `insights.health`, `insights.kpis`, `insights.month`, `insights.funnel`, `insights.stale_deals`, `insights.agenda`, `insights.recent`, `insights.cold_leads`, `insights.sending`). Open to every team role; each block is filtered by what the role may see (an attendant gets no campaign data, an analyst gets no deals).
+- Tests: `DashboardInsightsTest`, checked with mutation testing.
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

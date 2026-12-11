@@ -73,6 +73,7 @@ Route::prefix('v1')->group(function () {
 
         // Dashboard & Profile
         Route::get('/dashboard', [DashboardController::class, 'index']);
+        Route::get('/dashboard/overview', [DashboardController::class, 'overview']);
         Route::get('/profile', [ProfileController::class, 'show']);
         Route::put('/profile', [ProfileController::class, 'update']);
 
