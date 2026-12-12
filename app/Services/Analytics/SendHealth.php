@@ -50,6 +50,15 @@ class SendHealth
         }
         unset($w);
         $list = array_values($weeks);
+        // a long window on a young account would open with a screen of empty weeks: start at the first week with anything in it (keeping the last 4)
+        $first = count($list);
+        foreach ($list as $i => $w) {
+            if ($w['messages'] > 0 || $w['revoked'] > 0) {
+                $first = $i;
+                break;
+            }
+        }
+        $list = array_slice($list, min($first, max(0, count($list) - 4)));
         $with = array_values(array_filter($list, fn ($w) => $w['failure_pct'] !== null));
         $last = $with ? end($with) : null;
         $prev = count($with) > 1 ? $with[count($with) - 2] : null;

@@ -126,7 +126,10 @@ class DashboardInsights
         $won = fn ($a, $b) => Deal::where('user_id', $owner->id)->where('status', 'won')->where('closed_at', '>=', $a)->where('closed_at', '<', $b);
         $sum = (float) $won($start, $now->copy()->addSecond())->sum('value');
         $count = $won($start, $now->copy()->addSecond())->count();
-        $last = (float) $won($start->copy()->subMonthNoOverflow(), $start)->sum('value');
+        $lastStart = $start->copy()->subMonthNoOverflow();
+        $last = (float) $won($lastStart, $start)->sum('value');
+        // the same stretch of last month (day 1 to today's day number), so a month in progress is not compared with a finished one
+        $lastSoFar = (float) $won($lastStart, $lastStart->copy()->addDays(min($now->day, $lastStart->daysInMonth))->startOfDay())->sum('value');
         $day = (int) $now->format('j');
         $days = (int) $now->daysInMonth;
         $projected = round($sum / $day * $days, 2);
@@ -138,8 +141,8 @@ class DashboardInsights
                 'needed_per_day' => round($left > 0 ? $remaining / $left : $remaining, 2), 'reached' => $sum >= (float) $t, 'on_track' => $projected >= (float) $t];
         }
 
-        return ['won_value' => round($sum, 2), 'won_count' => $count, 'projected' => $projected, 'last_month' => round($last, 2),
-            'vs_last_month_pct' => $last > 0 ? round(($sum - $last) / $last * 100, 1) : null, 'day' => $day, 'days' => $days, 'goal' => $goal];
+        return ['won_value' => round($sum, 2), 'won_count' => $count, 'projected' => $projected, 'last_month' => round($last, 2), 'last_month_so_far' => round($lastSoFar, 2),
+            'vs_last_month_pct' => $lastSoFar > 0 ? round(($sum - $lastSoFar) / $lastSoFar * 100, 1) : null, 'day' => $day, 'days' => $days, 'goal' => $goal];
     }
 
     private function stale(User $owner, $now): array

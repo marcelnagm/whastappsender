@@ -92,6 +92,6 @@ class DemoSmokeTest extends TestCase
         $this->getJson('/api/v1/copilot/urgent')->assertOk()->assertJsonCount(1, 'data');
         $this->getJson('/api/v1/copilot/competitors')->assertOk()->assertJsonPath('data.total_mentions', 2);
         $this->getJson('/api/v1/copilot/objections')->assertOk()->assertJsonPath('data.total', 5);
-        $this->getJson('/api/v1/copilot/forecast')->assertOk()->assertJsonPath('data.team.target', 30000);
+        $this->getJson('/api/v1/copilot/forecast')->assertOk()->assertJsonPath('data.team.target', 4500);
     }
 }

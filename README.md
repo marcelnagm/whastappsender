@@ -1202,6 +1202,8 @@ The first screen after login is a **mission control**: what needs a person *righ
 
 ![Mission control](docs/screenshots/dashboard.png)
 
+> New dashboard (briefing, CRM health, KPIs, month goal) and 10 new reports, with demo screenshots: **[docs/DASHBOARD-AND-REPORTS.md](docs/DASHBOARD-AND-REPORTS.md)**.
+
 * **Alerts** at the top: a channel that is disconnected, customers who asked for a person, conversations waiting longer than your SLA time (*Response SLA*, default 15 min), campaign messages that failed in the last 24 h. Each alert is a link.
 * **Five counters**, each opening the chat already filtered: *Asked for a person*, *Waiting for our answer* (with the longest wait), *Pending reply*, *Unanswered and unassigned*, *Open conversations*.
 * **Needs attention now**: the 12 most urgent conversations, in this order: a person was requested, late, marked pending, longest waiting. Each row shows the channel, why it is listed, how long it has been waiting and who is in charge; a click opens the conversation.

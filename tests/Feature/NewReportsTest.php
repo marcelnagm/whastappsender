@@ -807,4 +807,21 @@ class NewReportsTest extends TestCase
         $this->assertSame('0% · stable', $this->card('cycle')['note']);
         $this->assertNull($this->card('health')['rows'][0][6], 'a week without messages shows no rate');
     }
+
+    public function test_send_health_does_not_open_with_empty_weeks(): void
+    {
+        $svc = app(\App\Services\Analytics\SendHealth::class);
+        $this->assertCount(4, $svc->report($this->owner->id)['weeks'], 'nothing sent: only the last 4 weeks');
+        $this->assertCount(4, $svc->report($this->owner->id, 90)['weeks'], 'nothing sent in a long window: only the last 4 weeks');
+        $c = $this->contact();
+        $this->job(1, $c, 'processado', 'sent', now()->subWeeks(3));
+        $weeks = $svc->report($this->owner->id, 90)['weeks'];
+        $this->assertCount(4, $weeks, 'from the first week with messages (3 weeks ago) to this one');
+        $this->assertSame(now()->subWeeks(3)->startOfWeek()->toDateString(), $weeks[0]['week']);
+        $this->assertSame(1, $weeks[0]['messages']);
+        DB::table('consent_logs')->insert(['user_id' => $this->owner->id, 'contact_id' => $c->id, 'action' => 'revoked', 'source' => 'keyword', 'created_at' => now()->subWeeks(6)]);
+        $weeks = $svc->report($this->owner->id, 90)['weeks'];
+        $this->assertSame(now()->subWeeks(6)->startOfWeek()->toDateString(), $weeks[0]['week'], 'a week with only an opt-out is not empty');
+        $this->assertCount(7, $weeks);
+    }
 }

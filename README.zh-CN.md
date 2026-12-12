@@ -87,3 +87,6 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 - **联系人同步无上限（第 43 节）**：此前是一个读取全部并逐条保存的任务；现在任务只读取一次列表，按块拆分（`SYNC_CONTACTS_CHUNK`，默认 300），每个块是一个短任务，由 `default` 队列的多个 worker 并行处理（安装程序启动 3 个，`QUEUE_DEFAULT_WORKERS`）。**没有联系人数量限制**：全部导入。已保存的会被跳过（按 WhatsApp ID 或号码），只写入缺少的；再次运行只补充缺失的；某个块失败不会卡住整个流程（通知会说明数量）。`DB_QUEUE_RETRY_AFTER` 现为 330 秒。
 - **新增十个报表（第 44 节）**：活动表现、发送健康度（封号风险）、最佳发送时间、联系人库健康度、等待回复的线索、丢单原因、销售周期、销售排行、AI 解决率、平台收入（仅管理员）。均可在“报表”页、API（`/api/v1/analytics/...`）和 MCP 工具中使用，无需 AI、零成本。
 - **会告诉你该做什么的仪表盘（第 45 节）**：问候与当天要点（每条都可直接跳转处理）、0–100 的 CRM 健康分及原因、带趋势和迷你图的关键数字、本月进度与目标完成度、未成交漏斗、正在变冷的商机、今日日程和最新动态。可通过 API（`GET /api/v1/dashboard/overview`）和 MCP 工具 `get_dashboard_overview` 获取；各区块按角色权限显示。
+
+
+> 新仪表盘与 10 个新报表（含演示截图）：[docs/DASHBOARD-AND-REPORTS.md](docs/DASHBOARD-AND-REPORTS.md)

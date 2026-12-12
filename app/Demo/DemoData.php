@@ -144,10 +144,10 @@ class DemoData
     private function channels(): void
     {
         $u = $this->uid();
-        $this->ids['instance'] = $this->ins('instances', ['user_id' => $u, 'name' => 'Loja Aurora (WhatsApp)', 'instance_name' => 'demo-whatsapp', 'status' => 'open', 'channel' => 'whatsapp', 'warmup' => 0]);
-        $this->ids['instance_tg'] = $this->ins('instances', ['user_id' => $u, 'name' => 'Telegram da Aurora', 'instance_name' => 'demo-telegram', 'status' => 'open', 'channel' => 'telegram', 'telegram_username' => 'lojaaurora_bot']);
-        $this->ids['instance_ig'] = $this->ins('instances', ['user_id' => $u, 'name' => 'Instagram @lojaaurora', 'instance_name' => 'demo-instagram', 'status' => 'open', 'channel' => 'instagram', 'instagram_username' => 'lojaaurora', 'instagram_id' => 'demo-ig']);
-        $this->ids['instance_em'] = $this->ins('instances', ['user_id' => $u, 'name' => 'contato@lojaaurora.com.br', 'instance_name' => 'demo-email', 'status' => 'open', 'channel' => 'email', 'email_address' => 'contato@lojaaurora.com.br', 'email_from_name' => 'Loja Aurora']);
+        $this->ids['instance'] = $this->ins('instances', ['user_id' => $u, 'name' => 'Loja Aurora (WhatsApp)', 'instance_name' => 'demo-whatsapp', 'status' => 'connected', 'channel' => 'whatsapp', 'warmup' => 0]);
+        $this->ids['instance_tg'] = $this->ins('instances', ['user_id' => $u, 'name' => 'Telegram da Aurora', 'instance_name' => 'demo-telegram', 'status' => 'connected', 'channel' => 'telegram', 'telegram_username' => 'lojaaurora_bot']);
+        $this->ids['instance_ig'] = $this->ins('instances', ['user_id' => $u, 'name' => 'Instagram @lojaaurora', 'instance_name' => 'demo-instagram', 'status' => 'connected', 'channel' => 'instagram', 'instagram_username' => 'lojaaurora', 'instagram_id' => 'demo-ig']);
+        $this->ids['instance_em'] = $this->ins('instances', ['user_id' => $u, 'name' => 'contato@lojaaurora.com.br', 'instance_name' => 'demo-email', 'status' => 'connected', 'channel' => 'email', 'email_address' => 'contato@lojaaurora.com.br', 'email_from_name' => 'Loja Aurora']);
     }
 
     // ---- contacts ---------------------------------------------------------------------------------------------------------
@@ -239,9 +239,9 @@ class DemoData
             ['Cesta Café da Manhã — Ana', 0, 2, 189, 'fernanda', 3, 'Instagram', [0], null], ['Kit Presente — Bruno', 1, 4, 249, 'lucas', null, 'WhatsApp', [1], 2], ['Reposição de canecas — Carla', 2, 3, 177, 'fernanda', 1, 'WhatsApp', [3, 3, 3], null],
             ['Cestas corporativas (40) — Daniel', 3, 3, 20800, 'lucas', 10, 'Indicação', [7], null], ['Caneca personalizada — Felipe', 5, 1, 59, 'lucas', 7, 'Instagram', [3], null], ['Assinatura de café — Gabriela', 6, 4, 89, 'fernanda', null, 'WhatsApp', [2], 40],
             ['Cestas corporativas (25) — Henrique', 7, 2, 13000, 'lucas', 14, 'E-mail', [7], null], ['Café Especial — Isabela', 8, 0, 42, null, 5, 'WhatsApp', [5], null], ['Cesta — João Pedro', 9, 3, 189, 'fernanda', 6, 'WhatsApp', [0], null],
-            ['Cafeteira Italiana — Leandro', 11, 3, 139, 'fernanda', 2, 'WhatsApp', [4], null], ['Assinatura — Mariana', 12, 4, 89, 'lucas', null, 'Site', [2], 18], ['Kit Premium — Natália', 13, 4, 498, 'fernanda', null, 'Instagram', [1, 1], 25],
-            ['Vale-presente — Otávio', 14, 5, 100, 'lucas', null, 'WhatsApp', [6], 9], ['Cesta Corporativa — Patrícia', 15, 4, 1040, 'lucas', null, 'Indicação', [7, 7], 33], ['Assinatura — Rodrigo', 16, 4, 89, 'fernanda', null, 'WhatsApp', [2], 61],
-            ['Kit Premium — Sabrina', 17, 1, 249, 'fernanda', 9, 'Site', [1], null], ['Cesta — Tiago', 18, 5, 189, 'lucas', null, 'Instagram', [0], 15], ['Canecas — Vanessa', 19, 2, 295, 'lucas', 4, 'WhatsApp', [3, 3, 3, 3, 3], null],
+            ['Cafeteira Italiana — Leandro', 11, 3, 139, 'fernanda', 2, 'WhatsApp', [4], null], ['Assinatura — Mariana', 12, 4, 89, 'lucas', null, 'Site', [2], 4], ['Kit Premium — Natália', 13, 4, 498, 'fernanda', null, 'Instagram', [1, 1], 6],
+            ['Vale-presente — Otávio', 14, 5, 100, 'lucas', null, 'WhatsApp', [6], 9], ['Cesta Corporativa — Patrícia', 15, 4, 1040, 'lucas', null, 'Indicação', [7, 7], 1], ['Assinatura — Rodrigo', 16, 4, 89, 'fernanda', null, 'WhatsApp', [2], 61],
+            ['Kit Premium — Sabrina', 17, 1, 249, 'fernanda', 9, 'Site', [1], null], ['Cesta — Tiago', 18, 5, 189, 'lucas', null, 'Instagram', [0], 15], ['Cesta Corporativa — Larissa', 20, 4, 640, 'fernanda', null, 'Indicação', [7], 40], ['Kit Premium — Murilo', 21, 4, 480, 'lucas', null, 'Instagram', [1, 1], 36], ['Canecas — Vanessa', 19, 2, 295, 'lucas', 4, 'WhatsApp', [3, 3, 3, 3, 3], null],
         ];
         foreach ($deals as $i => [$title, $ci, $s, $value, $agent, $days, $origin, $items, $closed]) {
             $status = $s === 4 ? 'won' : ($s === 5 ? 'lost' : 'open');
@@ -254,6 +254,10 @@ class DemoData
             foreach (array_count_values($items) as $pi => $qty) {
                 $this->ins('deal_items', ['user_id' => $u, 'deal_id' => $d, 'product_id' => $p[$pi]['id'], 'name' => $p[$pi]['name'], 'unit_price' => $p[$pi]['price'], 'quantity' => $qty, 'discount_pct' => 0]);
             }
+        }
+        // two open deals nobody touched for a while, so the dashboard has something going cold to show
+        foreach ([[15, 12], [19, 9]] as [$di, $idle]) {
+            \Illuminate\Support\Facades\DB::table('deals')->where('id', $this->ids['deals'][$di])->update(['chat_id' => null, 'updated_at' => now()->subDays($idle)]);
         }
         foreach ([[3, 'Proposta — 40 cestas corporativas', 'sent', 6], [6, 'Proposta — 25 cestas corporativas', 'viewed', 4], [0, 'Proposta — Cesta Café da Manhã', 'accepted', 2], [8, 'Proposta — Kit Premium para equipe', 'sent', 5]] as $i => [$di, $title, $status, $sentAgo]) {
             $this->ins('proposals', ['user_id' => $u, 'deal_id' => $this->ids['deals'][$di], 'number' => 1001 + $i, 'token' => bin2hex(random_bytes(20)), 'title' => $title, 'intro' => 'Olá! Segue a nossa proposta.',
@@ -303,7 +307,7 @@ class DemoData
         foreach ([[2, 'fernanda', 42, 1], [0, 'fernanda', 3, 0], [3, 'lucas', 8, 0]] as [$ci, $a, $min, $res]) {
             $this->ins('sla_events', ['user_id' => $u, 'chat_id' => $this->ids['chats'][$ci], 'inbound_message_id' => $this->ids['msg'][$ci][0], 'kind' => $min > 30 ? 'escalated' : 'warned', 'assigned_to' => $team[$a], 'waited_minutes' => $min, 'resolved_at' => $res ? now()->subHour() : null]);
         }
-        foreach ([['deals_won', 0, 12], ['won_value', 0, 30000], ['won_value', 'fernanda', 8000], ['won_value', 'lucas', 15000]] as [$metric, $m, $target]) {
+        foreach ([['deals_won', 0, 12], ['won_value', 0, 4500], ['won_value', 'fernanda', 2000], ['won_value', 'lucas', 3500]] as [$metric, $m, $target]) {
             $this->ins('team_goals', ['user_id' => $u, 'member_id' => $m ? $team[$m] : 0, 'metric' => $metric, 'target' => $target]);
         }
     }

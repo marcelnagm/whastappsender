@@ -197,12 +197,14 @@ class DashboardInsightsTest extends TestCase
         $this->deal('won', 999, Carbon::parse('2026-12-10 12:00:01')); // later than now: not counted yet
         $this->deal('won', 150, Carbon::parse('2026-11-15 10:00'));
         $this->deal('won', 250, Carbon::parse('2026-11-01 00:00'));
+        $this->deal('won', 50, Carbon::parse('2026-11-10 23:59'));
+        $this->deal('won', 70, Carbon::parse('2026-11-11 00:00'));
         $this->deal('won', 5000, Carbon::parse('2026-10-31 23:59'));
         $this->deal('open', 777);
         $m = $this->build()['month'];
 
         $this->assertSame([500.0, 2, 1550.0], [$m['won_value'], $m['won_count'], $m['projected']], '500 in 10 days of 31');
-        $this->assertSame([400.0, 25.0], [$m['last_month'], $m['vs_last_month_pct']], 'last month: only November counts');
+        $this->assertSame([520.0, 300.0, 66.7], [$m['last_month'], $m['last_month_so_far'], $m['vs_last_month_pct']], 'November only; the comparison uses November 1 to 10');
         $this->assertSame([10, 31, null], [$m['day'], $m['days'], $m['goal']]);
     }
 
