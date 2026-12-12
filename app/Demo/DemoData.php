@@ -91,7 +91,7 @@ class DemoData
         $plan = (int) DB::table('plans')->where('slug', 'business')->value('id');
         $sub = $this->ins('subscriptions', ['user_id' => $owner, 'plan_id' => $plan, 'status' => 'active', 'cycle' => 'monthly', 'started_at' => now()->subMonths(5), 'current_period_start' => now()->subDays(12),
             'current_period_end' => now()->addDays(18), 'gateway' => 'demo', 'auto_renew' => 1, 'payment_method' => 'pix']);
-        foreach ([1 => 'paid', 2 => 'paid', 3 => 'paid'] as $i => $st) {
+        foreach ([0 => 'paid', 1 => 'paid', 2 => 'paid', 3 => 'paid'] as $i => $st) {
             $this->ins('invoices', ['user_id' => $owner, 'subscription_id' => $sub, 'plan_id' => $plan, 'number' => 'DEMO-' . str_pad((string) (100 + $i), 5, '0', STR_PAD_LEFT), 'status' => $st, 'cycle' => 'monthly',
                 'amount_cents' => 29900, 'currency' => 'BRL', 'description' => 'Plano Business', 'period_start' => now()->subMonths($i), 'period_end' => now()->subMonths($i - 1), 'due_at' => now()->subMonths($i), 'paid_at' => now()->subMonths($i), 'payment_method' => 'pix', 'gateway' => 'demo']);
         }
