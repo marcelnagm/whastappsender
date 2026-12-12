@@ -219,6 +219,16 @@ Route::prefix('v1')->group(function () {
         Route::get('/analytics/send-window', [\App\Http\Controllers\Api\AnalyticsController::class, 'sendWindow']);
         Route::get('/analytics/send-health', [\App\Http\Controllers\Api\AnalyticsController::class, 'sendHealth']);
         Route::get('/analytics/campaigns', [\App\Http\Controllers\Api\AnalyticsController::class, 'campaignPerformance']);
+        Route::get('/analytics/messages', [\App\Http\Controllers\Api\AnalyticsController::class, 'messageEffectiveness']);
+        Route::get('/analytics/products', [\App\Http\Controllers\Api\AnalyticsController::class, 'topProducts']);
+        Route::get('/analytics/bottlenecks', [\App\Http\Controllers\Api\AnalyticsController::class, 'stageBottlenecks']);
+        Route::get('/analytics/source-roi', [\App\Http\Controllers\Api\AnalyticsController::class, 'sourceRoi']);
+        Route::get('/analytics/source-costs', [\App\Http\Controllers\Api\AnalyticsController::class, 'sourceCosts']);
+        Route::put('/analytics/source-costs', [\App\Http\Controllers\Api\AnalyticsController::class, 'setSourceCost']);
+        Route::get('/analytics/topics', [\App\Http\Controllers\Api\AnalyticsController::class, 'topics']);
+        Route::get('/analytics/stage-forecast', [\App\Http\Controllers\Api\AnalyticsController::class, 'stageForecast']);
+        Route::get('/analytics/repurchase', [\App\Http\Controllers\Api\AnalyticsController::class, 'repurchase']);
+        Route::get('/analytics/service-quality', [\App\Http\Controllers\Api\AnalyticsController::class, 'serviceQuality']);
         Route::get('/copilot/forecast', [\App\Http\Controllers\Api\GrowthController::class, 'forecast']);
         Route::get('/copilot/goals', [\App\Http\Controllers\Api\GrowthController::class, 'goals']);
         Route::post('/copilot/goals', [\App\Http\Controllers\Api\GrowthController::class, 'setGoal']);

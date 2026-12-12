@@ -117,4 +117,57 @@ class AnalyticsController extends ApiController
     {
         return $this->success(app(\App\Services\Analytics\AiResolution::class)->report(Auth::id(), $this->days($r)));
     }
+
+    public function messageEffectiveness(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\MessageEffectiveness::class)->report(Auth::id(), $this->days($r), (int) $r->input('limit', 20)));
+    }
+
+    public function topProducts(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\TopProducts::class)->report(Auth::id(), $this->days($r), (int) $r->input('limit', 20)));
+    }
+
+    public function stageBottlenecks(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\StageBottlenecks::class)->report(Auth::id(), $this->days($r)));
+    }
+
+    public function sourceRoi(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\SourceRoi::class)->report(Auth::id(), $this->days($r)));
+    }
+
+    public function sourceCosts()
+    {
+        return $this->success(['costs' => app(\App\Services\Analytics\SourceRoi::class)->costs(Auth::id())]);
+    }
+
+    public function setSourceCost(Request $r)
+    {
+        $d = $r->validate(['source' => 'required|string|max:60', 'month' => ['required', 'regex:/^\d{4}-(0[1-9]|1[0-2])$/'], 'amount' => 'required|numeric|min:0|max:99999999']);
+        app(\App\Services\Analytics\SourceRoi::class)->setCost(Auth::id(), $d['source'], $d['month'], (float) $d['amount']);
+
+        return $this->success(['source' => mb_strtolower(trim($d['source'])), 'month' => $d['month'], 'amount' => (float) $d['amount']]);
+    }
+
+    public function topics(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\ConversationTopics::class)->report(Auth::id(), $this->days($r), (int) $r->input('limit', 20)));
+    }
+
+    public function stageForecast(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\StageForecast::class)->report(Auth::id(), $this->days($r)));
+    }
+
+    public function repurchase(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\Repurchase::class)->report(Auth::id(), $this->days($r), (int) $r->input('limit', 20)));
+    }
+
+    public function serviceQuality(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\ServiceQuality::class)->report(Auth::id(), $this->days($r)));
+    }
 }

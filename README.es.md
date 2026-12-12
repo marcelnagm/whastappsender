@@ -99,3 +99,6 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 
 
 > Nuevo panel y 10 informes nuevos con capturas de demostración: [docs/DASHBOARD-AND-REPORTS.md](docs/DASHBOARD-AND-REPORTS.md)
+
+
+> 8 informes más (mensajes que obtienen respuesta, productos, cuellos de botella, retorno por origen, temas, previsión por etapa, recompra, calidad de atención) por API y MCP. Vea la sección 46 de README.md.

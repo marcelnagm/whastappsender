@@ -40,6 +40,14 @@ class ReportCatalog
         'revenue' => ['billing', 'Platform revenue', 'bi-cash-coin'],
         'sellers' => ['pipeline', 'Salesperson ranking', 'bi-trophy'],
         'ai' => ['service', 'AI resolution', 'bi-robot'],
+        'messages' => ['campaigns', 'Messages that get answers', 'bi-chat-heart'],
+        'products' => ['pipeline', 'Top products', 'bi-box-seam'],
+        'bottlenecks' => ['pipeline', 'Where deals get stuck', 'bi-hourglass-bottom'],
+        'source_roi' => ['acquisition', 'Return by lead source', 'bi-cash-stack'],
+        'topics' => ['voice', 'What customers talk about', 'bi-tags'],
+        'stage_forecast' => ['pipeline', 'Forecast by stage', 'bi-bar-chart-steps'],
+        'repurchase' => ['customers', 'Repurchase and win-back', 'bi-arrow-repeat'],
+        'quality' => ['service', 'Service quality', 'bi-award'],
     ];
 
     public const SECTIONS = ['pipeline' => 'Pipeline and revenue', 'customers' => 'Customers', 'acquisition' => 'Acquisition', 'service' => 'Service and team', 'voice' => 'Voice of the customer', 'campaigns' => 'Campaigns and sending', 'billing' => 'Billing (administrators)'];
@@ -88,7 +96,89 @@ class ReportCatalog
             'window' => $this->window($id, $days),
             'health' => $this->health($id, $days),
             'campaigns' => $this->campaigns($id, $days),
+            'messages' => $this->messages($id, $days),
+            'products' => $this->products($id, $days),
+            'bottlenecks' => $this->bottlenecks($id, $days),
+            'source_roi' => $this->sourceRoi($id, $days),
+            'topics' => $this->topics($id, $days),
+            'stage_forecast' => $this->stageForecast($id, $days),
+            'repurchase' => $this->repurchase($id, $days),
+            'quality' => $this->quality($id, $days),
         };
+    }
+
+    private function messages(int $id, ?int $days): array
+    {
+        $r = app(MessageEffectiveness::class)->report($id, $days, 10);
+        $all = array_merge($r['campaign_messages'], $r['quick_replies']);
+        usort($all, fn ($a, $b) => [$b['answer_pct'] ?? -1, $b['sent']] <=> [$a['answer_pct'] ?? -1, $a['sent']]);
+        $all = array_slice($all, 0, 10);
+        $kind = fn ($k) => $k === 'quick_reply' ? 'quick reply' : 'campaign';
+
+        return $this->out($r['best'] ? $r['best']['answer_pct'] . '%' : '—', $this->chart('bar', array_column($all, 'name'), [['label' => '% answered', 'data' => array_map(fn ($m) => (float) ($m['answer_pct'] ?? 0), $all)]]),
+            ['message', 'type', 'sent', 'answered', 'answered_pct'], array_map(fn ($m) => [$m['name'], $kind($m['kind']), $m['sent'], $m['answered'], $m['answer_pct'] === null ? '—' : $m['answer_pct'] . '%'], $all), $r['best']['name'] ?? null);
+    }
+
+    private function products(int $id, ?int $days): array
+    {
+        $r = app(TopProducts::class)->report($id, $days, 10);
+
+        return $this->out(number_format($r['revenue'], 2), $this->chart('bar', array_column($r['list'], 'name'), [['label' => 'revenue', 'data' => array_column($r['list'], 'revenue')]]),
+            ['product', 'deals', 'quantity', 'revenue', 'share_pct', 'avg_ticket', 'trend'], array_map(fn ($p) => [$p['name'], $p['deals'], $p['quantity'], $p['revenue'], $p['share_pct'], $p['avg_ticket'], $p['trend']], $r['list']), $r['top']);
+    }
+
+    private function bottlenecks(int $id, ?int $days): array
+    {
+        $r = app(StageBottlenecks::class)->report($id, $days);
+
+        return $this->out($r['bottleneck'] ?? '—', $this->chart('bar', array_column($r['stages'], 'stage'), [['label' => 'value past normal time', 'data' => array_column($r['stages'], 'stuck_value')]]),
+            ['stage', 'typical_days', 'open_deals', 'stuck_deals', 'stuck_value', 'oldest_days'], array_map(fn ($s) => [$s['stage'], $s['typical_days'] ?? '—', $s['open_deals'], $s['stuck_deals'], $s['stuck_value'], $s['oldest_days'] ?? '—'], $r['stages']),
+            $r['stuck_deals'] . ' stuck · ' . number_format($r['stuck_value'], 2));
+    }
+
+    private function sourceRoi(int $id, ?int $days): array
+    {
+        $r = app(SourceRoi::class)->report($id, $days);
+
+        return $this->out($r['roi_pct'] === null ? '—' : $r['roi_pct'] . '%', $this->chart('bar', array_column($r['sources'], 'source'), [['label' => 'won', 'data' => array_column($r['sources'], 'won_value')], ['label' => 'cost', 'data' => array_map(fn ($s) => (float) ($s['cost'] ?? 0), $r['sources'])]]),
+            ['source', 'deals', 'won', 'won_value', 'cost', 'cost_per_won', 'roi_pct'], array_map(fn ($s) => [$s['source'], $s['deals'], $s['won'], $s['won_value'], $s['cost'] ?? '—', $s['cost_per_won'] ?? '—', $s['roi_pct'] === null ? '—' : $s['roi_pct'] . '%'], $r['sources']),
+            $r['without_cost'] ? $r['without_cost'] . ' source(s) without cost' : null);
+    }
+
+    private function topics(int $id, ?int $days): array
+    {
+        $r = app(ConversationTopics::class)->report($id, $days, 10);
+
+        return $this->out($r['top'] ?? '—', $this->chart('bar', array_column($r['topics'], 'topic'), [['label' => 'conversations', 'data' => array_column($r['topics'], 'chats')]]),
+            ['topic', 'chats', 'share_pct', 'trend'], array_map(fn ($t) => [$t['topic'], $t['chats'], $t['share_pct'], $t['trend']], $r['topics']), $r['rising'] ? implode(', ', $r['rising']) : null);
+    }
+
+    private function stageForecast(int $id, ?int $days): array
+    {
+        $r = app(StageForecast::class)->report($id, $days);
+
+        return $this->out(number_format($r['expected'], 2), $this->chart('bar', array_column($r['stages'], 'stage'), [['label' => 'open value', 'data' => array_column($r['stages'], 'open_value')], ['label' => 'expected', 'data' => array_map(fn ($s) => (float) ($s['expected'] ?? 0), $r['stages'])]]),
+            ['stage', 'open_deals', 'open_value', 'win_prob_pct', 'expected', 'basis'], array_map(fn ($s) => [$s['stage'], $s['open_deals'], $s['open_value'], $s['win_prob_pct'] === null ? '—' : $s['win_prob_pct'] . '%', $s['expected'] ?? '—', $s['basis']], $r['stages']),
+            $r['expected_pct'] === null ? null : $r['expected_pct'] . '% of the open value');
+    }
+
+    private function repurchase(int $id, ?int $days): array
+    {
+        $r = app(Repurchase::class)->report($id, $days, 10);
+
+        return $this->out($r['repeat_rate_pct'] === null ? '—' : $r['repeat_rate_pct'] . '%', null,
+            ['customer', 'purchases', 'total_value', 'days_since_last', 'usual_days', 'late_days'], array_map(fn ($c) => [$c['name'], $c['purchases'], $c['total_value'], $c['days_since_last'], $c['usual_days'], $c['late_days']], $r['due']),
+            $r['due_count'] . ' due · ' . number_format($r['due_value'], 2));
+    }
+
+    private function quality(int $id, ?int $days): array
+    {
+        $r = app(ServiceQuality::class)->report($id, $days);
+        $hours = array_values(array_filter($r['by_hour'], fn ($h) => $h['chats'] > 0));
+
+        return $this->out($r['median_minutes'] === null ? '—' : $r['median_minutes'] . ' min', $this->chart('bar', array_map(fn ($h) => sprintf('%02d:00', $h['hour']), $hours), [['label' => 'median minutes', 'data' => array_map(fn ($h) => (float) ($h['median_minutes'] ?? 0), $hours)]]),
+            ['hour', 'chats', 'median_minutes'], array_map(fn ($h) => [sprintf('%02d:00', $h['hour']), $h['chats'], $h['median_minutes'] ?? '—'], $hours),
+            $r['answered_pct'] === null ? null : $r['answered_pct'] . '% answered · slowest 10%: ' . ($r['p90_minutes'] ?? '—') . ' min');
     }
 
     private function out(string $headline, ?array $chart, array $columns, array $rows, ?string $note = null): array

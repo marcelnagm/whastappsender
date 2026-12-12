@@ -99,3 +99,6 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 
 
 > Painel novo e 10 novos relatórios com screenshots de demonstração: [docs/DASHBOARD-E-RELATORIOS.pt-BR.md](docs/DASHBOARD-E-RELATORIOS.pt-BR.md)
+
+
+> Mais 8 relatórios (mensagens que geram resposta, produtos, gargalos, retorno por origem, assuntos, previsão por etapa, recompra, qualidade do atendimento), todos via API (`/api/v1/analytics/...`) e MCP; custos por origem em `PUT /api/v1/analytics/source-costs`. Veja a seção 46 do README.md.

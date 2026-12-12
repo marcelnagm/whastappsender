@@ -90,3 +90,6 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 
 
 > 新仪表盘与 10 个新报表（含演示截图）：[docs/DASHBOARD-AND-REPORTS.md](docs/DASHBOARD-AND-REPORTS.md)
+
+
+> 另外 8 个报表（有回复的消息、热销产品、卡点、渠道回报、话题、阶段预测、复购、服务质量），支持 API 与 MCP。详见 README.md 第 46 节。

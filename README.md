@@ -1497,6 +1497,23 @@ The home page (Mission control) now opens with a reading layer on top of the liv
 - **REST and MCP.** `GET /api/v1/dashboard/overview` and the tool `get_dashboard_overview` return Mission control plus these insights in one call (`insights.briefing`, `insights.health`, `insights.kpis`, `insights.month`, `insights.funnel`, `insights.stale_deals`, `insights.agenda`, `insights.recent`, `insights.cold_leads`, `insights.sending`). Open to every team role; each block is filtered by what the role may see (an attendant gets no campaign data, an analyst gets no deals).
 - Tests: `DashboardInsightsTest`, checked with mutation testing.
 
+### 46. Eight more reports (batch 2)
+Eight more cards on **Reports**, over REST (`GET /api/v1/analytics/...`) and MCP. Same rules as before: only the account's own data, no AI, `days` 7 to 365, **Reports** permission, one big number, a simple chart and a plain table.
+
+| Card | MCP tool | REST | What it tells you |
+|---|---|---|---|
+| Messages that get answers | `get_message_effectiveness` | `/analytics/messages` | Each campaign message text and each quick reply: how many went out and how many were answered (campaign: any later reply; quick reply: within 24 h). Needs 3 sends to be named "best" |
+| Top products | `get_top_products` | `/analytics/products` | Revenue per product on won deals (discount applied), quantity, deals, share, average ticket, main lead source, change against the previous period |
+| Where deals get stuck | `get_stage_bottlenecks` | `/analytics/bottlenecks` | Typical stay per stage (median of finished stays) and the open deals that already stayed 1.5x longer, with their value; names the bottleneck stage |
+| Return by lead source | `get_source_roi` | `/analytics/source-roi` | Deals and won value per source and, when a cost was entered, cost per won deal and ROI |
+| What customers talk about | `get_conversation_topics` | `/analytics/topics` | Words in the most conversations (each word once per chat; English, Portuguese and Spanish filler words ignored), flagged new / rising / falling against the previous period. No AI |
+| Forecast by stage | `get_stage_forecast` | `/analytics/stage-forecast` | Open value per stage x the share of past deals that went through that stage and were won. With fewer than 5 closed deals the stage uses the overall win rate and says so |
+| Repurchase and win-back | `get_repurchase_report` | `/analytics/repurchase` | Repeat rate, usual days between purchases and the customers who are late to buy again (past 1.25x their own interval; one-time buyers use the median), biggest first |
+| Service quality | `get_service_quality` | `/analytics/service-quality` | Conversations answered, median and slowest-10% wait for the first reply, wait by hour of day and per person, messages per conversation |
+
+- **Costs per source.** Enter what you spent on a source in a month: `PUT /api/v1/analytics/source-costs` `{source, month: "2026-12", amount}` (amount 0 removes it), `GET` lists them; MCP `set_source_cost` and `list_source_costs`. The source name is the *origin* written on the deal, matched without caring about case. Writing needs the **Automations** permission, reading the **Reports** one. Run `php artisan migrate` (new table `lead_source_costs`).
+- Tests: `MoreReportsTest`.
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 
