@@ -433,6 +433,17 @@ class GrowthController extends ApiController
         }
     }
 
+    /** Draft the reply to leads nobody answered (pending until a person approves). chat_id for one conversation, else up to `limit` (max 10). */
+    public function draftColdReplies(Request $request)
+    {
+        $d = $request->validate(['chat_id' => 'nullable|integer', 'limit' => 'nullable|integer|min:1|max:10']);
+        try {
+            return $this->success(app(\App\Services\Copilot\ColdLeadReply::class)->draft(Auth::user(), $d['chat_id'] ?? null, (int) ($d['limit'] ?? 5)));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+    }
+
     public function generateDigest(Request $request)
     {
         $row = app(Digest::class)->generate(Auth::user(), $request->input('period') === 'weekly' ? 'weekly' : 'daily', $request->boolean('notify', true));

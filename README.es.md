@@ -102,3 +102,6 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 
 
 > 8 informes más (mensajes que obtienen respuesta, productos, cuellos de botella, retorno por origen, temas, previsión por etapa, recompra, calidad de atención) por API y MCP. Vea la sección 46 de README.md.
+
+
+> Novedades (secciones 47 y 48 de README.md): comparar períodos, exportar CSV/PDF, informes programados por e-mail, reunión semanal, borrador de respuesta por IA para leads fríos (con aprobación), resumen diario, alertas proactivas, panel configurable y "Mi mes". También por API y MCP.

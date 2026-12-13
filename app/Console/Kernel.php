@@ -51,6 +51,10 @@ class Kernel extends ConsoleKernel
 
         // Chat messages scheduled for a time
         $schedule->command('chat:send-scheduled')->everyMinute()->withoutOverlapping()->onOneServer();
+        // reports by e-mail (daily / Mondays / 1st of the month, from 07:00)
+        $schedule->command('reports:send-scheduled')->hourly()->withoutOverlapping()->onOneServer();
+        // daily summary to the owner and proactive alerts
+        $schedule->command('owner:notify')->hourly()->withoutOverlapping()->onOneServer();
         $schedule->command('audit:prune')->weekly()->onOneServer();
         // Deals without activity
         $schedule->command('deals:stale')->dailyAt('09:00')->withoutOverlapping()->onOneServer();

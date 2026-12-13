@@ -174,6 +174,13 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
 
     Route::get('/reports', [\App\Http\Controllers\ReportsController::class, 'index'])->name('reports.index');
     Route::get('/reports/data/{key}', [\App\Http\Controllers\ReportsController::class, 'data'])->name('reports.data');
+    Route::post('/dashboard/layout', [\App\Http\Controllers\HomeController::class, 'saveLayout'])->name('dashboard.layout');
+    Route::post('/summary-settings', [\App\Http\Controllers\HomeController::class, 'saveSummary'])->name('summary-settings.update');
+    Route::post('/cold-leads/draft', [\App\Http\Controllers\HomeController::class, 'draftColdReplies'])->name('cold-leads.draft')->middleware('throttle:10,1');
+    Route::get('/weekly-review', [\App\Http\Controllers\ReportsController::class, 'weekly'])->name('weekly-review.index');
+    Route::get('/reports/export/{key}', [\App\Http\Controllers\ReportsController::class, 'export'])->name('reports.export');
+    Route::post('/reports/schedules', [\App\Http\Controllers\ReportsController::class, 'storeSchedule'])->name('reports.schedules.store');
+    Route::delete('/reports/schedules/{schedule}', [\App\Http\Controllers\ReportsController::class, 'destroySchedule'])->name('reports.schedules.destroy');
     Route::get('/stats', [\App\Http\Controllers\ChannelStatsController::class, 'index'])->name('stats.index');
 
     // TikTok Business accounts (channel = tiktok instances, OAuth)

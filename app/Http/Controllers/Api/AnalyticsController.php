@@ -170,4 +170,71 @@ class AnalyticsController extends ApiController
     {
         return $this->success(app(\App\Services\Analytics\ServiceQuality::class)->report(Auth::id(), $this->days($r)));
     }
+
+    /** One report for two windows of the same length: GET ?report=sellers&days=30&with=previous|year */
+    public function compare(Request $r)
+    {
+        $d = $r->validate(['report' => 'required|string', 'with' => 'nullable|in:' . implode(',', \App\Services\Analytics\ReportCatalog::COMPARE_WITH), 'days' => 'nullable|integer']);
+        if (!\App\Services\Analytics\ReportCatalog::comparable($d['report'])) {
+            return $this->success(['comparable' => \App\Services\Analytics\ReportCatalog::COMPARABLE], 'This report cannot be compared.', 422);
+        }
+
+        return $this->success(app(\App\Services\Analytics\ReportCatalog::class)->compare($d['report'], Auth::user(), $d['days'] ?? null, $d['with'] ?? 'previous'));
+    }
+
+    private function exportRequest(Request $r): array
+    {
+        $d = $r->validate(['report' => 'required|string', 'format' => 'nullable|in:' . implode(',', \App\Services\Analytics\ReportExport::FORMATS), 'days' => 'nullable|integer', 'compare' => 'nullable|in:' . implode(',', \App\Services\Analytics\ReportCatalog::COMPARE_WITH)]);
+
+        return app(\App\Services\Analytics\ReportExport::class)->make($d['report'], Auth::user(), $d['format'] ?? 'csv', $d['days'] ?? null, $d['compare'] ?? null);
+    }
+
+    /** the report as a file: GET ?report=sellers&format=csv|pdf&days=30&compare=previous|year */
+    public function exportFile(Request $r)
+    {
+        $f = $this->exportRequest($r);
+
+        return response($f['content'], 200, ['Content-Type' => $f['mime'], 'Content-Disposition' => 'attachment; filename="' . $f['filename'] . '"']);
+    }
+
+    /** the same file inside JSON (for tools): csv as text, pdf as base64 */
+    public function exportJson(Request $r)
+    {
+        $f = $this->exportRequest($r);
+        $pdf = str_starts_with($f['mime'], 'application/pdf');
+
+        return $this->success(['filename' => $f['filename'], 'mime' => explode(';', $f['mime'])[0], 'encoding' => $pdf ? 'base64' : 'utf-8', 'content' => $pdf ? base64_encode($f['content']) : ltrim($f['content'], "\xEF\xBB\xBF")]);
+    }
+
+    public function schedules()
+    {
+        return $this->success(['schedules' => \App\Models\ReportSchedule::where('user_id', Auth::id())->orderBy('id')->get()->map(fn ($s) => $this->scheduleRow($s))->all()]);
+    }
+
+    public function createSchedule(Request $r)
+    {
+        $s = app(\App\Services\Analytics\ReportScheduler::class)->create(Auth::user(), $r->only(['report', 'frequency', 'format', 'days', 'compare', 'recipients']));
+
+        return $this->success($this->scheduleRow($s), 'Scheduled.', 201);
+    }
+
+    public function deleteSchedule(int $schedule)
+    {
+        $s = \App\Models\ReportSchedule::where('user_id', Auth::id())->findOrFail($schedule);
+        $s->delete();
+
+        return $this->success(['id' => $schedule]);
+    }
+
+    private function scheduleRow(\App\Models\ReportSchedule $s): array
+    {
+        return ['id' => $s->id, 'report' => $s->report, 'frequency' => $s->frequency, 'format' => $s->format, 'days' => $s->days, 'compare' => $s->compare, 'recipients' => $s->recipients,
+            'active' => $s->active, 'last_sent_at' => $s->last_sent_at?->toIso8601String(), 'last_error' => $s->last_error];
+    }
+
+    /** The weekly meeting: last N days against the N before, highlights and talking points. days=7..28 */
+    public function weeklyReview(Request $r)
+    {
+        return $this->success(app(\App\Services\Analytics\WeeklyReview::class)->report(Auth::user(), $this->days($r)));
+    }
 }

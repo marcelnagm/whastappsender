@@ -7,14 +7,14 @@ use Illuminate\Support\Facades\DB;
 /** What actually sells: products on won deals, by revenue, with quantity, deals, average ticket, share and the change against the previous period. */
 class TopProducts
 {
-    public function report(int $userId, ?int $days = null, int $limit = 20): array
+    public function report(int $userId, ?int $days = null, int $limit = 20, ?\Carbon\Carbon $until = null): array
     {
         $days = Period::days($days, 90);
-        $now = now();
+        $now = $until ?? now();
         $cut = $now->copy()->subDays($days)->startOfDay();
         $from = $now->copy()->subDays($days * 2)->startOfDay();
         $rows = DB::table('deal_items as i')->join('deals as d', 'd.id', '=', 'i.deal_id')
-            ->where('d.user_id', $userId)->where('d.status', 'won')->where('d.closed_at', '>=', $from)
+            ->where('d.user_id', $userId)->where('d.status', 'won')->where('d.closed_at', '>=', $from)->when($until, fn ($q) => $q->where('d.closed_at', '<=', $until))
             ->get(['i.deal_id', 'i.product_id', 'i.name', 'i.unit_price', 'i.quantity', 'i.discount_pct', 'd.closed_at', 'd.origin', 'd.source']);
         $cur = [];
         $prev = [];

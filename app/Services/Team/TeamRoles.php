@@ -86,7 +86,7 @@ final class TeamRoles
 
     /** Web route names, first match wins. A list = any of those permissions is enough. */
     private const WEB = [
-        ['any', ['logout.perform', 'logout.legacy', 'notifications.clear', 'home.index', 'language.switch', 'saved-views.*', 'account.password.*']],
+        ['any', ['dashboard.layout', 'logout.perform', 'logout.legacy', 'notifications.clear', 'home.index', 'language.switch', 'saved-views.*', 'account.password.*']],
         ['chat', ['chat.*', 'replies.*', 'kb.search', 'kb.used']],
         ['automations', ['kb.*', 'typebot.*']],
         ['contacts.view', ['contacts.index', 'contacts.show', 'contacts.photo', 'companies.index', 'companies.show']],
@@ -97,7 +97,8 @@ final class TeamRoles
         ['campaigns.manage', ['campaigns.*', 'campaign-items.*']],
         [['campaigns.approve', 'campaigns.send', 'campaigns.manage'], ['approvals.preview']],
         ['campaigns.approve', ['approvals.*']],
-        ['reports', ['stats.*', 'team-report.index', 'reports.*']],
+        ['automations', ['reports.schedules.*', 'cold-leads.draft', 'summary-settings.update']],
+        ['reports', ['stats.*', 'team-report.index', 'reports.*', 'weekly-review.*']],
         ['forms', ['forms.*']],
         ['deals', ['pipeline.*', 'proposals.*']],
         ['tasks', ['tasks.*']],
@@ -109,10 +110,10 @@ final class TeamRoles
 
     /** API paths (after "api/v1/"), by method kind: R = read, W = write. First match wins. */
     private const API = [
-        ['any', ['auth/me', 'auth/permissions', 'auth/logout', 'notifications*', 'dashboard/overview']],
+        ['any', ['auth/me', 'auth/permissions', 'auth/logout', 'notifications*', 'dashboard/overview', 'dashboard/layout']],
         ['chat', ['conversations*']],
         ['chat', ['copilot/conversations*', 'copilot/translate', 'copilot/briefing', 'copilot/next-offer', 'copilot/urgent*', 'copilot/calls']],
-        ['automations', ['copilot/goals', 'copilot/goals/*', 'copilot/digest', 'analytics/source-costs'], 'W'],
+        ['automations', ['copilot/goals', 'copilot/goals/*', 'copilot/digest', 'analytics/source-costs', 'analytics/schedules', 'analytics/schedules/*'], 'W'],
         ['reports', ['copilot/roi*', 'copilot/coaching', 'copilot/outcomes*', 'copilot/links/stats', 'copilot/qa', 'copilot/send-time', 'copilot/ask', 'copilot/sentiment', 'copilot/competitors', 'copilot/objections', 'copilot/deals/forecast', 'copilot/digest', 'copilot/forecast', 'copilot/goals', 'analytics/*']],
         ['automations', ['copilot*']],
         ['contacts.view', ['contacts/ranking', 'contacts/*/channels'], 'R'],
@@ -132,7 +133,7 @@ final class TeamRoles
 
     /** MCP tool => permission. Not listed = denied for members. */
     private const TOOLS = [
-        'any' => ['get_dashboard_overview', 'list_notifications', 'mark_notifications_read', 'get_my_permissions'],
+        'any' => ['get_dashboard_overview', 'get_dashboard_layout', 'set_dashboard_layout', 'list_notifications', 'mark_notifications_read', 'get_my_permissions'],
         'chat' => ['list_conversations', 'get_conversation_messages', 'send_conversation_message', 'mark_conversation_read', 'pause_conversation_ai', 'summarize_conversation', 'send_catalog', 'create_chat_cart', 'transcribe_audio', 'translate_message', 'translate_text', 'score_conversation', 'get_customer_briefing', 'list_urgent_conversations', 'resolve_urgent_alert', 'read_payment_proof', 'summarize_call', 'list_call_notes', 'analyze_sentiment', 'suggest_objection_reply', 'get_next_offer', 'suggest_reply', 'suggest_assignee', 'assign_chat_smart'],
         'contacts.view' => ['list_contacts', 'get_contact', 'get_contact_ranking', 'get_contact_channels'],
         'contacts.manage' => ['create_contact', 'update_contact', 'delete_contact', 'bulk_delete_contacts', 'bulk_update_contact_status', 'sync_contact_photo', 'rescore_contact', 'link_contacts', 'unlink_contact', 'check_unresponsive_contacts'],
@@ -140,13 +141,13 @@ final class TeamRoles
         'automations' => ['get_copilot_settings', 'update_copilot_settings', 'list_copilot_drafts', 'approve_copilot_draft', 'reject_copilot_draft', 'run_copilot_followup', 'get_lead_scores', 'get_churn_risk', 'refresh_churn_risk',
             'get_payment_settings', 'update_payment_settings', 'list_payment_reminders', 'run_payment_reminders', 'mark_renewal_paid', 'confirm_order_payment',
             'get_identity_suggestions', 'link_identities', 'auto_link_identities', 'get_privacy_settings', 'update_privacy_settings', 'get_ai_disclosure_log', 'run_data_retention',
-            'coach_agent', 'list_industry_packs', 'apply_industry_pack', 'create_tracked_link', 'list_payment_proofs', 'review_payment_proof', 'generate_digest', 'set_source_cost', 'set_sales_goal', 'delete_sales_goal', 'list_inactive_customers', 'draft_reengagement'],
+            'coach_agent', 'list_industry_packs', 'apply_industry_pack', 'create_tracked_link', 'list_payment_proofs', 'review_payment_proof', 'generate_digest', 'draft_cold_lead_replies', 'get_summary_settings', 'update_summary_settings', 'send_daily_summary_now', 'set_source_cost', 'create_report_schedule', 'delete_report_schedule', 'set_sales_goal', 'delete_sales_goal', 'list_inactive_customers', 'draft_reengagement'],
         'campaigns.view' => ['list_campaigns', 'get_campaign', 'get_campaign_report', 'list_campaign_items', 'get_campaign_item', 'list_send_jobs'],
         'campaigns.manage' => ['create_campaign', 'update_campaign', 'delete_campaign', 'create_campaign_item', 'update_campaign_item', 'delete_campaign_item', 'submit_campaign_item_for_approval'],
         'campaigns.send' => ['generate_test_send', 'launch_campaign', 'retry_send_job', 'bulk_retry_send_jobs', 'bulk_delete_send_jobs'],
         'campaigns.approve' => ['approve_campaign_item', 'reject_campaign_item', 'list_pending_approvals'],
         'any-audience' => ['preview_campaign_audience'],
-        'reports' => ['get_dashboard', 'get_channel_stats', 'get_campaign_roi', 'get_coaching', 'get_outcome_usage', 'get_link_stats', 'get_quality_report', 'get_best_send_time', 'ask_crm', 'get_sentiment_report', 'get_competitor_report', 'get_digest', 'get_revenue_forecast', 'get_sales_goals', 'get_objection_report', 'get_deal_close_forecast', 'get_pipeline_velocity', 'get_stage_funnel', 'get_customer_ltv', 'get_lead_sources', 'get_peak_hours', 'get_response_leaderboard', 'get_agent_workload', 'list_proposal_followups', 'get_cohort_retention', 'get_revenue_concentration', 'get_ai_resolution', 'get_seller_ranking', 'get_sales_cycle', 'get_lost_reasons', 'list_cold_leads', 'get_contact_base_health', 'get_best_send_window', 'get_send_health', 'get_campaign_performance', 'get_message_effectiveness', 'get_top_products', 'get_stage_bottlenecks', 'get_source_roi', 'list_source_costs', 'get_conversation_topics', 'get_stage_forecast', 'get_repurchase_report', 'get_service_quality'],
+        'reports' => ['get_dashboard', 'get_channel_stats', 'get_campaign_roi', 'get_coaching', 'get_outcome_usage', 'get_link_stats', 'get_quality_report', 'get_best_send_time', 'ask_crm', 'get_sentiment_report', 'get_competitor_report', 'get_digest', 'get_revenue_forecast', 'get_sales_goals', 'get_objection_report', 'get_deal_close_forecast', 'get_pipeline_velocity', 'get_stage_funnel', 'get_customer_ltv', 'get_lead_sources', 'get_peak_hours', 'get_response_leaderboard', 'get_agent_workload', 'list_proposal_followups', 'get_cohort_retention', 'get_revenue_concentration', 'get_ai_resolution', 'get_seller_ranking', 'get_sales_cycle', 'get_lost_reasons', 'list_cold_leads', 'get_contact_base_health', 'get_best_send_window', 'get_send_health', 'get_campaign_performance', 'compare_report', 'get_weekly_review', 'export_report', 'list_report_schedules', 'get_message_effectiveness', 'get_top_products', 'get_stage_bottlenecks', 'get_source_roi', 'list_source_costs', 'get_conversation_topics', 'get_stage_forecast', 'get_repurchase_report', 'get_service_quality'],
         'channels' => ['list_instances', 'get_instance', 'create_instance', 'delete_instance', 'get_instance_qr', 'check_instance_connection', 'toggle_instance_warmup', 'sync_instance_contacts',
             'list_channels', 'connect_telegram_bot', 'connect_instagram_account', 'connect_facebook_page', 'connect_email_account', 'get_tiktok_connect_url', 'renew_channel_connection', 'remove_channel_account'],
     ];

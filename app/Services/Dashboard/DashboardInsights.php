@@ -16,6 +16,7 @@ use App\Services\Analytics\BestSendWindow;
 use App\Services\Analytics\ColdLeads;
 use App\Services\Analytics\SendHealth;
 use App\Services\Pipeline\StaleDeals;
+use App\Services\Team\TeamContext;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -51,6 +52,7 @@ class DashboardInsights
             'cold_leads' => $cold,
             'stale_deals' => $stale,
             'funnel' => $deals ? $this->funnel($owner) : null,
+            'my_goal' => $deals ? $this->myGoal($owner, $now) : null,
             'agenda' => $agenda,
             'recent' => $this->recent($owner, $now, $deals, $contacts),
             'sending' => $send,
@@ -59,6 +61,32 @@ class DashboardInsights
         $out['briefing'] = $this->briefing($mc, $out, $chat, $now);
 
         return $out;
+    }
+
+    /**
+     * The signed-in person against their own goal of the month (won value / deals won, set in Team performance) and their place among the
+     * people who sold this month. Others' figures are shown only to those who may see reports; everyone else sees their own position.
+     */
+    private function myGoal(User $owner, $now): ?array
+    {
+        $team = app(TeamContext::class);
+        $me = $team->member() ?? $owner;
+        $rows = DB::table('deals')->where('user_id', $owner->id)->where('status', 'won')->where('closed_at', '>=', $now->copy()->startOfMonth())->whereNotNull('assigned_to')
+            ->groupBy('assigned_to')->selectRaw('assigned_to as id, count(*) as won, sum(value) as won_value')->get()->sortByDesc(fn ($r) => [(float) $r->won_value, (int) $r->won])->values();
+        $mine = $rows->firstWhere('id', $me->id);
+        $goals = [];
+        foreach (TeamGoal::where('user_id', $owner->id)->where('member_id', $me->id)->whereIn('metric', ['won_value', 'deals_won'])->get() as $g) {
+            $v = $g->metric === 'won_value' ? (float) ($mine->won_value ?? 0) : (float) ($mine->won ?? 0);
+            $goals[] = ['metric' => $g->metric, 'target' => (float) $g->target, 'value' => round($v, 2), 'pct' => $g->target > 0 ? (int) min(100, round($v / $g->target * 100)) : null, 'reached' => $v >= $g->target];
+        }
+        if (!$goals && !$mine && !($team->can('reports') && $rows->isNotEmpty())) {
+            return null;
+        }
+        $pos = $mine ? $rows->search(fn ($r) => (int) $r->id === (int) $me->id) + 1 : null;
+        $names = $team->can('reports') ? User::whereIn('id', $rows->take(3)->pluck('id'))->pluck('name', 'id') : collect();
+
+        return ['goals' => $goals, 'rank' => $mine ? ['position' => $pos, 'of' => $rows->count(), 'won' => (int) $mine->won, 'won_value' => round((float) $mine->won_value, 2)] : null,
+            'leaderboard' => $team->can('reports') ? $rows->take(3)->map(fn ($r) => ['name' => $names[$r->id] ?? '#' . $r->id, 'won' => (int) $r->won, 'won_value' => round((float) $r->won_value, 2)])->all() : []];
     }
 
     private function greeting($now): string

@@ -102,3 +102,6 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 
 
 > Mais 8 relatórios (mensagens que geram resposta, produtos, gargalos, retorno por origem, assuntos, previsão por etapa, recompra, qualidade do atendimento), todos via API (`/api/v1/analytics/...`) e MCP; custos por origem em `PUT /api/v1/analytics/source-costs`. Veja a seção 46 do README.md.
+
+
+> Novidades (seções 47 e 48 do README.md): comparar períodos nos relatórios, exportar CSV/PDF, relatórios agendados por e-mail, modo reunião semanal (`/weekly-review`), rascunho de resposta por IA para leads frios (com aprovação), resumo diário (e-mail/WhatsApp), alertas proativos, painel configurável e card "Meu mês". Tudo também por API e MCP.

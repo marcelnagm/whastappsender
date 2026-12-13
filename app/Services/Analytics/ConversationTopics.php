@@ -17,10 +17,10 @@ class ConversationTopics
         . 'the and for you your with that this have has had are was were not but can will would could from they them their what when where which who how why please thanks thank hello hi hey yes just want need like get got any all out about there here been being also than then into over some more very much too its our ours mine '
         . 'los las una unos unas del por con para que como pero sin muy más esto esta este eso esa ese hola gracias buenos buenas día dias tengo tiene quiero necesito puede favor está estoy son soy';
 
-    public function report(int $userId, ?int $days = null, int $limit = 20): array
+    public function report(int $userId, ?int $days = null, int $limit = 20, ?\Carbon\Carbon $until = null): array
     {
         $days = Period::days($days, 30);
-        $now = now();
+        $now = $until ?? now();
         $cut = $now->copy()->subDays($days)->startOfDay();
         $from = $now->copy()->subDays($days * 2)->startOfDay();
         $stop = array_flip(preg_split('/\s+/', trim(self::STOP)));
@@ -28,7 +28,7 @@ class ConversationTopics
         $prev = [];
         $curChats = [];
         $prevChats = [];
-        $q = ChatMessage::where('user_id', $userId)->where('from_me', false)->where('type', 'text')->whereNotNull('body')->where('created_at', '>=', $from)->orderByDesc('id')->limit(self::MAX_MESSAGES);
+        $q = ChatMessage::where('user_id', $userId)->where('from_me', false)->where('type', 'text')->whereNotNull('body')->where('created_at', '>=', $from)->when($until, fn ($q) => $q->where('created_at', '<=', $until))->orderByDesc('id')->limit(self::MAX_MESSAGES);
         foreach ($q->get(['chat_id', 'body', 'created_at']) as $m) {
             $isCur = $m->created_at >= $cut;
             if ($isCur) {

@@ -7,11 +7,12 @@ use App\Models\Deal;
 /** Why deals are lost: count and value per reason, biggest first. Deals closed without a reason are grouped apart so the gap is visible. */
 class LostReasons
 {
-    public function report(int $userId, ?int $days = null): array
+    public function report(int $userId, ?int $days = null, ?\Carbon\Carbon $until = null): array
     {
-        $since = Period::since($days);
+        $since = Period::since($days, 90, $until);
         $deals = Deal::where('user_id', $userId)->where('status', 'lost')
             ->where(fn ($q) => $q->where('closed_at', '>=', $since)->orWhere(fn ($w) => $w->whereNull('closed_at')->where('created_at', '>=', $since)))
+            ->when($until, fn ($q) => $q->where(fn ($b) => $b->where('closed_at', '<=', $until)->orWhere(fn ($x) => $x->whereNull('closed_at')->where('created_at', '<=', $until))))
             ->get(['lost_reason', 'value']);
         $groups = $deals->groupBy(fn ($d) => trim((string) $d->lost_reason) === '' ? '' : mb_strtolower(trim($d->lost_reason)));
         $total = $deals->count();

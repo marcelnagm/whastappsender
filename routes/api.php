@@ -74,6 +74,11 @@ Route::prefix('v1')->group(function () {
         // Dashboard & Profile
         Route::get('/dashboard', [DashboardController::class, 'index']);
         Route::get('/dashboard/overview', [DashboardController::class, 'overview']);
+        Route::get('/dashboard/layout', [DashboardController::class, 'layout']);
+        Route::put('/dashboard/layout', [DashboardController::class, 'setLayout']);
+        Route::get('/copilot/summary-settings', [DashboardController::class, 'summarySettings']);
+        Route::put('/copilot/summary-settings', [DashboardController::class, 'updateSummarySettings']);
+        Route::post('/copilot/summary-settings/send-now', [DashboardController::class, 'sendSummaryNow']);
         Route::get('/profile', [ProfileController::class, 'show']);
         Route::put('/profile', [ProfileController::class, 'update']);
 
@@ -196,6 +201,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/copilot/conversations/{chat}/assignee', [\App\Http\Controllers\Api\GrowthController::class, 'suggestAssignee']);
         Route::post('/copilot/conversations/{chat}/assign-smart', [\App\Http\Controllers\Api\GrowthController::class, 'assignSmart']);
         Route::get('/copilot/inactive', [\App\Http\Controllers\Api\GrowthController::class, 'inactive']);
+        Route::post('/copilot/cold-leads/draft', [\App\Http\Controllers\Api\GrowthController::class, 'draftColdReplies']);
         Route::post('/copilot/reengage', [\App\Http\Controllers\Api\GrowthController::class, 'reengage']);
         Route::get('/copilot/objections', [\App\Http\Controllers\Api\GrowthController::class, 'objections']);
         Route::post('/copilot/conversations/{chat}/objection-reply', [\App\Http\Controllers\Api\GrowthController::class, 'objectionReply']);
@@ -219,6 +225,13 @@ Route::prefix('v1')->group(function () {
         Route::get('/analytics/send-window', [\App\Http\Controllers\Api\AnalyticsController::class, 'sendWindow']);
         Route::get('/analytics/send-health', [\App\Http\Controllers\Api\AnalyticsController::class, 'sendHealth']);
         Route::get('/analytics/campaigns', [\App\Http\Controllers\Api\AnalyticsController::class, 'campaignPerformance']);
+        Route::get('/analytics/compare', [\App\Http\Controllers\Api\AnalyticsController::class, 'compare']);
+        Route::get('/analytics/export', [\App\Http\Controllers\Api\AnalyticsController::class, 'exportFile']);
+        Route::get('/analytics/export/json', [\App\Http\Controllers\Api\AnalyticsController::class, 'exportJson']);
+        Route::get('/analytics/schedules', [\App\Http\Controllers\Api\AnalyticsController::class, 'schedules']);
+        Route::post('/analytics/schedules', [\App\Http\Controllers\Api\AnalyticsController::class, 'createSchedule']);
+        Route::delete('/analytics/schedules/{schedule}', [\App\Http\Controllers\Api\AnalyticsController::class, 'deleteSchedule']);
+        Route::get('/analytics/weekly-review', [\App\Http\Controllers\Api\AnalyticsController::class, 'weeklyReview']);
         Route::get('/analytics/messages', [\App\Http\Controllers\Api\AnalyticsController::class, 'messageEffectiveness']);
         Route::get('/analytics/products', [\App\Http\Controllers\Api\AnalyticsController::class, 'topProducts']);
         Route::get('/analytics/bottlenecks', [\App\Http\Controllers\Api\AnalyticsController::class, 'stageBottlenecks']);

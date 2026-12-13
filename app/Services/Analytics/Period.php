@@ -12,8 +12,9 @@ class Period
         return min(max($days ?: $default, 7), 365);
     }
 
-    public static function since(?int $days, int $default = 90): Carbon
+    /** the start of the window; with $until the window ends there instead of now (to look at an earlier period) */
+    public static function since(?int $days, int $default = 90, ?Carbon $until = null): Carbon
     {
-        return now()->subDays(self::days($days, $default))->startOfDay();
+        return ($until ?? now())->copy()->subDays(self::days($days, $default))->startOfDay();
     }
 }

@@ -14,11 +14,11 @@ class ServiceQuality
 {
     public const MAX_MESSAGES = 50000;
 
-    public function report(int $userId, ?int $days = null): array
+    public function report(int $userId, ?int $days = null, ?\Carbon\Carbon $until = null): array
     {
         $days = Period::days($days, 30);
-        $since = now()->subDays($days)->startOfDay();
-        $msgs = ChatMessage::where('user_id', $userId)->where('created_at', '>=', $since)->orderBy('id')->limit(self::MAX_MESSAGES)->get(['chat_id', 'from_me', 'created_at'])->groupBy('chat_id');
+        $since = Period::since($days, 30, $until);
+        $msgs = ChatMessage::where('user_id', $userId)->where('created_at', '>=', $since)->when($until, fn ($q) => $q->where('created_at', '<=', $until))->orderBy('id')->limit(self::MAX_MESSAGES)->get(['chat_id', 'from_me', 'created_at'])->groupBy('chat_id');
         $assigned = \App\Models\Chat::whereIn('id', $msgs->keys())->pluck('assigned_to', 'id');
         $waits = [];
         $hour = [];

@@ -29,4 +29,39 @@ class DashboardController extends ApiController
 
         return $this->success($mc);
     }
+
+    public function layout()
+    {
+        return $this->success(app(\App\Services\Dashboard\DashboardLayout::class)->get((int) \App\Services\Team\TeamContext::actor()->id));
+    }
+
+    public function setLayout(\Illuminate\Http\Request $r)
+    {
+        $d = $r->validate(['sections' => 'nullable|array', 'sections.*' => 'string', 'hidden' => 'nullable|array', 'hidden.*' => 'string']);
+
+        return $this->success(app(\App\Services\Dashboard\DashboardLayout::class)->set((int) \App\Services\Team\TeamContext::actor()->id, $d['sections'] ?? [], $d['hidden'] ?? []));
+    }
+
+    public function summarySettings()
+    {
+        return $this->success(app(\App\Services\Dashboard\NotificationSettings::class)->view((int) \Illuminate\Support\Facades\Auth::id()));
+    }
+
+    public function updateSummarySettings(\Illuminate\Http\Request $r)
+    {
+        return $this->success(app(\App\Services\Dashboard\NotificationSettings::class)->save((int) \Illuminate\Support\Facades\Auth::id(), $r->only(\App\Services\Dashboard\NotificationSettings::FIELDS)));
+    }
+
+    /** send today's summary now, on the channels that are set (does not count as the daily one) */
+    public function sendSummaryNow()
+    {
+        $u = \Illuminate\Support\Facades\Auth::user();
+        try {
+            $sent = app(\App\Services\Dashboard\DailySummary::class)->deliver($u, \App\Models\OwnerNotificationSetting::for($u->id));
+        } catch (\Throwable $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+
+        return $this->success(['sent_on' => $sent]);
+    }
 }

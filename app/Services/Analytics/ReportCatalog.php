@@ -3,6 +3,7 @@
 namespace App\Services\Analytics;
 
 use App\Models\User;
+use Carbon\Carbon;
 use App\Services\Copilot\CompetitorWatch;
 use App\Services\Copilot\ObjectionWatch;
 use App\Services\Copilot\RevenueForecast;
@@ -55,6 +56,58 @@ class ReportCatalog
     /** cards only administrators can see (they describe the whole platform, not one account) */
     public const ADMIN_ONLY = ['revenue'];
 
+    /** cards that can be put side by side with an earlier period (their data has a date of its own to cut on) */
+    public const COMPARABLE = ['campaigns', 'messages', 'products', 'lost', 'sellers', 'ai', 'topics', 'quality'];
+
+    /** what a window can be compared with: the window right before it, or the same dates one year earlier */
+    public const COMPARE_WITH = ['previous', 'year'];
+
+    public static function comparable(string $key): bool
+    {
+        return in_array($key, self::COMPARABLE, true);
+    }
+
+    /**
+     * A card for two windows of the same length: the current one and an earlier one. Besides both payloads it gives the change of the big number
+     * and, for every table row that exists in both, the change of each numeric column.
+     */
+    public function compare(string $key, User $user, ?int $days = null, string $with = 'previous'): array
+    {
+        abort_unless(self::comparable($key) && in_array($with, self::COMPARE_WITH, true), 422);
+        $d = Period::days($days, 30);
+        $cur = $this->build($key, $user, $d);
+        $until = $with === 'year' ? now()->subYear() : Period::since($d, 30)->subSecond(); // the second before the current window: no event counts in both
+        $prev = $this->build($key, $user, $d, $until);
+        $num = fn ($v) => is_numeric(str_replace(',', '', preg_replace('/[^\d.,\-]/', '', (string) $v))) && preg_match('/\d/', (string) $v) ? (float) str_replace(',', '', preg_replace('/[^\d.,\-]/', '', (string) $v)) : null;
+        $chg = fn (?float $a, ?float $b) => $a !== null && $b !== null && $b != 0.0 ? round(($a - $b) / abs($b) * 100, 1) : null;
+        $trend = fn (?float $c) => $c === null ? null : ($c > 0 ? 'up' : ($c < 0 ? 'down' : 'flat'));
+        $hc = $num($cur['headline']);
+        $hp = $num($prev['headline']);
+        $deltas = [];
+        $before = [];
+        foreach ($prev['rows'] as $r) {
+            $before[(string) ($r[0] ?? '')] = $r;
+        }
+        foreach ($cur['rows'] as $r) {
+            $p = $before[(string) ($r[0] ?? '')] ?? null;
+            foreach ($cur['columns'] as $i => $col) {
+                if ($i === 0 || $p === null) {
+                    continue;
+                }
+                $a = $num($r[$i] ?? null);
+                $b = $num($p[$i] ?? null);
+                if ($a !== null && $b !== null) {
+                    $deltas[] = ['row' => $r[0], 'column' => $col, 'current' => $a, 'previous' => $b, 'change_pct' => $chg($a, $b)];
+                }
+            }
+        }
+        $to = $until;
+
+        return ['report' => $key, 'days' => $d, 'with' => $with, 'current' => $cur, 'previous' => $prev,
+            'previous_window' => ['from' => $to->copy()->subDays($d)->startOfDay()->toDateString(), 'to' => $to->toDateString()],
+            'headline' => ['current' => $cur['headline'], 'previous' => $prev['headline'], 'change_pct' => $chg($hc, $hp), 'trend' => $trend($chg($hc, $hp))], 'deltas' => $deltas];
+    }
+
     public static function has(string $key): bool
     {
         return isset(self::CARDS[$key]);
@@ -66,7 +119,7 @@ class ReportCatalog
         return $user->isAdmin() ? self::CARDS : array_diff_key(self::CARDS, array_flip(self::ADMIN_ONLY));
     }
 
-    public function build(string $key, User $user, ?int $days = null): array
+    public function build(string $key, User $user, ?int $days = null, ?Carbon $until = null): array
     {
         $id = (int) $user->id;
         $d = Period::days($days, 90);
@@ -86,30 +139,30 @@ class ReportCatalog
             'objections' => $this->objections($id, $d),
             'competitors' => $this->competitors($id, $d),
             'sentiment' => $this->sentiment($id, $d),
-            'ai' => $this->ai($id, $days),
-            'sellers' => $this->sellers($id, $days),
+            'ai' => $this->ai($id, $days, $until),
+            'sellers' => $this->sellers($id, $days, $until),
             'revenue' => $user->isAdmin() ? $this->revenue() : abort(403),
             'cycle' => $this->cycle($id, $days),
-            'lost' => $this->lost($id, $days),
+            'lost' => $this->lost($id, $days, $until),
             'cold' => $this->cold($id, $days),
             'base' => $this->base($id, $days),
             'window' => $this->window($id, $days),
             'health' => $this->health($id, $days),
-            'campaigns' => $this->campaigns($id, $days),
-            'messages' => $this->messages($id, $days),
-            'products' => $this->products($id, $days),
+            'campaigns' => $this->campaigns($id, $days, $until),
+            'messages' => $this->messages($id, $days, $until),
+            'products' => $this->products($id, $days, $until),
             'bottlenecks' => $this->bottlenecks($id, $days),
             'source_roi' => $this->sourceRoi($id, $days),
-            'topics' => $this->topics($id, $days),
+            'topics' => $this->topics($id, $days, $until),
             'stage_forecast' => $this->stageForecast($id, $days),
             'repurchase' => $this->repurchase($id, $days),
-            'quality' => $this->quality($id, $days),
+            'quality' => $this->quality($id, $days, $until),
         };
     }
 
-    private function messages(int $id, ?int $days): array
+    private function messages(int $id, ?int $days, ?Carbon $until = null): array
     {
-        $r = app(MessageEffectiveness::class)->report($id, $days, 10);
+        $r = app(MessageEffectiveness::class)->report($id, $days, 10, $until);
         $all = array_merge($r['campaign_messages'], $r['quick_replies']);
         usort($all, fn ($a, $b) => [$b['answer_pct'] ?? -1, $b['sent']] <=> [$a['answer_pct'] ?? -1, $a['sent']]);
         $all = array_slice($all, 0, 10);
@@ -119,9 +172,9 @@ class ReportCatalog
             ['message', 'type', 'sent', 'answered', 'answered_pct'], array_map(fn ($m) => [$m['name'], $kind($m['kind']), $m['sent'], $m['answered'], $m['answer_pct'] === null ? '—' : $m['answer_pct'] . '%'], $all), $r['best']['name'] ?? null);
     }
 
-    private function products(int $id, ?int $days): array
+    private function products(int $id, ?int $days, ?Carbon $until = null): array
     {
-        $r = app(TopProducts::class)->report($id, $days, 10);
+        $r = app(TopProducts::class)->report($id, $days, 10, $until);
 
         return $this->out(number_format($r['revenue'], 2), $this->chart('bar', array_column($r['list'], 'name'), [['label' => 'revenue', 'data' => array_column($r['list'], 'revenue')]]),
             ['product', 'deals', 'quantity', 'revenue', 'share_pct', 'avg_ticket', 'trend'], array_map(fn ($p) => [$p['name'], $p['deals'], $p['quantity'], $p['revenue'], $p['share_pct'], $p['avg_ticket'], $p['trend']], $r['list']), $r['top']);
@@ -145,9 +198,9 @@ class ReportCatalog
             $r['without_cost'] ? $r['without_cost'] . ' source(s) without cost' : null);
     }
 
-    private function topics(int $id, ?int $days): array
+    private function topics(int $id, ?int $days, ?Carbon $until = null): array
     {
-        $r = app(ConversationTopics::class)->report($id, $days, 10);
+        $r = app(ConversationTopics::class)->report($id, $days, 10, $until);
 
         return $this->out($r['top'] ?? '—', $this->chart('bar', array_column($r['topics'], 'topic'), [['label' => 'conversations', 'data' => array_column($r['topics'], 'chats')]]),
             ['topic', 'chats', 'share_pct', 'trend'], array_map(fn ($t) => [$t['topic'], $t['chats'], $t['share_pct'], $t['trend']], $r['topics']), $r['rising'] ? implode(', ', $r['rising']) : null);
@@ -171,9 +224,9 @@ class ReportCatalog
             $r['due_count'] . ' due · ' . number_format($r['due_value'], 2));
     }
 
-    private function quality(int $id, ?int $days): array
+    private function quality(int $id, ?int $days, ?Carbon $until = null): array
     {
-        $r = app(ServiceQuality::class)->report($id, $days);
+        $r = app(ServiceQuality::class)->report($id, $days, $until);
         $hours = array_values(array_filter($r['by_hour'], fn ($h) => $h['chats'] > 0));
 
         return $this->out($r['median_minutes'] === null ? '—' : $r['median_minutes'] . ' min', $this->chart('bar', array_map(fn ($h) => sprintf('%02d:00', $h['hour']), $hours), [['label' => 'median minutes', 'data' => array_map(fn ($h) => (float) ($h['median_minutes'] ?? 0), $hours)]]),
@@ -313,9 +366,9 @@ class ReportCatalog
             ['group', 'conversations'], [['negative', $n], ['worsening', count($r['worsening'])], ['improving', count($r['improving'])]], (string) $r['read']);
     }
 
-    private function campaigns(int $id, ?int $days): array
+    private function campaigns(int $id, ?int $days, ?Carbon $until = null): array
     {
-        $r = app(CampaignPerformance::class)->report($id, $days, 10);
+        $r = app(CampaignPerformance::class)->report($id, $days, 10, $until);
         $p = fn ($v) => $v === null ? '—' : $v . '%';
 
         return $this->out($p($r['answer_pct']), $this->chart('bar', array_column($r['list'], 'name'), [['label' => '% answered', 'data' => array_map(fn ($c) => (float) ($c['answer_pct'] ?? 0), $r['list'])]]),
@@ -364,9 +417,9 @@ class ReportCatalog
             $r['longest_wait_hours'] === null ? null : (string) $r['longest_wait_hours']);
     }
 
-    private function lost(int $id, ?int $days): array
+    private function lost(int $id, ?int $days, ?Carbon $until = null): array
     {
-        $r = app(LostReasons::class)->report($id, $days);
+        $r = app(LostReasons::class)->report($id, $days, $until);
         $name = fn ($x) => $x['reason'] ?? '—';
 
         return $this->out($r['top_reason'] ?? '—', $this->chart('bar', array_map($name, $r['reasons']), [['label' => 'deals', 'data' => array_column($r['reasons'], 'deals')]]),
@@ -383,9 +436,9 @@ class ReportCatalog
             $r['change_pct'] === null ? null : ($r['change_pct'] > 0 ? '+' : '') . $r['change_pct'] . '% · ' . $r['trend']);
     }
 
-    private function sellers(int $id, ?int $days): array
+    private function sellers(int $id, ?int $days, ?Carbon $until = null): array
     {
-        $r = app(SellerRanking::class)->report($id, $days);
+        $r = app(SellerRanking::class)->report($id, $days, $until);
         $name = fn ($m) => $m['name'] ?? '—';
 
         return $this->out($r['top'] ?? '—', $this->chart('bar', array_map($name, $r['members']), [['label' => 'value won', 'data' => array_column($r['members'], 'value_won')]]),
@@ -393,9 +446,9 @@ class ReportCatalog
             number_format($r['value_won'], 2));
     }
 
-    private function ai(int $id, ?int $days): array
+    private function ai(int $id, ?int $days, ?Carbon $until = null): array
     {
-        $r = app(AiResolution::class)->report($id, $days);
+        $r = app(AiResolution::class)->report($id, $days, $until);
         $f = $r['followups'];
 
         return $this->out($r['resolved_pct'] === null ? '—' : $r['resolved_pct'] . '%', $this->chart('doughnut', ['handled by AI', 'handed to a person'], [['label' => 'conversations', 'data' => [$r['handled_by_ai'], $r['handed_to_human']]]]),

@@ -13,12 +13,12 @@ class CampaignPerformance
     private const DELIVERED = ['delivered', 'delivered_ack', 'delivery_ack', 'read', 'played'];
     private const READ = ['read', 'played'];
 
-    public function report(int $userId, ?int $days = null, int $limit = 20): array
+    public function report(int $userId, ?int $days = null, int $limit = 20, ?\Carbon\Carbon $until = null): array
     {
-        $since = Period::since($days);
+        $since = Period::since($days, 90, $until);
         $in = fn (array $v) => "lower(coalesce(j.evolution_status,'')) in ('" . implode("','", $v) . "')";
         $rows = DB::table('whatsapp_job as j')->leftJoin('campaign as c', 'c.id', '=', 'j.campaign_id')
-            ->where('j.user_id', $userId)->whereNotNull('j.campaign_id')->where('j.created_at', '>=', $since)
+            ->where('j.user_id', $userId)->whereNotNull('j.campaign_id')->where('j.created_at', '>=', $since)->when($until, fn ($q) => $q->where('j.created_at', '<=', $until))
             ->groupBy('j.campaign_id', 'c.name')
             ->selectRaw('j.campaign_id as id, c.name as name, count(*) as messages')
             ->selectRaw("sum(case when j.status = 'erro' or lower(coalesce(j.evolution_status,'')) = 'error' then 1 else 0 end) as failed")
@@ -30,7 +30,7 @@ class CampaignPerformance
         $answered = DB::table('whatsapp_job as j')
             ->join('chats as ch', fn ($q) => $q->on('ch.contact_id', '=', 'j.contact_id')->on('ch.user_id', '=', 'j.user_id'))
             ->join('chat_messages as m', fn ($q) => $q->on('m.chat_id', '=', 'ch.id')->where('m.from_me', false)->whereColumn('m.created_at', '>=', 'j.created_at'))
-            ->where('j.user_id', $userId)->whereNotNull('j.campaign_id')->where('j.created_at', '>=', $since)
+            ->where('j.user_id', $userId)->whereNotNull('j.campaign_id')->where('j.created_at', '>=', $since)->when($until, fn ($q) => $q->where('j.created_at', '<=', $until))
             ->groupBy('j.campaign_id')->selectRaw('j.campaign_id as id, count(distinct j.contact_id) as n')->pluck('n', 'id');
 
         $pct = fn (int $a, int $b) => $b > 0 ? round($a / $b * 100, 1) : null;
