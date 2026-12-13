@@ -12,6 +12,11 @@
     'tiktok'    => ['TikTok',    'bi-tiktok',    '#fe2c55'],
     'email'     => ['Email',     'bi-envelope',  '#6c757d'],
     'webchat'   => ['Web chat', 'bi-chat-dots', '#6f42c1'],
+    'viber'     => ['Viber', 'bi-telephone', '#7360f2'],
+    'vk'        => ['VK', 'bi-chat-square-text', '#0077ff'],
+    'wechat'    => ['WeChat', 'bi-wechat', '#07c160'],
+    'max'       => ['MAX', 'bi-chat-heart', '#8a2be2'],
+    'rcs'       => ['RCS', 'bi-phone', '#1a73e8'],
   ];
   $fmt = function ($min) {
       if ($min === null) return '—';

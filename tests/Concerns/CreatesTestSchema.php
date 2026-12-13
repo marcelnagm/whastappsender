@@ -49,6 +49,11 @@ trait CreatesTestSchema
             $t->string('status')->default('disconnected');
             $t->boolean('warmup')->default(false);
             $t->string('channel', 20)->default('whatsapp');
+            $t->text('ext_token')->nullable();
+            $t->string('ext_secret', 80)->nullable();
+            $t->string('ext_id', 120)->nullable();
+            $t->string('ext_username', 120)->nullable();
+            $t->text('ext_extra')->nullable();
             $t->text('telegram_token')->nullable();
             $t->string('telegram_username', 64)->nullable();
             $t->string('telegram_secret', 64)->nullable();

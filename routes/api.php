@@ -35,6 +35,7 @@ Route::post('/webhooks/facebook', [\App\Http\Controllers\FacebookWebhookControll
 Route::post('/webhooks/tiktok', [\App\Http\Controllers\TikTokWebhookController::class, 'receive'])->name('webhooks.tiktok');
 Route::get('/webhooks/instagram', [\App\Http\Controllers\InstagramWebhookController::class, 'verify'])->name('webhooks.instagram.verify');
 Route::post('/webhooks/instagram', [\App\Http\Controllers\InstagramWebhookController::class, 'receive'])->name('webhooks.instagram');
+Route::match(['get', 'post'], '/webhooks/messenger/{driver}/{instance}', [\App\Http\Controllers\MessengerWebhookController::class, 'receive'])->whereIn('driver', \App\Services\Messengers\Messengers::KEYS)->whereNumber('instance')->name('webhooks.messenger');
 Route::post('/webhooks/telegram/{instance}', [\App\Http\Controllers\TelegramWebhookController::class, 'receive'])->whereNumber('instance')->name('webhooks.telegram');
 Route::post('/webhooks/mercadopago', [\App\Http\Controllers\MercadoPagoWebhookController::class, 'receive'])->middleware('throttle:payment-webhooks')->name('webhooks.mercadopago');
 // Asaas / Efí (appends /pix to the registered URL) / AbacatePay
@@ -142,6 +143,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/channels', [ChannelController::class, 'index']);
         Route::get('/channels/stats', [ChannelController::class, 'stats']);
         Route::post('/channels/telegram', [ChannelController::class, 'connectTelegram']);
+        Route::post('/channels/messenger/{channel}', [ChannelController::class, 'connectMessenger'])->whereIn('channel', \App\Services\Messengers\Messengers::KEYS);
         Route::post('/channels/instagram', [ChannelController::class, 'connectInstagram']);
         Route::post('/channels/facebook', [ChannelController::class, 'connectFacebook']);
         Route::post('/channels/email', [ChannelController::class, 'connectEmail']);

@@ -1529,6 +1529,14 @@ Eight more cards on **Reports**, over REST (`GET /api/v1/analytics/...`) and MCP
 - **My month.** A new card with the signed-in person's own goal (won value / deals won, set in Team performance) and their place among sellers this month. Attendants see only their own position; people with the Reports permission also see the top three.
 - Tests: `OwnerNotificationsAndLayoutTest`. Run `php artisan migrate` (tables `owner_notification_settings`, `dashboard_prefs`).
 
+### 49. More channels: Viber, VK, WeChat, MAX and RCS
+Five new text channels, each an account (`instances.channel` = `viber|vk|wechat|max|rcs`), so the Chat, AI agents, CRM contact, assignment, reports and plan limits work unchanged. Customers write first; contacts are `vb:`, `vk:`, `wx:`, `mx:`, `rc:` + the provider id and have the channel as status (WhatsApp campaigns skip them). Text only: attachments arrive as a placeholder and sending media is refused.
+- **Connect** at *Channels > Viber, VK, WeChat, MAX, RCS* (`/messengers`), `POST /api/v1/channels/messenger/{channel}` or the MCP tool `connect_messenger_channel`. Webhooks are registered automatically for Viber, VK and MAX (needs https `APP_URL`); WeChat and RCS show the URL (and WeChat's token) to paste in the provider console.
+- **Viber** bot token (HMAC-signed webhook). **VK** community token (Callback API; confirmation handled). **WeChat** Official Account AppID + AppSecret (plaintext mode, 48 h customer-service window). **MAX** bot token (`X-Max-Bot-Api-Secret`). **RCS** through Infobip (base URL, API key, approved sender; inbound URL carries a secret).
+- Channel statistics, Mission Control tiles, conversation filter (`channel=`), contact linking and identity suggestions include the new prefixes. Not included: campaigns on these channels, groups, media, typing indicator.
+- MAX and Infobip endpoints were written from public SDKs and could not be checked against the live docs here: test with a real account before relying on them.
+- Details: `docs/MESSENGER-CHANNELS.md`. Tests: `MessengerChannelsTest`. Run `php artisan migrate` (columns `ext_*` on `instances`).
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

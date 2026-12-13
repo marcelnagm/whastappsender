@@ -103,7 +103,7 @@ final class TeamRoles
         ['deals', ['pipeline.*', 'proposals.*']],
         ['tasks', ['tasks.*']],
         ['automations', ['automations.*', 'sequences.*', 'copilot.index', 'copilot.update', 'copilot.tools*', 'copilot.approve', 'copilot.reject']],
-        ['channels', ['telegram.*', 'tiktok.*', 'facebook.*', 'email.*', 'webchat.*', 'instagram.*', 'instances.*', 'whatsapp.*']],
+        ['channels', ['telegram.*', 'messengers.*', 'tiktok.*', 'facebook.*', 'email.*', 'webchat.*', 'instagram.*', 'instances.*', 'whatsapp.*']],
         ['ai', ['ai.*']],
         ['team', ['team.*', 'team-report.*', 'hours.*', 'sla.*', 'csat.*', 'webhooks-out.*', 'bookings.*', 'audit.*', 'exports.*', 'export.*']],
     ];
@@ -149,7 +149,7 @@ final class TeamRoles
         'any-audience' => ['preview_campaign_audience'],
         'reports' => ['get_dashboard', 'get_channel_stats', 'get_campaign_roi', 'get_coaching', 'get_outcome_usage', 'get_link_stats', 'get_quality_report', 'get_best_send_time', 'ask_crm', 'get_sentiment_report', 'get_competitor_report', 'get_digest', 'get_revenue_forecast', 'get_sales_goals', 'get_objection_report', 'get_deal_close_forecast', 'get_pipeline_velocity', 'get_stage_funnel', 'get_customer_ltv', 'get_lead_sources', 'get_peak_hours', 'get_response_leaderboard', 'get_agent_workload', 'list_proposal_followups', 'get_cohort_retention', 'get_revenue_concentration', 'get_ai_resolution', 'get_seller_ranking', 'get_sales_cycle', 'get_lost_reasons', 'list_cold_leads', 'get_contact_base_health', 'get_best_send_window', 'get_send_health', 'get_campaign_performance', 'compare_report', 'get_weekly_review', 'export_report', 'list_report_schedules', 'get_message_effectiveness', 'get_top_products', 'get_stage_bottlenecks', 'get_source_roi', 'list_source_costs', 'get_conversation_topics', 'get_stage_forecast', 'get_repurchase_report', 'get_service_quality'],
         'channels' => ['list_instances', 'get_instance', 'create_instance', 'delete_instance', 'get_instance_qr', 'check_instance_connection', 'toggle_instance_warmup', 'sync_instance_contacts',
-            'list_channels', 'connect_telegram_bot', 'connect_instagram_account', 'connect_facebook_page', 'connect_email_account', 'get_tiktok_connect_url', 'renew_channel_connection', 'remove_channel_account'],
+            'list_channels', 'connect_telegram_bot', 'connect_messenger_channel', 'connect_instagram_account', 'connect_facebook_page', 'connect_email_account', 'get_tiktok_connect_url', 'renew_channel_connection', 'remove_channel_account'],
     ];
 
     /** @return string|string[]|null  'any' | permission | any-of list | null (denied) */

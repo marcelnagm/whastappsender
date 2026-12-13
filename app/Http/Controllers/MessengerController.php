@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Instance;
+use App\Services\Channels\ChannelAccounts;
+use App\Services\Channels\ChannelException;
+use App\Services\Messengers\Messengers;
+use Illuminate\Http\Request;
+
+/** Settings page: connect Viber, VK, WeChat, MAX and RCS accounts (instances with channel = that key). */
+class MessengerController extends Controller
+{
+    public function index(Request $request)
+    {
+        return view('messengers.index', [
+            'drivers' => Messengers::all(),
+            'accounts' => $request->user()->instances()->whereIn('channel', Messengers::KEYS)->latest()->get(),
+            'httpsReady' => str_starts_with((string) config('app.url'), 'https://'),
+        ]);
+    }
+
+    public function store(Request $request, ChannelAccounts $accounts, string $channel)
+    {
+        $driver = Messengers::driver($channel);
+        $data = $request->validate(collect($driver->fields())->mapWithKeys(fn ($f, $k) => [$k => 'required|string|max:500'])->all());
+
+        try {
+            $accounts->connectMessenger($request->user(), $channel, array_map('trim', $data));
+        } catch (ChannelException $e) {
+            return back()->withErrors([array_key_first($driver->fields()) => $e->getMessage()])->withInput($request->except('token'));
+        }
+
+        return redirect()->route('messengers.index')->with('success', __(':channel account connected.', ['channel' => $driver->label()]));
+    }
+
+    public function reconnect(Request $request, Instance $instance, ChannelAccounts $accounts)
+    {
+        $this->own($request, $instance);
+        try {
+            $accounts->renew($instance);
+        } catch (ChannelException $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return back()->with('success', __('Webhook registered again.'));
+    }
+
+    public function destroy(Request $request, Instance $instance, ChannelAccounts $accounts)
+    {
+        $this->own($request, $instance);
+        $accounts->remove($instance);
+
+        return redirect()->route('messengers.index')->with('success', __('Account removed.'));
+    }
+
+    private function own(Request $request, Instance $instance): void
+    {
+        abort_unless($instance->isMessenger() && (int) $instance->user_id === (int) $request->user()->id, 404);
+    }
+}

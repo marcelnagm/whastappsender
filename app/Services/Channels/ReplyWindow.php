@@ -14,6 +14,7 @@ class ReplyWindow
             'instagram' => max(1, (int) config('instagram.window_hours', 24)),
             'tiktok' => max(1, (int) config('tiktok.window_hours', 48)),
             'facebook' => max(1, (int) config('facebook.window_hours', 24)),
+            'wechat' => 48,
             default => null,
         };
     }
@@ -33,7 +34,7 @@ class ReplyWindow
 
     public static function closedMessage(string $channel): string
     {
-        $key = ['tiktok' => 'TikTok', 'facebook' => 'Facebook'][$channel] ?? 'Instagram';
+        $key = ['tiktok' => 'TikTok', 'facebook' => 'Facebook', 'wechat' => 'WeChat'][$channel] ?? 'Instagram';
 
         return __(':channel only accepts replies up to :hours hours after the customer\'s last message.', ['channel' => $key, 'hours' => self::hours($channel)]);
     }

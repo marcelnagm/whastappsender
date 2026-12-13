@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
 /** Telegram / Instagram / Facebook / TikTok / e-mail accounts (WhatsApp numbers stay in InstanceController). */
 class ChannelController extends ApiController
 {
-    private const CHANNELS = ['telegram', 'instagram', 'facebook', 'tiktok', 'email'];
+    private const CHANNELS = ['telegram', 'instagram', 'facebook', 'tiktok', 'email', 'viber', 'vk', 'wechat', 'max', 'rcs'];
 
     public function index(Request $request)
     {
@@ -34,6 +34,18 @@ class ChannelController extends ApiController
         $data = $request->validate(['token' => ['required', 'string', 'max:200', 'regex:/^\d{5,}:[A-Za-z0-9_-]{30,}$/']]);
 
         return $this->run(fn () => $this->success($this->present($accounts->connectTelegram(Auth::user(), trim($data['token']))), 'Telegram bot connected.', 201));
+    }
+
+    /** Viber / VK / WeChat / MAX / RCS. Body: the driver's fields (token; WeChat app_id + token; RCS base_url + token + sender). */
+    public function connectMessenger(Request $request, ChannelAccounts $accounts)
+    {
+        $channel = (string) ($request->route('channel') ?: $request->input('channel'));
+        abort_unless(in_array($channel, \App\Services\Messengers\Messengers::KEYS, true), 422, 'Unknown channel.');
+        $driver = \App\Services\Messengers\Messengers::driver($channel);
+        $rules = collect($driver->fields())->mapWithKeys(fn ($f, $k) => [$k => 'required|string|max:500'])->all();
+        $data = $request->validate($rules);
+
+        return $this->run(fn () => $this->success($this->present($accounts->connectMessenger(Auth::user(), $channel, array_map('trim', $data))), $driver->label() . ' account connected.', 201));
     }
 
     public function connectInstagram(Request $request, ChannelAccounts $accounts)
@@ -113,6 +125,6 @@ class ChannelController extends ApiController
         return [
             'id' => $i->id, 'name' => $i->name, 'channel' => $i->channelKey(),
             'status' => $i->status, 'account' => $i->isEmail() ? $i->email_address : $i->instance_name,
-        ];
+        ] + ($i->isMessenger() ? ['webhook_url' => \App\Services\Messengers\Messengers::driver($i->channel)->webhookUrl($i, in_array($i->channel, ['wechat', 'rcs'], true) && $i->channel === 'rcs'), 'verify_token' => $i->channel === 'wechat' ? $i->ext_secret : null] : []);
     }
 }

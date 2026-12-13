@@ -50,6 +50,11 @@ class SendChatMessageJob implements ShouldQueue
             return;
         }
 
+        if ($message->instance->isMessenger()) {
+            $this->sendViaMessenger($message, $chat);
+
+            return;
+        }
         if ($message->instance->isTelegram()) {
             $this->sendViaTelegram($message, $chat);
 
@@ -133,6 +138,29 @@ class SendChatMessageJob implements ShouldQueue
             $this->markSent($message, $chat, $id);
         } catch (\Throwable $e) {
             Log::error('SendChatMessageJob (email) failed: ' . $e->getMessage(), ['chat_message_id' => $message->id]);
+
+            $message->update(['status' => 'error', 'error' => mb_substr($e->getMessage(), 0, 600)]);
+            Chat::where('id', $chat->id)->where('last_message_id', $message->id)->update(['last_message_status' => 'error']);
+        }
+    }
+
+    /** Viber / VK / WeChat / MAX / RCS: text only. */
+    private function sendViaMessenger(ChatMessage $message, Chat $chat): void
+    {
+        try {
+            $driver = \App\Services\Messengers\Messengers::driver($message->instance->channel);
+            if (!\App\Services\Channels\ReplyWindow::isOpen($chat)) {
+                throw new \RuntimeException(\App\Services\Channels\ReplyWindow::closedMessage($message->instance->channel));
+            }
+            if (!in_array($message->type, ['text', null, ''], true) || !$message->body) {
+                throw new \RuntimeException(__(':channel supports text messages only.', ['channel' => $driver->label()]));
+            }
+            $remote = substr((string) $chat->remote_jid, 3); // "vb:<id>"
+            $id = $driver->send($message->instance, $remote, (string) $message->body);
+
+            $this->markSent($message, $chat, $remote . ':' . $id);
+        } catch (\Throwable $e) {
+            Log::error('SendChatMessageJob (messenger) failed: ' . $e->getMessage(), ['chat_message_id' => $message->id]);
 
             $message->update(['status' => 'error', 'error' => mb_substr($e->getMessage(), 0, 600)]);
             Chat::where('id', $chat->id)->where('last_message_id', $message->id)->update(['last_message_status' => 'error']);

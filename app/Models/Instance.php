@@ -23,7 +23,7 @@ class Instance extends Model
         'channel',
         'telegram_token',
         'telegram_username',
-        'telegram_secret', 'instagram_token', 'instagram_id', 'instagram_username',
+        'telegram_secret', 'ext_token', 'ext_secret', 'ext_id', 'ext_username', 'ext_extra', 'instagram_token', 'instagram_id', 'instagram_username',
         'tiktok_token', 'tiktok_refresh_token', 'tiktok_open_id', 'tiktok_username', 'tiktok_token_expires_at', 'tiktok_refresh_expires_at',
         'facebook_token', 'facebook_page_id', 'facebook_page_name',
         'email_address', 'email_from_name', 'smtp_host', 'smtp_port', 'smtp_encryption', 'smtp_username', 'smtp_password',
@@ -31,7 +31,7 @@ class Instance extends Model
         'email_last_uid', 'email_uidvalidity', 'email_checked_at', 'email_error', 'webchat_config', 'default_assignee', 'email_signature',
     ];
 
-    protected $hidden = ['telegram_token', 'telegram_secret', 'instagram_token', 'facebook_token', 'tiktok_token', 'tiktok_refresh_token', 'smtp_password', 'imap_password'];
+    protected $hidden = ['ext_token', 'ext_secret', 'ext_extra', 'telegram_token', 'telegram_secret', 'instagram_token', 'facebook_token', 'tiktok_token', 'tiktok_refresh_token', 'smtp_password', 'imap_password'];
 
     /**
      * Attribute casting.
@@ -42,6 +42,8 @@ class Instance extends Model
         'updated_at' => 'datetime',
         'webchat_config' => 'array',
         'telegram_token' => 'encrypted',
+        'ext_token' => 'encrypted',
+        'ext_extra' => 'encrypted:array',
         'instagram_token' => 'encrypted',
         'facebook_token' => 'encrypted',
         'tiktok_token' => 'encrypted',
@@ -92,6 +94,12 @@ class Instance extends Model
         return $this->channel === 'telegram';
     }
 
+    /** Viber, VK, WeChat, MAX and RCS: see App\Services\Messengers. */
+    public function isMessenger(): bool
+    {
+        return in_array($this->channel, \App\Services\Messengers\Messengers::KEYS, true);
+    }
+
     public function isInstagram(): bool
     {
         return $this->channel === 'instagram';
@@ -119,13 +127,13 @@ class Instance extends Model
 
     public function channelLabel(): string
     {
-        return ['telegram' => 'Telegram', 'instagram' => 'Instagram', 'tiktok' => 'TikTok', 'facebook' => 'Facebook', 'email' => 'Email', 'webchat' => 'Web chat'][$this->channel] ?? 'WhatsApp';
+        return ['viber' => 'Viber', 'vk' => 'VK', 'wechat' => 'WeChat', 'max' => 'MAX', 'rcs' => 'RCS', 'telegram' => 'Telegram', 'instagram' => 'Instagram', 'tiktok' => 'TikTok', 'facebook' => 'Facebook', 'email' => 'Email', 'webchat' => 'Web chat'][$this->channel] ?? 'WhatsApp';
     }
 
     /** True for numbers served by the Evolution API (the default channel). */
     public function isWhatsapp(): bool
     {
-        return !in_array($this->channel, ['telegram', 'instagram', 'tiktok', 'facebook', 'email', 'webchat'], true);
+        return !in_array($this->channel, ['viber', 'vk', 'wechat', 'max', 'rcs', 'telegram', 'instagram', 'tiktok', 'facebook', 'email', 'webchat'], true);
     }
 
     /** whatsapp | telegram | instagram */

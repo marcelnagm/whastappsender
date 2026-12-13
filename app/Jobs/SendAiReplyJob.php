@@ -67,6 +67,11 @@ class SendAiReplyJob implements ShouldQueue
             return;
         }
 
+        if ($instance->isMessenger()) {
+            $this->sendViaMessenger($aiMessage, $instance, $contact);
+
+            return;
+        }
         if ($instance->isTelegram()) {
             $this->sendViaTelegram($aiMessage, $instance, $contact);
 
@@ -150,6 +155,39 @@ class SendAiReplyJob implements ShouldQueue
                 'status' => 'error',
                 'error' => mb_substr($e->getMessage(), 0, 600),
             ]);
+        }
+    }
+
+    /** Viber / VK / WeChat / MAX / RCS. */
+    private function sendViaMessenger(AiMessage $aiMessage, Instance $instance, Contact $contact): void
+    {
+        try {
+            $driver = \App\Services\Messengers\Messengers::driver($instance->channel);
+            $remote = substr((string) $contact->contact, 3);
+            if (!str_starts_with((string) $contact->contact, $driver->prefix() . ':') || $remote === '') {
+                throw new \RuntimeException('Contact is not a ' . $driver->label() . ' chat.');
+            }
+            $chat = \App\Models\Chat::where('instance_id', $instance->id)->where('remote_jid', $contact->contact)->first();
+            if ($chat && !\App\Services\Channels\ReplyWindow::isOpen($chat)) {
+                throw new \RuntimeException(\App\Services\Channels\ReplyWindow::closedMessage($instance->channel));
+            }
+
+            $messageId = $remote . ':' . $driver->send($instance, $remote, (string) $aiMessage->content);
+            $aiMessage->update(['status' => 'sent', 'channel_message_id' => $messageId]);
+            if ($aiMessage->session) {
+                $aiMessage->session->update(['last_outbound_at' => now()]);
+            }
+            if ($chat) {
+                $message = \App\Models\ChatMessage::create([
+                    'chat_id' => $chat->id, 'instance_id' => $instance->id, 'user_id' => $instance->user_id,
+                    'message_id' => $messageId, 'from_me' => true, 'source' => $aiMessage->provider === 'auto' ? 'auto' : 'ai', 'type' => 'text', 'body' => $aiMessage->content,
+                    'status' => 'sent', 'message_timestamp' => now(),
+                ]);
+                app(\App\Services\Chat\ChatMessageRecorder::class)->touchChat($chat, $message, true);
+            }
+        } catch (\Throwable $e) {
+            Log::error('SendAiReplyJob (messenger) failed: ' . $e->getMessage());
+            $aiMessage->update(['status' => 'error', 'error' => mb_substr($e->getMessage(), 0, 600)]);
         }
     }
 

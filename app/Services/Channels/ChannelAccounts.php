@@ -300,13 +300,54 @@ class ChannelAccounts
         }
     }
 
+    // ---- Viber / VK / WeChat / MAX / RCS ----------------------------------------------------------------------------
+
+    /** @throws ChannelException */
+    public function connectMessenger(User $user, string $channel, array $credentials): Instance
+    {
+        $driver = \App\Services\Messengers\Messengers::driver($channel);
+        try {
+            $info = $driver->connect($credentials);
+        } catch (\App\Services\Messengers\MessengerException $e) {
+            throw new ChannelException($e->getMessage());
+        }
+
+        if (Instance::where('channel', $channel)->where('ext_id', $info['ext_id'])->where('ext_username', $info['username'])->exists()) {
+            throw new ChannelException(__('This account is already connected.'));
+        }
+
+        app(Entitlements::class)->authorizeUsage($user, 'instances');
+
+        $instance = $user->instances()->create([
+            'name' => mb_substr($info['name'], 0, 120), 'instance_name' => $channel . '-' . $user->id . '-' . Str::lower(Str::random(8)),
+            'status' => 'connected', 'channel' => $channel, 'ext_token' => $info['ext_token'], 'ext_id' => $info['ext_id'],
+            'ext_username' => mb_substr($info['username'], 0, 120), 'ext_secret' => bin2hex(random_bytes(20)), 'ext_extra' => $info['ext_extra'],
+        ]);
+
+        try {
+            $driver->register($instance);
+        } catch (\App\Services\Messengers\MessengerException $e) {
+            $instance->delete();
+
+            throw new ChannelException($e->getMessage());
+        }
+
+        return $instance;
+    }
+
     // ---- common ------------------------------------------------------------------------------------------------------
 
     /** Renews tokens / webhook of a Telegram, Instagram, Facebook or TikTok account. @throws ChannelException */
     public function renew(Instance $instance): void
     {
         try {
-            if ($instance->isTelegram()) {
+            if ($instance->isMessenger()) {
+                try {
+                    \App\Services\Messengers\Messengers::driver($instance->channel)->register($instance);
+                } catch (\App\Services\Messengers\MessengerException $e) {
+                    throw new ChannelException($e->getMessage());
+                }
+            } elseif ($instance->isTelegram()) {
                 $this->registerTelegramWebhook($instance);
             } elseif ($instance->isInstagram()) {
                 $client = InstagramClient::for($instance);
@@ -342,7 +383,9 @@ class ChannelAccounts
     public function remove(Instance $instance): void
     {
         try {
-            if ($instance->isTelegram()) {
+            if ($instance->isMessenger()) {
+                \App\Services\Messengers\Messengers::driver($instance->channel)->unregister($instance);
+            } elseif ($instance->isTelegram()) {
                 TelegramClient::for($instance)->deleteWebhook();
             } elseif ($instance->isInstagram()) {
                 InstagramClient::for($instance)->unsubscribe();

@@ -172,6 +172,14 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         Route::delete('/{instance}', [$tg, 'destroy'])->name('destroy');
     });
 
+    Route::prefix('messengers')->name('messengers.')->group(function () {
+        $mc = \App\Http\Controllers\MessengerController::class;
+        Route::get('/', [$mc, 'index'])->name('index');
+        Route::post('/{channel}', [$mc, 'store'])->name('store')->whereIn('channel', \App\Services\Messengers\Messengers::KEYS)->middleware('throttle:10,1');
+        Route::post('/{instance}/reconnect', [$mc, 'reconnect'])->name('reconnect')->whereNumber('instance');
+        Route::delete('/{instance}', [$mc, 'destroy'])->name('destroy')->whereNumber('instance');
+    });
+
     Route::get('/reports', [\App\Http\Controllers\ReportsController::class, 'index'])->name('reports.index');
     Route::get('/reports/data/{key}', [\App\Http\Controllers\ReportsController::class, 'data'])->name('reports.data');
     Route::post('/dashboard/layout', [\App\Http\Controllers\HomeController::class, 'saveLayout'])->name('dashboard.layout');

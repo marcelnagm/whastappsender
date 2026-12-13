@@ -81,7 +81,27 @@ Estão em **Relatórios**, na API REST e como ferramentas MCP, respeitando as pe
 ![Resolução pela IA](screenshots/report-ai.png)
 ![Receita da plataforma](screenshots/report-revenue.png)
 
-## 3. Rodar o demo e refazer os screenshots
+## 3. Mais relatórios, comparação, exportação e reunião
+
+Oito relatórios novos (em *Relatórios*, `GET /api/v1/analytics/...`, ferramentas MCP de mesmo nome): efetividade das mensagens, produtos mais vendidos, gargalos por etapa, retorno por origem (com custos informados), assuntos das conversas, previsão por etapa, recompra e qualidade do atendimento.
+
+![Efetividade das mensagens](screenshots/report-messages.png)
+![Produtos](screenshots/report-products.png)
+![Gargalos](screenshots/report-bottlenecks.png)
+![Retorno por origem](screenshots/report-source-roi.png)
+![Assuntos](screenshots/report-topics.png)
+![Previsão por etapa](screenshots/report-stage-forecast.png)
+![Recompra](screenshots/report-repurchase.png)
+![Qualidade do atendimento](screenshots/report-quality.png)
+
+- **Comparar períodos:** `?compare=previous|year`. **Exportar:** CSV ou PDF. **Agendar:** envio por e-mail (diário, semanal, mensal).
+- **Reunião semanal** (`/weekly-review`): pontos de pauta, números contra a semana anterior e destaques, pronta para imprimir.
+- **Personalizar o dashboard:** reordenar e ocultar blocos por pessoa. **Resumo diário e alertas:** briefing por e-mail/WhatsApp e avisos no sino. **Meu mês:** meta e posição do vendedor. **Rascunhos para leads frios:** a IA sugere a mensagem de retomada.
+
+![Reunião semanal](screenshots/weekly-review.png)
+![Personalizar dashboard](screenshots/dashboard-customize.png)
+
+## 4. Rodar o demo e refazer os screenshots
 
 ```bash
 export DEMO_MODE=true

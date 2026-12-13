@@ -92,7 +92,42 @@ All reports are on **Reports**, in the REST API and as MCP tools, and respect th
 ![AI resolution](screenshots/report-ai.png)
 ![Platform revenue](screenshots/report-revenue.png)
 
-## 3. Run the demo and regenerate the screenshots
+## 3. More reports, comparison, export and meetings
+
+Eight more reports (all under *Reports*, `GET /api/v1/analytics/...`, MCP tools of the same name):
+
+| Report | Question it answers |
+|---|---|
+| Message effectiveness | Which messages and templates get replies |
+| Top products | What sells, with value and share |
+| Stage bottlenecks | Where deals stay longer than usual |
+| Source ROI | Return per lead source, with the costs you inform (`source-costs`) |
+| Conversation topics | What customers talk about, and what is rising |
+| Stage forecast | Expected revenue by pipeline stage |
+| Repurchase | Who is due to buy again |
+| Service quality | First-reply time, answered rate, CSAT per attendant |
+
+![Message effectiveness](screenshots/report-messages.png)
+![Top products](screenshots/report-products.png)
+![Stage bottlenecks](screenshots/report-bottlenecks.png)
+![Source ROI](screenshots/report-source-roi.png)
+![Topics](screenshots/report-topics.png)
+![Stage forecast](screenshots/report-stage-forecast.png)
+![Repurchase](screenshots/report-repurchase.png)
+![Service quality](screenshots/report-quality.png)
+
+- **Compare periods:** `?compare=previous|year` shows the change against the previous period or the same dates a year ago (`compare_report`).
+- **Export:** CSV or PDF of any report (`export_report`).
+- **Scheduled reports:** e-mailed daily/weekly/monthly (`list/create/delete_report_schedule`; hourly command `reports:send-scheduled`).
+- **Weekly meeting** (`/weekly-review`, `get_weekly_review`): talking points, numbers vs previous week, highlights, printable.
+- **Customize the dashboard:** reorder and hide sections per person (`get/set_dashboard_layout`).
+- **Daily summary and alerts:** the briefing by e-mail/WhatsApp each morning; alerts in the bell (`get/update_summary_settings`, `send_daily_summary_now`).
+- **My month:** the person's own goal and ranking. **Cold-lead drafts:** AI drafts a follow-up per cold lead (`draft_cold_lead_replies`).
+
+![Weekly meeting](screenshots/weekly-review.png)
+![Customize dashboard](screenshots/dashboard-customize.png)
+
+## 4. Run the demo and regenerate the screenshots
 
 ```bash
 export DEMO_MODE=true

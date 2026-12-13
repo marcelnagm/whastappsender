@@ -98,6 +98,10 @@ class ToolRegistry
             self::tool('list_channels', 'List connected channel accounts (telegram, instagram, tiktok, whatsapp).', [
                 'channel' => ['type' => 'string', 'enum' => ['whatsapp', 'telegram', 'instagram', 'facebook', 'tiktok', 'email']],
             ]),
+            self::tool('connect_messenger_channel', 'Connect Viber, VK, WeChat, MAX or RCS (Infobip). Viber/VK/MAX: token. WeChat: app_id + token (AppSecret). RCS: base_url + token (API key) + sender.', [
+                'channel' => ['type' => 'string', 'enum' => ['viber', 'vk', 'wechat', 'max', 'rcs']],
+                'token' => ['type' => 'string'], 'app_id' => ['type' => 'string'], 'base_url' => ['type' => 'string'], 'sender' => ['type' => 'string'],
+            ], ['channel', 'token']),
             self::tool('connect_telegram_bot', 'Connect a Telegram bot with its BotFather token.', [
                 'token' => ['type' => 'string'],
             ], ['token']),
@@ -490,6 +494,7 @@ class ToolRegistry
             'check_unresponsive_contacts' => [\App\Http\Controllers\Api\ContactController::class, 'checkUnresponsive'],
 
             'list_channels' => [\App\Http\Controllers\Api\ChannelController::class, 'index'],
+            'connect_messenger_channel' => [\App\Http\Controllers\Api\ChannelController::class, 'connectMessenger'],
             'connect_telegram_bot' => [\App\Http\Controllers\Api\ChannelController::class, 'connectTelegram'],
             'connect_instagram_account' => [\App\Http\Controllers\Api\ChannelController::class, 'connectInstagram'],
             'connect_facebook_page' => [\App\Http\Controllers\Api\ChannelController::class, 'connectFacebook'],
