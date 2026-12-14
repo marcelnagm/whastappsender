@@ -41,10 +41,10 @@
               <td class="fw-semibold">{{ $a->name }}<div class="small text-muted">{{ $a->ext_username }}</div></td>
               <td><i class="bi {{ $d->icon() }} me-1"></i>{{ $d->label() }}</td>
               <td class="small">
-                @if (in_array($a->channel, ['wechat', 'rcs'], true))
-                  <code class="user-select-all">{{ $d->webhookUrl($a, $a->channel === 'rcs') }}</code>
+                @if (in_array($a->channel, ['wechat', 'rcs', 'sms_twilio', 'sms_telnyx'], true))
+                  <code class="user-select-all">{{ $d->webhookUrl($a, $a->channel !== 'wechat') }}</code>
                   @if ($a->channel === 'wechat')<div class="text-muted">{{ __('Token') }}: <code class="user-select-all">{{ $a->ext_secret }}</code></div>@endif
-                  <div class="text-muted">{{ $a->channel === 'wechat' ? __('Paste both in the WeChat Official Account console (server configuration, plaintext mode).') : __('Configure this inbound URL in your Infobip portal.') }}</div>
+                  <div class="text-muted">{{ $a->channel === 'wechat' ? __('Paste both in the WeChat Official Account console (server configuration, plaintext mode).') : __('Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).') }}</div>
                 @else
                   <span class="text-muted">{{ __('Registered automatically') }}</span>
                 @endif

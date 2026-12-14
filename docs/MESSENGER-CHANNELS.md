@@ -19,3 +19,12 @@ REST: `POST /api/v1/channels/messenger/{channel}` with `token` (+ `app_id` for W
 
 ## Limits
 Text only (media shows as a placeholder, sending media is refused), no groups, no campaigns, no typing indicator. MAX and Infobip calls were written from public SDK knowledge and not verified against live documentation: validate with a real account. Credentials are stored encrypted (`ext_token`, `ext_extra`).
+
+## SMS (Twilio and Telnyx)
+
+| Channel | Credentials | Inbound security | Webhook |
+|---|---|---|---|
+| `sms_twilio` | Account SID + Auth Token + sender (number or Messaging Service SID) | secret in URL + `X-Twilio-Signature` (HMAC-SHA1) | manual: number's "A message comes in" |
+| `sms_telnyx` | API v2 key + sender number | secret in URL (`?s=`) | manual: messaging profile webhook |
+
+Both use contact prefix `sm:` (E.164 number) and the channel name **sms**. Twilio was picked as the most popular API and Telnyx as the cheapest per segment (own network). Segmenting and carrier fees are billed by the provider; long replies are split by the carrier. Sender registration (10DLC, alphanumeric IDs, Brazil sender rules) is the customer's responsibility with the provider.

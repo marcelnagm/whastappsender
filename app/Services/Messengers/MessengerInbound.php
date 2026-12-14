@@ -36,7 +36,7 @@ class MessengerInbound
 
         $contact = Contact::where('user_id', $instance->user_id)->where('contact', $jid)->first();
         if (!$contact) {
-            $contact = Contact::create(['user_id' => $instance->user_id, 'contact' => $jid, 'name' => $name, 'status' => $instance->channel]);
+            $contact = Contact::create(['user_id' => $instance->user_id, 'contact' => $jid, 'name' => $name, 'status' => $driver->contactChannel()]);
         } elseif ($name && !$contact->name) {
             $contact->update(['name' => $name]);
         }

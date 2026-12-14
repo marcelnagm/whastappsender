@@ -2758,5 +2758,13 @@
     "AppSecret": "AppSecret",
     "Infobip base URL (https://xxxxx.api.infobip.com)": "Infobip बेस URL (https://xxxxx.api.infobip.com)",
     "RCS sender": "RCS प्रेषक",
-    "MAX bot token": "MAX bot token"
+    "MAX bot token": "MAX bot token",
+    "Invalid Twilio Account SID.": "अवैध Twilio Account SID.",
+    "Sender must be a number like +15551234567 or a Messaging Service SID.": "प्रेषक +15551234567 सारखा क्रमांक किंवा Messaging Service SID असणे आवश्यक आहे.",
+    "Twilio Account SID": "Twilio Account SID",
+    "Twilio Auth Token": "Twilio Auth Token",
+    "Sender number (+15551234567) or Messaging Service SID": "प्रेषक क्रमांक (+15551234567) किंवा Messaging Service SID",
+    "Telnyx API key": "Telnyx API key",
+    "Sender number (+15551234567)": "प्रेषक क्रमांक (+15551234567)",
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "हा इनबाउंड URL प्रदात्याच्या पोर्टलमध्ये कॉन्फिगर करा (RCS: Infobip, SMS: क्रमांक किंवा messaging profile)."
 }

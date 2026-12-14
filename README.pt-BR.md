@@ -107,3 +107,5 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 > Novidades (seções 47 e 48 do README.md): comparar períodos nos relatórios, exportar CSV/PDF, relatórios agendados por e-mail, modo reunião semanal (`/weekly-review`), rascunho de resposta por IA para leads frios (com aprovação), resumo diário (e-mail/WhatsApp), alertas proativos, painel configurável e card "Meu mês". Tudo também por API e MCP.
 
 > Novos canais (seção 49 do README.md): Viber, VK, WeChat, MAX e RCS (via Infobip) como contas de texto no Chat, IA, CRM e relatórios. Conectar em Canais > Viber, VK, WeChat, MAX, RCS, por `POST /api/v1/channels/messenger/{canal}` ou pela ferramenta MCP `connect_messenger_channel`. Só texto; o cliente escreve primeiro; sem campanhas. Rode `php artisan migrate`.
+
+> SMS (seção 50 do README.md): Twilio (mais popular) e Telnyx (mais barato) como contas de texto no Chat e na IA, conectadas em Canais, por `POST /api/v1/channels/messenger/sms_twilio|sms_telnyx` ou pela ferramenta MCP `connect_messenger_channel`. O cliente escreve primeiro; sem campanhas.

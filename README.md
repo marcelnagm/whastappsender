@@ -1537,6 +1537,13 @@ Five new text channels, each an account (`instances.channel` = `viber|vk|wechat|
 - MAX and Infobip endpoints were written from public SDKs and could not be checked against the live docs here: test with a real account before relying on them.
 - Details: `docs/MESSENGER-CHANNELS.md`. Tests: `MessengerChannelsTest`. Run `php artisan migrate` (columns `ext_*` on `instances`).
 
+### 50. SMS channel: Twilio and Telnyx
+SMS conversations as two more accounts (`sms_twilio`, `sms_telnyx`) of the same messenger framework (§49): contacts are `sm:+<number>` with channel **SMS** in statistics, Mission Control, filters (`channel=sms`) and identity linking; Chat and AI agents answer by SMS. Text only, no campaigns, and the customer writes first (carriers handle STOP/opt-out).
+- **Why these two** (research, Dec 2026): **Twilio** is the most widely used SMS API (reference docs, best coverage, about US$0.06/SMS to Brazil); **Telnyx** owns its carrier network and is among the cheapest (about US$0.004/SMS in the US and US$0.04 to Brazil, plus carrier fees). Prices change: confirm with each provider.
+- **Connect** at *Channels > Viber, VK, WeChat, MAX, RCS* (the page lists them too), `POST /api/v1/channels/messenger/sms_twilio` (`account_sid`, `token`, `from` = number or Messaging Service SID) or `.../sms_telnyx` (`token`, `from`), or the MCP tool `connect_messenger_channel`. Credentials are validated against the provider and stored encrypted.
+- **Inbound:** paste the URL shown in the table (it carries a secret) into the provider: Twilio number "A message comes in" webhook (also checked with `X-Twilio-Signature`; WhatsApp senders are ignored), Telnyx messaging profile webhook.
+- Docs: `docs/MESSENGER-CHANNELS.md`. Tests: `SmsChannelsTest`.
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

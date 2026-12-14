@@ -23,7 +23,7 @@ class MissionControl
     public const CHANNEL_LABELS = [
         'whatsapp' => ['WhatsApp', 'bi-whatsapp'], 'telegram' => ['Telegram', 'bi-telegram'], 'instagram' => ['Instagram', 'bi-instagram'],
         'facebook' => ['Facebook', 'bi-facebook'], 'tiktok' => ['TikTok', 'bi-tiktok'], 'email' => ['E-mail', 'bi-envelope-at'], 'webchat' => ['Website chat', 'bi-chat-dots'],
-        'viber' => ['Viber', 'bi-telephone'], 'vk' => ['VK', 'bi-chat-square-text'], 'wechat' => ['WeChat', 'bi-wechat'], 'max' => ['MAX', 'bi-chat-heart'], 'rcs' => ['RCS', 'bi-phone'],
+        'viber' => ['Viber', 'bi-telephone'], 'vk' => ['VK', 'bi-chat-square-text'], 'wechat' => ['WeChat', 'bi-wechat'], 'max' => ['MAX', 'bi-chat-heart'], 'rcs' => ['RCS', 'bi-phone'], 'sms' => ['SMS', 'bi-chat-text'],
     ];
 
     /**

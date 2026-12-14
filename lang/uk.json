@@ -2758,5 +2758,13 @@
     "AppSecret": "AppSecret",
     "Infobip base URL (https://xxxxx.api.infobip.com)": "Базова URL-адреса Infobip (https://xxxxx.api.infobip.com)",
     "RCS sender": "Відправник RCS",
-    "MAX bot token": "Токен бота MAX"
+    "MAX bot token": "Токен бота MAX",
+    "Invalid Twilio Account SID.": "Недійсний SID облікового запису Twilio.",
+    "Sender must be a number like +15551234567 or a Messaging Service SID.": "Відправник має бути номером, наприклад +15551234567, або SID служби повідомлень.",
+    "Twilio Account SID": "SID облікового запису Twilio",
+    "Twilio Auth Token": "Токен автентифікації Twilio",
+    "Sender number (+15551234567) or Messaging Service SID": "Номер відправника (+15551234567) або SID служби повідомлень",
+    "Telnyx API key": "Ключ API Telnyx",
+    "Sender number (+15551234567)": "Номер відправника (+15551234567)",
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Налаштуйте цю вхідну URL-адресу в порталі провайдера (RCS: Infobip, SMS: номер або профіль повідомлень)."
 }

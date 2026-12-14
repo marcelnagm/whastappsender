@@ -15,6 +15,12 @@ abstract class MessengerDriver
 
     abstract public function label(): string;
 
+    /** channel written on contacts / statistics (SMS providers share "sms") */
+    public function contactChannel(): string
+    {
+        return $this->key();
+    }
+
     /** jid prefix without colon */
     abstract public function prefix(): string;
 

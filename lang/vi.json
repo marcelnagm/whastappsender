@@ -2758,5 +2758,13 @@
     "AppSecret": "AppSecret",
     "Infobip base URL (https://xxxxx.api.infobip.com)": "URL cơ sở Infobip (https://xxxxx.api.infobip.com)",
     "RCS sender": "Người gửi RCS",
-    "MAX bot token": "Token bot MAX"
+    "MAX bot token": "Token bot MAX",
+    "Invalid Twilio Account SID.": "Twilio Account SID không hợp lệ.",
+    "Sender must be a number like +15551234567 or a Messaging Service SID.": "Người gửi phải là số như +15551234567 hoặc Messaging Service SID.",
+    "Twilio Account SID": "Twilio Account SID",
+    "Twilio Auth Token": "Twilio Auth Token",
+    "Sender number (+15551234567) or Messaging Service SID": "Số người gửi (+15551234567) hoặc Messaging Service SID",
+    "Telnyx API key": "Khóa API Telnyx",
+    "Sender number (+15551234567)": "Số người gửi (+15551234567)",
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Cấu hình URL đến này trong cổng nhà cung cấp (RCS: Infobip, SMS: số hoặc messaging profile)."
 }

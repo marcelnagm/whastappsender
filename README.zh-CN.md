@@ -98,3 +98,5 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 > 新功能（README.md 第 47、48 节）：报表周期对比、CSV/PDF 导出、定时邮件报表、每周会议页面、冷线索 AI 回复草稿（需审批）、每日摘要、主动提醒、可定制仪表盘和“我的本月”。均支持 API 与 MCP。
 
 > 新渠道（README.md 第 49 节）：Viber、VK、微信、MAX 和 RCS（通过 Infobip），作为文本账号接入聊天、AI、CRM 和报表。在“渠道 > Viber, VK, WeChat, MAX, RCS”、`POST /api/v1/channels/messenger/{channel}` 或 MCP 工具 `connect_messenger_channel` 中连接。仅文本；客户先发消息；不支持群发活动。请运行 `php artisan migrate`。
+
+> 短信（README.md 第 50 节）：Twilio（最常用）和 Telnyx（最便宜）作为文本账号接入聊天和 AI，可通过 `POST /api/v1/channels/messenger/sms_twilio|sms_telnyx` 或 MCP 工具 `connect_messenger_channel` 连接。客户先发消息；不支持群发活动。

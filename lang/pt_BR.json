@@ -2758,5 +2758,13 @@
     "AppSecret": "AppSecret",
     "Infobip base URL (https://xxxxx.api.infobip.com)": "URL base do Infobip (https://xxxxx.api.infobip.com)",
     "RCS sender": "Remetente RCS",
-    "MAX bot token": "Token do bot MAX"
+    "MAX bot token": "Token do bot MAX",
+    "Invalid Twilio Account SID.": "Twilio Account SID inválido.",
+    "Sender must be a number like +15551234567 or a Messaging Service SID.": "O remetente deve ser um número como +15551234567 ou um SID de Messaging Service.",
+    "Twilio Account SID": "Twilio Account SID",
+    "Twilio Auth Token": "Twilio Auth Token",
+    "Sender number (+15551234567) or Messaging Service SID": "Número do remetente (+15551234567) ou SID do Messaging Service",
+    "Telnyx API key": "Chave de API da Telnyx",
+    "Sender number (+15551234567)": "Número do remetente (+15551234567)",
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Configure esta URL de entrada no portal do provedor (RCS: Infobip; SMS: o número ou o perfil de mensagens)."
 }

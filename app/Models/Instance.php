@@ -127,13 +127,13 @@ class Instance extends Model
 
     public function channelLabel(): string
     {
-        return ['viber' => 'Viber', 'vk' => 'VK', 'wechat' => 'WeChat', 'max' => 'MAX', 'rcs' => 'RCS', 'telegram' => 'Telegram', 'instagram' => 'Instagram', 'tiktok' => 'TikTok', 'facebook' => 'Facebook', 'email' => 'Email', 'webchat' => 'Web chat'][$this->channel] ?? 'WhatsApp';
+        return ['sms_twilio' => 'SMS (Twilio)', 'sms_telnyx' => 'SMS (Telnyx)', 'viber' => 'Viber', 'vk' => 'VK', 'wechat' => 'WeChat', 'max' => 'MAX', 'rcs' => 'RCS', 'telegram' => 'Telegram', 'instagram' => 'Instagram', 'tiktok' => 'TikTok', 'facebook' => 'Facebook', 'email' => 'Email', 'webchat' => 'Web chat'][$this->channel] ?? 'WhatsApp';
     }
 
     /** True for numbers served by the Evolution API (the default channel). */
     public function isWhatsapp(): bool
     {
-        return !in_array($this->channel, ['viber', 'vk', 'wechat', 'max', 'rcs', 'telegram', 'instagram', 'tiktok', 'facebook', 'email', 'webchat'], true);
+        return !in_array($this->channel, ['viber', 'vk', 'wechat', 'max', 'rcs', 'sms_twilio', 'sms_telnyx', 'telegram', 'instagram', 'tiktok', 'facebook', 'email', 'webchat'], true);
     }
 
     /** whatsapp | telegram | instagram */

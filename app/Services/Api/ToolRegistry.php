@@ -98,9 +98,9 @@ class ToolRegistry
             self::tool('list_channels', 'List connected channel accounts (telegram, instagram, tiktok, whatsapp).', [
                 'channel' => ['type' => 'string', 'enum' => ['whatsapp', 'telegram', 'instagram', 'facebook', 'tiktok', 'email']],
             ]),
-            self::tool('connect_messenger_channel', 'Connect Viber, VK, WeChat, MAX or RCS (Infobip). Viber/VK/MAX: token. WeChat: app_id + token (AppSecret). RCS: base_url + token (API key) + sender.', [
-                'channel' => ['type' => 'string', 'enum' => ['viber', 'vk', 'wechat', 'max', 'rcs']],
-                'token' => ['type' => 'string'], 'app_id' => ['type' => 'string'], 'base_url' => ['type' => 'string'], 'sender' => ['type' => 'string'],
+            self::tool('connect_messenger_channel', 'Connect Viber, VK, WeChat, MAX or RCS (Infobip), SMS via Twilio (account_sid + token + from) or Telnyx (token + from). Viber/VK/MAX: token. WeChat: app_id + token (AppSecret). RCS: base_url + token (API key) + sender.', [
+                'channel' => ['type' => 'string', 'enum' => ['viber', 'vk', 'wechat', 'max', 'rcs', 'sms_twilio', 'sms_telnyx']],
+                'token' => ['type' => 'string'], 'app_id' => ['type' => 'string'], 'base_url' => ['type' => 'string'], 'sender' => ['type' => 'string'], 'account_sid' => ['type' => 'string'], 'from' => ['type' => 'string'],
             ], ['channel', 'token']),
             self::tool('connect_telegram_bot', 'Connect a Telegram bot with its BotFather token.', [
                 'token' => ['type' => 'string'],

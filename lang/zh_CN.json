@@ -2758,5 +2758,13 @@
     "AppSecret": "AppSecret",
     "Infobip base URL (https://xxxxx.api.infobip.com)": "Infobip 基础 URL（https://xxxxx.api.infobip.com）",
     "RCS sender": "RCS 发送方",
-    "MAX bot token": "MAX 机器人令牌"
+    "MAX bot token": "MAX 机器人令牌",
+    "Invalid Twilio Account SID.": "Twilio Account SID 无效。",
+    "Sender must be a number like +15551234567 or a Messaging Service SID.": "发送方必须是类似 +15551234567 的号码，或 Messaging Service SID。",
+    "Twilio Account SID": "Twilio Account SID",
+    "Twilio Auth Token": "Twilio Auth Token",
+    "Sender number (+15551234567) or Messaging Service SID": "发送方号码（+15551234567）或 Messaging Service SID",
+    "Telnyx API key": "Telnyx API 密钥",
+    "Sender number (+15551234567)": "发送方号码（+15551234567）",
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "请在服务商门户中配置此入站 URL（RCS：Infobip；SMS：号码或消息配置文件）。"
 }

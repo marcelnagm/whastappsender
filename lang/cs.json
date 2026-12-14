@@ -2758,5 +2758,13 @@
     "AppSecret": "AppSecret",
     "Infobip base URL (https://xxxxx.api.infobip.com)": "Základní URL Infobip (https://xxxxx.api.infobip.com)",
     "RCS sender": "Odesílatel RCS",
-    "MAX bot token": "Token bota MAX"
+    "MAX bot token": "Token bota MAX",
+    "Invalid Twilio Account SID.": "Neplatný SID účtu Twilio.",
+    "Sender must be a number like +15551234567 or a Messaging Service SID.": "Odesílatel musí být číslo, například +15551234567, nebo SID služby zasílání zpráv.",
+    "Twilio Account SID": "SID účtu Twilio",
+    "Twilio Auth Token": "Autentizační token Twilio",
+    "Sender number (+15551234567) or Messaging Service SID": "Číslo odesílatele (+15551234567) nebo SID služby zasílání zpráv",
+    "Telnyx API key": "Klíč API Telnyx",
+    "Sender number (+15551234567)": "Číslo odesílatele (+15551234567)",
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Nastavte tuto příchozí URL v portálu poskytovatele (RCS: Infobip, SMS: číslo nebo profil zasílání zpráv)."
 }

@@ -2758,5 +2758,13 @@
     "AppSecret": "AppSecret",
     "Infobip base URL (https://xxxxx.api.infobip.com)": "Infobip alap URL (https://xxxxx.api.infobip.com)",
     "RCS sender": "RCS feladó",
-    "MAX bot token": "MAX bot token"
+    "MAX bot token": "MAX bot token",
+    "Invalid Twilio Account SID.": "Érvénytelen Twilio fiók SID.",
+    "Sender must be a number like +15551234567 or a Messaging Service SID.": "A küldőnek számnak kell lennie, például +15551234567, vagy Messaging Service SID-nek.",
+    "Twilio Account SID": "Twilio fiók SID",
+    "Twilio Auth Token": "Twilio hitelesítési token",
+    "Sender number (+15551234567) or Messaging Service SID": "Küldőszám (+15551234567) vagy Messaging Service SID",
+    "Telnyx API key": "Telnyx API-kulcs",
+    "Sender number (+15551234567)": "Küldőszám (+15551234567)",
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Állítsa be ezt a bejövő URL-t a szolgáltató portálján (RCS: Infobip, SMS: a szám vagy az üzenetprofil)."
 }

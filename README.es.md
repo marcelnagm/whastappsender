@@ -107,3 +107,5 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 > Novedades (secciones 47 y 48 de README.md): comparar períodos, exportar CSV/PDF, informes programados por e-mail, reunión semanal, borrador de respuesta por IA para leads fríos (con aprobación), resumen diario, alertas proactivas, panel configurable y "Mi mes". También por API y MCP.
 
 > Nuevos canales (sección 49 de README.md): Viber, VK, WeChat, MAX y RCS (vía Infobip) como cuentas de texto en el Chat, la IA, el CRM y los informes. Se conectan en Canales > Viber, VK, WeChat, MAX, RCS, con `POST /api/v1/channels/messenger/{canal}` o la herramienta MCP `connect_messenger_channel`. Solo texto; el cliente escribe primero; sin campañas. Ejecuta `php artisan migrate`.
+
+> SMS (sección 50 de README.md): Twilio (el más popular) y Telnyx (el más económico) como cuentas de texto en el Chat y la IA, con `POST /api/v1/channels/messenger/sms_twilio|sms_telnyx` o la herramienta MCP `connect_messenger_channel`. El cliente escribe primero; sin campañas.

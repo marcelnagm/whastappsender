@@ -2758,5 +2758,13 @@
     "AppSecret": "AppSecret",
     "Infobip base URL (https://xxxxx.api.infobip.com)": "Infobip ベースURL (https://xxxxx.api.infobip.com)",
     "RCS sender": "RCS 送信者",
-    "MAX bot token": "MAX ボットトークン"
+    "MAX bot token": "MAX ボットトークン",
+    "Invalid Twilio Account SID.": "無効な Twilio Account SID です。",
+    "Sender must be a number like +15551234567 or a Messaging Service SID.": "送信者は +15551234567 のような番号、または Messaging Service SID である必要があります。",
+    "Twilio Account SID": "Twilio Account SID",
+    "Twilio Auth Token": "Twilio Auth Token",
+    "Sender number (+15551234567) or Messaging Service SID": "送信者番号 (+15551234567) または Messaging Service SID",
+    "Telnyx API key": "Telnyx API キー",
+    "Sender number (+15551234567)": "送信者番号 (+15551234567)",
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "このインバウンド URL をプロバイダーのポータルで設定してください (RCS: Infobip、SMS: 番号またはメッセージングプロファイル)。"
 }

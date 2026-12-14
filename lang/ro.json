@@ -2758,5 +2758,13 @@
     "AppSecret": "AppSecret",
     "Infobip base URL (https://xxxxx.api.infobip.com)": "URL de bază Infobip (https://xxxxx.api.infobip.com)",
     "RCS sender": "Expeditor RCS",
-    "MAX bot token": "Token bot MAX"
+    "MAX bot token": "Token bot MAX",
+    "Invalid Twilio Account SID.": "SID-ul contului Twilio nu este valid.",
+    "Sender must be a number like +15551234567 or a Messaging Service SID.": "Expeditorul trebuie să fie un număr, de exemplu +15551234567, sau un SID de serviciu de mesagerie.",
+    "Twilio Account SID": "SID cont Twilio",
+    "Twilio Auth Token": "Token de autentificare Twilio",
+    "Sender number (+15551234567) or Messaging Service SID": "Număr expeditor (+15551234567) sau SID serviciu de mesagerie",
+    "Telnyx API key": "Cheie API Telnyx",
+    "Sender number (+15551234567)": "Număr expeditor (+15551234567)",
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Configurează acest URL de intrare în portalul furnizorului (RCS: Infobip, SMS: numărul sau profilul de mesagerie)."
 }

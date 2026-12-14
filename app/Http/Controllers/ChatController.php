@@ -674,10 +674,10 @@ class ChatController extends Controller
         $query = Contact::where('user_id', Auth::id())->where('id', '!=', $contact->id);
         if (\App\Services\Channels\ContactLinks::isChannelContact($contact)) {
             // looking for the WhatsApp contact of this person
-            $query->where(fn ($w) => $w->where('contact', 'not like', 'tg:%')->where('contact', 'not like', 'ig:%')->where('contact', 'not like', 'fb:%')->where('contact', 'not like', 'tt:%')->where('contact', 'not like', 'em:%')->where('contact', 'not like', 'wc:%')->where('contact', 'not like', 'vb:%')->where('contact', 'not like', 'vk:%')->where('contact', 'not like', 'wx:%')->where('contact', 'not like', 'mx:%')->where('contact', 'not like', 'rc:%'));
+            $query->where(fn ($w) => $w->where('contact', 'not like', 'tg:%')->where('contact', 'not like', 'ig:%')->where('contact', 'not like', 'fb:%')->where('contact', 'not like', 'tt:%')->where('contact', 'not like', 'em:%')->where('contact', 'not like', 'wc:%')->where('contact', 'not like', 'vb:%')->where('contact', 'not like', 'vk:%')->where('contact', 'not like', 'wx:%')->where('contact', 'not like', 'mx:%')->where('contact', 'not like', 'rc:%')->where('contact', 'not like', 'sm:%'));
         } else {
             // looking for the Telegram / Instagram / TikTok contact still unlinked
-            $query->whereNull('linked_contact_id')->where(fn ($w) => $w->where('contact', 'like', 'tg:%')->orWhere('contact', 'like', 'ig:%')->orWhere('contact', 'like', 'fb:%')->orWhere('contact', 'like', 'tt:%')->orWhere('contact', 'like', 'em:%')->orWhere('contact', 'like', 'wc:%')->orWhere('contact', 'like', 'vb:%')->orWhere('contact', 'like', 'vk:%')->orWhere('contact', 'like', 'wx:%')->orWhere('contact', 'like', 'mx:%')->orWhere('contact', 'like', 'rc:%'));
+            $query->whereNull('linked_contact_id')->where(fn ($w) => $w->where('contact', 'like', 'tg:%')->orWhere('contact', 'like', 'ig:%')->orWhere('contact', 'like', 'fb:%')->orWhere('contact', 'like', 'tt:%')->orWhere('contact', 'like', 'em:%')->orWhere('contact', 'like', 'wc:%')->orWhere('contact', 'like', 'vb:%')->orWhere('contact', 'like', 'vk:%')->orWhere('contact', 'like', 'wx:%')->orWhere('contact', 'like', 'mx:%')->orWhere('contact', 'like', 'rc:%')->orWhere('contact', 'like', 'sm:%'));
         }
         if ($q !== '') {
             $digits = preg_replace('/\D/', '', $q);

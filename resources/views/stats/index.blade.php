@@ -17,6 +17,7 @@
     'wechat'    => ['WeChat', 'bi-wechat', '#07c160'],
     'max'       => ['MAX', 'bi-chat-heart', '#8a2be2'],
     'rcs'       => ['RCS', 'bi-phone', '#1a73e8'],
+    'sms'       => ['SMS', 'bi-chat-text', '#fd7e14'],
   ];
   $fmt = function ($min) {
       if ($min === null) return '—';

@@ -96,6 +96,12 @@ class NewReportsTest extends TestCase
 
     // 1 ─ campaign performance ───────────────────────────────────────────────
 
+    protected function tearDown(): void
+    {
+        \Illuminate\Support\Carbon::setTestNow();
+        parent::tearDown();
+    }
+
     public function test_campaign_performance_counts_each_stage_and_who_answered(): void
     {
         DB::table('campaign')->insert([['id' => 1, 'name' => 'Black Friday', 'user_id' => $this->owner->id], ['id' => 2, 'name' => 'Aviso', 'user_id' => $this->owner->id]]);
@@ -146,6 +152,7 @@ class NewReportsTest extends TestCase
 
     public function test_send_health_weekly_failures_trend_and_risk(): void
     {
+        \Illuminate\Support\Carbon::setTestNow('2026-12-09 12:00:00'); // mid-week: week-boundary independent
         $c = $this->contact();
         $last = now()->subWeek();
         for ($i = 0; $i < 4; $i++) {
@@ -179,6 +186,7 @@ class NewReportsTest extends TestCase
 
     public function test_send_health_risk_levels_trend_and_empty(): void
     {
+        \Illuminate\Support\Carbon::setTestNow('2026-12-09 12:00:00'); // mid-week: week-boundary independent
         $this->assertSame('—', $this->card('health')['headline']);
         $this->assertNull(app(\App\Services\Analytics\SendHealth::class)->report($this->owner->id)['risk']);
         $c = $this->contact();
