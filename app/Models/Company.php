@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 /** An organization (B2B account) that groups contacts and deals. */
 class Company extends Model
 {
-    protected $fillable = ['user_id', 'name', 'domain', 'phone', 'industry', 'notes'];
+    protected $fillable = ['parent_id', 'user_id', 'name', 'domain', 'phone', 'industry', 'notes'];
 
     public function contacts()
     {

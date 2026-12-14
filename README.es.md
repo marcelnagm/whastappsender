@@ -113,3 +113,5 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 > Medios en los demás canales (sección 51 de README.md): adjuntos del agente en Viber, VK, WeChat, MAX, RCS y SMS (MMS) con la misma lógica de WhatsApp: archivo guardado una vez en el disco por defecto (MinIO) y entregado por enlace firmado temporal o por subida; los adjuntos recibidos se descargan al mismo bucket.
 
 > Operaciones de ventas (sección 52 de README.md): reglas de asignación de leads (round-robin o menor carga), listas de precios con escalas por volumen, aprobación de descuentos antes de enviar la propuesta y tickets de soporte con plazo por prioridad. API `/api/v1/salesops/...` y herramientas MCP.
+
+> Cuentas, contratos y socios (sección 53 de README.md): jerarquía de empresas y roles de compra, contratos con firma en línea y renovaciones, objetos personalizados con permisos por campo, agenda iCal de solo lectura y socios con registro de oportunidades y comisiones. Solo API/MCP.

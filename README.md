@@ -2648,3 +2648,13 @@ All data is stored under `.docker/data/`. Back up these folders before redeployi
 **Legal Disclaimer:** SAMA Envios is a productivity tool. Its use must comply with Meta's guidelines and local data protection laws. We do not encourage SPAM.
 
 © SAMA Envios — Where Software Engineering meets Artificial Intelligence.
+
+### 53. Accounts, contracts, custom objects, calendar feed and partners
+
+API (`/api/v1/salesops/...`) and MCP tools only; there are no web screens for these features yet.
+
+- **Account hierarchy and buying roles:** companies get a `parent_id` (cycle-safe tree, `GET /salesops/companies/{id}/tree`); contacts get a buying role (decision maker, influencer, user, blocker...).
+- **Contracts and online signature:** contracts with value, term and auto-renew are sent as a public link `/c/{token}` where the customer signs or declines; the daily `contracts:renewals` command (07:30) flags contracts about to expire or renew.
+- **Custom objects and field permissions:** define your own objects with typed fields and records; per-role field permissions hide or make read-only fields in API/MCP responses.
+- **Calendar feed:** a read-only iCal feed (`/ical/{token}.ics`) with tasks and follow-ups, subscribable from Google Calendar/Outlook. Two-way OAuth sync is not included.
+- **Partners and commissions:** partner registry, deal registration through the public `POST /api/public/partner/registrations` (header `X-Partner-Key`) with approve/reject, and commissions generated automatically when a partner's deal is won (rate settings per account, mark as paid).

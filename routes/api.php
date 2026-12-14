@@ -60,6 +60,8 @@ Route::prefix('public/webchat')->group(function () {
 // Typebot flows call this (HTTP Request block) to hand the conversation to a person; the signed address is the credential
 Route::post('/public/typebot/handoff/{chat}/{sig}', [\App\Http\Controllers\TypebotController::class, 'handoff'])->whereNumber('chat')->where('sig', '[a-f0-9]{32}')->middleware('throttle:30,1')->name('typebot.handoff');
 
+Route::post('/public/partner/registrations', [\App\Http\Controllers\Api\PartnersController::class, 'registerPublic'])->middleware('throttle:30,1');
+
 Route::prefix('v1')->group(function () {
     Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
 
@@ -253,6 +255,35 @@ Route::prefix('v1')->group(function () {
         Route::get('/salesops/tickets/{ticket}', [\App\Http\Controllers\Api\SalesOpsController::class, 'ticket'])->whereNumber('ticket');
         Route::put('/salesops/tickets/{ticket}', [\App\Http\Controllers\Api\SalesOpsController::class, 'updateTicket'])->whereNumber('ticket');
         Route::post('/salesops/tickets/{ticket}/comments', [\App\Http\Controllers\Api\SalesOpsController::class, 'commentTicket'])->whereNumber('ticket');
+        // accounts, contracts, custom objects, calendar, partners and commissions
+        Route::get('/salesops/companies/{company}/tree', [\App\Http\Controllers\Api\AccountsController::class, 'companyTree'])->whereNumber('company');
+        Route::put('/salesops/companies/{company}/parent', [\App\Http\Controllers\Api\AccountsController::class, 'setCompanyParent'])->whereNumber('company');
+        Route::put('/salesops/contacts/{contact}/buying-role', [\App\Http\Controllers\Api\AccountsController::class, 'setBuyingRole'])->whereNumber('contact');
+        Route::get('/salesops/contracts', [\App\Http\Controllers\Api\AccountsController::class, 'contracts']);
+        Route::post('/salesops/contracts', [\App\Http\Controllers\Api\AccountsController::class, 'createContract']);
+        Route::get('/salesops/contracts/{contract}', [\App\Http\Controllers\Api\AccountsController::class, 'contract'])->whereNumber('contract');
+        Route::post('/salesops/contracts/{contract}/send', [\App\Http\Controllers\Api\AccountsController::class, 'sendContract'])->whereNumber('contract');
+        Route::post('/salesops/contracts/{contract}/cancel', [\App\Http\Controllers\Api\AccountsController::class, 'cancelContract'])->whereNumber('contract');
+        Route::get('/salesops/objects', [\App\Http\Controllers\Api\AccountsController::class, 'objects']);
+        Route::put('/salesops/objects', [\App\Http\Controllers\Api\AccountsController::class, 'defineObject']);
+        Route::delete('/salesops/objects/{key}', [\App\Http\Controllers\Api\AccountsController::class, 'deleteObject']);
+        Route::get('/salesops/objects/{key}/records', [\App\Http\Controllers\Api\AccountsController::class, 'records']);
+        Route::post('/salesops/objects/{key}/records', [\App\Http\Controllers\Api\AccountsController::class, 'createRecord']);
+        Route::put('/salesops/records/{record}', [\App\Http\Controllers\Api\AccountsController::class, 'updateRecord'])->whereNumber('record');
+        Route::delete('/salesops/records/{record}', [\App\Http\Controllers\Api\AccountsController::class, 'deleteRecord'])->whereNumber('record');
+        Route::get('/salesops/field-permissions', [\App\Http\Controllers\Api\AccountsController::class, 'fieldPermissions']);
+        Route::put('/salesops/field-permissions', [\App\Http\Controllers\Api\AccountsController::class, 'setFieldPermission']);
+        Route::get('/salesops/calendar', [\App\Http\Controllers\Api\AccountsController::class, 'calendarFeed']);
+        Route::get('/salesops/partners', [\App\Http\Controllers\Api\PartnersController::class, 'partners']);
+        Route::post('/salesops/partners', [\App\Http\Controllers\Api\PartnersController::class, 'createPartner']);
+        Route::put('/salesops/partners/{partner}', [\App\Http\Controllers\Api\PartnersController::class, 'updatePartner'])->whereNumber('partner');
+        Route::get('/salesops/partner-registrations', [\App\Http\Controllers\Api\PartnersController::class, 'registrations']);
+        Route::post('/salesops/partner-registrations/{registration}/approve', [\App\Http\Controllers\Api\PartnersController::class, 'approveRegistration'])->whereNumber('registration');
+        Route::post('/salesops/partner-registrations/{registration}/reject', [\App\Http\Controllers\Api\PartnersController::class, 'rejectRegistration'])->whereNumber('registration');
+        Route::get('/salesops/commissions', [\App\Http\Controllers\Api\PartnersController::class, 'commissions']);
+        Route::post('/salesops/commissions/{commission}/pay', [\App\Http\Controllers\Api\PartnersController::class, 'payCommission'])->whereNumber('commission');
+        Route::get('/salesops/commission-settings', [\App\Http\Controllers\Api\PartnersController::class, 'commissionSettings']);
+        Route::put('/salesops/commission-settings', [\App\Http\Controllers\Api\PartnersController::class, 'setCommissionSettings']);
         Route::get('/analytics/schedules', [\App\Http\Controllers\Api\AnalyticsController::class, 'schedules']);
         Route::post('/analytics/schedules', [\App\Http\Controllers\Api\AnalyticsController::class, 'createSchedule']);
         Route::delete('/analytics/schedules/{schedule}', [\App\Http\Controllers\Api\AnalyticsController::class, 'deleteSchedule']);

@@ -64,6 +64,20 @@ Route::prefix('p')->name('proposals.public.')->group(function () {
     Route::post('/{token}/decline', [$pp, 'decline'])->middleware('throttle:10,1')->name('decline');
 });
 
+// Public contract page (online signature) and the calendar feed: the long random token is the access
+Route::prefix('c')->name('contracts.public.')->group(function () {
+    $pc = \App\Http\Controllers\PublicContractController::class;
+    Route::get('/{token}', [$pc, 'show'])->name('show');
+    Route::post('/{token}/sign', [$pc, 'sign'])->middleware('throttle:10,1')->name('sign');
+    Route::post('/{token}/decline', [$pc, 'decline'])->middleware('throttle:10,1')->name('decline');
+});
+Route::get('/ical/{token}.ics', function (string $token) {
+    abort_unless(preg_match('/^[a-z0-9]{40}$/', $token), 404);
+    $user = \App\Models\User::whereIn('id', \App\Models\CalendarFeed::where('token', $token)->select('user_id'))->firstOrFail();
+
+    return response(app(\App\Services\Calendar\CalendarFeed::class)->build($user), 200, ['Content-Type' => 'text/calendar; charset=utf-8', 'X-Robots-Tag' => 'noindex']);
+})->middleware('throttle:60,1')->name('ical');
+
 // Public "stop receiving messages" page (signed per contact, no login; opening it changes nothing, the button does)
 Route::prefix('optout')->name('optout.')->group(function () {
     $oo = \App\Http\Controllers\OptOutController::class;

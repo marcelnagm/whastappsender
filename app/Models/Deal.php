@@ -17,6 +17,13 @@ class Deal extends Model
         static::saving(fn (Deal $d) => app(\App\Services\Pipeline\Renewals::class)->schedule($d));
         // a deal moves its person along the lifecycle (opportunity, customer)
         static::saved(function (Deal $d) {
+            if ($d->wasRecentlyCreated || $d->wasChanged('status')) {
+                try {
+                    app(\App\Services\Partners\Commissions::class)->onStatusChange($d);
+                } catch (\Throwable $e) {
+                    report($e); // commissions must never block closing a deal
+                }
+            }
             if ($d->wasRecentlyCreated || $d->wasChanged(['status', 'contact_id'])) {
                 app(\App\Services\Contacts\Lifecycle::class)->onDeal($d);
             }
