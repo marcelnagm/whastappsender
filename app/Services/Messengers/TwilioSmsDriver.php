@@ -55,6 +55,19 @@ class TwilioSmsDriver extends MessengerDriver
         return (string) ($r['sid'] ?? uniqid('sm'));
     }
 
+    /** MMS (images, video, audio, PDF; the carrier decides what it delivers). */
+    public function sendMedia(Instance $instance, string $remoteId, array $media): string
+    {
+        $from = (string) $instance->ext_username;
+        $form = ['To' => $remoteId, 'MediaUrl' => $media['url']] + (str_starts_with($from, 'MG') ? ['MessagingServiceSid' => $from] : ['From' => $from]);
+        if ($media['caption']) {
+            $form['Body'] = $media['caption'];
+        }
+        $r = $this->ensureOk(Http::timeout(30)->withBasicAuth((string) $instance->ext_id, (string) $instance->ext_token)->asForm()->post(self::API . $instance->ext_id . '/Messages.json', $form), 'Twilio');
+
+        return (string) ($r['sid'] ?? uniqid('sm'));
+    }
+
     private function signatureOk(Request $request, Instance $instance): bool
     {
         $params = $request->post();
@@ -77,7 +90,10 @@ class TwilioSmsDriver extends MessengerDriver
         $from = (string) $request->input('From', '');
         if ($from !== '' && !str_contains($from, ':') && $request->input('MessageSid')) { // "whatsapp:+55…" belongs to the WhatsApp channel
             $body = (string) $request->input('Body', '');
+            $media = (int) $request->input('NumMedia', 0) > 0 && $request->input('MediaUrl0')
+                ? ['url' => (string) $request->input('MediaUrl0'), 'mime' => $request->input('MediaContentType0'), 'auth' => [(string) $instance->ext_id, (string) $instance->ext_token]] : null;
             $events[] = [
+                'media' => $media,
                 'remote_id' => $from, 'name' => $request->input('ProfileName'), 'text' => $body !== '' ? $body : null,
                 'type' => $body !== '' ? 'text' : 'unsupported', 'message_id' => (string) $request->input('MessageSid'), 'timestamp' => time(),
             ];

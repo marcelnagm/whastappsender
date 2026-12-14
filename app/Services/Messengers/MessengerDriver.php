@@ -57,6 +57,19 @@ abstract class MessengerDriver
      */
     abstract public function webhook(Request $request, Instance $instance): array;
 
+    /**
+     * Sends a file the agent attached (same stored file as WhatsApp: ChatMessage::media_path on the default disk, e.g. MinIO).
+     * $media: type (image|video|audio|document), mime, name, size, caption, url (temporary signed link the provider can fetch),
+     * binary (closure returning the file contents, for providers that need an upload first).
+     *
+     * @throws MessengerException
+     * @return string provider message id
+     */
+    public function sendMedia(Instance $instance, string $remoteId, array $media): string
+    {
+        throw new MessengerException(__(':channel supports text messages only.', ['channel' => $this->label()]));
+    }
+
     /** True when the provider itself needs the customer to write first (reply window), in hours; null = no window */
     public function replyWindowHours(): ?int
     {
@@ -75,6 +88,11 @@ abstract class MessengerDriver
         if (!str_starts_with($this->webhookUrl($instance), 'https://') && !app()->environment('testing')) {
             throw new MessengerException(__(':channel only delivers messages to https addresses. Set APP_URL to your public https domain.', ['channel' => $this->label()]));
         }
+    }
+
+    protected function extOf(array $media): string
+    {
+        return strtolower(pathinfo((string) ($media['name'] ?? ''), PATHINFO_EXTENSION)) ?: 'bin';
     }
 
     protected function ensureOk(\Illuminate\Http\Client\Response $r, string $what): array

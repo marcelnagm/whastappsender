@@ -49,6 +49,16 @@ class TelnyxSmsDriver extends MessengerDriver
         return (string) ($r['data']['id'] ?? uniqid('sm'));
     }
 
+    /** MMS: Telnyx fetches media_urls. */
+    public function sendMedia(Instance $instance, string $remoteId, array $media): string
+    {
+        $r = $this->ensureOk(Http::timeout(30)->withToken((string) $instance->ext_token)->post(self::API . 'messages', [
+            'from' => $instance->ext_username, 'to' => $remoteId, 'text' => (string) $media['caption'], 'media_urls' => [$media['url']],
+        ]), 'Telnyx');
+
+        return (string) ($r['data']['id'] ?? uniqid('sm'));
+    }
+
     public function webhook(Request $request, Instance $instance): array
     {
         abort_unless(hash_equals((string) $instance->ext_secret, (string) $request->query('s', '')), 401);
@@ -60,7 +70,9 @@ class TelnyxSmsDriver extends MessengerDriver
             $from = (string) ($p['from']['phone_number'] ?? '');
             $text = (string) ($p['text'] ?? '');
             if ($from !== '') {
+                $m0 = (array) ($p['media'][0] ?? []);
                 $events[] = [
+                    'media' => !empty($m0['url']) ? ['url' => $m0['url'], 'mime' => $m0['content_type'] ?? null] : null,
                     'remote_id' => $from, 'name' => null, 'text' => $text !== '' ? $text : null, 'type' => $text !== '' ? 'text' : 'unsupported',
                     'message_id' => (string) ($p['id'] ?? uniqid('sm')), 'timestamp' => !empty($p['received_at']) ? (strtotime((string) $p['received_at']) ?: null) : null,
                 ];

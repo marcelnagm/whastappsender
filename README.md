@@ -1544,6 +1544,16 @@ SMS conversations as two more accounts (`sms_twilio`, `sms_telnyx`) of the same 
 - **Inbound:** paste the URL shown in the table (it carries a secret) into the provider: Twilio number "A message comes in" webhook (also checked with `X-Twilio-Signature`; WhatsApp senders are ignored), Telnyx messaging profile webhook.
 - Docs: `docs/MESSENGER-CHANNELS.md`. Tests: `SmsChannelsTest`.
 
+### 51. Sending and receiving media on the other channels
+The agent's attachments now work on Viber, VK, WeChat, MAX, RCS and SMS (MMS), with the **same flow as WhatsApp**: the file is stored once on the default disk (your MinIO bucket, `FILESYSTEM_DISK=s3`, `chat.media_path`) as `ChatMessage::media_path`, and each channel delivers it its own way.
+- **By link** (the provider fetches a temporary signed URL of the stored file, valid `instagram.media_link_minutes`, only for files the agent sent): Viber (picture / video / file), Twilio and Telnyx MMS, RCS (file). Make sure MinIO/`APP_URL` are reachable from the internet.
+- **By upload** (we send the bytes read from MinIO): VK (photo or document), MAX (`/uploads` then attachment), WeChat (image, voice, video; documents are refused).
+- Captions are sent with the file, or as a text right after when the channel has no caption field. The chat shows the same status and error as WhatsApp.
+- **Inbound** attachments (Viber, VK, MAX, WeChat images, Twilio and Telnyx MMS) are downloaded (https and public hosts only, size capped by `chat.max_upload_kb`) and stored in the same bucket, so the chat, AI transcription and exports treat them like WhatsApp media. If a download fails the message shows an attachment placeholder.
+- Per-provider limits (size, formats, carrier MMS support) are the provider's. MAX uploads and Infobip files were written without live docs: test them with a real account. Not included: media in campaigns, inbound media on RCS.
+- **REST / MCP:** `POST /api/v1/conversations/{chat}/messages` (and the MCP tool `send_conversation_message`) now take `file` (multipart), or `file_url` (public https link) or `file_base64` + `file_name`, with `text` as the caption and `as_voice` for voice notes; it works on every channel, WhatsApp included.
+- Tests: `MessengerMediaTest`.
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

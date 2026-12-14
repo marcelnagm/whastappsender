@@ -67,6 +67,22 @@ class RcsDriver extends MessengerDriver
         return (string) ($r['messages'][0]['messageId'] ?? $r['bulkId'] ?? uniqid('rc'));
     }
 
+    public function sendMedia(Instance $instance, string $remoteId, array $media): string
+    {
+        $call = fn (array $content) => $this->ensureOk(
+            Http::timeout(30)->withHeaders(['Authorization' => 'App ' . $instance->ext_token])->post($this->base($instance) . '/rcs/2/messages', [
+                'messages' => [['sender' => $instance->ext_id, 'destinations' => [['to' => $remoteId]], 'content' => $content]],
+            ]),
+            'RCS'
+        );
+        $r = $call(['type' => 'FILE', 'file' => ['url' => $media['url']]]);
+        if ($media['caption']) {
+            $this->send($instance, $remoteId, $media['caption']);
+        }
+
+        return (string) ($r['messages'][0]['messageId'] ?? uniqid('rc'));
+    }
+
     public function webhook(Request $request, Instance $instance): array
     {
         abort_unless(hash_equals((string) $instance->ext_secret, (string) $request->query('s', '')), 401);

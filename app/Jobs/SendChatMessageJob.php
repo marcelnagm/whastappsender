@@ -152,11 +152,24 @@ class SendChatMessageJob implements ShouldQueue
             if (!\App\Services\Channels\ReplyWindow::isOpen($chat)) {
                 throw new \RuntimeException(\App\Services\Channels\ReplyWindow::closedMessage($message->instance->channel));
             }
-            if (!in_array($message->type, ['text', null, ''], true) || !$message->body) {
-                throw new \RuntimeException(__(':channel supports text messages only.', ['channel' => $driver->label()]));
-            }
             $remote = substr((string) $chat->remote_jid, 3); // "vb:<id>"
-            $id = $driver->send($message->instance, $remote, (string) $message->body);
+            if (in_array($message->type, ['image', 'video', 'audio', 'document'], true)) {
+                if (!$message->media_path || !Storage::exists($message->media_path)) {
+                    throw new \RuntimeException('Attachment file not found.');
+                }
+                $path = $message->media_path;
+                $id = $driver->sendMedia($message->instance, $remote, [
+                    'type' => $message->type, 'mime' => $message->mimetype ?: 'application/octet-stream', 'name' => $message->file_name ?: basename($path),
+                    'size' => Storage::size($path), 'caption' => (string) $message->body,
+                    // same signed, short-lived link Instagram uses: it only serves files the agent sent
+                    'url' => \Illuminate\Support\Facades\URL::temporarySignedRoute('instagram.media', now()->addMinutes((int) config('instagram.media_link_minutes', 30)), ['message' => $message->id]),
+                    'binary' => fn () => Storage::get($path),
+                ]);
+            } elseif (!$message->body) {
+                throw new \RuntimeException(__('Type a message'));
+            } else {
+                $id = $driver->send($message->instance, $remote, (string) $message->body);
+            }
 
             $this->markSent($message, $chat, $remote . ':' . $id);
         } catch (\Throwable $e) {

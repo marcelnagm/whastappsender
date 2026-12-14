@@ -295,10 +295,14 @@ class ToolRegistry
                 'chat_id' => ['type' => 'integer'],
                 'before_id' => ['type' => 'integer'],
             ], ['chat_id']),
-            self::tool('send_conversation_message', 'Send a text message in a conversation, through the channel it belongs to.', [
+            self::tool('send_conversation_message', 'Send a message in a conversation, through the channel it belongs to. Text, or a file (public https link or base64) with the text as caption.', [
                 'chat_id' => ['type' => 'integer'],
-                'text' => ['type' => 'string'],
-            ], ['chat_id', 'text']),
+                'text' => ['type' => 'string', 'description' => 'Message, or the caption when a file is attached'],
+                'file_url' => ['type' => 'string', 'description' => 'Public https link of the file to attach'],
+                'file_base64' => ['type' => 'string', 'description' => 'Alternative to file_url: the file, base64 encoded'],
+                'file_name' => ['type' => 'string'],
+                'as_voice' => ['type' => 'boolean', 'description' => 'Send an audio file as a voice note'],
+            ], ['chat_id']),
             self::tool('mark_conversation_read', 'Mark a conversation as read.', [
                 'chat_id' => ['type' => 'integer'],
             ], ['chat_id']),

@@ -2766,5 +2766,7 @@
     "Sender number (+15551234567) or Messaging Service SID": "Gönderen numarası (+15551234567) veya Messaging Service SID",
     "Telnyx API key": "Telnyx API anahtarı",
     "Sender number (+15551234567)": "Gönderen numarası (+15551234567)",
-    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Bu gelen URL'yi sağlayıcı portalında yapılandırın (RCS: Infobip, SMS: numara veya messaging profile)."
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Bu gelen URL'yi sağlayıcı portalında yapılandırın (RCS: Infobip, SMS: numara veya messaging profile).",
+    "WeChat accepts images, voice and video only.": "WeChat yalnızca görsel, ses ve video kabul eder.",
+    "The file could not be read or is too large.": "Dosya okunamadı veya çok büyük."
 }

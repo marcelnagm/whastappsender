@@ -64,6 +64,27 @@ class MaxDriver extends MessengerDriver
         return (string) ($r['message']['body']['mid'] ?? uniqid('mx'));
     }
 
+    /** Upload first (POST /uploads?type=...), then attach the token to the message. */
+    public function sendMedia(Instance $instance, string $remoteId, array $media): string
+    {
+        $type = ['image' => 'image', 'video' => 'video', 'audio' => 'audio'][$media['type']] ?? 'file';
+        $http = $this->http((string) $instance->ext_token);
+        $slot = $this->ensureOk($http->post(self::API . '/uploads?type=' . $type), 'MAX');
+        if (empty($slot['url'])) {
+            throw new MessengerException('MAX: no upload URL');
+        }
+        $up = $this->ensureOk(Http::timeout(60)->attach('data', ($media['binary'])(), $media['name'])->post($slot['url']), 'MAX upload');
+        $token = $slot['token'] ?? $up['token'] ?? collect($up['photos'] ?? [])->pluck('token')->first();
+        if (!$token) {
+            throw new MessengerException('MAX: upload returned no token');
+        }
+        $r = $this->ensureOk($http->post(self::API . '/messages?user_id=' . urlencode($remoteId), [
+            'text' => (string) $media['caption'], 'attachments' => [['type' => $type, 'payload' => ['token' => $token]]],
+        ]), 'MAX');
+
+        return (string) ($r['message']['body']['mid'] ?? uniqid('mx'));
+    }
+
     public function webhook(Request $request, Instance $instance): array
     {
         abort_unless(hash_equals((string) $instance->ext_secret, (string) $request->header('X-Max-Bot-Api-Secret', '')), 401);
@@ -75,7 +96,9 @@ class MaxDriver extends MessengerDriver
             $sender = (array) ($m['sender'] ?? []);
             if (!empty($sender['user_id']) && empty($sender['is_bot'])) {
                 $text = (string) ($m['body']['text'] ?? '');
+                $att = collect($m['body']['attachments'] ?? [])->first(fn ($a) => in_array($a['type'] ?? '', ['image', 'file', 'video', 'audio'], true) && !empty($a['payload']['url']));
                 $events[] = [
+                    'media' => $att ? ['url' => $att['payload']['url'], 'name' => $att['payload']['filename'] ?? $att['filename'] ?? null] : null,
                     'remote_id' => (string) $sender['user_id'], 'name' => $sender['name'] ?? $sender['first_name'] ?? null,
                     'text' => $text !== '' ? $text : null, 'type' => $text !== '' ? 'text' : 'unsupported',
                     'message_id' => (string) ($m['body']['mid'] ?? uniqid('mx')),

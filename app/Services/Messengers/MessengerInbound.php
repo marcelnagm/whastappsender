@@ -34,6 +34,16 @@ class MessengerInbound
         $type = ($event['type'] ?? 'text') === 'text' ? 'text' : 'unsupported';
         $body = $type === 'text' ? (string) $event['text'] : '[' . __('attachment not supported') . ']';
 
+        // a downloadable attachment (same storage as WhatsApp media: default disk, e.g. MinIO)
+        $file = null;
+        if (!empty($event['media']['url'])) {
+            $file = MediaFetcher::fetch((string) $event['media']['url'], (array) ($event['media']['auth'] ?? []), $event['media']['mime'] ?? null);
+            if ($file) {
+                $type = MediaFetcher::typeFromMime($file['mime']);
+                $body = ($event['text'] ?? '') !== '' ? (string) $event['text'] : null;
+            }
+        }
+
         $contact = Contact::where('user_id', $instance->user_id)->where('contact', $jid)->first();
         if (!$contact) {
             $contact = Contact::create(['user_id' => $instance->user_id, 'contact' => $jid, 'name' => $name, 'status' => $driver->contactChannel()]);
@@ -60,6 +70,13 @@ class MessengerInbound
             ]);
         } catch (QueryException $e) {
             return ChatMessage::where('instance_id', $instance->id)->where('message_id', $messageId)->first(); // delivered twice
+        }
+
+        if ($file) {
+            $ext = preg_replace('/[^a-z0-9]/', '', strtolower(pathinfo((string) ($event['media']['name'] ?? ''), PATHINFO_EXTENSION))) ?: (explode('/', $file['mime'])[1] ?? 'bin');
+            $path = config('chat.media_path', 'chat-media') . '/' . $instance->id . '/' . \Illuminate\Support\Str::uuid() . '.' . preg_replace('/[^a-z0-9]/', '', $ext);
+            \Illuminate\Support\Facades\Storage::put($path, $file['binary']);
+            $message->update(['media_path' => $path, 'mimetype' => $file['mime'], 'file_name' => $event['media']['name'] ?? null]);
         }
 
         $this->recorder->touchChat($chat, $message, true);

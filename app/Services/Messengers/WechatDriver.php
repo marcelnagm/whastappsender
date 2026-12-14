@@ -61,6 +61,30 @@ class WechatDriver extends MessengerDriver
         return 'wx' . bin2hex(random_bytes(6));
     }
 
+    /** Temporary media upload, then a customer-service message with the media_id. WeChat has no generic file message. */
+    public function sendMedia(Instance $instance, string $remoteId, array $media): string
+    {
+        $type = ['image' => 'image', 'audio' => 'voice', 'video' => 'video'][$media['type']] ?? null;
+        if (!$type) {
+            throw new MessengerException(__('WeChat accepts images, voice and video only.'));
+        }
+        $at = $this->accessToken((string) $instance->ext_id, (string) $instance->ext_token);
+        $up = (array) Http::timeout(60)->attach('media', ($media['binary'])(), $media['name'])->post(self::API . 'media/upload?access_token=' . $at . '&type=' . $type)->json();
+        if (empty($up['media_id'])) {
+            throw new MessengerException('WeChat: ' . ($up['errmsg'] ?? 'media upload failed'));
+        }
+        $body = ['touser' => $remoteId, 'msgtype' => $type, $type => ['media_id' => $up['media_id']] + ($type === 'video' ? ['title' => mb_substr($media['name'], 0, 60), 'description' => (string) $media['caption']] : [])];
+        $j = (array) Http::timeout(20)->post(self::API . 'message/custom/send?access_token=' . $at, $body)->json();
+        if ((int) ($j['errcode'] ?? 0) !== 0) {
+            throw new MessengerException('WeChat: ' . ($j['errmsg'] ?? 'send failed'));
+        }
+        if ($media['caption'] && $type !== 'video') {
+            $this->send($instance, $remoteId, $media['caption']);
+        }
+
+        return 'wx' . bin2hex(random_bytes(6));
+    }
+
     private function signatureOk(Request $r, Instance $i): bool
     {
         $parts = [(string) $i->ext_secret, (string) $r->query('timestamp'), (string) $r->query('nonce')];
@@ -84,6 +108,7 @@ class WechatDriver extends MessengerDriver
         if ($xml && (string) $xml->FromUserName !== '' && (string) $xml->MsgType !== 'event') {
             $text = (string) $xml->MsgType === 'text' ? (string) $xml->Content : null;
             $events[] = [
+                'media' => (string) $xml->MsgType === 'image' && (string) $xml->PicUrl !== '' ? ['url' => str_replace('http://', 'https://', (string) $xml->PicUrl), 'mime' => 'image/jpeg'] : null,
                 'remote_id' => (string) $xml->FromUserName, 'name' => null, 'text' => $text,
                 'type' => $text !== null ? 'text' : 'unsupported',
                 'message_id' => (string) ($xml->MsgId ?: uniqid('wx')), 'timestamp' => (int) $xml->CreateTime ?: null,

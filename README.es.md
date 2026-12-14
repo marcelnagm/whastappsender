@@ -109,3 +109,5 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 > Nuevos canales (sección 49 de README.md): Viber, VK, WeChat, MAX y RCS (vía Infobip) como cuentas de texto en el Chat, la IA, el CRM y los informes. Se conectan en Canales > Viber, VK, WeChat, MAX, RCS, con `POST /api/v1/channels/messenger/{canal}` o la herramienta MCP `connect_messenger_channel`. Solo texto; el cliente escribe primero; sin campañas. Ejecuta `php artisan migrate`.
 
 > SMS (sección 50 de README.md): Twilio (el más popular) y Telnyx (el más económico) como cuentas de texto en el Chat y la IA, con `POST /api/v1/channels/messenger/sms_twilio|sms_telnyx` o la herramienta MCP `connect_messenger_channel`. El cliente escribe primero; sin campañas.
+
+> Medios en los demás canales (sección 51 de README.md): adjuntos del agente en Viber, VK, WeChat, MAX, RCS y SMS (MMS) con la misma lógica de WhatsApp: archivo guardado una vez en el disco por defecto (MinIO) y entregado por enlace firmado temporal o por subida; los adjuntos recibidos se descargan al mismo bucket.

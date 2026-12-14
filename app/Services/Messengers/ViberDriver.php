@@ -68,6 +68,22 @@ class ViberDriver extends MessengerDriver
         return (string) ($r['message_token'] ?? uniqid('vb'));
     }
 
+    public function sendMedia(Instance $instance, string $remoteId, array $media): string
+    {
+        $base = ['receiver' => $remoteId, 'min_api_version' => 1, 'sender' => ['name' => mb_substr($instance->name ?: 'Support', 0, 28)]];
+        $body = match ($media['type']) {
+            'image' => ['type' => 'picture', 'media' => $media['url'], 'text' => mb_substr($media['caption'] ?: ' ', 0, 120)],
+            'video' => ['type' => 'video', 'media' => $media['url'], 'size' => (int) $media['size']],
+            default => ['type' => 'file', 'media' => $media['url'], 'size' => (int) $media['size'], 'file_name' => $media['name']],
+        };
+        $r = $this->call((string) $instance->ext_token, 'send_message', $base + $body);
+        if ($media['caption'] && $media['type'] !== 'image') {
+            $this->send($instance, $remoteId, $media['caption']);
+        }
+
+        return (string) ($r['message_token'] ?? uniqid('vb'));
+    }
+
     public function webhook(Request $request, Instance $instance): array
     {
         $sig = (string) $request->header('X-Viber-Content-Signature', '');
@@ -77,9 +93,12 @@ class ViberDriver extends MessengerDriver
         $events = [];
         if (($d['event'] ?? '') === 'message' && !empty($d['sender']['id'])) {
             $m = (array) ($d['message'] ?? []);
+            $media = in_array($m['type'] ?? '', ['picture', 'video', 'file'], true) && !empty($m['media'])
+                ? ['url' => $m['media'], 'name' => $m['file_name'] ?? null] : null;
             $events[] = [
+                'media' => $media,
                 'remote_id' => (string) $d['sender']['id'], 'name' => $d['sender']['name'] ?? null,
-                'text' => ($m['type'] ?? 'text') === 'text' ? (string) ($m['text'] ?? '') : null,
+                'text' => in_array($m['type'] ?? 'text', ['text', 'picture'], true) ? (string) ($m['text'] ?? '') : null,
                 'type' => ($m['type'] ?? 'text') === 'text' ? 'text' : 'unsupported',
                 'message_id' => (string) ($d['message_token'] ?? uniqid('vb')),
                 'timestamp' => isset($d['timestamp']) ? intdiv((int) $d['timestamp'], 1000) : null,

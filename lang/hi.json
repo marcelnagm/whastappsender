@@ -2766,5 +2766,7 @@
     "Sender number (+15551234567) or Messaging Service SID": "प्रेषक नंबर (+15551234567) या Messaging Service SID",
     "Telnyx API key": "Telnyx API key",
     "Sender number (+15551234567)": "प्रेषक नंबर (+15551234567)",
-    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "इस इनबाउंड URL को प्रदाता पोर्टल में कॉन्फ़िगर करें (RCS: Infobip; SMS: नंबर या messaging profile)।"
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "इस इनबाउंड URL को प्रदाता पोर्टल में कॉन्फ़िगर करें (RCS: Infobip; SMS: नंबर या messaging profile)।",
+    "WeChat accepts images, voice and video only.": "WeChat केवल चित्र, वॉइस और वीडियो स्वीकार करता है।",
+    "The file could not be read or is too large.": "फ़ाइल पढ़ी नहीं जा सकी या वह बहुत बड़ी है।"
 }

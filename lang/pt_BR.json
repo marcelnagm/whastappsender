@@ -2766,5 +2766,7 @@
     "Sender number (+15551234567) or Messaging Service SID": "Número do remetente (+15551234567) ou SID do Messaging Service",
     "Telnyx API key": "Chave de API da Telnyx",
     "Sender number (+15551234567)": "Número do remetente (+15551234567)",
-    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Configure esta URL de entrada no portal do provedor (RCS: Infobip; SMS: o número ou o perfil de mensagens)."
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Configure esta URL de entrada no portal do provedor (RCS: Infobip; SMS: o número ou o perfil de mensagens).",
+    "WeChat accepts images, voice and video only.": "O WeChat só aceita imagens, voz e vídeo.",
+    "The file could not be read or is too large.": "O arquivo não pôde ser lido ou é muito grande."
 }

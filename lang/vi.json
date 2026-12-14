@@ -2766,5 +2766,7 @@
     "Sender number (+15551234567) or Messaging Service SID": "Số người gửi (+15551234567) hoặc Messaging Service SID",
     "Telnyx API key": "Khóa API Telnyx",
     "Sender number (+15551234567)": "Số người gửi (+15551234567)",
-    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Cấu hình URL đến này trong cổng nhà cung cấp (RCS: Infobip, SMS: số hoặc messaging profile)."
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Cấu hình URL đến này trong cổng nhà cung cấp (RCS: Infobip, SMS: số hoặc messaging profile).",
+    "WeChat accepts images, voice and video only.": "WeChat chỉ chấp nhận hình ảnh, giọng nói và video.",
+    "The file could not be read or is too large.": "Không thể đọc tệp hoặc tệp quá lớn."
 }

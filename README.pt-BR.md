@@ -109,3 +109,5 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 > Novos canais (seção 49 do README.md): Viber, VK, WeChat, MAX e RCS (via Infobip) como contas de texto no Chat, IA, CRM e relatórios. Conectar em Canais > Viber, VK, WeChat, MAX, RCS, por `POST /api/v1/channels/messenger/{canal}` ou pela ferramenta MCP `connect_messenger_channel`. Só texto; o cliente escreve primeiro; sem campanhas. Rode `php artisan migrate`.
 
 > SMS (seção 50 do README.md): Twilio (mais popular) e Telnyx (mais barato) como contas de texto no Chat e na IA, conectadas em Canais, por `POST /api/v1/channels/messenger/sms_twilio|sms_telnyx` ou pela ferramenta MCP `connect_messenger_channel`. O cliente escreve primeiro; sem campanhas.
+
+> Mídia nos demais canais (seção 51 do README.md): anexos do atendente em Viber, VK, WeChat, MAX, RCS e SMS (MMS) com a mesma lógica do WhatsApp: arquivo guardado uma vez no disco padrão (MinIO) e entregue por link assinado temporário ou por upload; anexos recebidos são baixados para o mesmo bucket. O envio usa o mesmo endpoint do chat (`POST` com `file`).

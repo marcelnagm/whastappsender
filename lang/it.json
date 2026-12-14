@@ -2758,5 +2758,7 @@
     "AppSecret": "AppSecret",
     "Infobip base URL (https://xxxxx.api.infobip.com)": "URL base Infobip (https://xxxxx.api.infobip.com)",
     "RCS sender": "Mittente RCS",
-    "MAX bot token": "Token bot MAX"
+    "MAX bot token": "Token bot MAX",
+    "WeChat accepts images, voice and video only.": "WeChat accetta solo immagini, voce e video.",
+    "The file could not be read or is too large.": "Impossibile leggere il file oppure il file è troppo grande."
 }

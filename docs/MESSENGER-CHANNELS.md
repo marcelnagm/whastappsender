@@ -17,8 +17,11 @@ Generic "messenger driver" framework in `app/Services/Messengers`: one `Messenge
 
 REST: `POST /api/v1/channels/messenger/{channel}` with `token` (+ `app_id` for WeChat; `base_url`, `sender` for RCS); list with `GET /api/v1/channels?channel=viber`; remove with `DELETE /api/v1/channels/{id}`. MCP: `connect_messenger_channel`, `list_channels`, `renew_channel_connection`, `remove_channel_account`.
 
+## Media
+See README §51. Delivery mode per channel: Viber, Twilio, Telnyx and RCS fetch a temporary signed link to the file stored in MinIO; VK, MAX and WeChat get an upload of the bytes. WeChat refuses documents. Inbound files (Viber, VK, MAX, WeChat images, Twilio/Telnyx MMS) are saved to the same bucket. The REST send endpoint is the chat endpoint used for WhatsApp (`file` field), so MCP and API clients need nothing new.
+
 ## Limits
-Text only (media shows as a placeholder, sending media is refused), no groups, no campaigns, no typing indicator. MAX and Infobip calls were written from public SDK knowledge and not verified against live documentation: validate with a real account. Credentials are stored encrypted (`ext_token`, `ext_extra`).
+No inbound media on RCS, no groups, no campaigns, no typing indicator. MAX and Infobip calls were written from public SDK knowledge and not verified against live documentation: validate with a real account. Credentials are stored encrypted (`ext_token`, `ext_extra`).
 
 ## SMS (Twilio and Telnyx)
 

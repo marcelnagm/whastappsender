@@ -80,6 +80,34 @@ class VkDriver extends MessengerDriver
         return (string) (is_array($id) ? ($id[0]['message_id'] ?? uniqid('vk')) : $id);
     }
 
+    /** Upload to VK first (photo, or document for everything else), then send the attachment id. */
+    public function sendMedia(Instance $instance, string $remoteId, array $media): string
+    {
+        $t = (string) $instance->ext_token;
+        $peer = (int) $remoteId;
+        $bin = ($media['binary'])();
+        if ($media['type'] === 'image') {
+            $srv = (array) $this->call($t, 'photos.getMessagesUploadServer', ['peer_id' => $peer]);
+            $up = (array) Http::timeout(60)->attach('photo', $bin, $media['name'])->post((string) ($srv['upload_url'] ?? ''))->json();
+            $saved = (array) $this->call($t, 'photos.saveMessagesPhoto', ['server' => $up['server'] ?? '', 'photo' => $up['photo'] ?? '', 'hash' => $up['hash'] ?? '']);
+            $p = (array) ($saved[0] ?? []);
+            $att = 'photo' . ($p['owner_id'] ?? '') . '_' . ($p['id'] ?? '') . (!empty($p['access_key']) ? '_' . $p['access_key'] : '');
+        } else {
+            $srv = (array) $this->call($t, 'docs.getMessagesUploadServer', ['type' => $media['type'] === 'audio' ? 'audio_message' : 'doc', 'peer_id' => $peer]);
+            $up = (array) Http::timeout(60)->attach('file', $bin, $media['name'])->post((string) ($srv['upload_url'] ?? ''))->json();
+            $saved = (array) $this->call($t, 'docs.save', ['file' => $up['file'] ?? '', 'title' => $media['name']]);
+            $d = (array) ($saved['doc'] ?? $saved['audio_message'] ?? $saved);
+            $kind = isset($saved['audio_message']) ? 'audio_message' : 'doc';
+            $att = $kind . ($d['owner_id'] ?? '') . '_' . ($d['id'] ?? '') . (!empty($d['access_key']) ? '_' . $d['access_key'] : '');
+        }
+        if (!preg_match('/\d_\d/', $att)) {
+            throw new MessengerException('VK: upload failed');
+        }
+        $id = $this->call($t, 'messages.send', ['user_id' => $peer, 'random_id' => random_int(1, PHP_INT_MAX >> 1), 'message' => (string) $media['caption'], 'attachment' => $att]);
+
+        return (string) (is_array($id) ? ($id[0]['message_id'] ?? uniqid('vk')) : $id);
+    }
+
     public function webhook(Request $request, Instance $instance): array
     {
         $d = $request->json()->all();
@@ -95,7 +123,16 @@ class VkDriver extends MessengerDriver
             $m = (array) ($d['object']['message'] ?? $d['object'] ?? []);
             if (!empty($m['from_id']) && (int) $m['from_id'] > 0) {
                 $text = (string) ($m['text'] ?? '');
+                $att = collect($m['attachments'] ?? [])->first(fn ($a) => in_array($a['type'] ?? '', ['photo', 'doc'], true));
+                $media = null;
+                if (($att['type'] ?? '') === 'photo') {
+                    $best = collect($att['photo']['sizes'] ?? [])->sortByDesc(fn ($s) => ($s['width'] ?? 0) * ($s['height'] ?? 0))->first();
+                    $media = !empty($best['url']) ? ['url' => $best['url'], 'mime' => 'image/jpeg'] : null;
+                } elseif (($att['type'] ?? '') === 'doc' && !empty($att['doc']['url'])) {
+                    $media = ['url' => $att['doc']['url'], 'name' => $att['doc']['title'] ?? null];
+                }
                 $events[] = [
+                    'media' => $media,
                     'remote_id' => (string) $m['from_id'], 'name' => null, 'text' => $text !== '' ? $text : null,
                     'type' => $text !== '' ? 'text' : 'unsupported', 'message_id' => (string) ($m['id'] ?? $m['conversation_message_id'] ?? uniqid('vk')),
                     'timestamp' => isset($m['date']) ? (int) $m['date'] : null,

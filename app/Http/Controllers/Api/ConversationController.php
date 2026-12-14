@@ -71,7 +71,36 @@ class ConversationController extends ApiController
 
     public function send(Request $request, Chat $chat)
     {
-        $request->validate(['text' => 'required|string|max:4096']);
+        $request->validate([
+            'text' => 'nullable|string|max:4096', 'file' => 'nullable|file', 'file_url' => 'nullable|url|max:2000',
+            'file_base64' => 'nullable|string', 'file_name' => 'nullable|string|max:200', 'as_voice' => 'nullable|boolean',
+        ]);
+
+        // MCP / JSON clients cannot upload multipart: they send a public https link or base64; it becomes the same upload the Chat page makes
+        if (!$request->files->has('file') && ($request->filled('file_url') || $request->filled('file_base64'))) {
+            $max = (int) config('chat.max_upload_kb', 16384) * 1024;
+            $binary = null;
+            $name = (string) $request->input('file_name', '');
+            if ($request->filled('file_url')) {
+                $got = \App\Services\Messengers\MediaFetcher::fetch((string) $request->input('file_url'));
+                $binary = $got['binary'] ?? null;
+                $name = $name !== '' ? $name : basename((string) parse_url((string) $request->input('file_url'), PHP_URL_PATH));
+            } else {
+                $raw = (string) $request->input('file_base64');
+                $binary = strlen($raw) <= (int) ($max * 1.4) ? base64_decode($raw, true) : false;
+            }
+            if (!is_string($binary) || $binary === '' || strlen($binary) > $max) {
+                return $this->error(__('The file could not be read or is too large.'), 422);
+            }
+            $tmp = tempnam(sys_get_temp_dir(), 'att');
+            file_put_contents($tmp, $binary);
+            $mime = (new \finfo(FILEINFO_MIME_TYPE))->buffer($binary) ?: 'application/octet-stream';
+            $request->files->set('file', new \Illuminate\Http\UploadedFile($tmp, $name !== '' ? $name : 'file', $mime, null, true));
+            \Closure::bind(function () { $this->convertedFiles = null; }, $request, \Illuminate\Http\Request::class)(); // validate() already cached the (empty) file list
+        }
+        if (trim((string) $request->input('text', '')) === '' && !$request->files->has('file')) {
+            return $this->error(__('Type a message'), 422);
+        }
 
         return $this->wrap(app(ChatController::class)->send($request, $chat), 201);
     }

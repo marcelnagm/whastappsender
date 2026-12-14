@@ -2766,5 +2766,7 @@
     "Sender number (+15551234567) or Messaging Service SID": "Küldőszám (+15551234567) vagy Messaging Service SID",
     "Telnyx API key": "Telnyx API-kulcs",
     "Sender number (+15551234567)": "Küldőszám (+15551234567)",
-    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Állítsa be ezt a bejövő URL-t a szolgáltató portálján (RCS: Infobip, SMS: a szám vagy az üzenetprofil)."
+    "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Állítsa be ezt a bejövő URL-t a szolgáltató portálján (RCS: Infobip, SMS: a szám vagy az üzenetprofil).",
+    "WeChat accepts images, voice and video only.": "A WeChat csak képeket, hangot és videót fogad el.",
+    "The file could not be read or is too large.": "A fájl nem olvasható, vagy túl nagy."
 }

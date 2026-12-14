@@ -100,3 +100,5 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 > 新渠道（README.md 第 49 节）：Viber、VK、微信、MAX 和 RCS（通过 Infobip），作为文本账号接入聊天、AI、CRM 和报表。在“渠道 > Viber, VK, WeChat, MAX, RCS”、`POST /api/v1/channels/messenger/{channel}` 或 MCP 工具 `connect_messenger_channel` 中连接。仅文本；客户先发消息；不支持群发活动。请运行 `php artisan migrate`。
 
 > 短信（README.md 第 50 节）：Twilio（最常用）和 Telnyx（最便宜）作为文本账号接入聊天和 AI，可通过 `POST /api/v1/channels/messenger/sms_twilio|sms_telnyx` 或 MCP 工具 `connect_messenger_channel` 连接。客户先发消息；不支持群发活动。
+
+> 其他渠道的媒体（README.md 第 51 节）：坐席附件可在 Viber、VK、微信、MAX、RCS 和短信（彩信）中发送，逻辑与 WhatsApp 相同：文件只存一次到默认磁盘（MinIO），通过临时签名链接或上传发送；收到的附件会下载到同一存储桶。
