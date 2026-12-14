@@ -111,3 +111,5 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 > SMS (seção 50 do README.md): Twilio (mais popular) e Telnyx (mais barato) como contas de texto no Chat e na IA, conectadas em Canais, por `POST /api/v1/channels/messenger/sms_twilio|sms_telnyx` ou pela ferramenta MCP `connect_messenger_channel`. O cliente escreve primeiro; sem campanhas.
 
 > Mídia nos demais canais (seção 51 do README.md): anexos do atendente em Viber, VK, WeChat, MAX, RCS e SMS (MMS) com a mesma lógica do WhatsApp: arquivo guardado uma vez no disco padrão (MinIO) e entregue por link assinado temporário ou por upload; anexos recebidos são baixados para o mesmo bucket. O envio usa o mesmo endpoint do chat (`POST` com `file`).
+
+> Operações de vendas (seção 52 do README.md): regras de distribuição de leads (rodízio ou menor carga, com reatribuição se ninguém responder), listas de preço com faixas por volume, aprovação de desconto acima do limite antes de enviar a proposta e chamados de suporte com prazo por prioridade. API `/api/v1/salesops/...` e ferramentas MCP.

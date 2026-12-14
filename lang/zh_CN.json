@@ -2768,5 +2768,9 @@
     "Sender number (+15551234567)": "发送方号码（+15551234567）",
     "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "请在服务商门户中配置此入站 URL（RCS：Infobip；SMS：号码或消息配置文件）。",
     "WeChat accepts images, voice and video only.": "微信仅支持图片、语音和视频。",
-    "The file could not be read or is too large.": "无法读取该文件，或文件过大。"
+    "The file could not be read or is too large.": "无法读取该文件，或文件过大。",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": "折扣 :pct% 需要审批（上限 :limit%）。请先申请。",
+    "Invalid discount.": "折扣无效。",
+    "This request was already decided.": "该请求已处理。",
+    "Choose people of your team.": "请选择您团队中的人员。"
 }

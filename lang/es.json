@@ -2768,5 +2768,9 @@
     "Sender number (+15551234567)": "Número del remitente (+15551234567)",
     "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Configure esta URL de entrada en el portal del proveedor (RCS: Infobip; SMS: el número o el perfil de mensajería).",
     "WeChat accepts images, voice and video only.": "WeChat solo acepta imágenes, voz y vídeo.",
-    "The file could not be read or is too large.": "El archivo no se pudo leer o es demasiado grande."
+    "The file could not be read or is too large.": "El archivo no se pudo leer o es demasiado grande.",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": "Un descuento de :pct% necesita aprobación (límite :limit%). Solicítelo primero.",
+    "Invalid discount.": "Descuento no válido.",
+    "This request was already decided.": "Esta solicitud ya fue resuelta.",
+    "Choose people of your team.": "Elija personas de su equipo."
 }

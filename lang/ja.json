@@ -2768,5 +2768,9 @@
     "Sender number (+15551234567)": "送信者番号 (+15551234567)",
     "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "このインバウンド URL をプロバイダーのポータルで設定してください (RCS: Infobip、SMS: 番号またはメッセージングプロファイル)。",
     "WeChat accepts images, voice and video only.": "WeChatは画像、音声、動画のみ受け付けます。",
-    "The file could not be read or is too large.": "ファイルを読み取れないか、ファイルが大きすぎます。"
+    "The file could not be read or is too large.": "ファイルを読み取れないか、ファイルが大きすぎます。",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": ":pct%の割引には承認が必要です（上限 :limit%）。先に承認を依頼してください。",
+    "Invalid discount.": "無効な割引です。",
+    "This request was already decided.": "このリクエストはすでに処理済みです。",
+    "Choose people of your team.": "チームのメンバーを選択してください。"
 }

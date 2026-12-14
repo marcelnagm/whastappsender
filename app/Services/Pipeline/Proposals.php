@@ -46,6 +46,9 @@ class Proposals
 
     public function markSent(Proposal $p): void
     {
+        if ($p->status === 'draft' && ($deal = Deal::find($p->deal_id)) && ($why = app(\App\Services\SalesOps\DiscountGuard::class)->blocked($deal))) {
+            abort(422, $why);
+        }
         if ($p->status === 'draft') {
             $p->update(['status' => 'sent', 'sent_at' => now()]);
         }

@@ -2760,5 +2760,9 @@
     "RCS sender": "Mittente RCS",
     "MAX bot token": "Token bot MAX",
     "WeChat accepts images, voice and video only.": "WeChat accetta solo immagini, voce e video.",
-    "The file could not be read or is too large.": "Impossibile leggere il file oppure il file è troppo grande."
+    "The file could not be read or is too large.": "Impossibile leggere il file oppure il file è troppo grande.",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": "Uno sconto del :pct% richiede approvazione (limite :limit%). Richiedila prima.",
+    "Invalid discount.": "Sconto non valido.",
+    "This request was already decided.": "Questa richiesta è già stata decisa.",
+    "Choose people of your team.": "Scegli le persone del tuo team."
 }

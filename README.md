@@ -1554,6 +1554,14 @@ The agent's attachments now work on Viber, VK, WeChat, MAX, RCS and SMS (MMS), w
 - **REST / MCP:** `POST /api/v1/conversations/{chat}/messages` (and the MCP tool `send_conversation_message`) now take `file` (multipart), or `file_url` (public https link) or `file_base64` + `file_name`, with `text` as the caption and `as_voice` for voice notes; it works on every channel, WhatsApp included.
 - Tests: `MessengerMediaTest`.
 
+### 52. Sales operations: assignment, price lists, discount approval, tickets
+Four features that SAP Sales/Service Cloud has and the CRM lacked. REST under `/api/v1/salesops/...`, the same operations as MCP tools, per-role permissions (agents open tickets and ask for discounts; rules, price lists and decisions are for admins). No web screens yet: use the API/MCP.
+- **Lead assignment rules** (`list/create/update/delete_assignment_rule`, `run_lead_reassignment`): the first matching rule (by channel, number prefix such as `5592`, or deal source; lowest priority number first) gives a new conversation to a person, by **round-robin** or **least-loaded**; inactive team members are skipped. With `fallback_hours`, conversations nobody answered go to the next person (hourly `leads:reassign-stale`).
+- **Price lists and volume tiers** (`list/create/delete_price_list`, `set_price_list_item`, `assign_price_list`, `get_price`): a customer's list (or the default one) sets the price of a product, with `min_qty` tiers and an optional list-wide discount; deal items pick it up automatically when no price is typed.
+- **Discount approval** (`get/set_discount_policy`, `request_discount_approval`, `list_discount_approvals`, `decide_discount_approval`): discounts above the account limit (default 10%) block the proposal from being sent until an admin approves.
+- **Support tickets** (`list/create/get/update_ticket`, `add_ticket_comment`, `get_ticket_stats`): numbered per account, priority (low, normal, high, urgent) sets the due time (`config/salesops.php`), internal and public comments, first-response and resolution times, overdue filter.
+- Tests: `SalesOpsTest`. Run `php artisan migrate`.
+
 ### API and MCP tools
 REST under `/api/v1/copilot/...` and the same operations as MCP tools (`/api/v1/tools`, plan feature `mcp_access`):
 

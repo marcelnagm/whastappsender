@@ -2768,5 +2768,9 @@
     "Sender number (+15551234567)": "పంపినవారి సంఖ్య (+15551234567)",
     "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "ప్రొవైడర్ పోర్టల్‌లో ఈ ఇన్‌బౌండ్ URL ను కాన్ఫిగర్ చేయండి (RCS: Infobip, SMS: నంబర్ లేదా messaging profile).",
     "WeChat accepts images, voice and video only.": "WeChat చిత్రాలు, వాయిస్ మరియు వీడియోలను మాత్రమే అంగీకరిస్తుంది.",
-    "The file could not be read or is too large.": "ఫైల్‌ను చదవలేకపోయాం లేదా అది చాలా పెద్దది."
+    "The file could not be read or is too large.": "ఫైల్‌ను చదవలేకపోయాం లేదా అది చాలా పెద్దది.",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": ":pct% తగ్గింపుకు ఆమోదం అవసరం (పరిమితి :limit%). ముందుగా దాని కోసం అభ్యర్థించండి.",
+    "Invalid discount.": "చెల్లని తగ్గింపు.",
+    "This request was already decided.": "ఈ అభ్యర్థనపై ఇప్పటికే నిర్ణయం తీసుకున్నారు.",
+    "Choose people of your team.": "మీ బృందంలోని వ్యక్తులను ఎంచుకోండి."
 }

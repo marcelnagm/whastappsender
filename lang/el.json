@@ -2768,5 +2768,9 @@
     "Sender number (+15551234567)": "Αριθμός αποστολέα (+15551234567)",
     "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Ρυθμίστε αυτή τη διεύθυνση URL εισερχομένων στην πύλη του παρόχου (RCS: Infobip, SMS: ο αριθμός ή το προφίλ μηνυμάτων).",
     "WeChat accepts images, voice and video only.": "Το WeChat δέχεται μόνο εικόνες, φωνή και βίντεο.",
-    "The file could not be read or is too large.": "Το αρχείο δεν μπόρεσε να διαβαστεί ή είναι πολύ μεγάλο."
+    "The file could not be read or is too large.": "Το αρχείο δεν μπόρεσε να διαβαστεί ή είναι πολύ μεγάλο.",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": "Έκπτωση :pct% απαιτεί έγκριση (όριο :limit%). Ζητήστε την πρώτα.",
+    "Invalid discount.": "Μη έγκυρη έκπτωση.",
+    "This request was already decided.": "Αυτό το αίτημα έχει ήδη αποφασιστεί.",
+    "Choose people of your team.": "Επιλέξτε άτομα από την ομάδα σας."
 }

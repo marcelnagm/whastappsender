@@ -2768,5 +2768,9 @@
     "Sender number (+15551234567)": "Nomor pengirim (+15551234567)",
     "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Konfigurasikan URL masuk ini di portal penyedia (RCS: Infobip, SMS: nomor atau messaging profile).",
     "WeChat accepts images, voice and video only.": "WeChat hanya menerima gambar, suara, dan video.",
-    "The file could not be read or is too large.": "File tidak dapat dibaca atau terlalu besar."
+    "The file could not be read or is too large.": "File tidak dapat dibaca atau terlalu besar.",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": "Diskon :pct% memerlukan persetujuan (batas :limit%). Ajukan dulu.",
+    "Invalid discount.": "Diskon tidak valid.",
+    "This request was already decided.": "Permintaan ini sudah diputuskan.",
+    "Choose people of your team.": "Pilih orang dari tim Anda."
 }

@@ -22,7 +22,8 @@ class DealItems
 
         $item = new DealItem($this->clean($in) + [
             'name' => mb_substr($name, 0, 120),
-            'unit_price' => $in['unit_price'] ?? $product?->price ?? 0, // the catalog price unless the seller typed another
+            // the customer's price list / volume tier, else the catalog price, unless the seller typed another
+            'unit_price' => $in['unit_price'] ?? ($product ? app(\App\Services\SalesOps\PriceBook::class)->priceFor($product, $deal->contact, (float) ($in['quantity'] ?? 1))['price'] : 0),
         ]);
         $item->user_id = $deal->user_id;
         $item->deal_id = $deal->id;

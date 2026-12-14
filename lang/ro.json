@@ -2768,5 +2768,9 @@
     "Sender number (+15551234567)": "Număr expeditor (+15551234567)",
     "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Configurează acest URL de intrare în portalul furnizorului (RCS: Infobip, SMS: numărul sau profilul de mesagerie).",
     "WeChat accepts images, voice and video only.": "WeChat acceptă doar imagini, voce și video.",
-    "The file could not be read or is too large.": "Fișierul nu a putut fi citit sau este prea mare."
+    "The file could not be read or is too large.": "Fișierul nu a putut fi citit sau este prea mare.",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": "Un discount de :pct% necesită aprobare (limită :limit%). Solicitați-o mai întâi.",
+    "Invalid discount.": "Discount invalid.",
+    "This request was already decided.": "Această solicitare a fost deja soluționată.",
+    "Choose people of your team.": "Alegeți persoane din echipa dvs."
 }

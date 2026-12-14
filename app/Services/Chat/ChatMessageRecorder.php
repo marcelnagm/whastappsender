@@ -250,6 +250,7 @@ class ChatMessageRecorder
 
         if ($isNew && !$message->from_me && !$history) {
             $chat->unread_count = (int) $chat->unread_count + 1;
+            app(\App\Services\SalesOps\LeadAssigner::class)->assignChat($chat); // automatic owner, when a rule matches
 
             // the person wrote to us: no longer an unreachable contact
             if ($chat->contact_id) {

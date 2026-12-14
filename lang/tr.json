@@ -2768,5 +2768,9 @@
     "Sender number (+15551234567)": "Gönderen numarası (+15551234567)",
     "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Bu gelen URL'yi sağlayıcı portalında yapılandırın (RCS: Infobip, SMS: numara veya messaging profile).",
     "WeChat accepts images, voice and video only.": "WeChat yalnızca görsel, ses ve video kabul eder.",
-    "The file could not be read or is too large.": "Dosya okunamadı veya çok büyük."
+    "The file could not be read or is too large.": "Dosya okunamadı veya çok büyük.",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": ":pct% indirim onay gerektirir (limit :limit%). Önce onay isteyin.",
+    "Invalid discount.": "Geçersiz indirim.",
+    "This request was already decided.": "Bu istek zaten karara bağlandı.",
+    "Choose people of your team.": "Ekibinizden kişileri seçin."
 }

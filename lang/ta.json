@@ -2768,5 +2768,9 @@
     "Sender number (+15551234567)": "அனுப்புநர் எண் (+15551234567)",
     "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "வழங்குநர் போர்ட்டலில் இந்த உள்வரும் URL ஐ கட்டமைக்கவும் (RCS: Infobip, SMS: எண் அல்லது messaging profile).",
     "WeChat accepts images, voice and video only.": "WeChat படங்கள், குரல் மற்றும் வீடியோவை மட்டுமே ஏற்கும்.",
-    "The file could not be read or is too large.": "கோப்பைப் படிக்க முடியவில்லை அல்லது கோப்பு மிகப் பெரியது."
+    "The file could not be read or is too large.": "கோப்பைப் படிக்க முடியவில்லை அல்லது கோப்பு மிகப் பெரியது.",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": ":pct% தள்ளுபடிக்கு ஒப்புதல் தேவை (வரம்பு :limit%). முதலில் அதற்கு கோரிக்கை விடுங்கள்.",
+    "Invalid discount.": "தவறான தள்ளுபடி.",
+    "This request was already decided.": "இந்தக் கோரிக்கை ஏற்கனவே முடிவு செய்யப்பட்டுவிட்டது.",
+    "Choose people of your team.": "உங்கள் குழுவிலிருந்து நபர்களைத் தேர்ந்தெடுக்கவும்."
 }

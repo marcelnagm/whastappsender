@@ -2768,5 +2768,9 @@
     "Sender number (+15551234567)": "Номер відправника (+15551234567)",
     "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Налаштуйте цю вхідну URL-адресу в порталі провайдера (RCS: Infobip, SMS: номер або профіль повідомлень).",
     "WeChat accepts images, voice and video only.": "WeChat приймає лише зображення, голос і відео.",
-    "The file could not be read or is too large.": "Не вдалося прочитати файл або він занадто великий."
+    "The file could not be read or is too large.": "Не вдалося прочитати файл або він занадто великий.",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": ":pct% знижки потребує схвалення (ліміт :limit%). Спочатку запросіть його.",
+    "Invalid discount.": "Недійсна знижка.",
+    "This request was already decided.": "Щодо цього запиту вже ухвалено рішення.",
+    "Choose people of your team.": "Виберіть людей зі своєї команди."
 }

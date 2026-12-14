@@ -207,6 +207,7 @@ trait CreatesTestSchema
             '2026_11_10_180000_create_deal_stage_entries.php',
             '2026_12_12_100000_create_lead_source_costs.php',
             '2026_12_12_110000_create_report_schedules.php',
+            '2026_12_14_100000_create_sales_ops_tables.php',
             '2026_12_13_100000_create_summary_and_layout_tables.php',
             '2026_11_10_200000_create_activities.php',
             '2026_11_10_220000_add_contact_birthday.php',

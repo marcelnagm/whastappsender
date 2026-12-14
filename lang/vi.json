@@ -2768,5 +2768,9 @@
     "Sender number (+15551234567)": "Số người gửi (+15551234567)",
     "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "Cấu hình URL đến này trong cổng nhà cung cấp (RCS: Infobip, SMS: số hoặc messaging profile).",
     "WeChat accepts images, voice and video only.": "WeChat chỉ chấp nhận hình ảnh, giọng nói và video.",
-    "The file could not be read or is too large.": "Không thể đọc tệp hoặc tệp quá lớn."
+    "The file could not be read or is too large.": "Không thể đọc tệp hoặc tệp quá lớn.",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": "Mức giảm giá :pct% cần được phê duyệt (giới hạn :limit%). Hãy yêu cầu phê duyệt trước.",
+    "Invalid discount.": "Giảm giá không hợp lệ.",
+    "This request was already decided.": "Yêu cầu này đã được xử lý.",
+    "Choose people of your team.": "Chọn những người trong nhóm của bạn."
 }

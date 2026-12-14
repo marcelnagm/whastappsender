@@ -2768,5 +2768,9 @@
     "Sender number (+15551234567)": "প্রেরকের নম্বর (+15551234567)",
     "Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).": "প্রদানকারীর পোর্টালে এই ইনবাউন্ড URL কনফিগার করুন (RCS: Infobip, SMS: নম্বর বা messaging profile)।",
     "WeChat accepts images, voice and video only.": "WeChat শুধু ছবি, ভয়েস এবং ভিডিও গ্রহণ করে।",
-    "The file could not be read or is too large.": "ফাইলটি পড়া যায়নি বা এটি অনেক বড়।"
+    "The file could not be read or is too large.": "ফাইলটি পড়া যায়নি বা এটি অনেক বড়।",
+    "A discount of :pct% needs approval (limit :limit%). Ask for it first.": ":pct% ছাড়ের জন্য অনুমোদন প্রয়োজন (সীমা :limit%)। প্রথমে অনুমোদন চান।",
+    "Invalid discount.": "অবৈধ ছাড়।",
+    "This request was already decided.": "এই অনুরোধের সিদ্ধান্ত ইতিমধ্যে নেওয়া হয়েছে।",
+    "Choose people of your team.": "আপনার দলের লোকজনকে বেছে নিন।"
 }

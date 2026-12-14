@@ -111,3 +111,5 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 > SMS (sección 50 de README.md): Twilio (el más popular) y Telnyx (el más económico) como cuentas de texto en el Chat y la IA, con `POST /api/v1/channels/messenger/sms_twilio|sms_telnyx` o la herramienta MCP `connect_messenger_channel`. El cliente escribe primero; sin campañas.
 
 > Medios en los demás canales (sección 51 de README.md): adjuntos del agente en Viber, VK, WeChat, MAX, RCS y SMS (MMS) con la misma lógica de WhatsApp: archivo guardado una vez en el disco por defecto (MinIO) y entregado por enlace firmado temporal o por subida; los adjuntos recibidos se descargan al mismo bucket.
+
+> Operaciones de ventas (sección 52 de README.md): reglas de asignación de leads (round-robin o menor carga), listas de precios con escalas por volumen, aprobación de descuentos antes de enviar la propuesta y tickets de soporte con plazo por prioridad. API `/api/v1/salesops/...` y herramientas MCP.
