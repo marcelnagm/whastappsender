@@ -2658,3 +2658,12 @@ API (`/api/v1/salesops/...`) and MCP tools only; there are no web screens for th
 - **Custom objects and field permissions:** define your own objects with typed fields and records; per-role field permissions hide or make read-only fields in API/MCP responses.
 - **Calendar feed:** a read-only iCal feed (`/ical/{token}.ics`) with tasks and follow-ups, subscribable from Google Calendar/Outlook. Two-way OAuth sync is not included.
 - **Partners and commissions:** partner registry, deal registration through the public `POST /api/public/partner/registrations` (header `X-Partner-Key`) with approve/reject, and commissions generated automatically when a partner's deal is won (rate settings per account, mark as paid).
+
+### 54. ERP connector: SAP Business One
+
+API (`/api/v1/erp...`) and MCP tools only (`get_erp_connection`, `connect_erp`, `disconnect_erp`, `sync_erp`, `push_deal_to_erp`); admin only; no web screen yet.
+
+- **Connect:** `POST /api/v1/erp/connect` with `base_url`, `company_db`, `username`, `password` (stored encrypted, never returned). The credentials are tested with a Service Layer login before saving.
+- **Sync** (`POST /api/v1/erp/sync`, or hourly through `php artisan erp:sync`): items become products (SKU = ItemCode, price list 1, stock in `products.stock`, inactive items deactivated); customers become contacts (matched by `erp_code`, then by phone; customers without a phone are skipped); won deals not yet sent are pushed as sales orders.
+- **Orders:** `POST /api/v1/erp/deals/{id}/push` creates the SAP order (customer `CardCode` + deal items linked to synced products). The SAP document number is kept in `deals.erp_order_ref`, which makes pushing idempotent; failures are recorded in `deals.erp_error`.
+- **Limits:** the Service Layer calls (Login, Items, BusinessPartners, Orders with `odata.nextLink` paging) follow SAP's documentation but were tested only against fakes, not a live SAP server. SAP S/4HANA OData and other ERPs are not included.

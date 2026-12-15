@@ -115,3 +115,5 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 > Operações de vendas (seção 52 do README.md): regras de distribuição de leads (rodízio ou menor carga, com reatribuição se ninguém responder), listas de preço com faixas por volume, aprovação de desconto acima do limite antes de enviar a proposta e chamados de suporte com prazo por prioridade. API `/api/v1/salesops/...` e ferramentas MCP.
 
 > Contas, contratos e parceiros (seção 53 do README.md): hierarquia de empresas e papéis de compra, contratos com assinatura online por link e renovações, objetos personalizados com permissões por campo, agenda iCal somente leitura (sem sincronização OAuth bidirecional) e parceiros com registro de oportunidades e comissões. Somente API/MCP.
+
+> Conector ERP SAP Business One (seção 54 do README.md): conexão por Service Layer (senha criptografada), sincronização de itens→produtos (com estoque), clientes→contatos e negócios ganhos→pedidos de venda (idempotente, `erp:sync` a cada hora). Somente API/MCP. Testado apenas com simulações, não em um SAP real; S/4HANA não incluído.

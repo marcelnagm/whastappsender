@@ -274,6 +274,11 @@ Route::prefix('v1')->group(function () {
         Route::get('/salesops/field-permissions', [\App\Http\Controllers\Api\AccountsController::class, 'fieldPermissions']);
         Route::put('/salesops/field-permissions', [\App\Http\Controllers\Api\AccountsController::class, 'setFieldPermission']);
         Route::get('/salesops/calendar', [\App\Http\Controllers\Api\AccountsController::class, 'calendarFeed']);
+        Route::get('/erp', [\App\Http\Controllers\Api\ErpController::class, 'show']);
+        Route::post('/erp/connect', [\App\Http\Controllers\Api\ErpController::class, 'connect']);
+        Route::delete('/erp', [\App\Http\Controllers\Api\ErpController::class, 'disconnect']);
+        Route::post('/erp/sync', [\App\Http\Controllers\Api\ErpController::class, 'sync']);
+        Route::post('/erp/deals/{deal}/push', [\App\Http\Controllers\Api\ErpController::class, 'pushDeal'])->whereNumber('deal');
         Route::get('/salesops/partners', [\App\Http\Controllers\Api\PartnersController::class, 'partners']);
         Route::post('/salesops/partners', [\App\Http\Controllers\Api\PartnersController::class, 'createPartner']);
         Route::put('/salesops/partners/{partner}', [\App\Http\Controllers\Api\PartnersController::class, 'updatePartner'])->whereNumber('partner');

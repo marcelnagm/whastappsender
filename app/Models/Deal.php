@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Deal extends Model
 {
     protected $fillable = ['user_id', 'company_id', 'pipeline_id', 'stage_id', 'contact_id', 'chat_id', 'assigned_to', 'title', 'value', 'status', 'lost_reason',
-        'expected_close_date', 'source', 'origin', 'position', 'closed_at', 'billing_cycle', 'renews_at'];
+        'erp_order_ref', 'erp_error', 'expected_close_date', 'source', 'origin', 'position', 'closed_at', 'billing_cycle', 'renews_at'];
 
     protected $casts = ['value' => 'decimal:2', 'expected_close_date' => 'date', 'closed_at' => 'datetime', 'stale_notified_at' => 'datetime', 'renews_at' => 'date', 'renewal_notified_at' => 'datetime', 'churned_at' => 'datetime'];
 

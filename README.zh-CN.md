@@ -106,3 +106,5 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 > 销售运营（README.md 第 52 节）：线索分配规则（轮询或最少负载）、含数量阶梯的价格表、超额折扣须审批后才能发送报价，以及按优先级设定时限的支持工单。API `/api/v1/salesops/...` 与 MCP 工具。
 
 > 账户、合同与合作伙伴（README.md 第 53 节）：公司层级与采购角色、在线签署合同及续约、带字段权限的自定义对象、只读 iCal 日历、合作伙伴商机报备与佣金。仅提供 API/MCP。
+
+> ERP 连接器 SAP Business One（README.md 第 54 节）：通过 Service Layer 连接（密码加密），同步物料→产品（含库存）、客户→联系人、赢单→销售订单（幂等，`erp:sync` 每小时运行）。仅提供 API/MCP。仅用模拟测试，未在真实 SAP 上验证；不含 S/4HANA。
