@@ -321,6 +321,15 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         Route::delete('/products/{product}', [$pr, 'destroy'])->whereNumber('product')->name('products.destroy');
     });
 
+    // Sales operations hub: tickets, prices, lead rules, contracts, objects, partners, ERP, calendar
+    Route::prefix('sales-ops')->name('salesops.')->group(function () {
+        $c = \App\Http\Controllers\SalesOpsPageController::class;
+        Route::get('/{tab?}', [$c, 'index'])->where('tab', '[a-z]+')->name('index');
+        Route::get('/calendar/connect/{provider}', [$c, 'calendarConnect'])->where('provider', 'google|microsoft')->name('cal.connect');
+        Route::get('/calendar/callback/{provider}', [$c, 'calendarCallback'])->where('provider', 'google|microsoft')->name('cal.callback');
+        Route::post('/do/{op}', [$c, 'act'])->where('op', '[a-z.]+')->name('act');
+    });
+
     // Proposals (quotes) built from the items of a deal
     Route::prefix('proposals')->name('proposals.')->group(function () {
         $pr = \App\Http\Controllers\ProposalsController::class;

@@ -20,6 +20,7 @@
             ['automations', route('bookings.index'), 'bi-calendar-check', __('Bookings'), 'bookings*'],
             ['deals', route('proposals.index'), 'bi-file-earmark-text', __('Proposals'), 'proposals*'],
             ['deals', route('pipeline.products.index'), 'bi-box-seam', __('Products'), 'pipeline/products*'],
+            ['deals', route('salesops.index'), 'bi-briefcase', __('Sales operations'), 'sales-ops*'],
             ['deals', route('pipeline.priorities'), 'bi-sort-down', __('Priorities'), 'pipeline/priorities*'],
             ['deals', route('pipeline.renewals'), 'bi-arrow-repeat', __('Renewals'), 'pipeline/renewals*'],
             ['deals', route('pipeline.stale'), 'bi-hourglass-split', __('Stale deals'), 'pipeline/stale*'],

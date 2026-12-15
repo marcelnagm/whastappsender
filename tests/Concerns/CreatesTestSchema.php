@@ -210,6 +210,7 @@ trait CreatesTestSchema
             '2026_12_14_100000_create_sales_ops_tables.php',
             '2026_12_14_110000_create_accounts_contracts_partners_tables.php',
             '2026_12_14_120000_create_erp_connections.php',
+            '2026_12_15_100000_create_calendar_sync_tables.php',
             '2026_12_13_100000_create_summary_and_layout_tables.php',
             '2026_11_10_200000_create_activities.php',
             '2026_11_10_220000_add_contact_birthday.php',

@@ -2651,19 +2651,33 @@ All data is stored under `.docker/data/`. Back up these folders before redeployi
 
 ### 53. Accounts, contracts, custom objects, calendar feed and partners
 
-API (`/api/v1/salesops/...`) and MCP tools only; there are no web screens for these features yet.
+API (`/api/v1/salesops/...`), MCP tools and the web screens of section 55.
 
 - **Account hierarchy and buying roles:** companies get a `parent_id` (cycle-safe tree, `GET /salesops/companies/{id}/tree`); contacts get a buying role (decision maker, influencer, user, blocker...).
 - **Contracts and online signature:** contracts with value, term and auto-renew are sent as a public link `/c/{token}` where the customer signs or declines; the daily `contracts:renewals` command (07:30) flags contracts about to expire or renew.
 - **Custom objects and field permissions:** define your own objects with typed fields and records; per-role field permissions hide or make read-only fields in API/MCP responses.
-- **Calendar feed:** a read-only iCal feed (`/ical/{token}.ics`) with tasks and follow-ups, subscribable from Google Calendar/Outlook. Two-way OAuth sync is not included.
+- **Calendar feed:** a read-only iCal feed (`/ical/{token}.ics`) with tasks and follow-ups, subscribable from any calendar app. Two-way OAuth sync is in section 56.
 - **Partners and commissions:** partner registry, deal registration through the public `POST /api/public/partner/registrations` (header `X-Partner-Key`) with approve/reject, and commissions generated automatically when a partner's deal is won (rate settings per account, mark as paid).
 
 ### 54. ERP connector: SAP Business One
 
-API (`/api/v1/erp...`) and MCP tools only (`get_erp_connection`, `connect_erp`, `disconnect_erp`, `sync_erp`, `push_deal_to_erp`); admin only; no web screen yet.
+API (`/api/v1/erp...`), MCP tools (`get_erp_connection`, `connect_erp`, `disconnect_erp`, `sync_erp`, `push_deal_to_erp`) and the ERP tab of section 55; admin only.
 
 - **Connect:** `POST /api/v1/erp/connect` with `base_url`, `company_db`, `username`, `password` (stored encrypted, never returned). The credentials are tested with a Service Layer login before saving.
 - **Sync** (`POST /api/v1/erp/sync`, or hourly through `php artisan erp:sync`): items become products (SKU = ItemCode, price list 1, stock in `products.stock`, inactive items deactivated); customers become contacts (matched by `erp_code`, then by phone; customers without a phone are skipped); won deals not yet sent are pushed as sales orders.
 - **Orders:** `POST /api/v1/erp/deals/{id}/push` creates the SAP order (customer `CardCode` + deal items linked to synced products). The SAP document number is kept in `deals.erp_order_ref`, which makes pushing idempotent; failures are recorded in `deals.erp_error`.
 - **Limits:** the Service Layer calls (Login, Items, BusinessPartners, Orders with `odata.nextLink` paging) follow SAP's documentation but were tested only against fakes, not a live SAP server. SAP S/4HANA OData and other ERPs are not included.
+
+### 55. Sales operations screens
+
+Menu **Pipeline > Sales operations** (`/sales-ops`) groups the features of sections 52-54 in tabs: **Support tickets** (open, status, comments, deadline by priority; attendants see only this tab), **Prices and discounts** (discount approval limit, price lists with volume tiers, approve/reject requests), **Lead assignment** (rules, reassign now), **Contracts** (create from a deal, send, cancel, signing link), **Custom objects**, **Partners and commissions** (partners and API keys, registrations, commissions, seller %), **ERP (SAP)** (connect, sync now) and **Calendar**. Each form runs the same controller method used by the REST API and the MCP tools, so validation and rules exist once. All tabs except tickets and the calendar feed are for admins.
+
+### 56. Calendar sync: Google Calendar, Outlook and Teams
+
+Tab **Calendar** (and API `/api/v1/salesops/calendar-sync...`, MCP `list_calendar_connections`, `get_calendar_connect_url`, `update_calendar_connection`, `disconnect_calendar`, `sync_calendar`).
+
+- **Setup (server):** create an OAuth app in Google Cloud (Calendar API) and/or Microsoft Entra (delegated `Calendars.ReadWrite`, `offline_access`, `User.Read`), with redirect URIs `APP_URL/sales-ops/calendar/callback/google` and `.../microsoft`; set `GOOGLE_CALENDAR_CLIENT_ID/SECRET` and `MICROSOFT_CALENDAR_CLIENT_ID/SECRET/TENANT` in `.env`.
+- **Out:** open tasks with a due date, confirmed bookings and expected closes become events (created, updated, removed as the CRM changes). Bookings get a **Google Meet** or **Microsoft Teams** link (`bookings.meeting_url`).
+- **In:** timed, non-free events of the next 30 days become busy blocks and are removed from the public booking slots. All-day and "free" events do not block.
+- Runs every 15 minutes (`php artisan calendar:sync`) or with **Sync now**; tokens are stored encrypted and refreshed automatically. Options per calendar: send events, block slots, meeting link.
+- **Limits:** one connected calendar per provider per account (not per attendant); the primary calendar only; synced against fakes, not live Google/Microsoft accounts. Changes made to an event on the calendar side do not flow back into the CRM (only busy time does).

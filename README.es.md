@@ -114,6 +114,8 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 
 > Operaciones de ventas (sección 52 de README.md): reglas de asignación de leads (round-robin o menor carga), listas de precios con escalas por volumen, aprobación de descuentos antes de enviar la propuesta y tickets de soporte con plazo por prioridad. API `/api/v1/salesops/...` y herramientas MCP.
 
-> Cuentas, contratos y socios (sección 53 de README.md): jerarquía de empresas y roles de compra, contratos con firma en línea y renovaciones, objetos personalizados con permisos por campo, agenda iCal de solo lectura y socios con registro de oportunidades y comisiones. Solo API/MCP.
+> Cuentas, contratos y socios (sección 53 de README.md): jerarquía de empresas y roles de compra, contratos con firma en línea y renovaciones, objetos personalizados con permisos por campo, agenda iCal de solo lectura y socios con registro de oportunidades y comisiones. API, MCP y pantallas (sección 55).
 
-> Conector ERP SAP Business One (sección 54 de README.md): conexión por Service Layer (contraseña cifrada), sincronización de artículos→productos (con stock), clientes→contactos y negocios ganados→pedidos de venta (idempotente, `erp:sync` cada hora). Solo API/MCP. Probado solo con simulaciones; S/4HANA no incluido.
+> Conector ERP SAP Business One (sección 54 de README.md): conexión por Service Layer (contraseña cifrada), sincronización de artículos→productos (con stock), clientes→contactos y negocios ganados→pedidos de venta (idempotente, `erp:sync` cada hora). API, MCP y pantallas (sección 55). Probado solo con simulaciones; S/4HANA no incluido.
+
+> Pantallas de operaciones de ventas y agenda (secciones 55-56 de README.md): menú Pipeline > Operaciones de ventas con pestañas. Sincronización con Google Calendar (Meet) y Outlook (Teams) por OAuth: tareas, reservas y cierres se vuelven eventos y los eventos del calendario bloquean horarios de reserva. Requiere crear la app OAuth y configurar `.env`; probado solo con simulaciones.

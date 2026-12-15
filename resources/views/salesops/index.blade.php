@@ -1,0 +1,265 @@
+@extends('layouts.app-master')
+
+@section('template_title', __('Sales operations'))
+
+@php
+  $f = fn ($op) => route('salesops.act', $op);
+  $money = fn ($v) => number_format((float) $v, 2);
+@endphp
+
+@section('content')
+<div class="container py-4">
+  <h1 class="h3 fw-bold mb-3"><i class="bi bi-briefcase me-2"></i>{{ __('Sales operations') }}</h1>
+  <ul class="nav nav-pills mb-3 flex-wrap gap-1">
+    @foreach ($tabs as $k => $t)
+      <li class="nav-item"><a class="nav-link {{ $tab === $k ? 'active' : '' }}" href="{{ route('salesops.index', $k) }}"><i class="bi {{ $t[2] }} me-1"></i>{{ __($t[1]) }}</a></li>
+    @endforeach
+  </ul>
+  @if (session('success'))<div class="alert alert-success border-0">{{ session('success') }}</div>@endif
+  @if ($errors->any())<div class="alert alert-danger border-0">{{ $errors->first() }}</div>@endif
+
+  {{-- ============================== TICKETS ============================== --}}
+  @if ($tab === 'tickets')
+    <p class="text-muted small">{{ __('Customer problems with a deadline by priority. The attendant who opens a ticket follows it until it is solved.') }}</p>
+    <div class="row g-2 mb-3">
+      @foreach (['open' => __('Open'), 'overdue' => __('Overdue'), 'solved' => __('Solved')] as $k => $l)
+        <div class="col-4 col-md-2"><div class="card border-0 shadow-sm"><div class="card-body py-2"><div class="small text-muted">{{ $l }}</div><div class="h5 mb-0">{{ $stats[$k] ?? 0 }}</div></div></div></div>
+      @endforeach
+    </div>
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+      <form method="POST" action="{{ $f('ticket.create') }}" class="row g-2">@csrf
+        <div class="col-md-5"><input name="subject" class="form-control" placeholder="{{ __('Subject') }}" required maxlength="200"></div>
+        <div class="col-md-2"><select name="priority" class="form-select">@foreach (['low' => __('Low'), 'normal' => __('Normal'), 'high' => __('High'), 'urgent' => __('Urgent')] as $v => $l)<option value="{{ $v }}" @selected($v === 'normal')>{{ $l }}</option>@endforeach</select></div>
+        <div class="col-md-3"><select name="assigned_to" class="form-select"><option value="">{{ __('Unassigned') }}</option>@foreach ($team as $u)<option value="{{ $u->id }}">{{ $u->name }}</option>@endforeach</select></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100">{{ __('Open ticket') }}</button></div>
+        <div class="col-12"><textarea name="description" class="form-control" rows="2" placeholder="{{ __('Description') }}" maxlength="10000"></textarea></div>
+      </form>
+    </div></div>
+    <div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>#</th><th>{{ __('Subject') }}</th><th>{{ __('Priority') }}</th><th>{{ __('Status') }}</th><th>{{ __('Due') }}</th><th></th></tr></thead>
+      <tbody>
+      @forelse ($tickets as $t)
+        <tr>
+          <td>{{ $t['id'] }}</td><td>{{ $t['subject'] }}</td><td>{{ __(ucfirst($t['priority'])) }}</td>
+          <td>
+            <form method="POST" action="{{ $f('ticket.update') }}" class="d-flex gap-1">@csrf<input type="hidden" name="ticket" value="{{ $t['id'] }}">
+              <select name="status" class="form-select form-select-sm">@foreach (['open' => __('Open'), 'pending' => __('Pending'), 'solved' => __('Solved'), 'closed' => __('Closed')] as $v => $l)<option value="{{ $v }}" @selected($t['status'] === $v)>{{ $l }}</option>@endforeach</select>
+              <button class="btn btn-sm btn-outline-primary">{{ __('Save') }}</button>
+            </form>
+          </td>
+          <td class="small text-muted">{{ $t['due_at'] ? \Illuminate\Support\Carbon::parse($t['due_at'])->format('d/m H:i') : '' }}</td>
+          <td>
+            <form method="POST" action="{{ $f('ticket.comment') }}" class="d-flex gap-1">@csrf<input type="hidden" name="ticket" value="{{ $t['id'] }}">
+              <input name="body" class="form-control form-control-sm" placeholder="{{ __('Comment') }}" required maxlength="5000"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-chat-dots"></i></button>
+            </form>
+          </td>
+        </tr>
+      @empty
+        <tr><td colspan="6" class="text-center text-muted py-4">{{ __('No tickets yet.') }}</td></tr>
+      @endforelse
+      </tbody></table></div></div>
+
+  {{-- ============================== PRICES ============================== --}}
+  @elseif ($tab === 'prices')
+    <div class="row g-3 mb-3">
+      <div class="col-md-6"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+        <h2 class="h6 fw-bold">{{ __('Discount approval') }}</h2>
+        <p class="small text-muted">{{ __('A proposal whose discount is above this limit needs approval before it can be sent.') }}</p>
+        <form method="POST" action="{{ $f('policy.set') }}" class="d-flex gap-2">@csrf
+          <div class="input-group"><input name="max_pct" type="number" step="0.01" min="0" max="100" class="form-control" value="{{ $policy['max_pct'] ?? 0 }}" required><span class="input-group-text">%</span></div>
+          <button class="btn btn-primary">{{ __('Save') }}</button>
+        </form>
+      </div></div></div>
+      <div class="col-md-6"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+        <h2 class="h6 fw-bold">{{ __('New price list') }}</h2>
+        <form method="POST" action="{{ $f('pricelist.create') }}" class="row g-2">@csrf
+          <div class="col-6"><input name="name" class="form-control" placeholder="{{ __('Name') }}" required maxlength="120"></div>
+          <div class="col-3"><input name="discount_pct" type="number" step="0.01" min="0" max="100" class="form-control" placeholder="% {{ __('off') }}"></div>
+          <div class="col-3"><button class="btn btn-primary w-100">{{ __('Create') }}</button></div>
+        </form>
+      </div></div></div>
+    </div>
+    @foreach ($lists as $l)
+      <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h6 fw-bold mb-0">{{ $l['name'] }} @if ($l['is_default'] ?? false)<span class="badge text-bg-secondary">{{ __('Default') }}</span>@endif <span class="text-muted small">{{ $l['discount_pct'] }}%</span></h2>
+          <form method="POST" action="{{ $f('pricelist.delete') }}" onsubmit="return confirm('{{ __('Remove this price list?') }}')">@csrf<input type="hidden" name="list" value="{{ $l['id'] }}"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+        </div>
+        <ul class="small mb-2">@forelse ($l['items'] as $i)<li>{{ $products->firstWhere('id', $i['product_id'])->name ?? '#'.$i['product_id'] }} — {{ __('from') }} {{ $i['min_qty'] }}: {{ $money($i['price']) }}</li>@empty<li class="text-muted">{{ __('No special prices.') }}</li>@endforelse</ul>
+        <form method="POST" action="{{ $f('pricelist.item') }}" class="row g-2">@csrf<input type="hidden" name="list" value="{{ $l['id'] }}">
+          <div class="col-md-5"><select name="product_id" class="form-select form-select-sm" required>@foreach ($products as $p)<option value="{{ $p->id }}">{{ $p->name }} {{ $p->sku }}</option>@endforeach</select></div>
+          <div class="col-md-2"><input name="min_qty" type="number" step="0.01" min="0.01" class="form-control form-control-sm" placeholder="{{ __('Min. qty') }}"></div>
+          <div class="col-md-3"><input name="price" type="number" step="0.01" min="0" class="form-control form-control-sm" placeholder="{{ __('Price') }}" required></div>
+          <div class="col-md-2"><button class="btn btn-sm btn-outline-primary w-100">{{ __('Set price') }}</button></div>
+        </form>
+      </div></div>
+    @endforeach
+    <h2 class="h6 fw-bold mt-4">{{ __('Discount approvals') }}</h2>
+    <div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>{{ __('Deal') }}</th><th>%</th><th>{{ __('Reason') }}</th><th>{{ __('Status') }}</th><th></th></tr></thead><tbody>
+      @forelse ($approvals as $a)
+        <tr><td>#{{ $a['deal_id'] }}</td><td>{{ $a['discount_pct'] }}</td><td class="small">{{ $a['reason'] }}</td><td>{{ __(ucfirst($a['status'])) }}</td>
+          <td>@if ($a['status'] === 'pending')
+            <form method="POST" action="{{ $f('approval.decide') }}" class="d-flex gap-1">@csrf<input type="hidden" name="approval" value="{{ $a['id'] }}">
+              <button name="approve" value="1" class="btn btn-sm btn-success">{{ __('Approve') }}</button><button name="approve" value="0" class="btn btn-sm btn-outline-danger">{{ __('Reject') }}</button></form>
+          @endif</td></tr>
+      @empty<tr><td colspan="5" class="text-center text-muted py-3">{{ __('No approvals requested.') }}</td></tr>@endforelse
+      </tbody></table></div></div>
+
+  {{-- ============================== LEADS ============================== --}}
+  @elseif ($tab === 'leads')
+    <p class="text-muted small">{{ __('New conversations are handed to the team automatically. If nobody answers within the limit, the lead moves to the next person.') }}</p>
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+      <form method="POST" action="{{ $f('rule.create') }}" class="row g-2">@csrf
+        <div class="col-md-3"><input name="name" class="form-control" placeholder="{{ __('Rule name') }}" required maxlength="120"></div>
+        <div class="col-md-2"><input name="match_channel" class="form-control" placeholder="{{ __('Channel (optional)') }}" maxlength="30"></div>
+        <div class="col-md-2"><input name="match_prefix" class="form-control" placeholder="{{ __('Phone prefix') }}" maxlength="20"></div>
+        <div class="col-md-2"><select name="strategy" class="form-select"><option value="round_robin">{{ __('Round-robin') }}</option><option value="least_loaded">{{ __('Least loaded') }}</option></select></div>
+        <div class="col-md-2"><input name="fallback_hours" type="number" min="1" max="720" class="form-control" placeholder="{{ __('Reassign after (h)') }}"></div>
+        <div class="col-md-8"><select name="agents[]" class="form-select" multiple required size="3">@foreach ($team as $u)<option value="{{ $u->id }}">{{ $u->name }}</option>@endforeach</select></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100">{{ __('Add rule') }}</button></div>
+      </form>
+    </div></div>
+    <div class="card border-0 shadow-sm mb-3"><div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>#</th><th>{{ __('Name') }}</th><th>{{ __('Matches') }}</th><th>{{ __('Strategy') }}</th><th>{{ __('Team') }}</th><th></th></tr></thead><tbody>
+      @forelse ($rules as $r)
+        <tr><td>{{ $r['priority'] }}</td><td>{{ $r['name'] }}</td>
+          <td class="small">{{ collect([$r['match_channel'], $r['match_prefix'], $r['match_source']])->filter()->implode(' · ') ?: __('Everything') }}</td>
+          <td>{{ $r['strategy'] === 'least_loaded' ? __('Least loaded') : __('Round-robin') }}</td>
+          <td class="small">{{ $team->whereIn('id', $r['agents'] ?? [])->pluck('name')->implode(', ') }}</td>
+          <td><form method="POST" action="{{ $f('rule.delete') }}" onsubmit="return confirm('{{ __('Remove this rule?') }}')">@csrf<input type="hidden" name="rule" value="{{ $r['id'] }}"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td></tr>
+      @empty<tr><td colspan="6" class="text-center text-muted py-3">{{ __('No rules yet.') }}</td></tr>@endforelse
+      </tbody></table></div></div>
+    <form method="POST" action="{{ $f('rule.run') }}">@csrf<button class="btn btn-outline-secondary">{{ __('Reassign stale leads now') }}</button></form>
+
+  {{-- ============================== CONTRACTS ============================== --}}
+  @elseif ($tab === 'contracts')
+    <p class="text-muted small">{{ __('A contract is created from a deal, sent as a link and signed online by the customer.') }}</p>
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+      <form method="POST" action="{{ $f('contract.create') }}" class="row g-2">@csrf
+        <div class="col-md-2"><input name="deal_id" type="number" min="1" class="form-control" placeholder="{{ __('Deal #') }}" required></div>
+        <div class="col-md-4"><input name="title" class="form-control" placeholder="{{ __('Title') }}" maxlength="200"></div>
+        <div class="col-md-2"><input name="term_months" type="number" min="1" max="120" class="form-control" placeholder="{{ __('Months') }}"></div>
+        <div class="col-md-2"><input name="adjustment_pct" type="number" step="0.01" min="0" max="100" class="form-control" placeholder="% {{ __('adjustment') }}"></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100">{{ __('Create contract') }}</button></div>
+        <div class="col-12 form-check ms-2"><input type="hidden" name="auto_renew" value="0"><input type="checkbox" class="form-check-input" name="auto_renew" value="1" id="ar"><label for="ar" class="form-check-label">{{ __('Renew automatically') }}</label></div>
+      </form>
+    </div></div>
+    <div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>#</th><th>{{ __('Title') }}</th><th>{{ __('Total') }}</th><th>{{ __('Status') }}</th><th>{{ __('Link') }}</th><th></th></tr></thead><tbody>
+      @forelse ($contracts as $c)
+        <tr><td>{{ $c['id'] }}</td><td>{{ $c['title'] }}</td><td>{{ $money($c['total'] ?? 0) }}</td><td>{{ __(ucfirst($c['status'])) }}</td>
+          <td class="small">@if (!empty($c["sign_url"]))<input class="form-control form-control-sm" readonly value="{{ $c["sign_url"] }}" onclick="this.select()">@endif</td>
+          <td class="text-nowrap">
+            @if (in_array($c['status'], ['draft', 'sent']))
+              <form method="POST" action="{{ $f('contract.send') }}" class="d-inline">@csrf<input type="hidden" name="contract" value="{{ $c['id'] }}"><button class="btn btn-sm btn-outline-primary">{{ __('Send') }}</button></form>
+              <form method="POST" action="{{ $f('contract.cancel') }}" class="d-inline">@csrf<input type="hidden" name="contract" value="{{ $c['id'] }}"><button class="btn btn-sm btn-outline-danger">{{ __('Cancel') }}</button></form>
+            @endif
+          </td></tr>
+      @empty<tr><td colspan="6" class="text-center text-muted py-3">{{ __('No contracts yet.') }}</td></tr>@endforelse
+      </tbody></table></div></div>
+
+  {{-- ============================== OBJECTS ============================== --}}
+  @elseif ($tab === 'objects')
+    <p class="text-muted small">{{ __('Your own record types (for example vehicles or properties) with typed fields, available through the API and MCP.') }}</p>
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+      <form method="POST" action="{{ $f('object.define') }}" class="row g-2" id="objform">@csrf
+        <div class="col-md-3"><input name="key" class="form-control" placeholder="{{ __('Key (e.g. vehicle)') }}" required maxlength="40" pattern="[a-z0-9_]+"></div>
+        <div class="col-md-4"><input name="name" class="form-control" placeholder="{{ __('Name') }}" required maxlength="80"></div>
+        <div class="col-md-3"><input id="flds" class="form-control" placeholder="{{ __('Fields: plate, model, year') }}" required></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100">{{ __('Save object') }}</button></div>
+      </form>
+    </div></div>
+    <script>
+      document.getElementById('objform').addEventListener('submit', function (e) {
+        var f = this, v = document.getElementById('flds').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        f.querySelectorAll('input.gen').forEach(function (n) { n.remove(); });
+        v.forEach(function (name, i) {
+          [['key', name.toLowerCase().replace(/[^a-z0-9_]+/g, '_')], ['label', name], ['type', 'text']].forEach(function (p) {
+            var n = document.createElement('input'); n.type = 'hidden'; n.className = 'gen'; n.name = 'fields[' + i + '][' + p[0] + ']'; n.value = p[1]; f.appendChild(n);
+          });
+        });
+      });
+    </script>
+    <div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>{{ __('Key') }}</th><th>{{ __('Name') }}</th><th>{{ __('Fields') }}</th><th></th></tr></thead><tbody>
+      @forelse ($objects as $o)
+        <tr><td><code>{{ $o['key'] }}</code></td><td>{{ $o['name'] }}</td><td class="small">{{ collect($o['fields'] ?? [])->pluck('label')->implode(', ') }}</td>
+          <td><form method="POST" action="{{ $f('object.delete') }}" onsubmit="return confirm('{{ __('Remove this object and its records?') }}')">@csrf<input type="hidden" name="key" value="{{ $o['key'] }}"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td></tr>
+      @empty<tr><td colspan="4" class="text-center text-muted py-3">{{ __('No custom objects yet.') }}</td></tr>@endforelse
+      </tbody></table></div></div>
+
+  {{-- ============================== PARTNERS ============================== --}}
+  @elseif ($tab === 'partners')
+    <div class="row g-3 mb-3">
+      <div class="col-md-8"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+        <h2 class="h6 fw-bold">{{ __('New partner') }}</h2>
+        <form method="POST" action="{{ $f('partner.create') }}" class="row g-2">@csrf
+          <div class="col-md-4"><input name="name" class="form-control" placeholder="{{ __('Name') }}" required maxlength="120"></div>
+          <div class="col-md-4"><input name="email" type="email" class="form-control" placeholder="E-mail" maxlength="160"></div>
+          <div class="col-md-2"><input name="commission_pct" type="number" step="0.01" min="0" max="100" class="form-control" placeholder="%"></div>
+          <div class="col-md-2"><button class="btn btn-primary w-100">{{ __('Add') }}</button></div>
+        </form>
+      </div></div></div>
+      <div class="col-md-4"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+        <h2 class="h6 fw-bold">{{ __('Seller commission') }}</h2>
+        <form method="POST" action="{{ $f('commission.settings') }}" class="d-flex gap-2">@csrf
+          <div class="input-group"><input name="seller_pct" type="number" step="0.01" min="0" max="100" class="form-control" value="{{ $settings['seller_pct'] ?? 0 }}" required><span class="input-group-text">%</span></div>
+          <button class="btn btn-primary">{{ __('Save') }}</button>
+        </form>
+      </div></div></div>
+    </div>
+    <div class="card border-0 shadow-sm mb-3"><div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>{{ __('Partner') }}</th><th>%</th><th>{{ __('API key') }}</th></tr></thead><tbody>
+      @forelse ($partners as $p)<tr><td>{{ $p['name'] }}</td><td>{{ $p['commission_pct'] }}</td><td><input class="form-control form-control-sm" readonly value="{{ $p['api_key'] ?? '' }}" onclick="this.select()"></td></tr>
+      @empty<tr><td colspan="3" class="text-center text-muted py-3">{{ __('No partners yet.') }}</td></tr>@endforelse
+    </tbody></table></div></div>
+    <h2 class="h6 fw-bold">{{ __('Deal registrations') }}</h2>
+    <div class="card border-0 shadow-sm mb-3"><div class="table-responsive"><table class="table align-middle mb-0"><tbody>
+      @forelse ($registrations as $g)
+        <tr><td>{{ $g['name'] }} <span class="text-muted small">{{ $g['phone'] }} {{ $g['company'] ?? '' }}</span></td><td>{{ __(ucfirst($g['status'])) }}</td>
+          <td class="text-end">@if ($g['status'] === 'pending')
+            <form method="POST" action="{{ $f('registration.approve') }}" class="d-inline">@csrf<input type="hidden" name="registration" value="{{ $g['id'] }}"><button class="btn btn-sm btn-success">{{ __('Approve') }}</button></form>
+            <form method="POST" action="{{ $f('registration.reject') }}" class="d-inline">@csrf<input type="hidden" name="registration" value="{{ $g['id'] }}"><button class="btn btn-sm btn-outline-danger">{{ __('Reject') }}</button></form>
+          @endif</td></tr>
+      @empty<tr><td class="text-center text-muted py-3">{{ __('No registrations yet.') }}</td></tr>@endforelse
+    </tbody></table></div></div>
+    <h2 class="h6 fw-bold">{{ __('Commissions') }}</h2>
+    <div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>{{ __('Deal') }}</th><th>{{ __('Base') }}</th><th>%</th><th>{{ __('Amount') }}</th><th>{{ __('Status') }}</th><th></th></tr></thead><tbody>
+      @forelse ($commissions as $c)
+        <tr><td>#{{ $c['deal_id'] }}</td><td>{{ $money($c['base']) }}</td><td>{{ $c['pct'] }}</td><td>{{ $money($c['amount']) }}</td><td>{{ __(ucfirst($c['status'])) }}</td>
+          <td>@if ($c['status'] === 'pending')<form method="POST" action="{{ $f('commission.pay') }}">@csrf<input type="hidden" name="commission" value="{{ $c['id'] }}"><button class="btn btn-sm btn-outline-primary">{{ __('Mark as paid') }}</button></form>@endif</td></tr>
+      @empty<tr><td colspan="6" class="text-center text-muted py-3">{{ __('No commissions yet.') }}</td></tr>@endforelse
+    </tbody></table></div></div>
+
+  {{-- ============================== ERP ============================== --}}
+  @elseif ($tab === 'erp')
+    <p class="text-muted small">{{ __('SAP Business One: products and stock, customers and won deals as sales orders, synced every hour.') }}</p>
+    @if ($erp)
+      <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <div class="mb-2"><span class="badge {{ $erp['status'] === 'connected' ? 'text-bg-success' : 'text-bg-danger' }}">{{ $erp['status'] === 'connected' ? __('Connected') : __('Error') }}</span>
+          <span class="ms-2">{{ $erp['base_url'] }} · {{ $erp['company_db'] }}</span></div>
+        @if ($erp['last_error'])<div class="small text-danger mb-2">{{ $erp['last_error'] }}</div>@endif
+        @if ($erp['last_sync_at'])<div class="small text-muted mb-2">{{ __('Last sync') }}: {{ \Illuminate\Support\Carbon::parse($erp['last_sync_at'])->format('d/m/Y H:i') }} — {{ __('products') }} {{ $erp['last_result']['products'] ?? 0 }}, {{ __('contacts') }} {{ $erp['last_result']['contacts'] ?? 0 }}, {{ __('orders') }} {{ $erp['last_result']['orders'] ?? 0 }}</div>@endif
+        <form method="POST" action="{{ $f('erp.sync') }}" class="d-inline">@csrf<button class="btn btn-primary">{{ __('Sync now') }}</button></form>
+        <form method="POST" action="{{ $f('erp.disconnect') }}" class="d-inline" onsubmit="return confirm('{{ __('Disconnect the ERP?') }}')">@csrf<button class="btn btn-outline-danger">{{ __('Disconnect') }}</button></form>
+      </div></div>
+    @endif
+    <div class="card border-0 shadow-sm"><div class="card-body">
+      <h2 class="h6 fw-bold">{{ $erp ? __('Change connection') : __('Connect') }}</h2>
+      <form method="POST" action="{{ $f('erp.connect') }}" class="row g-2">@csrf
+        <div class="col-md-6"><input name="base_url" type="url" class="form-control" placeholder="https://sap-host:50000" required></div>
+        <div class="col-md-6"><input name="company_db" class="form-control" placeholder="CompanyDB" required maxlength="80"></div>
+        <div class="col-md-5"><input name="username" class="form-control" placeholder="{{ __('User') }}" required maxlength="80" autocomplete="off"></div>
+        <div class="col-md-5"><input name="password" type="password" class="form-control" placeholder="{{ __('Password') }}" required autocomplete="new-password"></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100">{{ __('Connect') }}</button></div>
+      </form>
+    </div></div>
+
+  {{-- ============================== CALENDAR ============================== --}}
+  @elseif ($tab === 'calendar')
+    @include('salesops.calendar')
+  @endif
+</div>
+@endsection

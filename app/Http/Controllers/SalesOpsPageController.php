@@ -1,0 +1,178 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Api\AccountsController as A;
+use App\Http\Controllers\Api\CalendarSyncController as CS;
+use App\Http\Controllers\Api\ErpController as E;
+use App\Http\Controllers\Api\PartnersController as P;
+use App\Http\Controllers\Api\SalesOpsController as S;
+use App\Models\Contact;
+use App\Models\Product;
+use App\Models\User;
+use App\Services\Team\TeamContext;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
+
+/**
+ * Web screens of the sales operations (tickets, prices, leads, contracts, objects, partners, ERP, calendar).
+ * Every action runs the same API controller method the REST API and the MCP tools use, so rules and validation
+ * exist once; this class only checks the role of the person, calls it and turns the JSON into a flash message.
+ */
+class SalesOpsPageController extends Controller
+{
+    /** tab => [permission, label, icon] */
+    public const TABS = [
+        'tickets' => ['deals', 'Support tickets', 'bi-life-preserver'],
+        'prices' => ['automations', 'Prices and discounts', 'bi-tags'],
+        'leads' => ['automations', 'Lead assignment', 'bi-shuffle'],
+        'contracts' => ['automations', 'Contracts', 'bi-file-earmark-text'],
+        'objects' => ['automations', 'Custom objects', 'bi-boxes'],
+        'partners' => ['automations', 'Partners and commissions', 'bi-people'],
+        'erp' => ['automations', 'ERP (SAP)', 'bi-hdd-network'],
+        'calendar' => ['any', 'Calendar', 'bi-calendar-week'],
+    ];
+
+    /** operation => [permission, controller, method, route parameter names taken from the form] */
+    private const OPS = [
+        'ticket.create' => ['deals', S::class, 'createTicket', []],
+        'ticket.update' => ['deals', S::class, 'updateTicket', ['ticket']],
+        'ticket.comment' => ['deals', S::class, 'commentTicket', ['ticket']],
+        'pricelist.create' => ['automations', S::class, 'createPriceList', []],
+        'pricelist.item' => ['automations', S::class, 'setPriceItem', ['list']],
+        'pricelist.delete' => ['automations', S::class, 'deletePriceList', ['list']],
+        'policy.set' => ['automations', S::class, 'setDiscountPolicy', []],
+        'approval.decide' => ['automations', S::class, 'decideApproval', ['approval']],
+        'rule.create' => ['automations', S::class, 'createRule', []],
+        'rule.update' => ['automations', S::class, 'updateRule', ['rule']],
+        'rule.delete' => ['automations', S::class, 'deleteRule', ['rule']],
+        'rule.run' => ['automations', S::class, 'reassignNow', []],
+        'contract.create' => ['automations', A::class, 'createContract', []],
+        'contract.send' => ['automations', A::class, 'sendContract', ['contract']],
+        'contract.cancel' => ['automations', A::class, 'cancelContract', ['contract']],
+        'object.define' => ['automations', A::class, 'defineObject', []],
+        'object.delete' => ['automations', A::class, 'deleteObject', ['key']],
+        'record.create' => ['automations', A::class, 'createRecord', ['key']],
+        'record.delete' => ['automations', A::class, 'deleteRecord', ['record']],
+        'partner.create' => ['automations', P::class, 'createPartner', []],
+        'partner.update' => ['automations', P::class, 'updatePartner', ['partner']],
+        'registration.approve' => ['automations', P::class, 'approveRegistration', ['registration']],
+        'registration.reject' => ['automations', P::class, 'rejectRegistration', ['registration']],
+        'commission.pay' => ['automations', P::class, 'payCommission', ['commission']],
+        'commission.settings' => ['automations', P::class, 'setCommissionSettings', []],
+        'erp.connect' => ['automations', E::class, 'connect', []],
+        'erp.sync' => ['automations', E::class, 'sync', []],
+        'erp.disconnect' => ['automations', E::class, 'disconnect', []],
+        'calendar.update' => ['automations', CS::class, 'update', ['provider']],
+        'calendar.disconnect' => ['automations', CS::class, 'disconnect', ['provider']],
+        'calendar.sync' => ['automations', CS::class, 'sync', []],
+    ];
+
+    /** Calls an API controller method and returns [data, message, status]. */
+    private function call(string $class, string $method, array $params = []): array
+    {
+        $res = app()->call([app($class), $method], $params);
+        $json = method_exists($res, 'getData') ? (array) $res->getData(true) : [];
+
+        return [$json['data'] ?? null, $json['message'] ?? '', method_exists($res, 'getStatusCode') ? $res->getStatusCode() : 200];
+    }
+
+    private function allowed(string $perm): bool
+    {
+        return $perm === 'any' || app(TeamContext::class)->can($perm);
+    }
+
+    public function index(Request $request, string $tab = 'tickets')
+    {
+        $tabs = collect(self::TABS)->filter(fn ($t) => $this->allowed($t[0]));
+        abort_unless($tabs->has($tab), 403);
+        $d = ['tab' => $tab, 'tabs' => $tabs, 'uid' => Auth::id()];
+        $get = fn (string $c, string $m, array $p = []) => $this->call($c, $m, $p)[0];
+        switch ($tab) {
+            case 'tickets':
+                $d += ['tickets' => $get(S::class, 'tickets')['tickets'] ?? [], 'stats' => $get(S::class, 'ticketStats')];
+                break;
+            case 'prices':
+                $d += ['lists' => $get(S::class, 'priceLists')['price_lists'] ?? [], 'policy' => $get(S::class, 'discountPolicy'), 'approvals' => $get(S::class, 'approvals')['approvals'] ?? [],
+                    'products' => Product::where('user_id', Auth::id())->orderBy('name')->get(['id', 'name', 'sku'])];
+                break;
+            case 'leads':
+                $d += ['rules' => $get(S::class, 'rules')['rules'] ?? []];
+                break;
+            case 'contracts':
+                $d += ['contracts' => $get(A::class, 'contracts')['contracts'] ?? []];
+                break;
+            case 'objects':
+                $d += ['objects' => $get(A::class, 'objects')['objects'] ?? []];
+                break;
+            case 'partners':
+                $c = $get(P::class, 'commissions');
+                $d += ['partners' => $get(P::class, 'partners')['partners'] ?? [], 'registrations' => $get(P::class, 'registrations')['registrations'] ?? [],
+                    'commissions' => $c['commissions'] ?? [], 'summary' => $c['summary'] ?? [], 'settings' => $get(P::class, 'commissionSettings')];
+                break;
+            case 'erp':
+                $d += ['erp' => $get(E::class, 'show')['connection'] ?? null];
+                break;
+            case 'calendar':
+                $d += ['feed' => $get(A::class, 'calendarFeed'), 'sync' => $this->allowed('automations') ? ($get(CS::class, 'connections')['providers'] ?? []) : []];
+                break;
+        }
+        $d['team'] = User::where(fn ($q) => $q->where('id', Auth::id())->orWhere('parent_user_id', Auth::id()))->where('active', true)->get(['id', 'name']);
+
+        return view('salesops.index', $d);
+    }
+
+    public function act(Request $request, string $op)
+    {
+        $o = self::OPS[$op] ?? abort(404);
+        abort_unless($this->allowed($o[0]), 403);
+        $params = [];
+        foreach ($o[3] as $name) {
+            $params[$name] = in_array($name, ['key', 'provider'], true) ? (string) $request->input($name) : (int) $request->input($name);
+        }
+        try {
+            [, $message, $status] = $this->call($o[1], $o[2], $params);
+        } catch (ValidationException $e) {
+            throw $e; // Laravel sends the person back with the field errors
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e) {
+            return back()->withInput()->withErrors(['op' => $e->getMessage() ?: __('Not allowed.')]);
+        }
+        if ($status >= 400) {
+            return back()->withInput()->withErrors(['op' => $message ?: __('Something went wrong.')]);
+        }
+
+        return back()->with('success', __('Saved.'));
+    }
+
+    /** Sends the person to Google / Microsoft to authorize the calendar. */
+    public function calendarConnect(string $provider, \App\Services\Calendar\CalendarSync $sync)
+    {
+        abort_unless($this->allowed('automations') && in_array($provider, \App\Services\Calendar\CalendarSync::PROVIDERS, true), 403);
+        if (!$sync->configured($provider)) {
+            return redirect()->route('salesops.index', 'calendar')->withErrors(['op' => __('This calendar is not configured on the server.')]);
+        }
+
+        return redirect()->away($sync->authUrl($provider, CS::state((int) Auth::id(), $provider)));
+    }
+
+    /** OAuth return: stores the connection and runs the first sync. */
+    public function calendarCallback(Request $request, string $provider, \App\Services\Calendar\CalendarSync $sync)
+    {
+        abort_unless($this->allowed('automations') && in_array($provider, \App\Services\Calendar\CalendarSync::PROVIDERS, true), 403);
+        $back = redirect()->route('salesops.index', 'calendar');
+        if ($request->filled('error') || !$request->filled('code') || !CS::stateValid((string) $request->input('state'), (int) Auth::id(), $provider)) {
+            return $back->withErrors(['op' => __('The calendar authorization was cancelled or expired. Try again.')]);
+        }
+        try {
+            $c = $sync->connect((int) Auth::id(), $provider, (string) $request->input('code'));
+            $sync->sync($c);
+        } catch (\Throwable $e) {
+            report($e);
+
+            return $back->withErrors(['op' => __('Could not connect the calendar: :m', ['m' => $e->getMessage()])]);
+        }
+
+        return $back->with('success', __('Calendar connected.'));
+    }
+}

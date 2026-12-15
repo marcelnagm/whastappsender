@@ -39,11 +39,16 @@ class Bookings
         $earliest = $now->copy()->addHours($cfg->min_notice_hours);
 
         $taken = Booking::where('user_id', $cfg->user_id)->where('status', 'confirmed')->where('ends_at', '>', $start->copy()->utc())->where('starts_at', '<', $end->copy()->utc())->get();
+        // events on the connected Google / Outlook calendars also take the time
+        $busy = \App\Models\CalendarBusy::where('user_id', $cfg->user_id)->where('ends_at', '>', $start->copy()->utc())->where('starts_at', '<', $end->copy()->utc())->get();
         $out = [];
         for ($t = $start->copy(); $t->copy()->addMinutes($cfg->duration_minutes)->lte($end); $t->addMinutes($cfg->duration_minutes)) {
             $s = $t->copy()->utc();
             $e = $s->copy()->addMinutes($cfg->duration_minutes);
             if ($s->lt($earliest)) {
+                continue;
+            }
+            if ($busy->contains(fn ($b) => $b->starts_at->lt($e) && $b->ends_at->gt($s))) {
                 continue;
             }
             if ($taken->contains(fn ($b) => $b->starts_at->lt($e) && $b->ends_at->gt($s))) {

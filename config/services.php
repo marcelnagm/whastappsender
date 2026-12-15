@@ -47,4 +47,8 @@ return [
         'debug_flow' => env('AI_DEBUG_FLOW', false),
     ],
 
+    // Calendar sync (OAuth apps you create in Google Cloud / Microsoft Entra; redirect URI: {APP_URL}/sales-ops/calendar/callback/{google|microsoft})
+    'google_calendar' => ['client_id' => env('GOOGLE_CALENDAR_CLIENT_ID'), 'client_secret' => env('GOOGLE_CALENDAR_CLIENT_SECRET')],
+    'microsoft_calendar' => ['client_id' => env('MICROSOFT_CALENDAR_CLIENT_ID'), 'client_secret' => env('MICROSOFT_CALENDAR_CLIENT_SECRET'), 'tenant' => env('MICROSOFT_CALENDAR_TENANT', 'common')],
+
 ];

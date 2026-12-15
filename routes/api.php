@@ -274,6 +274,11 @@ Route::prefix('v1')->group(function () {
         Route::get('/salesops/field-permissions', [\App\Http\Controllers\Api\AccountsController::class, 'fieldPermissions']);
         Route::put('/salesops/field-permissions', [\App\Http\Controllers\Api\AccountsController::class, 'setFieldPermission']);
         Route::get('/salesops/calendar', [\App\Http\Controllers\Api\AccountsController::class, 'calendarFeed']);
+        Route::get('/salesops/calendar-sync', [\App\Http\Controllers\Api\CalendarSyncController::class, 'connections']);
+        Route::get('/salesops/calendar-sync/{provider}/connect', [\App\Http\Controllers\Api\CalendarSyncController::class, 'connectUrl'])->where('provider', 'google|microsoft');
+        Route::put('/salesops/calendar-sync/{provider}', [\App\Http\Controllers\Api\CalendarSyncController::class, 'update'])->where('provider', 'google|microsoft');
+        Route::delete('/salesops/calendar-sync/{provider}', [\App\Http\Controllers\Api\CalendarSyncController::class, 'disconnect'])->where('provider', 'google|microsoft');
+        Route::post('/salesops/calendar-sync/run', [\App\Http\Controllers\Api\CalendarSyncController::class, 'sync']);
         Route::get('/erp', [\App\Http\Controllers\Api\ErpController::class, 'show']);
         Route::post('/erp/connect', [\App\Http\Controllers\Api\ErpController::class, 'connect']);
         Route::delete('/erp', [\App\Http\Controllers\Api\ErpController::class, 'disconnect']);
