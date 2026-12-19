@@ -46,7 +46,10 @@ class DiscountGuard
             return $existing;
         }
 
-        return DiscountApproval::create($data + ['user_id' => $deal->user_id, 'deal_id' => $deal->id, 'status' => 'pending']);
+        $a = DiscountApproval::create($data + ['user_id' => $deal->user_id, 'deal_id' => $deal->id, 'status' => 'pending']);
+        app(\App\Services\Webhooks\OutboundWebhooks::class)->emit('discount.requested', (int) $deal->user_id, ['deal' => $deal, 'extra' => ['approval' => ['id' => $a->id, 'deal_id' => $deal->id, 'discount_pct' => $pct, 'reason' => $a->reason]]]);
+
+        return $a;
     }
 
     public function decide(User $actor, DiscountApproval $a, bool $approve, ?string $note = null): DiscountApproval

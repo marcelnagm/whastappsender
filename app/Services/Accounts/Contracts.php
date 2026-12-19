@@ -64,6 +64,7 @@ class Contracts
         abort_if($c->status !== 'sent', 422, __('This contract is not open for signature.'));
         $c->update(['status' => 'signed', 'signed_name' => mb_substr(trim($name), 0, 120), 'signed_ip' => $ip, 'signed_hash' => $this->hashOf($c), 'signed_at' => now()]);
         $this->notify($c, __('Contract #:n was signed', ['n' => $c->number]));
+        $this->emit('contract.signed', $c);
 
         return $c;
     }
@@ -73,6 +74,7 @@ class Contracts
         abort_if($c->status !== 'sent', 422, __('This contract is not open for signature.'));
         $c->update(['status' => 'declined', 'signed_ip' => $ip]);
         $this->notify($c, __('Contract #:n was declined', ['n' => $c->number]));
+        $this->emit('contract.declined', $c);
 
         return $c;
     }
@@ -113,6 +115,11 @@ class Contracts
         }
 
         return $out;
+    }
+
+    private function emit(string $event, Contract $c): void
+    {
+        app(\App\Services\Webhooks\OutboundWebhooks::class)->emit($event, (int) $c->user_id, ['extra' => ['contract' => ['id' => $c->id, 'number' => $c->number, 'title' => $c->title, 'status' => $c->status, 'total' => (float) ($c->total ?? 0)]]]);
     }
 
     private function notify(Contract $c, string $message): void

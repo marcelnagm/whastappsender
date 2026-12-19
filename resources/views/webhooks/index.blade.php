@@ -39,7 +39,7 @@
   <h6 class="mt-3">{{ __('Latest deliveries') }}</h6>
   <table class="table table-sm small"><thead><tr><th>{{ __('When') }}</th><th>{{ __('Event') }}</th><th>{{ __('Result') }}</th></tr></thead><tbody>
     @forelse ($deliveries as $d)
-      <tr><td>{{ $d->created_at->format('d/m H:i:s') }}</td><td><code>{{ $d->event }}</code></td><td>@if ($d->ok)<span class="text-success">{{ $d->status_code }}</span>@else<span class="text-danger">{{ $d->error ?: __('Waiting') }}</span> ({{ $d->attempts }})@endif</td></tr>
+      <tr><td>{{ $d->created_at->format('d/m H:i:s') }}</td><td><code>{{ $d->event }}</code></td><td>@if ($d->ok)<span class="text-success">{{ $d->status_code }}</span>@else<span class="text-danger">{{ $d->error ?: __('Waiting') }}</span> ({{ $d->attempts }})@endif @if (!$d->ok)<form method="POST" action="{{ route('webhooks-out.redeliver', $d->id) }}" class="d-inline">@csrf<button class="btn btn-link btn-sm p-0 ms-1">{{ __('Send again') }}</button></form>@endif</td></tr>
     @empty
       <tr><td colspan="3" class="text-muted">{{ __('No deliveries yet.') }}</td></tr>
     @endforelse

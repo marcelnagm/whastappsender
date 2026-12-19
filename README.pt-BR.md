@@ -119,3 +119,7 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 > Conector ERP SAP Business One (seção 54 do README.md): conexão por Service Layer (senha criptografada), sincronização de itens→produtos (com estoque), clientes→contatos e negócios ganhos→pedidos de venda (idempotente, `erp:sync` a cada hora). API, MCP e telas (seção 55). Testado apenas com simulações, não em um SAP real; S/4HANA não incluído.
 
 > Telas de operações de vendas e agenda (seções 55-56 do README.md): menu Pipeline > Operações de vendas com abas (chamados, preços e descontos, distribuição de leads, contratos, objetos, parceiros e comissões, ERP, agenda). Sincronização com Google Calendar (Meet) e Outlook (Teams) por OAuth: tarefas, reservas e fechamentos viram eventos, e eventos do calendário bloqueiam horários de reserva. Requer criar o app OAuth e configurar o `.env`; testado só com simulações.
+
+> Webhooks de saída (seção Outbound webhooks do README.md): novos eventos (chamados, contratos, comissões, reservas, aprovação de desconto, registro de parceiro), botão Enviar de novo em entregas com falha e gestão completa por REST/MCP, com catálogo de eventos e exemplos de corpo para Zapier, Make e n8n.
+
+> App instalável e notificações push (seção 57 do README.md): menu do usuário > App móvel. Instala como app no celular/computador e avisa por push quando chega mensagem, tarefa vence ou há aprovação pendente. O push não leva texto (o app busca a notificação no servidor). Configure uma vez com `php artisan webpush:keys` e a linha no `.env`. REST/MCP incluídos.

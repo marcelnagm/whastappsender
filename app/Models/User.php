@@ -127,6 +127,11 @@ class User extends Authenticatable implements \Illuminate\Contracts\Translation\
         return $this->role === 'admin';
     }
 
+    public function pushSubscriptions()
+    {
+        return $this->hasMany(PushSubscription::class);
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */

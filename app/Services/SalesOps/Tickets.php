@@ -17,7 +17,7 @@ class Tickets
     {
         $priority = in_array($d['priority'] ?? 'normal', self::PRIORITIES, true) ? ($d['priority'] ?? 'normal') : 'normal';
 
-        return DB::transaction(function () use ($ownerId, $actor, $d, $priority) {
+        $ticket = DB::transaction(function () use ($ownerId, $actor, $d, $priority) {
             $number = 1 + (int) Ticket::where('user_id', $ownerId)->lockForUpdate()->max('number');
 
             return Ticket::create([
@@ -27,6 +27,14 @@ class Tickets
                 'priority' => $priority, 'status' => 'open', 'due_at' => now()->addHours((int) config("salesops.ticket_hours.$priority", 24)),
             ]);
         });
+        $this->emit('ticket.created', $ticket);
+
+        return $ticket;
+    }
+
+    private function emit(string $event, Ticket $t): void
+    {
+        app(\App\Services\Webhooks\OutboundWebhooks::class)->emit($event, (int) $t->user_id, ['extra' => ['ticket' => ['id' => $t->id, 'number' => $t->number, 'subject' => $t->subject, 'priority' => $t->priority, 'status' => $t->status, 'due_at' => optional($t->due_at)->toIso8601String()]]]);
     }
 
     public function update(Ticket $t, array $d): Ticket
@@ -41,10 +49,14 @@ class Tickets
             $t->due_at = $t->created_at->copy()->addHours((int) config("salesops.ticket_hours.{$t->priority}", 24));
         }
         if (!empty($d['status']) && in_array($d['status'], self::STATUSES, true)) {
+            $was = $t->status;
             $t->status = $d['status'];
             $t->solved_at = in_array($d['status'], ['solved', 'closed'], true) ? ($t->solved_at ?? now()) : null;
         }
         $t->save();
+        if (isset($was) && $was !== $t->status && in_array($t->status, ['solved', 'closed'], true)) {
+            $this->emit('ticket.solved', $t);
+        }
 
         return $t;
     }

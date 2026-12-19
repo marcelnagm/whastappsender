@@ -86,7 +86,7 @@ final class TeamRoles
 
     /** Web route names, first match wins. A list = any of those permissions is enough. */
     private const WEB = [
-        ['any', ['dashboard.layout', 'logout.perform', 'logout.legacy', 'notifications.clear', 'home.index', 'language.switch', 'saved-views.*', 'account.password.*']],
+        ['any', ['dashboard.layout', 'logout.perform', 'logout.legacy', 'notifications.clear', 'pwa.*', 'home.index', 'language.switch', 'saved-views.*', 'account.password.*']],
         ['chat', ['chat.*', 'replies.*', 'kb.search', 'kb.used']],
         ['automations', ['kb.*', 'typebot.*']],
         ['contacts.view', ['contacts.index', 'contacts.show', 'contacts.photo', 'companies.index', 'companies.show']],
@@ -111,7 +111,7 @@ final class TeamRoles
 
     /** API paths (after "api/v1/"), by method kind: R = read, W = write. First match wins. */
     private const API = [
-        ['any', ['auth/me', 'auth/permissions', 'auth/logout', 'notifications*', 'dashboard/overview', 'dashboard/layout']],
+        ['any', ['push', 'push/*', 'auth/me', 'auth/permissions', 'auth/logout', 'notifications*', 'dashboard/overview', 'dashboard/layout']],
         ['chat', ['conversations*']],
         ['chat', ['copilot/conversations*', 'copilot/translate', 'copilot/briefing', 'copilot/next-offer', 'copilot/urgent*', 'copilot/calls']],
         ['any', ['salesops/calendar']],
@@ -134,17 +134,17 @@ final class TeamRoles
         ['campaigns.manage', ['campaigns*', 'campaign-items*']],
         ['reports', ['dashboard', 'channels/stats'], 'R'],
         ['channels', ['channels*', 'instances*']],
-        ['team', ['team*']],
+        ['team', ['team*', 'webhooks', 'webhooks/*']],
         ['any', ['tools*']], // each tool is checked against the role by ToolDispatcher
     ];
 
     /** MCP tool => permission. Not listed = denied for members. */
     private const TOOLS = [
-        'any' => ['get_calendar_feed', 'get_dashboard_overview', 'get_dashboard_layout', 'set_dashboard_layout', 'list_notifications', 'mark_notifications_read', 'get_my_permissions'],
+        'any' => ['get_push_status', 'register_push_subscription', 'remove_push_subscription', 'send_test_push', 'get_calendar_feed', 'get_dashboard_overview', 'get_dashboard_layout', 'set_dashboard_layout', 'list_notifications', 'mark_notifications_read', 'get_my_permissions'],
         'chat' => ['list_conversations', 'get_conversation_messages', 'send_conversation_message', 'mark_conversation_read', 'pause_conversation_ai', 'summarize_conversation', 'send_catalog', 'create_chat_cart', 'transcribe_audio', 'translate_message', 'translate_text', 'score_conversation', 'get_customer_briefing', 'list_urgent_conversations', 'resolve_urgent_alert', 'read_payment_proof', 'summarize_call', 'list_call_notes', 'analyze_sentiment', 'suggest_objection_reply', 'get_next_offer', 'suggest_reply', 'suggest_assignee', 'assign_chat_smart'],
         'contacts.view' => ['get_account_tree', 'list_custom_objects', 'list_custom_records', 'list_contacts', 'get_contact', 'get_contact_ranking', 'get_contact_channels'],
         'contacts.manage' => ['set_buying_role', 'create_custom_record', 'update_custom_record', 'delete_custom_record', 'create_contact', 'update_contact', 'delete_contact', 'bulk_delete_contacts', 'bulk_update_contact_status', 'sync_contact_photo', 'rescore_contact', 'link_contacts', 'unlink_contact', 'check_unresponsive_contacts'],
-        'team' => ['clear_contacts', 'list_team_members', 'add_team_member', 'update_team_member', 'remove_team_member'],
+        'team' => ['list_webhooks', 'list_webhook_events', 'create_webhook', 'update_webhook', 'delete_webhook', 'test_webhook', 'list_webhook_deliveries', 'redeliver_webhook', 'clear_contacts', 'list_team_members', 'add_team_member', 'update_team_member', 'remove_team_member'],
         'deals' => ['list_tickets', 'create_ticket', 'get_ticket', 'update_ticket', 'add_ticket_comment', 'get_ticket_stats', 'get_price', 'get_discount_policy', 'request_discount_approval', 'list_discount_approvals'],
         'automations' => ['list_calendar_connections', 'get_calendar_connect_url', 'update_calendar_connection', 'disconnect_calendar', 'sync_calendar', 'get_erp_connection', 'connect_erp', 'disconnect_erp', 'sync_erp', 'push_deal_to_erp', 'set_company_parent', 'list_contracts', 'create_contract', 'get_contract', 'send_contract', 'cancel_contract', 'define_custom_object', 'delete_custom_object', 'list_field_permissions', 'set_field_permission', 'list_partners', 'create_partner', 'update_partner', 'list_partner_registrations', 'approve_partner_registration', 'reject_partner_registration', 'list_commissions', 'pay_commission', 'get_commission_settings', 'set_commission_settings', 'list_assignment_rules', 'create_assignment_rule', 'update_assignment_rule', 'delete_assignment_rule', 'run_lead_reassignment', 'list_price_lists', 'create_price_list', 'set_price_list_item', 'delete_price_list', 'assign_price_list', 'set_discount_policy', 'decide_discount_approval', 'get_copilot_settings', 'update_copilot_settings', 'list_copilot_drafts', 'approve_copilot_draft', 'reject_copilot_draft', 'run_copilot_followup', 'get_lead_scores', 'get_churn_risk', 'refresh_churn_risk',
             'get_payment_settings', 'update_payment_settings', 'list_payment_reminders', 'run_payment_reminders', 'mark_renewal_paid', 'confirm_order_payment',

@@ -15,6 +15,9 @@ class EventServiceProvider extends ServiceProvider
      * @var array<class-string, array<int, class-string>>
      */
     protected $listen = [
+        \Illuminate\Notifications\Events\NotificationSent::class => [
+            \App\Listeners\PushOnNotification::class,
+        ],
         \Illuminate\Queue\Events\QueueBusy::class => [
             \App\Listeners\NotifyQueueBacklog::class,
         ],

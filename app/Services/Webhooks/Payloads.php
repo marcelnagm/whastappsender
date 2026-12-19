@@ -34,6 +34,9 @@ class Payloads
         if (isset($ctx['proposal']) && $ctx['proposal'] instanceof Proposal) {
             $out['proposal'] = ['id' => $ctx['proposal']->id, 'status' => $ctx['proposal']->status ?? null];
         }
+        foreach ((array) ($ctx['extra'] ?? []) as $k => $v) {
+            $out[$k] = $v;
+        }
         foreach (['tag_id', 'stage_id', 'score', 'scale'] as $k) {
             if (isset($ctx[$k])) {
                 $out[$k] = $ctx[$k];

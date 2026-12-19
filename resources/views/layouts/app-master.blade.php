@@ -3,6 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="manifest" href="{{ url('/manifest.webmanifest') }}">
+    <meta name="theme-color" content="#0d6efd">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="{{ url('/images/pwa-192.png') }}">
     <title>@hasSection('template_title'){{ trim(strip_tags($__env->yieldContent("template_title"))) }} · @endif{{ config('app.name', 'Sender System') }}</title>
 
     <link href="{!! url('assets/bootstrap/css/bootstrap.min.css') !!}" rel="stylesheet">
@@ -72,6 +77,7 @@
     {{-- Bundle includes responsive menu JS --}}
     <script src="{{ url('assets/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     
+    <script src="{{ url('assets/pwa.js') }}" defer></script>
     @yield('js')
     @include('layouts.partials.a11y')
 </body>

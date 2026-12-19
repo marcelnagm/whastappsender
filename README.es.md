@@ -119,3 +119,7 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 > Conector ERP SAP Business One (sección 54 de README.md): conexión por Service Layer (contraseña cifrada), sincronización de artículos→productos (con stock), clientes→contactos y negocios ganados→pedidos de venta (idempotente, `erp:sync` cada hora). API, MCP y pantallas (sección 55). Probado solo con simulaciones; S/4HANA no incluido.
 
 > Pantallas de operaciones de ventas y agenda (secciones 55-56 de README.md): menú Pipeline > Operaciones de ventas con pestañas. Sincronización con Google Calendar (Meet) y Outlook (Teams) por OAuth: tareas, reservas y cierres se vuelven eventos y los eventos del calendario bloquean horarios de reserva. Requiere crear la app OAuth y configurar `.env`; probado solo con simulaciones.
+
+> Webhooks de salida (README.md): nuevos eventos (tickets, contratos, comisiones, reservas, aprobación de descuento, registro de socio), reenvío de entregas fallidas y gestión completa por REST/MCP con catálogo de eventos y ejemplos para Zapier, Make y n8n.
+
+> App instalable y notificaciones push (sección 57 de README.md): menú de usuario > App móvil. Se instala en el móvil/ordenador y avisa por push de mensajes, tareas y aprobaciones. El push no lleva texto. Configurar con `php artisan webpush:keys` y la línea en `.env`. REST/MCP incluidos.

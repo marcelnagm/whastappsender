@@ -35,8 +35,9 @@ class Commissions
             if ($pct <= 0 || Commission::where('deal_id', $deal->id)->where($who)->where('status', '!=', 'cancelled')->exists()) {
                 return;
             }
-            Commission::create($who + ['user_id' => $deal->user_id, 'deal_id' => $deal->id, 'base' => $base, 'pct' => $pct, 'amount' => round($base * $pct / 100, 2), 'status' => 'pending']);
+            $c = Commission::create($who + ['user_id' => $deal->user_id, 'deal_id' => $deal->id, 'base' => $base, 'pct' => $pct, 'amount' => round($base * $pct / 100, 2), 'status' => 'pending']);
             $made++;
+            app(\App\Services\Webhooks\OutboundWebhooks::class)->emit('commission.created', (int) $deal->user_id, ['extra' => ['commission' => ['id' => $c->id, 'deal_id' => $deal->id, 'base' => $base, 'pct' => $pct, 'amount' => (float) $c->amount, 'status' => 'pending']]]);
         };
         if ($deal->partner_id && ($p = Partner::where('user_id', $deal->user_id)->find($deal->partner_id)) && $p->active) {
             $line(['partner_id' => $p->id], (float) $p->commission_pct);

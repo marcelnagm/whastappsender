@@ -80,6 +80,8 @@ class Bookings
                 'starts_at' => $startsAt, 'ends_at' => $end, 'status' => 'confirmed', 'token' => Str::random(32)]);
             User::find($cfg->user_id)?->notify(new AutomationNotice(__('New booking: :name on :when', ['name' => $name, 'when' => $startsAt->copy()->setTimezone($tz)->format('d/m H:i')]), route('bookings.index')));
 
+            app(\App\Services\Webhooks\OutboundWebhooks::class)->emit('booking.created', (int) $cfg->user_id, ['extra' => ['booking' => ['id' => $b->id, 'name' => $name, 'phone' => $phone, 'starts_at' => $b->starts_at->toIso8601String(), 'ends_at' => $b->ends_at->toIso8601String()]]]);
+
             return $b;
         });
     }

@@ -38,11 +38,14 @@ class Partners
         $protected = PartnerRegistration::where('user_id', $partner->user_id)->where('status', 'approved')->where('protected_until', '>', now())
             ->where('phone', $phone)->where('partner_id', '!=', $partner->id)->exists();
 
-        return PartnerRegistration::create([
+        $reg = PartnerRegistration::create([
             'user_id' => $partner->user_id, 'partner_id' => $partner->id, 'name' => mb_substr((string) $d['name'], 0, 120), 'phone' => $phone,
             'company' => isset($d['company']) ? mb_substr((string) $d['company'], 0, 120) : null, 'notes' => $d['notes'] ?? null,
             'status' => ($known || $protected) ? 'conflict' : 'pending',
         ]);
+        app(\App\Services\Webhooks\OutboundWebhooks::class)->emit('partner.registration', (int) $partner->user_id, ['extra' => ['registration' => ['id' => $reg->id, 'partner' => $partner->name, 'name' => $reg->name, 'phone' => $reg->phone, 'status' => $reg->status]]]);
+
+        return $reg;
     }
 
     public function approve(User $owner, PartnerRegistration $r): PartnerRegistration

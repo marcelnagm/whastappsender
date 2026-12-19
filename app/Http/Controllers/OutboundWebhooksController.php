@@ -56,6 +56,14 @@ class OutboundWebhooksController extends Controller
         return back()->with('success', __('Test event queued.'));
     }
 
+    public function redeliver(Request $request, int $delivery)
+    {
+        $d = WebhookDelivery::whereIn('webhook_id', OutboundWebhook::where('user_id', $request->user()->id)->pluck('id'))->findOrFail($delivery);
+        app(OutboundWebhooks::class)->redeliver($d);
+
+        return back()->with('success', __('Event queued again.'));
+    }
+
     public function destroy(Request $request, int $webhook)
     {
         $h = OutboundWebhook::where('user_id', $request->user()->id)->findOrFail($webhook);

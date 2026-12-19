@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\CampaignController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/manifest.webmanifest', [\App\Http\Controllers\PwaController::class, 'manifest'])->name('pwa.manifest');
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\InstanceController;
 use App\Http\Controllers\PanicController;
@@ -431,6 +433,7 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         Route::post('/', [$wh, 'store'])->name('store');
         Route::post('/{webhook}/toggle', [$wh, 'toggle'])->whereNumber('webhook')->name('toggle');
         Route::post('/{webhook}/test', [$wh, 'test'])->whereNumber('webhook')->middleware('throttle:10,1')->name('test');
+        Route::post('/deliveries/{delivery}/redeliver', [$wh, 'redeliver'])->whereNumber('delivery')->name('redeliver');
         Route::delete('/{webhook}', [$wh, 'destroy'])->whereNumber('webhook')->name('destroy');
     });
 
@@ -620,6 +623,16 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         Route::post('/panic/clear', [PanicController::class, 'clear'])->name('admin.panic.clear');
         Route::post('/panic/toggle', [PanicController::class, 'toggle'])->name('admin.panic.toggle');
         Route::post('/panic/warmup', [PanicController::class, 'warmup'])->name('admin.panic.Warmup');
+    });
+
+    // Installable app + push (every signed-in person, no extra permission)
+    Route::middleware('auth')->group(function () {
+        $p = \App\Http\Controllers\PwaController::class;
+        Route::get('/pwa', [$p, 'index'])->name('pwa.index');
+        Route::get('/pwa/latest', [$p, 'latest'])->name('pwa.latest');
+        Route::post('/pwa/subscribe', [$p, 'subscribe'])->name('pwa.subscribe');
+        Route::post('/pwa/unsubscribe', [$p, 'unsubscribe'])->name('pwa.unsubscribe');
+        Route::post('/pwa/test', [$p, 'test'])->middleware('throttle:10,1')->name('pwa.test');
     });
 
     Route::post('/notifications/clear', function () {

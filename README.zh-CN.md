@@ -110,3 +110,7 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 > ERP 连接器 SAP Business One（README.md 第 54 节）：通过 Service Layer 连接（密码加密），同步物料→产品（含库存）、客户→联系人、赢单→销售订单（幂等，`erp:sync` 每小时运行）。提供 API、MCP 与页面（第 55 节）。仅用模拟测试，未在真实 SAP 上验证；不含 S/4HANA。
 
 > 销售运营页面与日历（README.md 第 55-56 节）：菜单“销售运营”含工单、价格与折扣、线索分配、合同、自定义对象、合作伙伴与佣金、ERP、日历等标签页。通过 OAuth 同步 Google 日历（Meet）和 Outlook（Teams）：任务、预约、预计成交变为日程，日历中的事件会占用预约时段。需创建 OAuth 应用并配置 `.env`；仅用模拟测试。
+
+> 出站 Webhook（README.md）：新增事件（工单、合同、佣金、预约、折扣审批、合作伙伴报备），失败投递可重新发送，并可通过 REST/MCP 完整管理，附事件目录与示例，适用于 Zapier、Make、n8n。
+
+> 可安装应用与推送通知（README.md 第 57 节）：用户菜单 > 移动应用。可安装到手机/电脑，收到消息、任务到期或待审批时推送提醒。推送不含正文。首次需运行 `php artisan webpush:keys` 并把该行写入 `.env`。含 REST/MCP。
