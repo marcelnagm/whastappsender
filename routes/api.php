@@ -37,6 +37,7 @@ Route::get('/webhooks/instagram', [\App\Http\Controllers\InstagramWebhookControl
 Route::post('/webhooks/instagram', [\App\Http\Controllers\InstagramWebhookController::class, 'receive'])->name('webhooks.instagram');
 Route::match(['get', 'post'], '/webhooks/messenger/{driver}/{instance}', [\App\Http\Controllers\MessengerWebhookController::class, 'receive'])->whereIn('driver', \App\Services\Messengers\Messengers::KEYS)->whereNumber('instance')->name('webhooks.messenger');
 Route::post('/webhooks/telegram/{instance}', [\App\Http\Controllers\TelegramWebhookController::class, 'receive'])->whereNumber('instance')->name('webhooks.telegram');
+Route::post('/webhooks/receivables/{user}', [\App\Http\Controllers\ReceivablesWebhookController::class, 'receive'])->whereNumber('user')->middleware('throttle:payment-webhooks')->name('webhooks.receivables');
 Route::post('/webhooks/mercadopago', [\App\Http\Controllers\MercadoPagoWebhookController::class, 'receive'])->middleware('throttle:payment-webhooks')->name('webhooks.mercadopago');
 // Asaas / Efí (appends /pix to the registered URL) / AbacatePay
 Route::post('/webhooks/{provider}/{path?}', [\App\Http\Controllers\GatewayWebhookController::class, 'receive'])
@@ -274,6 +275,14 @@ Route::prefix('v1')->group(function () {
         Route::get('/salesops/field-permissions', [\App\Http\Controllers\Api\AccountsController::class, 'fieldPermissions']);
         Route::put('/salesops/field-permissions', [\App\Http\Controllers\Api\AccountsController::class, 'setFieldPermission']);
         Route::get('/salesops/calendar', [\App\Http\Controllers\Api\AccountsController::class, 'calendarFeed']);
+        Route::get('/payments/account', [\App\Http\Controllers\Api\ReceivablesController::class, 'account']);
+        Route::post('/payments/account', [\App\Http\Controllers\Api\ReceivablesController::class, 'connect']);
+        Route::delete('/payments/account', [\App\Http\Controllers\Api\ReceivablesController::class, 'disconnect']);
+        Route::get('/payments/charges', [\App\Http\Controllers\Api\ReceivablesController::class, 'charges']);
+        Route::post('/payments/charges', [\App\Http\Controllers\Api\ReceivablesController::class, 'create']);
+        Route::get('/payments/charges/{charge}', [\App\Http\Controllers\Api\ReceivablesController::class, 'show'])->whereNumber('charge');
+        Route::post('/payments/charges/{charge}/send', [\App\Http\Controllers\Api\ReceivablesController::class, 'send'])->whereNumber('charge');
+        Route::post('/payments/charges/{charge}/cancel', [\App\Http\Controllers\Api\ReceivablesController::class, 'cancel'])->whereNumber('charge');
         Route::get('/catalog', [\App\Http\Controllers\Api\CatalogController::class, 'settings']);
         Route::put('/catalog', [\App\Http\Controllers\Api\CatalogController::class, 'updateSettings']);
         Route::post('/catalog/link', [\App\Http\Controllers\Api\CatalogController::class, 'link']);

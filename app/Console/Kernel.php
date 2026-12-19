@@ -54,6 +54,7 @@ class Kernel extends ConsoleKernel
         // reports by e-mail (daily / Mondays / 1st of the month, from 07:00)
         $schedule->command('reports:send-scheduled')->hourly()->withoutOverlapping()->onOneServer();
         $schedule->command('contracts:renewals')->dailyAt('07:30')->withoutOverlapping()->onOneServer();
+        $schedule->command('charges:remind')->dailyAt('09:00')->timezone('America/Sao_Paulo')->withoutOverlapping()->onOneServer();
         $schedule->command('calendar:sync')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
         $schedule->command('erp:sync')->hourly()->withoutOverlapping()->onOneServer();
         $schedule->command('leads:reassign-stale')->hourly()->withoutOverlapping()->onOneServer();

@@ -92,6 +92,7 @@ Route::prefix('optout')->name('optout.')->group(function () {
 Route::prefix('s')->name('catalog.')->group(function () {
     $cp = \App\Http\Controllers\PublicCatalogController::class;
     Route::get('/{slug}/thanks/{token}', [$cp, 'thanks'])->name('thanks');
+    Route::post('/{slug}/thanks/{token}/pay', [$cp, 'pay'])->middleware('throttle:10,1')->name('pay');
     Route::get('/{slug}', [$cp, 'show'])->name('show');
     Route::post('/{slug}', [$cp, 'checkout'])->middleware('throttle:10,1')->name('checkout');
 });

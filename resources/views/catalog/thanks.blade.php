@@ -8,5 +8,23 @@
 <div class="card"><table>@foreach ((array) $proposal->items as $i)<tr><td>{{ $i['quantity'] ?? 1 }} × {{ $i['name'] }}</td><td>{{ number_format((float) ($i['total'] ?? 0), 2) }}</td></tr>@endforeach<tr><td><strong>{{ __('Total') }}</strong></td><td><strong>{{ number_format((float) $order->total, 2) }}</strong></td></tr></table></div>
 @endif
 @if ($how !== '')<div class="card"><strong>{{ __('How to pay:') }}</strong><p style="white-space:pre-line">{{ $how }}</p></div>@endif
+@if ($errors->any())<div class="card" style="color:#dc3545">{{ $errors->first() }}</div>@endif
+@if ($order->status === 'new' && $canPay)
+  @if ($charge && $charge->status !== 'paid')
+    <meta http-equiv="refresh" content="30">
+    <div class="card"><strong>{{ __('Pay :v', ['v' => number_format((float) $charge->amount, 2)]) }}</strong>
+      @if ($charge->pix_qr)<p><img alt="Pix" width="200" height="200" src="data:image/png;base64,{{ $charge->pix_qr }}"></p>@endif
+      @if ($charge->pix_payload)<p class="muted">{{ __('Pix copy and paste:') }}</p><textarea readonly rows="3" style="width:100%" onclick="this.select()">{{ $charge->pix_payload }}</textarea>@endif
+      @if ($charge->boleto_line)<p class="muted">{{ __('Boleto line:') }}</p><textarea readonly rows="2" style="width:100%" onclick="this.select()">{{ $charge->boleto_line }}</textarea>@if ($charge->boleto_url)<p><a class="btn" href="{{ $charge->boleto_url }}" rel="noopener">{{ __('Open boleto') }}</a></p>@endif @endif
+      <p class="muted">{{ __('This page updates by itself when the payment is confirmed.') }}</p></div>
+  @elseif (! $charge)
+    <form method="POST" action="{{ route('catalog.pay', [$cfg->slug, $order->token]) }}" class="card">@csrf
+      <strong>{{ __('Pay online') }}</strong>
+      <p><label><input type="radio" name="method" value="pix" checked> Pix</label> &nbsp; <label><input type="radio" name="method" value="boleto"> Boleto</label></p>
+      <p><input name="document" maxlength="20" placeholder="{{ __('CPF / CNPJ (required for boleto)') }}" style="width:100%;padding:10px;border:1px solid #e3e8ee;border-radius:8px"></p>
+      <button class="btn" style="border:0;cursor:pointer">{{ __('Generate payment') }}</button>
+    </form>
+  @endif
+@endif
 <div class="card"><span class="muted">{{ __('Status') }}:</span> <strong>{{ __(ucfirst($order->status)) }}</strong></div>
 </div></body></html>

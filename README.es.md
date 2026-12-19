@@ -125,3 +125,5 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 > App instalable y notificaciones push (sección 57 de README.md): menú de usuario > App móvil. Se instala en el móvil/ordenador y avisa por push de mensajes, tareas y aprobaciones. El push no lleva texto. Configurar con `php artisan webpush:keys` y la línea en `.env`. REST/MCP incluidos.
 
 > Catálogo en línea y pedidos (sección 58 de README.md): Operaciones de ventas > Pedidos y catálogo. Enlace público `/s/<código>` donde el cliente arma el carrito y hace el pedido; se crea contacto, negocio con ítems, propuesta y pedido; lista de precios, stock, enlace personal y REST/MCP. El pago en línea es el siguiente paso.
+
+> Cobro por Pix y boleto con la cuenta propia (sección 59 de README.md): Operaciones de ventas > Pagos. Conecte la clave de Asaas (cifrada), cree cobros por Pix, boleto o "el cliente elige", envíelos por el chat y pague en la página de agradecimiento del catálogo. La confirmación vuelve a consultar el pago en Asaas y comprueba el valor. Recordatorios diarios. REST/MCP incluidos. Solo Asaas; pruebe en sandbox.

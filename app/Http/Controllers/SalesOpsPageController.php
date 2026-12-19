@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Api\AccountsController as A;
 use App\Http\Controllers\Api\CalendarSyncController as CS;
 use App\Http\Controllers\Api\CatalogController as CT;
+use App\Http\Controllers\Api\ReceivablesController as RC;
 use App\Http\Controllers\Api\ErpController as E;
 use App\Http\Controllers\Api\PartnersController as P;
 use App\Http\Controllers\Api\SalesOpsController as S;
@@ -27,6 +28,7 @@ class SalesOpsPageController extends Controller
     public const TABS = [
         'tickets' => ['deals', 'Support tickets', 'bi-life-preserver'],
         'orders' => ['deals', 'Orders and catalog', 'bi-bag'],
+        'payments' => ['deals', 'Payments (Pix/boleto)', 'bi-qr-code'],
         'prices' => ['automations', 'Prices and discounts', 'bi-tags'],
         'leads' => ['automations', 'Lead assignment', 'bi-shuffle'],
         'contracts' => ['automations', 'Contracts', 'bi-file-earmark-text'],
@@ -66,6 +68,11 @@ class SalesOpsPageController extends Controller
         'erp.connect' => ['automations', E::class, 'connect', []],
         'erp.sync' => ['automations', E::class, 'sync', []],
         'erp.disconnect' => ['automations', E::class, 'disconnect', []],
+        'charge.create' => ['deals', RC::class, 'create', []],
+        'charge.send' => ['deals', RC::class, 'send', ['charge']],
+        'charge.cancel' => ['deals', RC::class, 'cancel', ['charge']],
+        'payacct.connect' => ['automations', RC::class, 'connect', []],
+        'payacct.disconnect' => ['automations', RC::class, 'disconnect', []],
         'order.update' => ['deals', CT::class, 'updateOrder', ['order']],
         'catalog.update' => ['automations', CT::class, 'updateSettings', []],
         'calendar.update' => ['automations', CS::class, 'update', ['provider']],
@@ -99,6 +106,12 @@ class SalesOpsPageController extends Controller
                 break;
             case 'orders':
                 $d += ['orders' => $get(CT::class, 'orders', [])['orders'] ?? [], 'catalog' => $this->allowed('automations') ? $get(CT::class, 'settings') : null];
+                break;
+            case 'payments':
+                $d += ['acct' => $get(RC::class, 'account'), 'charges' => $get(RC::class, 'charges')['charges'] ?? []];
+                if (!$this->allowed('automations')) {
+                    $d['acct']['webhook_token'] = null;
+                }
                 break;
             case 'prices':
                 $d += ['lists' => $get(S::class, 'priceLists')['price_lists'] ?? [], 'policy' => $get(S::class, 'discountPolicy'), 'approvals' => $get(S::class, 'approvals')['approvals'] ?? [],

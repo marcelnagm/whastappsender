@@ -14,7 +14,7 @@ class OutboundWebhooks
     public const EVENTS = [
         'message.received', 'deal.created', 'deal.stage', 'deal.won', 'deal.lost', 'tag.added',
         'proposal.accepted', 'proposal.declined', 'deal.stale', 'bot.handoff', 'contact.birthday', 'deal.renewal', 'conversation.closed', 'survey.answered',
-        'ticket.created', 'ticket.solved', 'contract.signed', 'contract.declined', 'commission.created', 'booking.created', 'discount.requested', 'partner.registration', 'order.created',
+        'ticket.created', 'ticket.solved', 'contract.signed', 'contract.declined', 'commission.created', 'booking.created', 'discount.requested', 'partner.registration', 'order.created', 'payment.received', 'payment.overdue',
     ];
     public const MAX_HOOKS = 10;
     public const DISABLE_AFTER = 15;
@@ -70,6 +70,7 @@ class OutboundWebhooks
                 $e === 'commission.created' => ['commission' => ['id' => 8, 'deal_id' => 10, 'base' => 1500.0, 'pct' => 5.0, 'amount' => 75.0, 'status' => 'pending']],
                 $e === 'booking.created' => ['booking' => ['id' => 2, 'name' => 'Maria', 'phone' => '5595999990000', 'starts_at' => now()->addDays(2)->toIso8601String(), 'ends_at' => now()->addDays(2)->addHour()->toIso8601String()]],
                 $e === 'discount.requested' => ['approval' => ['id' => 6, 'deal_id' => 10, 'discount_pct' => 18.0, 'reason' => 'Large order'], 'deal' => $deal],
+                $e === 'payment.received' || $e === 'payment.overdue' => ['payment' => ['id' => 3, 'order_id' => 5, 'deal_id' => 10, 'method' => 'pix', 'amount' => 1500.0, 'status' => $e === 'payment.received' ? 'paid' : 'overdue', 'due_date' => now()->toDateString()]],
                 $e === 'order.created' => ['order' => ['id' => 5, 'number' => 5, 'status' => 'new', 'total' => 1500.0, 'customer_name' => 'Maria', 'customer_phone' => '5595999990000', 'deal_id' => 10], 'deal' => $deal],
                 $e === 'partner.registration' => ['registration' => ['id' => 9, 'partner' => 'Reseller', 'name' => 'Acme', 'phone' => '5595999990001', 'status' => 'pending']],
                 default => ['contact' => $contact],

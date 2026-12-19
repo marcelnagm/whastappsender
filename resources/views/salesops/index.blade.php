@@ -86,6 +86,51 @@
       @empty<tr><td colspan="5" class="text-center text-muted py-4">{{ __('No orders yet.') }}</td></tr>@endforelse
     </tbody></table></div></div>
 
+  {{-- ============================== PAYMENTS ============================== --}}
+  @elseif ($tab === 'payments')
+    <p class="text-muted small">{{ __('Charge customers by Pix or boleto with your own Asaas account: the money goes straight to you. Paid charges close the order or deal as won.') }}</p>
+    @if (! $acct['connected'])
+      @if (true)
+      <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <h2 class="h6 fw-bold">{{ __('Connect Asaas') }}</h2>
+        <form method="POST" action="{{ $f('payacct.connect') }}" class="row g-2">@csrf
+          <div class="col-md-7"><input name="api_key" type="password" class="form-control" placeholder="{{ __('API key') }}" required autocomplete="new-password"></div>
+          <div class="col-md-3 form-check pt-2 ms-2"><input type="hidden" name="sandbox" value="0"><input type="checkbox" class="form-check-input" name="sandbox" value="1" id="sbx"><label for="sbx" class="form-check-label">{{ __('Test mode (sandbox)') }}</label></div>
+          <div class="col-md-2"><button class="btn btn-primary w-100">{{ __('Connect') }}</button></div>
+        </form>
+      </div></div>
+      @endif
+    @else
+      <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <span class="badge text-bg-success">{{ __('Connected') }}</span> Asaas @if ($acct['sandbox'])<span class="badge text-bg-warning">sandbox</span>@endif
+        @if ($acct['webhook_token'])<div class="small text-muted mt-2">{{ __('If payments are not confirmed automatically, register this webhook in Asaas (events PAYMENT_CONFIRMED and PAYMENT_RECEIVED):') }}<br><code>{{ $acct['webhook_url'] }}</code> · {{ __('Auth token') }}: <code>{{ $acct['webhook_token'] }}</code></div>@endif
+        <form method="POST" action="{{ $f('payacct.disconnect') }}" class="mt-2" onsubmit="return confirm('{{ __('Disconnect the payment provider?') }}')">@csrf<button class="btn btn-sm btn-outline-danger">{{ __('Disconnect') }}</button></form>
+      </div></div>
+      <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <h2 class="h6 fw-bold">{{ __('New charge') }}</h2>
+        <form method="POST" action="{{ $f('charge.create') }}" class="row g-2">@csrf
+          <div class="col-md-2"><input name="contact_id" type="number" min="1" class="form-control" placeholder="{{ __('Contact #') }}" required></div>
+          <div class="col-md-2"><input name="amount" type="number" step="0.01" min="5" class="form-control" placeholder="{{ __('Amount') }}" required></div>
+          <div class="col-md-2"><select name="method" class="form-select"><option value="pix">Pix</option><option value="boleto">Boleto</option><option value="any">{{ __('Customer chooses') }}</option></select></div>
+          <div class="col-md-2"><input name="due_days" type="number" min="1" max="60" class="form-control" placeholder="{{ __('Due in (days)') }}"></div>
+          <div class="col-md-3"><input name="description" class="form-control" placeholder="{{ __('Description') }}" maxlength="200"></div>
+          <div class="col-md-1"><button class="btn btn-primary w-100"><i class="bi bi-plus-lg"></i></button></div>
+          <div class="col-md-4"><input name="document" class="form-control" placeholder="{{ __('CPF / CNPJ (required for boleto)') }}" maxlength="20"></div>
+          <div class="col-auto form-check ms-2 pt-2"><input type="hidden" name="send" value="0"><input type="checkbox" class="form-check-input" name="send" value="1" id="snd" checked><label for="snd" class="form-check-label">{{ __('Send it in the conversation') }}</label></div>
+        </form>
+      </div></div>
+    @endif
+    <div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>#</th><th>{{ __('Customer') }}</th><th>{{ __('Amount') }}</th><th>{{ __('Due') }}</th><th>{{ __('Status') }}</th><th></th></tr></thead><tbody>
+      @forelse ($charges as $c)
+        <tr><td>{{ $c['id'] }}</td><td>#{{ $c['contact_id'] }} <span class="small text-muted">{{ $c['description'] }}</span></td><td>{{ $money($c['amount']) }} <span class="small text-muted">{{ strtoupper($c['method']) }}</span></td><td>{{ \Illuminate\Support\Carbon::parse($c['due_date'])->format('d/m') }}</td><td>{{ __(ucfirst($c['status'])) }}</td>
+          <td class="text-nowrap">@if (in_array($c['status'], ['pending', 'overdue']))
+            <form method="POST" action="{{ $f('charge.send') }}" class="d-inline">@csrf<input type="hidden" name="charge" value="{{ $c['id'] }}"><button class="btn btn-sm btn-outline-primary">{{ __('Send') }}</button></form>
+            <form method="POST" action="{{ $f('charge.cancel') }}" class="d-inline">@csrf<input type="hidden" name="charge" value="{{ $c['id'] }}"><button class="btn btn-sm btn-outline-danger">{{ __('Cancel') }}</button></form>
+          @endif</td></tr>
+      @empty<tr><td colspan="6" class="text-center text-muted py-4">{{ __('No charges yet.') }}</td></tr>@endforelse
+    </tbody></table></div></div>
+
   {{-- ============================== PRICES ============================== --}}
   @elseif ($tab === 'prices')
     <div class="row g-3 mb-3">

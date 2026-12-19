@@ -51,6 +51,24 @@ class PublicCatalogController extends Controller
         return redirect()->route('catalog.thanks', [$cfg->slug, $order->token]);
     }
 
+    public function pay(Request $request, string $slug, string $token, \App\Services\Receivables\Receivables $rec)
+    {
+        $cfg = $this->cfg($slug);
+        abort_unless(preg_match('/^[a-z0-9]{40}$/', $token), 404);
+        $order = Order::where('user_id', $cfg->user_id)->where('token', $token)->firstOrFail();
+        $d = $request->validate(['method' => 'required|in:pix,boleto', 'document' => ($request->input('method') === 'boleto' ? 'required' : 'nullable') . '|string|max:20']);
+        if (!$rec->account($cfg->user_id) || $order->status !== 'new' || \App\Models\Charge::where('order_id', $order->id)->whereIn('status', ['pending', 'overdue'])->exists()) {
+            return back();
+        }
+        try {
+            $rec->charge($cfg->user_id, \App\Models\Contact::findOrFail($order->contact_id), (float) $order->total, $d + ['description' => __('Order #:n', ['n' => $order->number])], $order);
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+            return back()->withErrors(['method' => $e->getMessage() ?: __('Something went wrong.')]);
+        }
+
+        return back();
+    }
+
     public function thanks(string $slug, string $token)
     {
         $cfg = $this->cfg($slug);
@@ -58,7 +76,8 @@ class PublicCatalogController extends Controller
         $order = Order::where('user_id', $cfg->user_id)->where('token', $token)->firstOrFail();
         $proposal = $order->proposal_id ? \App\Models\Proposal::find($order->proposal_id) : null;
 
-        return $this->page('catalog.thanks', ['cfg' => $cfg, 'order' => $order, 'proposal' => $proposal, 'company' => User::find($cfg->user_id)?->name,
+        return $this->page('catalog.thanks', ['cfg' => $cfg, 'order' => $order, 'proposal' => $proposal, 'canPay' => (bool) app(\App\Services\Receivables\Receivables::class)->account($cfg->user_id),
+            'charge' => \App\Models\Charge::where('order_id', $order->id)->whereIn('status', ['pending', 'overdue', 'paid'])->latest('id')->first(), 'company' => User::find($cfg->user_id)?->name,
             'how' => trim((string) CommerceSetting::for($cfg->user_id)->payment_instructions)]);
     }
 }
