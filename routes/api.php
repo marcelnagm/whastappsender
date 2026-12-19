@@ -274,6 +274,11 @@ Route::prefix('v1')->group(function () {
         Route::get('/salesops/field-permissions', [\App\Http\Controllers\Api\AccountsController::class, 'fieldPermissions']);
         Route::put('/salesops/field-permissions', [\App\Http\Controllers\Api\AccountsController::class, 'setFieldPermission']);
         Route::get('/salesops/calendar', [\App\Http\Controllers\Api\AccountsController::class, 'calendarFeed']);
+        Route::get('/catalog', [\App\Http\Controllers\Api\CatalogController::class, 'settings']);
+        Route::put('/catalog', [\App\Http\Controllers\Api\CatalogController::class, 'updateSettings']);
+        Route::post('/catalog/link', [\App\Http\Controllers\Api\CatalogController::class, 'link']);
+        Route::get('/catalog/orders', [\App\Http\Controllers\Api\CatalogController::class, 'orders']);
+        Route::put('/catalog/orders/{order}', [\App\Http\Controllers\Api\CatalogController::class, 'updateOrder'])->whereNumber('order');
         Route::get('/push', [\App\Http\Controllers\Api\PushController::class, 'status']);
         Route::post('/push/subscriptions', [\App\Http\Controllers\Api\PushController::class, 'subscribe']);
         Route::delete('/push/subscriptions', [\App\Http\Controllers\Api\PushController::class, 'unsubscribe']);

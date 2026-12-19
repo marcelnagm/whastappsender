@@ -59,6 +59,33 @@
       @endforelse
       </tbody></table></div></div>
 
+  {{-- ============================== ORDERS ============================== --}}
+  @elseif ($tab === 'orders')
+    <p class="text-muted small">{{ __('Customers choose products on your public catalog page. Each order becomes a contact, a deal with items and a proposal.') }}</p>
+    @if ($catalog)
+      <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <h2 class="h6 fw-bold">{{ __('Online catalog') }}</h2>
+        <form method="POST" action="{{ $f('catalog.update') }}" class="row g-2">@csrf
+          <div class="col-md-4"><input name="title" class="form-control" value="{{ $catalog['title'] }}" required maxlength="120"></div>
+          <div class="col-md-4"><input name="min_order" type="number" step="0.01" min="0" class="form-control" value="{{ $catalog['min_order'] }}" placeholder="{{ __('Minimum order') }}"></div>
+          <div class="col-md-4"><button class="btn btn-primary w-100">{{ __('Save') }}</button></div>
+          <div class="col-12"><textarea name="intro" class="form-control" rows="2" maxlength="2000" placeholder="{{ __('Welcome text (optional)') }}">{{ $catalog['intro'] ?? '' }}</textarea></div>
+          <div class="col-auto form-check ms-2"><input type="hidden" name="enabled" value="0"><input type="checkbox" class="form-check-input" name="enabled" value="1" id="cen" @checked($catalog['enabled'])><label class="form-check-label" for="cen">{{ __('Catalog is public') }}</label></div>
+          <div class="col-auto form-check"><input type="hidden" name="ask_address" value="0"><input type="checkbox" class="form-check-input" name="ask_address" value="1" id="cad" @checked($catalog['ask_address'])><label class="form-check-label" for="cad">{{ __('Ask for the delivery address') }}</label></div>
+        </form>
+        @if ($catalog['enabled'])<input class="form-control mt-2" readonly value="{{ $catalog['url'] }}" onclick="this.select()">@endif
+      </div></div>
+    @endif
+    <div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>#</th><th>{{ __('Customer') }}</th><th>{{ __('Total') }}</th><th>{{ __('Status') }}</th><th>{{ __('Deal') }}</th></tr></thead><tbody>
+      @forelse ($orders as $o)
+        <tr><td>{{ $o['number'] }}</td><td>{{ $o['customer_name'] }}<div class="small text-muted">{{ $o['customer_phone'] }} {{ $o['address'] }}</div></td><td>{{ $money($o['total']) }}</td>
+          <td><form method="POST" action="{{ $f('order.update') }}" class="d-flex gap-1">@csrf<input type="hidden" name="order" value="{{ $o['id'] }}">
+            <select name="status" class="form-select form-select-sm">@foreach (['new' => __('New'), 'paid' => __('Paid'), 'fulfilled' => __('Fulfilled'), 'cancelled' => __('Cancelled')] as $v => $l)<option value="{{ $v }}" @selected($o['status'] === $v)>{{ $l }}</option>@endforeach</select><button class="btn btn-sm btn-outline-primary">{{ __('Save') }}</button></form></td>
+          <td>#{{ $o['deal_id'] }}</td></tr>
+      @empty<tr><td colspan="5" class="text-center text-muted py-4">{{ __('No orders yet.') }}</td></tr>@endforelse
+    </tbody></table></div></div>
+
   {{-- ============================== PRICES ============================== --}}
   @elseif ($tab === 'prices')
     <div class="row g-3 mb-3">

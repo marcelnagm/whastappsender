@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Api\AccountsController as A;
 use App\Http\Controllers\Api\CalendarSyncController as CS;
+use App\Http\Controllers\Api\CatalogController as CT;
 use App\Http\Controllers\Api\ErpController as E;
 use App\Http\Controllers\Api\PartnersController as P;
 use App\Http\Controllers\Api\SalesOpsController as S;
@@ -25,6 +26,7 @@ class SalesOpsPageController extends Controller
     /** tab => [permission, label, icon] */
     public const TABS = [
         'tickets' => ['deals', 'Support tickets', 'bi-life-preserver'],
+        'orders' => ['deals', 'Orders and catalog', 'bi-bag'],
         'prices' => ['automations', 'Prices and discounts', 'bi-tags'],
         'leads' => ['automations', 'Lead assignment', 'bi-shuffle'],
         'contracts' => ['automations', 'Contracts', 'bi-file-earmark-text'],
@@ -64,6 +66,8 @@ class SalesOpsPageController extends Controller
         'erp.connect' => ['automations', E::class, 'connect', []],
         'erp.sync' => ['automations', E::class, 'sync', []],
         'erp.disconnect' => ['automations', E::class, 'disconnect', []],
+        'order.update' => ['deals', CT::class, 'updateOrder', ['order']],
+        'catalog.update' => ['automations', CT::class, 'updateSettings', []],
         'calendar.update' => ['automations', CS::class, 'update', ['provider']],
         'calendar.disconnect' => ['automations', CS::class, 'disconnect', ['provider']],
         'calendar.sync' => ['automations', CS::class, 'sync', []],
@@ -92,6 +96,9 @@ class SalesOpsPageController extends Controller
         switch ($tab) {
             case 'tickets':
                 $d += ['tickets' => $get(S::class, 'tickets')['tickets'] ?? [], 'stats' => $get(S::class, 'ticketStats')];
+                break;
+            case 'orders':
+                $d += ['orders' => $get(CT::class, 'orders', [])['orders'] ?? [], 'catalog' => $this->allowed('automations') ? $get(CT::class, 'settings') : null];
                 break;
             case 'prices':
                 $d += ['lists' => $get(S::class, 'priceLists')['price_lists'] ?? [], 'policy' => $get(S::class, 'discountPolicy'), 'approvals' => $get(S::class, 'approvals')['approvals'] ?? [],

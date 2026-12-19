@@ -49,6 +49,8 @@ class ProductsController extends Controller
             'sku' => 'nullable|string|max:40',
             'unit' => 'nullable|string|max:20',
             'price' => 'required|numeric|min:0|max:9999999999',
+            'description' => 'nullable|string|max:1000',
+            'image_url' => 'nullable|url|max:500',
         ]);
     }
 }

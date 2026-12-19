@@ -123,3 +123,5 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 > Webhooks de saída (seção Outbound webhooks do README.md): novos eventos (chamados, contratos, comissões, reservas, aprovação de desconto, registro de parceiro), botão Enviar de novo em entregas com falha e gestão completa por REST/MCP, com catálogo de eventos e exemplos de corpo para Zapier, Make e n8n.
 
 > App instalável e notificações push (seção 57 do README.md): menu do usuário > App móvel. Instala como app no celular/computador e avisa por push quando chega mensagem, tarefa vence ou há aprovação pendente. O push não leva texto (o app busca a notificação no servidor). Configure uma vez com `php artisan webpush:keys` e a linha no `.env`. REST/MCP incluídos.
+
+> Catálogo online e pedidos (seção 58 do README.md): Operações de vendas > Pedidos e catálogo. Link público `/s/<código>` onde o cliente monta o carrinho e faz o pedido; vira contato, negócio com itens, proposta e pedido, com lista de preço do cliente, controle de estoque, link pessoal por contato e REST/MCP. O pagamento online é o próximo item.

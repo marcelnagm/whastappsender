@@ -88,6 +88,14 @@ Route::prefix('optout')->name('optout.')->group(function () {
     Route::post('/{contact}/{signature}/undo', [$oo, 'undo'])->whereNumber('contact')->middleware('throttle:10,1')->name('undo');
 });
 
+// Public online catalog (no login)
+Route::prefix('s')->name('catalog.')->group(function () {
+    $cp = \App\Http\Controllers\PublicCatalogController::class;
+    Route::get('/{slug}/thanks/{token}', [$cp, 'thanks'])->name('thanks');
+    Route::get('/{slug}', [$cp, 'show'])->name('show');
+    Route::post('/{slug}', [$cp, 'checkout'])->middleware('throttle:10,1')->name('checkout');
+});
+
 // Public meeting booking (no login)
 Route::prefix('b')->name('booking-public.')->group(function () {
     $bp = \App\Http\Controllers\PublicBookingController::class;

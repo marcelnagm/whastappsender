@@ -19,6 +19,8 @@
       <div class="col-md-2"><input name="unit" class="form-control" placeholder="{{ __('Unit') }}" maxlength="20"></div>
       <div class="col-md-2"><input name="price" type="number" step="0.01" min="0" class="form-control" placeholder="{{ __('Price') }}" required></div>
       <div class="col-md-2"><button class="btn btn-primary w-100">{{ __('Add product') }}</button></div>
+      <div class="col-md-8"><input name="description" class="form-control form-control-sm" placeholder="{{ __('Description for the online catalog (optional)') }}" maxlength="1000"></div>
+      <div class="col-md-4"><input name="image_url" type="url" class="form-control form-control-sm" placeholder="{{ __('Image address (https://...)') }}" maxlength="500"></div>
     </form>
   </div></div>
 
@@ -29,7 +31,7 @@
         @forelse ($products as $p)
           <tr>
             <form method="POST" action="{{ route('pipeline.products.update', $p->id) }}" id="p{{ $p->id }}">@csrf @method('PUT')</form>
-            <td><input form="p{{ $p->id }}" name="name" value="{{ $p->name }}" class="form-control form-control-sm" required maxlength="120"></td>
+            <td><input form="p{{ $p->id }}" name="name" value="{{ $p->name }}" class="form-control form-control-sm" required maxlength="120"><input form="p{{ $p->id }}" name="description" value="{{ $p->description }}" class="form-control form-control-sm mt-1" placeholder="{{ __('Description') }}" maxlength="1000"><input form="p{{ $p->id }}" name="image_url" value="{{ $p->image_url }}" type="url" class="form-control form-control-sm mt-1" placeholder="{{ __('Image address (https://...)') }}" maxlength="500"></td>
             <td><input form="p{{ $p->id }}" name="sku" value="{{ $p->sku }}" class="form-control form-control-sm" maxlength="40"></td>
             <td><input form="p{{ $p->id }}" name="unit" value="{{ $p->unit }}" class="form-control form-control-sm" maxlength="20"></td>
             <td><input form="p{{ $p->id }}" name="price" value="{{ $p->price }}" type="number" step="0.01" min="0" class="form-control form-control-sm text-end" required></td>

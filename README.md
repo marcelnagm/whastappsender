@@ -2694,3 +2694,12 @@ The CRM is now an installable app: **user menu > Mobile app** (`/pwa`). On Andro
 - **REST/MCP:** `GET /api/v1/push` (status, public key, devices), `POST/DELETE /api/v1/push/subscriptions`, `POST /api/v1/push/test`; MCP `get_push_status`, `register_push_subscription`, `remove_push_subscription`, `send_test_push`. Devices belong to the person behind the token, not to the account owner.
 - **Limits:** one notification is shown at a time (the newest; it replaces the previous one); no per-event push preferences yet; tested with fakes, not against real push services.
 
+### 58. Online catalog and self-service orders
+
+**Sales operations > Orders and catalog** (`/sales-ops/orders`). Turn on **Catalog is public** and share the link (`/s/<code>`): customers see the active products (photo, description, price, unit), fill a cart and place the order with name, phone and, if you ask, delivery address. No login.
+- **What an order creates:** a contact (matched by phone, so repeat customers are not duplicated), a deal with source `catalog` and its items, a proposal the customer can still review, an **Order** record (status *new, paid, fulfilled, cancelled*), a notification to the owner and the webhook event `order.created`. Setting the order to **paid** closes its deal as won (which also feeds commissions and the ERP push).
+- **Prices and stock:** the customer's price list and volume tiers apply; a product with a stock number cannot be ordered beyond it, and the number is reduced locally until the next ERP sync brings the real one; minimum order optional. Products get a **description** and an **image address** in the Products screen.
+- **Personal link:** `POST /api/v1/catalog/link {contact_id}` (MCP `create_catalog_link`) returns a link that already knows the customer (prefilled form, their price list, order goes to their contact); send it in the conversation. The link is encrypted, forged ones are ignored. It complements the text catalog and cart already available in the chat (section 5 of the copilot).
+- **REST/MCP:** `GET/PUT /api/v1/catalog`, `POST /api/v1/catalog/link`, `GET /api/v1/catalog/orders?status=`, `PUT /api/v1/catalog/orders/{id}`; MCP `get_catalog_settings`, `update_catalog_settings`, `create_catalog_link`, `list_orders`, `update_order`.
+- **Limits:** the CRM does not take the payment in this release (the page shows your payment instructions); online payment is the next item. One image per product, no variants or shipping calculation.
+
