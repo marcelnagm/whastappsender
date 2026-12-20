@@ -431,6 +431,11 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
     Route::get('exports/{type}', [\App\Http\Controllers\ExportController::class, 'download'])->name('export.download');
 
     // Typebot (conversation flows)
+    Route::get('custom-reports', [\App\Http\Controllers\CustomReportsPageController::class, 'index'])->name('custom-reports.index');
+    Route::post('custom-reports/preview', [\App\Http\Controllers\CustomReportsPageController::class, 'preview'])->name('custom-reports.preview');
+    Route::post('custom-reports', [\App\Http\Controllers\CustomReportsPageController::class, 'store'])->name('custom-reports.store');
+    Route::delete('custom-reports/{report}', [\App\Http\Controllers\CustomReportsPageController::class, 'destroy'])->whereNumber('report')->name('custom-reports.destroy');
+    Route::get('custom-reports/{report}/csv', [\App\Http\Controllers\CustomReportsPageController::class, 'csv'])->whereNumber('report')->name('custom-reports.csv');
     Route::get('flows', [\App\Http\Controllers\FlowPageController::class, 'index'])->name('flows.index');
     Route::get('flows/new', [\App\Http\Controllers\FlowPageController::class, 'edit'])->name('flows.new');
     Route::get('flows/{flow}', [\App\Http\Controllers\FlowPageController::class, 'edit'])->whereNumber('flow')->name('flows.edit');

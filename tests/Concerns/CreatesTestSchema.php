@@ -194,6 +194,7 @@ trait CreatesTestSchema
             '2026_12_20_100000_csat_triggers_and_alerts.php',
             '2026_12_20_110000_create_portal.php',
             '2026_12_20_120000_create_bot_flows.php',
+            '2026_12_20_130000_create_custom_reports.php',
             '2026_11_07_160000_create_follow_up_sequences.php',
             '2026_11_07_180000_create_outbound_webhooks.php',
             '2026_11_07_200000_create_companies.php',

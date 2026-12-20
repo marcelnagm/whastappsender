@@ -132,3 +132,7 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 - **调查 (62)：** 工单解决和赢单时也会发送，低分提醒，以及 REST/MCP（`/api/v1/survey*`）。
 - **客户门户 (63)：** 魔法链接（`/portal/<token>`，会过期、可撤销），查看工单、合同、报价、订单、收款和预约，客户可提交/回复工单。销售运营 > 客户门户，`/api/v1/portal*`。
 - **流程构建器 (64)：** 菜单 “Chatbot flows”，模块（消息、提问、条件、标签、商机、AI、转人工），按关键词或首条消息触发，`/api/v1/flows*` 及 MCP 工具。
+
+### 65. 自定义报表构建器
+
+菜单 “Custom reports”：选择对象（商机、联系人、工单、订单、收款、任务）、指标（计数、求和、平均）、分组（字段或时间段）、筛选和最近 N 天；可保存并导出 CSV。REST `/api/v1/custom-reports*` 及 MCP 工具 `list_custom_reports`、`run_custom_report`、`save_custom_report`、`run_saved_report`、`delete_custom_report`。

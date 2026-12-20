@@ -141,3 +141,7 @@ Resumo e tarefas a partir de áudios recebidos (manual: `POST /api/v1/copilot/co
 - **Pesquisa (62):** também ao resolver chamado e ao ganhar negócio, alerta de nota baixa e REST/MCP (`/api/v1/survey*`).
 - **Portal do cliente (63):** link mágico (`/portal/<token>`, expira, revogável) com chamados, contratos, propostas, pedidos, cobranças e agendamentos; o cliente abre/responde chamados. Aba Vendas > Portal do cliente, `/api/v1/portal*`.
 - **Construtor de fluxos (64):** menu "Chatbot flows", blocos (mensagem, pergunta, condição, tag, negócio, IA, transferência), início por palavra-chave ou primeira mensagem, `/api/v1/flows*` e ferramentas MCP.
+
+### 65. Construtor de relatórios personalizados
+
+Menu "Custom reports": escolha o objeto (negócios, contatos, chamados, pedidos, cobranças, tarefas), métrica (contagem, soma, média), agrupamento (campo ou período), filtros e últimos N dias; salve e exporte CSV. REST `/api/v1/custom-reports*` e ferramentas MCP `list_custom_reports`, `run_custom_report`, `save_custom_report`, `run_saved_report`, `delete_custom_report`.

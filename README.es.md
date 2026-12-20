@@ -141,3 +141,7 @@ Resumen y tareas desde notas de voz recibidas (manual: `POST /api/v1/copilot/con
 - **Encuesta (62):** también al resolver un ticket y al ganar un negocio, alerta de nota baja y REST/MCP (`/api/v1/survey*`).
 - **Portal del cliente (63):** enlace mágico (`/portal/<token>`, caduca, revocable) con tickets, contratos, propuestas, pedidos, cobros y citas; el cliente abre/responde tickets. Ventas > Portal del cliente, `/api/v1/portal*`.
 - **Constructor de flujos (64):** menú "Chatbot flows", bloques (mensaje, pregunta, condición, etiqueta, negocio, IA, traspaso), inicio por palabra clave o primer mensaje, `/api/v1/flows*` y herramientas MCP.
+
+### 65. Constructor de informes personalizados
+
+Menú "Custom reports": elija el objeto (negocios, contactos, tickets, pedidos, cobros, tareas), métrica (conteo, suma, promedio), agrupación (campo o periodo), filtros y últimos N días; guarde y exporte CSV. REST `/api/v1/custom-reports*` y herramientas MCP `list_custom_reports`, `run_custom_report`, `save_custom_report`, `run_saved_report`, `delete_custom_report`.

@@ -103,6 +103,12 @@ Route::prefix('v1')->group(function () {
         Route::post('/contacts/{contact}/consent', [\App\Http\Controllers\Api\PrivacyController::class, 'recordConsent'])->whereNumber('contact');
         Route::get('/contacts/{contact}/data', [\App\Http\Controllers\Api\PrivacyController::class, 'export'])->whereNumber('contact');
         Route::post('/contacts/{contact}/erase', [\App\Http\Controllers\Api\PrivacyController::class, 'erase'])->whereNumber('contact');
+        Route::get('/custom-reports', [\App\Http\Controllers\Api\CustomReportsController::class, 'index']);
+        Route::post('/custom-reports/preview', [\App\Http\Controllers\Api\CustomReportsController::class, 'preview']);
+        Route::post('/custom-reports', [\App\Http\Controllers\Api\CustomReportsController::class, 'store']);
+        Route::put('/custom-reports/{report}', [\App\Http\Controllers\Api\CustomReportsController::class, 'update'])->whereNumber('report');
+        Route::delete('/custom-reports/{report}', [\App\Http\Controllers\Api\CustomReportsController::class, 'destroy'])->whereNumber('report');
+        Route::get('/custom-reports/{report}/run', [\App\Http\Controllers\Api\CustomReportsController::class, 'run'])->whereNumber('report');
         Route::get('/flows', [\App\Http\Controllers\Api\FlowController::class, 'index']);
         Route::post('/flows', [\App\Http\Controllers\Api\FlowController::class, 'store']);
         Route::get('/flows/{flow}', [\App\Http\Controllers\Api\FlowController::class, 'show'])->whereNumber('flow');
