@@ -2985,5 +2985,6 @@
     "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "Увімкніть ШІ-агента в Groq або OpenAI (з його API-ключем), щоб озвучувати текст.",
     "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "Цей постачальник ШІ не може створювати мовлення. Скористайтеся агентом у Groq або OpenAI.",
     "The provider refused to produce the audio (:s).": "Постачальник відмовився створити аудіо (:s).",
-    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "Підсумовуйте довгі голосові повідомлення та створюйте з них завдання (потрібна автоматична транскрипція)"
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "Підсумовуйте довгі голосові повідомлення та створюйте з них завдання (потрібна автоматична транскрипція)",
+    "Personal data erased.": "Персональні дані видалено."
 }

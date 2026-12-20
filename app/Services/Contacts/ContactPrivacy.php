@@ -39,6 +39,9 @@ class ContactPrivacy
             'deals' => Deal::where('user_id', $uid)->where('contact_id', $contact->id)->get(['title', 'value', 'status', 'origin', 'created_at', 'closed_at'])->toArray(),
             'tasks' => Task::where('user_id', $uid)->where('contact_id', $contact->id)->get(['title', 'notes', 'due_at', 'done_at'])->toArray(),
             'activities' => Activity::where('user_id', $uid)->where('contact_id', $contact->id)->get(['type', 'outcome', 'notes', 'duration_min', 'occurred_at'])->toArray(),
+            'call_notes' => DB::table('call_notes')->where('user_id', $uid)->where('contact_id', $contact->id)->get(['title', 'summary', 'transcript', 'created_at'])->toArray(),
+            'orders' => DB::table('orders')->where('user_id', $uid)->where('contact_id', $contact->id)->get(['customer_name', 'customer_phone', 'customer_email', 'status', 'created_at'])->toArray(),
+            'charges' => DB::table('charges')->where('user_id', $uid)->where('contact_id', $contact->id)->get(['description', 'amount', 'method', 'status', 'created_at'])->toArray(),
             'consent' => DB::table('consent_logs')->where('user_id', $uid)->where('contact_id', $contact->id)->get(['action', 'source', 'created_at'])->toArray(),
         ];
     }
@@ -69,6 +72,10 @@ class ContactPrivacy
                 $stats['chats']++;
             }
             Task::where('user_id', $uid)->where('contact_id', $contact->id)->update(['notes' => null]);
+            // what the newer modules keep about the person: call/voice-note texts, order contact data, charge descriptions
+            DB::table('call_notes')->where('user_id', $uid)->where('contact_id', $contact->id)->update(['transcript' => '', 'summary' => null, 'decisions' => null, 'action_items' => null]);
+            DB::table('orders')->where('user_id', $uid)->where('contact_id', $contact->id)->update(['customer_name' => __('Erased contact'), 'customer_phone' => 'erased', 'customer_email' => null, 'address' => null]);
+            DB::table('charges')->where('user_id', $uid)->where('contact_id', $contact->id)->update(['description' => null]);
             Activity::where('user_id', $uid)->where('contact_id', $contact->id)->update(['notes' => null, 'outcome' => null]);
 
             Contact::whereKey($contact->id)->toBase()->update([

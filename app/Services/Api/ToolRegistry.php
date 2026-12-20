@@ -186,6 +186,13 @@ class ToolRegistry
             self::tool('send_voice_reply', 'Speak a text to the customer as a WhatsApp voice note (text to speech, max 1000 characters). Respects opt-out and the reply window.', [
                 'chat_id' => ['type' => 'integer'], 'text' => ['type' => 'string'],
             ], ['chat_id', 'text']),
+            self::tool('get_contact_consent', 'Consent status of a contact (none/granted/revoked) and its last records.', ['contact_id' => ['type' => 'integer']], ['contact_id']),
+            self::tool('record_contact_consent', 'Record consent given (grant) or an opt-out (revoke) for a contact, with source and evidence. A revoke also covers the same person on other channels.', [
+                'contact_id' => ['type' => 'integer'], 'action' => ['type' => 'string', 'enum' => ['grant', 'revoke']], 'source' => ['type' => 'string'], 'evidence' => ['type' => 'string'],
+            ], ['contact_id', 'action']),
+            self::tool('export_contact_data', 'Data-subject access request (LGPD): everything kept about a contact (conversations, deals, tasks, call notes, orders, charges, consent).', ['contact_id' => ['type' => 'integer']], ['contact_id']),
+            self::tool('erase_contact_data', 'Data-subject erasure (LGPD): wipe the personal data of a contact. Irreversible; needs confirm=true.', ['contact_id' => ['type' => 'integer'], 'confirm' => ['type' => 'boolean']], ['contact_id', 'confirm']),
+            self::tool('list_audit_log', 'Audit log: who did what and when (actor_id, q = action text, page).', ['actor_id' => ['type' => 'integer'], 'q' => ['type' => 'string'], 'page' => ['type' => 'integer']]),
             self::tool('create_tracked_link', 'Create a tracked short link (counts clicks) for an http(s) address, optionally tied to a campaign or contact.', [
                 'url' => ['type' => 'string'], 'label' => ['type' => 'string'], 'campaign_id' => ['type' => 'integer'], 'contact_id' => ['type' => 'integer'],
             ], ['url']),
@@ -635,6 +642,11 @@ class ToolRegistry
             'transcribe_audio' => [\App\Http\Controllers\Api\GrowthController::class, 'transcribe', 'chat_id' => 'chat', 'message_id' => 'message'],
             'summarize_voice_note' => [\App\Http\Controllers\Api\GrowthController::class, 'voiceSummary', 'chat_id' => 'chat', 'message_id' => 'message'],
             'send_voice_reply' => [\App\Http\Controllers\Api\GrowthController::class, 'voiceReply', 'chat_id' => 'chat'],
+            'get_contact_consent' => [\App\Http\Controllers\Api\PrivacyController::class, 'consent', 'contact_id' => 'contact'],
+            'record_contact_consent' => [\App\Http\Controllers\Api\PrivacyController::class, 'recordConsent', 'contact_id' => 'contact'],
+            'export_contact_data' => [\App\Http\Controllers\Api\PrivacyController::class, 'export', 'contact_id' => 'contact'],
+            'erase_contact_data' => [\App\Http\Controllers\Api\PrivacyController::class, 'erase', 'contact_id' => 'contact'],
+            'list_audit_log' => [\App\Http\Controllers\Api\PrivacyController::class, 'audit'],
             'create_tracked_link' => [\App\Http\Controllers\Api\GrowthController::class, 'createLink'],
             'get_link_stats' => [\App\Http\Controllers\Api\GrowthController::class, 'linkStats'],
             'translate_message' => [\App\Http\Controllers\Api\GrowthController::class, 'translate', 'chat_id' => 'chat', 'message_id' => 'message'],

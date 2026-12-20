@@ -122,3 +122,7 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 ### 60. 语音助手
 
 根据收到的语音消息生成摘要和任务（手动：`POST /api/v1/copilot/conversations/{chat}/messages/{message}/voice-summary`，MCP `summarize_voice_note`；可在 Copilot 页面开启自动）以及 WhatsApp 语音回复（文字转语音）：`POST .../voice-reply`，MCP `send_voice_reply`。使用账户的 Groq 或 OpenAI AI 代理；遵守退订和回复窗口。
+
+### 61. 通过 REST/MCP 管理同意、LGPD 与审计
+
+`GET/POST /api/v1/contacts/{id}/consent`（MCP `get_contact_consent`、`record_contact_consent`）、`GET /api/v1/contacts/{id}/data` 与 `POST .../erase {confirm:true}`（MCP `export_contact_data`、`erase_contact_data`；现已涵盖通话/语音笔记、订单和收款）以及 `GET /api/v1/audit-log`（MCP `list_audit_log`）。审计日志现在也记录 REST/MCP 的更改、销售运营页面和隐私操作。

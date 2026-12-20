@@ -1072,7 +1072,7 @@ Bulk messaging needs permission: Meta's policies and Brazil's LGPD expect you to
 * **Switch "Campaigns only reach contacts with recorded consent"** (off by default, so nothing changes until you decide): when on, contacts without a *Granted* record are left out of campaign audiences, the send-queue generation and the welcome message; the audience count shown at launch already excludes them. Opted-out contacts are always excluded, switch or not.
 * **Proof:** *Export proof (CSV)* downloads every record (cells that could run as a spreadsheet formula are neutralised).
 * Contacts that had already opted out before this release were marked *Opted out* by the migration (`php artisan migrate`).
-* Not included yet: a confirmation message to the customer after `#sair`, and an unsubscribe footer appended to campaign texts.
+* The confirmation message after `#sair` and the unsubscribe footer in campaign texts exist (see the opt-out section below); consent, data-subject requests and the audit log are also available over REST/MCP (section 61).
 
 * * *
 
@@ -2723,3 +2723,10 @@ Builds on the audio transcription of section 11, with the account's own AI agent
 - **Models:** OpenAI `tts-1` / `alloy` (mp3); Groq `playai-tts` / `Fritz-PlayAI` (wav). Change with `AI_SPEECH_MODEL_*` and `AI_SPEECH_VOICE_*`. Groq asks you to accept the model terms in its console once.
 - **Privacy:** audio sizes and spoken text lengths go to the AI disclosure log; the text is sent to the provider as typed.
 - **Limits:** voice replies are WhatsApp only; tested with fakes (no real provider call); no voice cloning or language auto-detection of the voice.
+
+### 61. Consent, LGPD and audit over REST/MCP, and wider audit coverage
+
+- **Consent:** `GET /api/v1/contacts/{id}/consent` (MCP `get_contact_consent`) returns the status (`unknown`, `granted`, `revoked`) and the last 50 records; `POST` the same path with `{action: grant|revoke, source?, evidence?}` (MCP `record_contact_consent`) writes to the append-only log. A revoke also opts out the same person on other channels.
+- **Data-subject requests:** `GET /api/v1/contacts/{id}/data` (MCP `export_contact_data`) and `POST /api/v1/contacts/{id}/erase {confirm:true}` (MCP `erase_contact_data`, irreversible). Export and erasure now also cover **call/voice-note texts, catalogue orders (name, phone, e-mail, address) and charge descriptions**, besides conversations, tasks, activities and consent.
+- **Audit log:** `GET /api/v1/audit-log?actor_id=&q=` (MCP `list_audit_log`, team permission). The log now also records **REST and MCP changes** (any DELETE; webhooks, payment account, catalogue settings, ERP, calendar, team, privacy settings, consent records, contact imports/bulk actions, data copy and erasure), the **Sales operations** screens and the privacy actions of the contact page. Only who, what, subject, IP and time are stored, never content; MCP calls appear as `mcp:<tool>`, REST as `api:<method>:<path>`. Plain reads are not logged.
+- **Limits:** no per-account retention setting for the audit log itself (the command `audit:prune` removes old lines); order and charge records of an erased contact stay (amounts and status) for accounting.

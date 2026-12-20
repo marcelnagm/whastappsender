@@ -131,3 +131,7 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 ### 60. Assistente de voz
 
 Resumo e tarefas a partir de áudios recebidos (manual: `POST /api/v1/copilot/conversations/{chat}/messages/{message}/voice-summary`, MCP `summarize_voice_note`; automático na tela do Copilot) e resposta em voz (texto para fala) em conversas WhatsApp: `POST .../voice-reply`, MCP `send_voice_reply`. Usa o agente de IA Groq ou OpenAI da conta; respeita opt-out e janela de resposta.
+
+### 61. Consentimento, LGPD e auditoria por REST/MCP
+
+`GET/POST /api/v1/contacts/{id}/consent` (MCP `get_contact_consent`, `record_contact_consent`), `GET /api/v1/contacts/{id}/data` e `POST .../erase {confirm:true}` (MCP `export_contact_data`, `erase_contact_data`; agora incluem notas de chamada/áudio, pedidos e cobranças) e `GET /api/v1/audit-log` (MCP `list_audit_log`). A auditoria agora registra também alterações feitas por REST/MCP, as telas de Vendas e as ações de privacidade.

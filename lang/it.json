@@ -2977,5 +2977,6 @@
     "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "Attiva un agente IA su Groq o OpenAI (con la sua chiave API) per parlare.",
     "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "Questo provider IA non può produrre voce. Usa un agente su Groq o OpenAI.",
     "The provider refused to produce the audio (:s).": "Il provider ha rifiutato di produrre l'audio (:s).",
-    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "Riassumi le note vocali lunghe e crea attività di follow-up da esse (richiede la trascrizione automatica)"
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "Riassumi le note vocali lunghe e crea attività di follow-up da esse (richiede la trascrizione automatica)",
+    "Personal data erased.": "Dati personali cancellati."
 }

@@ -99,6 +99,11 @@ Route::prefix('v1')->group(function () {
         Route::put('/contacts/{contact}', [ContactController::class, 'update']);
         Route::delete('/contacts/{contact}', [ContactController::class, 'destroy']);
         Route::get('/contacts/{contact}/channels', [ContactController::class, 'channels']);
+        Route::get('/contacts/{contact}/consent', [\App\Http\Controllers\Api\PrivacyController::class, 'consent'])->whereNumber('contact');
+        Route::post('/contacts/{contact}/consent', [\App\Http\Controllers\Api\PrivacyController::class, 'recordConsent'])->whereNumber('contact');
+        Route::get('/contacts/{contact}/data', [\App\Http\Controllers\Api\PrivacyController::class, 'export'])->whereNumber('contact');
+        Route::post('/contacts/{contact}/erase', [\App\Http\Controllers\Api\PrivacyController::class, 'erase'])->whereNumber('contact');
+        Route::get('/audit-log', [\App\Http\Controllers\Api\PrivacyController::class, 'audit']);
         Route::post('/contacts/{contact}/link', [ContactController::class, 'link']);
         Route::post('/contacts/{contact}/unlink', [ContactController::class, 'unlink']);
         Route::post('/contacts/{contact}/rescore', [ContactController::class, 'rescore']);

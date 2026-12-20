@@ -131,3 +131,7 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 ### 60. Asistente de voz
 
 Resumen y tareas desde notas de voz recibidas (manual: `POST /api/v1/copilot/conversations/{chat}/messages/{message}/voice-summary`, MCP `summarize_voice_note`; automático en la pantalla Copilot) y respuesta por voz (texto a voz) en WhatsApp: `POST .../voice-reply`, MCP `send_voice_reply`. Usa el agente de IA Groq u OpenAI de la cuenta; respeta opt-out y ventana de respuesta.
+
+### 61. Consentimiento, LGPD y auditoría por REST/MCP
+
+`GET/POST /api/v1/contacts/{id}/consent` (MCP `get_contact_consent`, `record_contact_consent`), `GET /api/v1/contacts/{id}/data` y `POST .../erase {confirm:true}` (MCP `export_contact_data`, `erase_contact_data`; ahora incluyen notas de llamadas/voz, pedidos y cobros) y `GET /api/v1/audit-log` (MCP `list_audit_log`). La auditoría registra también cambios por REST/MCP, las pantallas de Ventas y las acciones de privacidad.
