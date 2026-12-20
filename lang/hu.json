@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "Küldés a beszélgetésben",
     "No charges yet.": "Még nincs terhelés.",
     "Payments (Pix/boleto)": "Fizetések (Pix/boleto)",
-    "Refunded": "Visszatérítve"
+    "Refunded": "Visszatérítve",
+    "Voice note of :d": ":d hangüzenete",
+    "Write the text to be spoken.": "Írja be a felolvasandó szöveget.",
+    "The text is too long for a voice note.": "A szöveg túl hosszú a hangüzenethez.",
+    "Voice replies are available on WhatsApp conversations only.": "A hangos válaszok csak WhatsApp-beszélgetésekben érhetők el.",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "Kapcsoljon be egy MI-ügynököt a Groqon vagy az OpenAI-on (API-kulccsal) a beszédhez.",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "Ez az MI-szolgáltató nem tud beszédet előállítani. Használjon ügynököt a Groqon vagy az OpenAI-on.",
+    "The provider refused to produce the audio (:s).": "A szolgáltató nem állította elő a hangfelvételt (:s).",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "Hosszú hangüzenetek összefoglalása és belőlük teendők létrehozása (automatikus átírást igényel)"
 }

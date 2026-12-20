@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "Надіслати в розмові",
     "No charges yet.": "Списань ще немає.",
     "Payments (Pix/boleto)": "Платежі (Pix/boleto)",
-    "Refunded": "Повернено"
+    "Refunded": "Повернено",
+    "Voice note of :d": "Голосове повідомлення від :d",
+    "Write the text to be spoken.": "Напишіть текст, який потрібно озвучити.",
+    "The text is too long for a voice note.": "Текст занадто довгий для голосового повідомлення.",
+    "Voice replies are available on WhatsApp conversations only.": "Голосові відповіді доступні лише в чатах WhatsApp.",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "Увімкніть ШІ-агента в Groq або OpenAI (з його API-ключем), щоб озвучувати текст.",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "Цей постачальник ШІ не може створювати мовлення. Скористайтеся агентом у Groq або OpenAI.",
+    "The provider refused to produce the audio (:s).": "Постачальник відмовився створити аудіо (:s).",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "Підсумовуйте довгі голосові повідомлення та створюйте з них завдання (потрібна автоматична транскрипція)"
 }

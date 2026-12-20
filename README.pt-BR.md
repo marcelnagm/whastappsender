@@ -127,3 +127,7 @@ Dúvidas ou problemas? Abra uma issue em https://github.com/marcelnagm/whastapps
 > Catálogo online e pedidos (seção 58 do README.md): Operações de vendas > Pedidos e catálogo. Link público `/s/<código>` onde o cliente monta o carrinho e faz o pedido; vira contato, negócio com itens, proposta e pedido, com lista de preço do cliente, controle de estoque, link pessoal por contato e REST/MCP. O pagamento online é o próximo item.
 
 > Cobrança Pix e boleto na conta do próprio cliente (seção 59 do README.md): Operações de vendas > Pagamentos. Conecte a chave do Asaas (criptografada), crie cobranças por Pix, boleto ou "cliente escolhe", envie no chat e pague na página de agradecimento do catálogo. A confirmação relê o pagamento no Asaas e confere o valor; pedido pago fecha o negócio como ganho. Lembretes diários pelos dias da configuração de cobrança. REST/MCP incluídos. Só Asaas; teste no sandbox antes de usar.
+
+### 60. Assistente de voz
+
+Resumo e tarefas a partir de áudios recebidos (manual: `POST /api/v1/copilot/conversations/{chat}/messages/{message}/voice-summary`, MCP `summarize_voice_note`; automático na tela do Copilot) e resposta em voz (texto para fala) em conversas WhatsApp: `POST .../voice-reply`, MCP `send_voice_reply`. Usa o agente de IA Groq ou OpenAI da conta; respeita opt-out e janela de resposta.

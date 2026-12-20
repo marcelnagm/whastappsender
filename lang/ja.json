@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "会話内で送信",
     "No charges yet.": "まだ請求はありません。",
     "Payments (Pix/boleto)": "支払い（Pix/Boleto）",
-    "Refunded": "返金済み"
+    "Refunded": "返金済み",
+    "Voice note of :d": ":d のボイスメモ",
+    "Write the text to be spoken.": "読み上げるテキストを入力してください。",
+    "The text is too long for a voice note.": "テキストが長すぎてボイスメモにできません。",
+    "Voice replies are available on WhatsApp conversations only.": "音声返信はWhatsAppの会話でのみ利用できます。",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "話すには、GroqまたはOpenAIでAIエージェント（APIキーを設定）を有効にしてください。",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "このAIプロバイダーは音声を生成できません。GroqまたはOpenAIのエージェントを使用してください。",
+    "The provider refused to produce the audio (:s).": "プロバイダーが音声（:s）の生成を拒否しました。",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "長いボイスメモを要約し、そこからフォローアップのタスクを作成します（自動文字起こしが必要）"
 }

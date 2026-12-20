@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "Kirim dalam percakapan",
     "No charges yet.": "Belum ada tagihan.",
     "Payments (Pix/boleto)": "Pembayaran (Pix/boleto)",
-    "Refunded": "Dikembalikan"
+    "Refunded": "Dikembalikan",
+    "Voice note of :d": "Pesan suara dari :d",
+    "Write the text to be spoken.": "Tulis teks yang akan diucapkan.",
+    "The text is too long for a voice note.": "Teks terlalu panjang untuk pesan suara.",
+    "Voice replies are available on WhatsApp conversations only.": "Balasan suara hanya tersedia di percakapan WhatsApp.",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "Aktifkan agen AI di Groq atau OpenAI (dengan kunci API-nya) untuk berbicara.",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "Penyedia AI ini tidak dapat menghasilkan ucapan. Gunakan agen di Groq atau OpenAI.",
+    "The provider refused to produce the audio (:s).": "Penyedia menolak membuat audio (:s).",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "Ringkas pesan suara panjang dan buat tugas tindak lanjut darinya (memerlukan transkripsi otomatis)"
 }

@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "உரையாடலில் அனுப்பு",
     "No charges yet.": "இன்னும் கட்டணங்கள் இல்லை.",
     "Payments (Pix/boleto)": "பணம் செலுத்துதல்கள் (Pix/Boleto)",
-    "Refunded": "திருப்பி அளிக்கப்பட்டது"
+    "Refunded": "திருப்பி அளிக்கப்பட்டது",
+    "Voice note of :d": ":d-இன் குரல் குறிப்பு",
+    "Write the text to be spoken.": "பேசப்பட வேண்டிய உரையை எழுதவும்.",
+    "The text is too long for a voice note.": "குரல் குறிப்புக்கு உரை மிக நீளமாக உள்ளது.",
+    "Voice replies are available on WhatsApp conversations only.": "குரல் பதில்கள் WhatsApp உரையாடல்களில் மட்டுமே கிடைக்கும்.",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "பேச, Groq அல்லது OpenAI-இல் AI முகவரை (அதன் API விசையுடன்) இயக்கவும்.",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "இந்த AI வழங்குநரால் பேச்சை உருவாக்க முடியாது. Groq அல்லது OpenAI-இல் உள்ள முகவரைப் பயன்படுத்தவும்.",
+    "The provider refused to produce the audio (:s).": "ஆடியோவை (:s) உருவாக்க வழங்குநர் மறுத்துவிட்டார்.",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "நீண்ட குரல் குறிப்புகளைச் சுருக்கி, அவற்றிலிருந்து பின்தொடர் பணிகளை உருவாக்கவும் (தானியங்கு எழுத்துமாற்றம் தேவை)"
 }

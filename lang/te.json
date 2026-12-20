@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "సంభాషణలో పంపండి",
     "No charges yet.": "ఇంకా ఛార్జీలు లేవు.",
     "Payments (Pix/boleto)": "చెల్లింపులు (Pix/Boleto)",
-    "Refunded": "వాపసు చేయబడింది"
+    "Refunded": "వాపసు చేయబడింది",
+    "Voice note of :d": ":d యొక్క వాయిస్ నోట్",
+    "Write the text to be spoken.": "మాట్లాడాల్సిన టెక్స్ట్ రాయండి.",
+    "The text is too long for a voice note.": "వాయిస్ నోట్ కోసం టెక్స్ట్ చాలా పొడవుగా ఉంది.",
+    "Voice replies are available on WhatsApp conversations only.": "వాయిస్ ప్రత్యుత్తరాలు WhatsApp సంభాషణల్లో మాత్రమే అందుబాటులో ఉన్నాయి.",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "మాట్లాడటానికి Groq లేదా OpenAIలో AI ఏజెంట్‌ను (దాని API కీతో) ఆన్ చేయండి.",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "ఈ AI ప్రొవైడర్ స్పీచ్ సృష్టించలేరు. Groq లేదా OpenAIలోని ఏజెంట్‌ను ఉపయోగించండి.",
+    "The provider refused to produce the audio (:s).": "ఆడియో (:s) సృష్టించడానికి ప్రొవైడర్ నిరాకరించింది.",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "పొడవైన వాయిస్ నోట్స్‌ను సారాంశం చేసి, వాటి నుండి ఫాలో-అప్ టాస్క్‌లను సృష్టించండి (ఆటోమేటిక్ ట్రాన్స్‌క్రిప్షన్ అవసరం)"
 }

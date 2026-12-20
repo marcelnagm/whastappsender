@@ -31,7 +31,12 @@ class TranscribeAudioJob implements ShouldQueue
             return;
         }
         try {
-            $svc->transcribe($m, $owner);
+            $r = $svc->transcribe($m, $owner);
+            $min = (int) config('copilot.voice.summary_min_chars', 300);
+            if (mb_strlen($r['text']) >= $min && \App\Models\CopilotSetting::where('user_id', $m->user_id)->where('voice_summary', true)->exists()
+                && \Illuminate\Support\Facades\Cache::add('voice-summary:' . $m->id, 1, 86400)) {
+                app(\App\Services\Voice\VoiceAssistant::class)->summarize($m, $owner);
+            }
         } catch (\Throwable $e) {
             Log::info('Audio transcription skipped: ' . $e->getMessage());
         }

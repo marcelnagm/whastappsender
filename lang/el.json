@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "Στείλτε το στη συνομιλία",
     "No charges yet.": "Δεν υπάρχουν χρεώσεις ακόμα.",
     "Payments (Pix/boleto)": "Πληρωμές (Pix/boleto)",
-    "Refunded": "Επιστράφηκε"
+    "Refunded": "Επιστράφηκε",
+    "Voice note of :d": "Φωνητικό μήνυμα :d",
+    "Write the text to be spoken.": "Γράψτε το κείμενο που θα ειπωθεί.",
+    "The text is too long for a voice note.": "Το κείμενο είναι πολύ μεγάλο για φωνητικό μήνυμα.",
+    "Voice replies are available on WhatsApp conversations only.": "Οι φωνητικές απαντήσεις είναι διαθέσιμες μόνο σε συνομιλίες WhatsApp.",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "Ενεργοποιήστε έναν πράκτορα AI στο Groq ή στο OpenAI (με το κλειδί API) για να μιλήσει.",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "Αυτός ο πάροχος AI δεν μπορεί να δημιουργήσει ομιλία. Χρησιμοποιήστε πράκτορα του Groq ή του OpenAI.",
+    "The provider refused to produce the audio (:s).": "Ο πάροχος αρνήθηκε να δημιουργήσει τον ήχο (:s).",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "Σύνοψη μακρών φωνητικών μηνυμάτων και δημιουργία εργασιών παρακολούθησης από αυτά (απαιτείται αυτόματη μεταγραφή)"
 }

@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "Odeslat v konverzaci",
     "No charges yet.": "Zatím žádné platby.",
     "Payments (Pix/boleto)": "Platby (Pix/boleto)",
-    "Refunded": "Vráceno"
+    "Refunded": "Vráceno",
+    "Voice note of :d": "Hlasová zpráva z :d",
+    "Write the text to be spoken.": "Napište text, který se má přečíst.",
+    "The text is too long for a voice note.": "Text je pro hlasovou zprávu příliš dlouhý.",
+    "Voice replies are available on WhatsApp conversations only.": "Hlasové odpovědi jsou dostupné pouze v konverzacích WhatsApp.",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "Zapněte AI agenta na Groq nebo OpenAI (s jeho API klíčem), aby mohl mluvit.",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "Tento poskytovatel AI nedokáže vytvořit řeč. Použijte agenta na Groq nebo OpenAI.",
+    "The provider refused to produce the audio (:s).": "Poskytovatel odmítl vytvořit zvukový záznam (:s).",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "Shrnujte dlouhé hlasové zprávy a vytvářejte z nich úkoly k navázání (vyžaduje automatický přepis)"
 }

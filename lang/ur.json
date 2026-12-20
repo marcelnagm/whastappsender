@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "گفتگو میں بھیجیں",
     "No charges yet.": "ابھی تک کوئی چارج نہیں۔",
     "Payments (Pix/boleto)": "ادائیگیاں (Pix/Boleto)",
-    "Refunded": "واپس کی گئی"
+    "Refunded": "واپس کی گئی",
+    "Voice note of :d": ":d کا وائس نوٹ",
+    "Write the text to be spoken.": "بولے جانے والا متن لکھیں۔",
+    "The text is too long for a voice note.": "متن وائس نوٹ کے لیے بہت طویل ہے۔",
+    "Voice replies are available on WhatsApp conversations only.": "وائس جواب صرف واٹس ایپ گفتگو میں دستیاب ہیں۔",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "بولنے کے لیے Groq یا OpenAI پر AI ایجنٹ (اس کی API کلید کے ساتھ) فعال کریں۔",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "یہ AI فراہم کنندہ آواز نہیں بنا سکتا۔ Groq یا OpenAI کا ایجنٹ استعمال کریں۔",
+    "The provider refused to produce the audio (:s).": "فراہم کنندہ نے آڈیو بنانے سے انکار کر دیا (:s)۔",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "طویل وائس نوٹس کا خلاصہ کریں اور ان سے فالو اپ کام بنائیں (خودکار ٹرانسکرپشن درکار ہے)"
 }

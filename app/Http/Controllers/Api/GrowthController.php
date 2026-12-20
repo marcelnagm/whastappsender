@@ -217,6 +217,34 @@ class GrowthController extends ApiController
         return $this->success(['message_id' => $m->id, 'text' => $r['text'], 'already_transcribed' => $r['already']]);
     }
 
+    /** Summary, decisions and follow-up tasks of a customer's voice note (transcribes it first when needed). */
+    public function voiceSummary(Request $request, Chat $chat, int $message)
+    {
+        $this->authorizeOwner($chat);
+        $m = ChatMessage::where('chat_id', $chat->id)->findOrFail($message);
+        try {
+            $note = app(\App\Services\Voice\VoiceAssistant::class)->summarize($m, Auth::user(), $request->boolean('create_tasks', true));
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+
+        return $this->success($note, '', 201);
+    }
+
+    /** Speaks a text to the customer as a WhatsApp voice note (text to speech). */
+    public function voiceReply(Request $request, Chat $chat)
+    {
+        $this->authorizeOwner($chat);
+        $d = $request->validate(['text' => 'required|string|max:4000']);
+        try {
+            $m = app(\App\Services\Voice\VoiceAssistant::class)->reply($chat, $d['text'], Auth::user(), \App\Services\Team\TeamContext::actor($request)?->id);
+        } catch (LlmException $e) {
+            return $this->success(null, $e->getMessage(), 422);
+        }
+
+        return $this->success(['message_id' => $m->id, 'status' => $m->status], '', 201);
+    }
+
     public function createLink(Request $request)
     {
         $d = $request->validate(['url' => 'required|string|max:2000', 'label' => 'nullable|string|max:120', 'campaign_id' => 'nullable|integer', 'contact_id' => 'nullable|integer']);

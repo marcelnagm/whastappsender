@@ -118,3 +118,7 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 > 在线商品目录与订单（README.md 第 58 节）：销售运营 > 订单与目录。公开链接 `/s/<代码>`，客户自助下单；自动生成联系人、含明细的商机、报价单和订单；支持客户价目表、库存、专属链接与 REST/MCP。在线支付为下一项。
 
 > 使用自有账户收取 Pix 与 boleto（README.md 第 59 节）：销售运营 > 支付。连接 Asaas 密钥（加密存储），创建 Pix、boleto 或“客户选择”的收款，通过聊天发送，并可在目录订单感谢页在线支付。确认时会重新向 Asaas 查询付款并核对金额；已付订单将商机标为赢单。含每日提醒与 REST/MCP。仅支持 Asaas，上线前请先在沙盒测试。
+
+### 60. 语音助手
+
+根据收到的语音消息生成摘要和任务（手动：`POST /api/v1/copilot/conversations/{chat}/messages/{message}/voice-summary`，MCP `summarize_voice_note`；可在 Copilot 页面开启自动）以及 WhatsApp 语音回复（文字转语音）：`POST .../voice-reply`，MCP `send_voice_reply`。使用账户的 Groq 或 OpenAI AI 代理；遵守退订和回复窗口。

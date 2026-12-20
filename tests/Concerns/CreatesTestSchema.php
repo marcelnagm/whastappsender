@@ -236,6 +236,7 @@ trait CreatesTestSchema
             '2026_12_06_100000_add_sentiment_competitors_digest_and_goals.php',
             '2026_12_07_100000_add_objections.php',
             '2026_12_05_100000_add_payment_proofs_and_call_notes.php',
+            '2026_12_19_130000_add_voice_summary.php',
             '2026_11_13_100000_add_webchat_and_saved_views.php',
             '2026_11_05_160000_add_message_sender_and_team_goals.php',
         ] as $file) {

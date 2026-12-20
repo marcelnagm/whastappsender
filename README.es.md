@@ -127,3 +127,7 @@ La matriz completa de permisos está en el [README en inglés](README.md#-team--
 > Catálogo en línea y pedidos (sección 58 de README.md): Operaciones de ventas > Pedidos y catálogo. Enlace público `/s/<código>` donde el cliente arma el carrito y hace el pedido; se crea contacto, negocio con ítems, propuesta y pedido; lista de precios, stock, enlace personal y REST/MCP. El pago en línea es el siguiente paso.
 
 > Cobro por Pix y boleto con la cuenta propia (sección 59 de README.md): Operaciones de ventas > Pagos. Conecte la clave de Asaas (cifrada), cree cobros por Pix, boleto o "el cliente elige", envíelos por el chat y pague en la página de agradecimiento del catálogo. La confirmación vuelve a consultar el pago en Asaas y comprueba el valor. Recordatorios diarios. REST/MCP incluidos. Solo Asaas; pruebe en sandbox.
+
+### 60. Asistente de voz
+
+Resumen y tareas desde notas de voz recibidas (manual: `POST /api/v1/copilot/conversations/{chat}/messages/{message}/voice-summary`, MCP `summarize_voice_note`; automático en la pantalla Copilot) y respuesta por voz (texto a voz) en WhatsApp: `POST .../voice-reply`, MCP `send_voice_reply`. Usa el agente de IA Groq u OpenAI de la cuenta; respeta opt-out y ventana de respuesta.

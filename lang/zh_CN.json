@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "在会话中发送",
     "No charges yet.": "暂无收费。",
     "Payments (Pix/boleto)": "付款（Pix/boleto）",
-    "Refunded": "已退款"
+    "Refunded": "已退款",
+    "Voice note of :d": ":d 的语音消息",
+    "Write the text to be spoken.": "请输入要朗读的文本。",
+    "The text is too long for a voice note.": "文本太长，无法用于语音消息。",
+    "Voice replies are available on WhatsApp conversations only.": "语音回复仅适用于 WhatsApp 对话。",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "请在 Groq 或 OpenAI 上启用 AI 智能体（需配置其 API 密钥）以进行语音合成。",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "此 AI 提供商无法生成语音。请使用 Groq 或 OpenAI 上的智能体。",
+    "The provider refused to produce the audio (:s).": "提供商拒绝生成音频（:s）。",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "总结较长的语音消息并据此创建后续任务（需要自动转录）"
 }

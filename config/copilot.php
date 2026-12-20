@@ -58,5 +58,6 @@ return [
 
     // Payment proofs (images read by the AI) and call notes (audio or text summarised by the AI)
     'proof' => ['max_mb' => (int) env('COPILOT_PROOF_MAX_MB', 8)],
+    'voice' => ['max_chars' => (int) env('COPILOT_VOICE_MAX_CHARS', 1000), 'summary_min_chars' => (int) env('COPILOT_VOICE_SUMMARY_MIN', 300)],
     'calls' => ['max_mb' => (int) env('COPILOT_CALL_MAX_MB', 25), 'max_chars' => (int) env('COPILOT_CALL_MAX_CHARS', 20000)],
 ];

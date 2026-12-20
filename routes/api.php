@@ -187,6 +187,8 @@ Route::prefix('v1')->group(function () {
         Route::post('/copilot/coaching/{agent}', [\App\Http\Controllers\Api\GrowthController::class, 'coach'])->whereNumber('agent');
         Route::get('/copilot/packs', [\App\Http\Controllers\Api\GrowthController::class, 'packs']);
         Route::post('/copilot/packs/{key}', [\App\Http\Controllers\Api\GrowthController::class, 'applyPack'])->where('key', '[a-z]+');
+        Route::post('/copilot/conversations/{chat}/messages/{message}/voice-summary', [\App\Http\Controllers\Api\GrowthController::class, 'voiceSummary'])->whereNumber('message');
+        Route::post('/copilot/conversations/{chat}/voice-reply', [\App\Http\Controllers\Api\GrowthController::class, 'voiceReply']);
         Route::post('/copilot/conversations/{chat}/messages/{message}/transcribe', [\App\Http\Controllers\Api\GrowthController::class, 'transcribe'])->whereNumber('message');
         Route::post('/copilot/links', [\App\Http\Controllers\Api\GrowthController::class, 'createLink']);
         Route::get('/copilot/links/stats', [\App\Http\Controllers\Api\GrowthController::class, 'linkStats']);

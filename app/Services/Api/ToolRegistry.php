@@ -180,6 +180,12 @@ class ToolRegistry
             self::tool('transcribe_audio', 'Transcribe a voice note (audio message) of a conversation; the text becomes the message body. Needs an AI agent on Groq or OpenAI.', [
                 'chat_id' => ['type' => 'integer'], 'message_id' => ['type' => 'integer'], 'force' => ['type' => 'boolean'],
             ], ['chat_id', 'message_id']),
+            self::tool('summarize_voice_note', 'Summary, decisions and follow-up tasks of a customer voice note (transcribes it first). Needs an AI agent on Groq or OpenAI.', [
+                'chat_id' => ['type' => 'integer'], 'message_id' => ['type' => 'integer'], 'create_tasks' => ['type' => 'boolean'],
+            ], ['chat_id', 'message_id']),
+            self::tool('send_voice_reply', 'Speak a text to the customer as a WhatsApp voice note (text to speech, max 1000 characters). Respects opt-out and the reply window.', [
+                'chat_id' => ['type' => 'integer'], 'text' => ['type' => 'string'],
+            ], ['chat_id', 'text']),
             self::tool('create_tracked_link', 'Create a tracked short link (counts clicks) for an http(s) address, optionally tied to a campaign or contact.', [
                 'url' => ['type' => 'string'], 'label' => ['type' => 'string'], 'campaign_id' => ['type' => 'integer'], 'contact_id' => ['type' => 'integer'],
             ], ['url']),
@@ -627,6 +633,8 @@ class ToolRegistry
             'apply_industry_pack' => [\App\Http\Controllers\Api\GrowthController::class, 'applyPack', 'key' => 'key'],
             'get_outcome_usage' => [\App\Http\Controllers\Api\GrowthController::class, 'outcomes'],
             'transcribe_audio' => [\App\Http\Controllers\Api\GrowthController::class, 'transcribe', 'chat_id' => 'chat', 'message_id' => 'message'],
+            'summarize_voice_note' => [\App\Http\Controllers\Api\GrowthController::class, 'voiceSummary', 'chat_id' => 'chat', 'message_id' => 'message'],
+            'send_voice_reply' => [\App\Http\Controllers\Api\GrowthController::class, 'voiceReply', 'chat_id' => 'chat'],
             'create_tracked_link' => [\App\Http\Controllers\Api\GrowthController::class, 'createLink'],
             'get_link_stats' => [\App\Http\Controllers\Api\GrowthController::class, 'linkStats'],
             'translate_message' => [\App\Http\Controllers\Api\GrowthController::class, 'translate', 'chat_id' => 'chat', 'message_id' => 'message'],

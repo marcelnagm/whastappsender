@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "কথোপকথনে পাঠান",
     "No charges yet.": "এখনো কোনো চার্জ নেই।",
     "Payments (Pix/boleto)": "পেমেন্ট (Pix/boleto)",
-    "Refunded": "ফেরত দেওয়া হয়েছে"
+    "Refunded": "ফেরত দেওয়া হয়েছে",
+    "Voice note of :d": ":d-এর ভয়েস নোট",
+    "Write the text to be spoken.": "যে টেক্সট বলা হবে তা লিখুন।",
+    "The text is too long for a voice note.": "এই টেক্সট ভয়েস নোটের জন্য খুব দীর্ঘ।",
+    "Voice replies are available on WhatsApp conversations only.": "ভয়েস উত্তর শুধুমাত্র WhatsApp কথোপকথনে পাওয়া যায়।",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "কথা বলার জন্য Groq বা OpenAI-তে একটি AI এজেন্ট চালু করুন (এর API কী সহ)।",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "এই AI প্রদানকারী কথা তৈরি করতে পারে না। Groq বা OpenAI-তে একটি এজেন্ট ব্যবহার করুন।",
+    "The provider refused to produce the audio (:s).": "প্রদানকারী অডিও তৈরি করতে অস্বীকার করেছে (:s)।",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "দীর্ঘ ভয়েস নোট সংক্ষেপ করুন এবং সেগুলো থেকে ফলো-আপ টাস্ক তৈরি করুন (স্বয়ংক্রিয় ট্রান্সক্রিপশন প্রয়োজন)"
 }

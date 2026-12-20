@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "Trimite-l în conversație",
     "No charges yet.": "Încă nu există taxări.",
     "Payments (Pix/boleto)": "Plăți (Pix/boleto)",
-    "Refunded": "Rambursat"
+    "Refunded": "Rambursat",
+    "Voice note of :d": "Mesaj vocal din :d",
+    "Write the text to be spoken.": "Scrieți textul care urmează să fie rostit.",
+    "The text is too long for a voice note.": "Textul este prea lung pentru un mesaj vocal.",
+    "Voice replies are available on WhatsApp conversations only.": "Răspunsurile vocale sunt disponibile doar în conversațiile WhatsApp.",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "Activați un agent AI pe Groq sau OpenAI (cu cheia API) pentru a vorbi.",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "Acest furnizor AI nu poate genera vorbire. Folosiți un agent de pe Groq sau OpenAI.",
+    "The provider refused to produce the audio (:s).": "Furnizorul a refuzat să genereze audio (:s).",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "Rezumă mesajele vocale lungi și creează din ele sarcini de urmărire (necesită transcriere automată)"
 }

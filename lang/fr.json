@@ -2977,5 +2977,13 @@
     "Send it in the conversation": "Envoyer dans la conversation",
     "No charges yet.": "Aucun débit pour l'instant.",
     "Payments (Pix/boleto)": "Paiements (Pix/boleto)",
-    "Refunded": "Remboursé"
+    "Refunded": "Remboursé",
+    "Voice note of :d": "Note vocale de :d",
+    "Write the text to be spoken.": "Saisissez le texte à prononcer.",
+    "The text is too long for a voice note.": "Le texte est trop long pour une note vocale.",
+    "Voice replies are available on WhatsApp conversations only.": "Les réponses vocales ne sont disponibles que dans les conversations WhatsApp.",
+    "Turn on an AI agent on Groq or OpenAI (with its API key) to speak.": "Activez un agent IA sur Groq ou OpenAI (avec sa clé API) pour parler.",
+    "This AI provider cannot produce speech. Use an agent on Groq or OpenAI.": "Ce fournisseur d'IA ne peut pas produire de voix. Utilisez un agent sur Groq ou OpenAI.",
+    "The provider refused to produce the audio (:s).": "Le fournisseur a refusé de produire l'audio (:s).",
+    "Summarize long voice notes and create follow-up tasks from them (needs automatic transcription)": "Résumer les longues notes vocales et créer des tâches de suivi à partir d'elles (nécessite une transcription automatique)"
 }

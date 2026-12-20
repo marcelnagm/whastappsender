@@ -2714,3 +2714,12 @@ The CRM is now an installable app: **user menu > Mobile app** (`/pwa`). On Andro
 - **REST/MCP:** `GET/POST/DELETE /api/v1/payments/account`, `GET/POST /api/v1/payments/charges`, `GET /api/v1/payments/charges/{id}`, `POST .../send`, `POST .../cancel`; MCP `get_payment_account`, `connect_payment_account`, `disconnect_payment_account`, `create_charge`, `list_charges`, `get_charge`, `send_charge`, `cancel_charge`. Only administrators connect the account; attendants can charge and send.
 - **Limits:** Asaas only (the platform's other providers are not used here); no card or installments; no automatic recurring charges (renewals can issue a new charge by hand or API). Written from Asaas' public documentation and tested with faked HTTP only: try it in the Asaas sandbox before going live. Your accountant and Asaas decide fees, taxes and invoices.
 
+
+### 60. Voice assistant: voice-note summary and voice replies
+
+Builds on the audio transcription of section 11, with the account's own AI agent on **Groq or OpenAI**.
+- **Summary and tasks from a voice note:** `POST /api/v1/copilot/conversations/{chat}/messages/{message}/voice-summary` (MCP `summarize_voice_note`) transcribes the note if needed and writes a call note (summary, decisions, sentiment) plus one task for each action item that is ours (the customer's items stay in the note). Turn on **Summarize long voice notes and create follow-up tasks** in the Copilot screen to do it automatically for inbound voice notes of 300+ characters (`COPILOT_VOICE_SUMMARY_MIN`); one summary per voice note.
+- **Voice reply (text to speech):** `POST /api/v1/copilot/conversations/{chat}/voice-reply {text}` (MCP `send_voice_reply`) speaks the text (max 1000 characters, `COPILOT_VOICE_MAX_CHARS`) and sends it as a WhatsApp voice note through the normal queue. The text is kept as the message body. Opt-out and the reply window are respected.
+- **Models:** OpenAI `tts-1` / `alloy` (mp3); Groq `playai-tts` / `Fritz-PlayAI` (wav). Change with `AI_SPEECH_MODEL_*` and `AI_SPEECH_VOICE_*`. Groq asks you to accept the model terms in its console once.
+- **Privacy:** audio sizes and spoken text lengths go to the AI disclosure log; the text is sent to the provider as typed.
+- **Limits:** voice replies are WhatsApp only; tested with fakes (no real provider call); no voice cloning or language auto-detection of the voice.

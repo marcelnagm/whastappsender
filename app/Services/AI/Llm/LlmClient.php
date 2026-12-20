@@ -89,6 +89,43 @@ class LlmClient
         return trim((string) $res->json('text'));
     }
 
+    /** True when the provider of the profile has a text-to-speech endpoint (Groq, OpenAI). */
+    public static function canSpeak(AiProfile $profile): bool
+    {
+        $p = $profile->providerConfig();
+
+        return $p && !empty($p['speech_model']) && ($p['protocol'] ?? '') === 'openai';
+    }
+
+    /**
+     * Text to speech ({base}/audio/speech). Returns the audio bytes and its extension.
+     *
+     * @return array{0:string,1:string}
+     *
+     * @throws LlmException
+     */
+    public function speak(AiProfile $profile, string $text): array
+    {
+        $provider = $profile->providerConfig();
+        if (!self::canSpeak($profile)) {
+            throw new LlmException(__('This AI provider cannot produce speech. Use an agent on Groq or OpenAI.'));
+        }
+        $key = $this->apiKey($profile, $provider);
+        $format = $provider['speech_format'] ?? 'mp3';
+        try {
+            $res = Http::withToken((string) $key)->timeout(120)->post($this->baseUrl($profile, $provider) . '/audio/speech',
+                ['model' => $provider['speech_model'], 'voice' => $provider['speech_voice'] ?? 'alloy', 'input' => $text, 'response_format' => $format]);
+        } catch (\Throwable $e) {
+            throw new LlmException($this->scrub($e->getMessage(), $key));
+        }
+        if (!$res->successful() || $res->body() === '') {
+            throw new LlmException($this->scrub(__('The provider refused to produce the audio (:s).', ['s' => $res->status()]), $key));
+        }
+        app(\App\Services\Copilot\AiDisclosure::class)->record($profile, mb_strlen($text), $provider['speech_model']);
+
+        return [$res->body(), $format];
+    }
+
     /** True when the provider of the profile can read images through the OpenAI-compatible endpoint (Groq, OpenAI). */
     public static function canSee(AiProfile $profile): bool
     {

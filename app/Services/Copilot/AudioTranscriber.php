@@ -28,7 +28,7 @@ class AudioTranscriber
         return AiProfile::where('user_id', $owner->id)->where('enabled', true)->orderBy('id')->get()->first(fn (AiProfile $p) => LlmClient::canTranscribe($p) && $this->hasKey($p));
     }
 
-    private function hasKey(AiProfile $p): bool
+    public function hasKey(AiProfile $p): bool
     {
         $cfg = $p->providerConfig();
 
