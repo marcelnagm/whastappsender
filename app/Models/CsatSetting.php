@@ -6,9 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class CsatSetting extends Model
 {
-    protected $fillable = ['user_id', 'enabled', 'scale', 'question', 'thanks', 'expire_hours'];
+    protected $fillable = ['user_id', 'enabled', 'scale', 'question', 'thanks', 'expire_hours', 'on_ticket', 'on_deal_won', 'alert_at_or_below'];
 
-    protected $casts = ['enabled' => 'boolean', 'expire_hours' => 'integer'];
+    protected $casts = ['enabled' => 'boolean', 'on_ticket' => 'boolean', 'on_deal_won' => 'boolean', 'alert_at_or_below' => 'integer', 'expire_hours' => 'integer'];
 
     public static function for(int $userId): self
     {

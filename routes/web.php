@@ -66,6 +66,14 @@ Route::prefix('p')->name('proposals.public.')->group(function () {
     Route::post('/{token}/decline', [$pp, 'decline'])->middleware('throttle:10,1')->name('decline');
 });
 
+// Customer portal (magic link): the 48-character token is the access
+Route::prefix('portal')->name('portal.')->group(function () {
+    $pp = \App\Http\Controllers\PublicPortalController::class;
+    Route::get('/{token}', [$pp, 'show'])->middleware('throttle:60,1')->name('show');
+    Route::post('/{token}/ticket', [$pp, 'ticket'])->middleware('throttle:10,1')->name('ticket');
+    Route::post('/{token}/ticket/{ticket}/reply', [$pp, 'reply'])->whereNumber('ticket')->middleware('throttle:20,1')->name('reply');
+});
+
 // Public contract page (online signature) and the calendar feed: the long random token is the access
 Route::prefix('c')->name('contracts.public.')->group(function () {
     $pc = \App\Http\Controllers\PublicContractController::class;
@@ -423,6 +431,12 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
     Route::get('exports/{type}', [\App\Http\Controllers\ExportController::class, 'download'])->name('export.download');
 
     // Typebot (conversation flows)
+    Route::get('flows', [\App\Http\Controllers\FlowPageController::class, 'index'])->name('flows.index');
+    Route::get('flows/new', [\App\Http\Controllers\FlowPageController::class, 'edit'])->name('flows.new');
+    Route::get('flows/{flow}', [\App\Http\Controllers\FlowPageController::class, 'edit'])->whereNumber('flow')->name('flows.edit');
+    Route::post('flows', [\App\Http\Controllers\FlowPageController::class, 'save'])->name('flows.store');
+    Route::put('flows/{flow}', [\App\Http\Controllers\FlowPageController::class, 'save'])->whereNumber('flow')->name('flows.update');
+    Route::delete('flows/{flow}', [\App\Http\Controllers\FlowPageController::class, 'destroy'])->whereNumber('flow')->name('flows.destroy');
     Route::get('typebot', [\App\Http\Controllers\TypebotController::class, 'index'])->name('typebot.index');
     Route::put('typebot', [\App\Http\Controllers\TypebotController::class, 'update'])->name('typebot.update');
     Route::post('typebot/test', [\App\Http\Controllers\TypebotController::class, 'test'])->middleware('throttle:10,1')->name('typebot.test');

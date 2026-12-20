@@ -126,3 +126,9 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 ### 61. 通过 REST/MCP 管理同意、LGPD 与审计
 
 `GET/POST /api/v1/contacts/{id}/consent`（MCP `get_contact_consent`、`record_contact_consent`）、`GET /api/v1/contacts/{id}/data` 与 `POST .../erase {confirm:true}`（MCP `export_contact_data`、`erase_contact_data`；现已涵盖通话/语音笔记、订单和收款）以及 `GET /api/v1/audit-log`（MCP `list_audit_log`）。审计日志现在也记录 REST/MCP 的更改、销售运营页面和隐私操作。
+
+### 62–64. 满意度调查、客户门户与流程构建器
+
+- **调查 (62)：** 工单解决和赢单时也会发送，低分提醒，以及 REST/MCP（`/api/v1/survey*`）。
+- **客户门户 (63)：** 魔法链接（`/portal/<token>`，会过期、可撤销），查看工单、合同、报价、订单、收款和预约，客户可提交/回复工单。销售运营 > 客户门户，`/api/v1/portal*`。
+- **流程构建器 (64)：** 菜单 “Chatbot flows”，模块（消息、提问、条件、标签、商机、AI、转人工），按关键词或首条消息触发，`/api/v1/flows*` 及 MCP 工具。

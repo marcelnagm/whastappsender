@@ -86,6 +86,26 @@
       @empty<tr><td colspan="5" class="text-center text-muted py-4">{{ __('No orders yet.') }}</td></tr>@endforelse
     </tbody></table></div></div>
 
+  {{-- ============================== PORTAL ============================== --}}
+  @elseif ($tab === 'portal')
+    <p class="text-muted small">{{ __('A private link (valid for some days) where the customer sees their tickets, contracts, proposals, payments and appointments, and can open or answer a ticket.') }}</p>
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+      <form method="POST" action="{{ $f('portal.update') }}" class="row g-2">@csrf
+        <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="enabled" value="1" id="poOn" @checked($portal['enabled'])><label class="form-check-label fw-semibold" for="poOn">{{ __('Customer portal is on') }}</label></div></div>
+        <div class="col-md-6"><label class="form-label small">{{ __('Title') }}</label><input name="title" maxlength="120" class="form-control" value="{{ $portal['title'] }}"></div>
+        <div class="col-md-3"><label class="form-label small">{{ __('Link valid for (days)') }}</label><input type="number" name="link_days" min="1" max="365" class="form-control" value="{{ $portal['link_days'] }}"></div>
+        <div class="col-md-3 d-flex align-items-end"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="allow_tickets" value="1" id="poTk" @checked($portal['allow_tickets'])><label class="form-check-label" for="poTk">{{ __('Customers can open tickets') }}</label></div></div>
+        <div class="col-12"><label class="form-label small">{{ __('Welcome text') }}</label><textarea name="welcome" rows="2" maxlength="1000" class="form-control">{{ $portal['welcome'] }}</textarea></div>
+        <div class="col-12"><button class="btn btn-primary btn-sm">{{ __('Save') }}</button></div>
+      </form></div></div>
+    <div class="card border-0 shadow-sm"><div class="card-body">
+      <h2 class="h6 fw-bold">{{ __('Send a link to a customer') }}</h2>
+      <form method="POST" action="{{ $f('portal.link') }}" class="row g-2">@csrf
+        <div class="col-md-4"><input type="number" name="contact_id" class="form-control" required placeholder="{{ __('Contact ID') }}"></div>
+        <div class="col-md-5 d-flex align-items-center"><div class="form-check"><input class="form-check-input" type="checkbox" name="send" value="1" id="poSend" checked><label class="form-check-label" for="poSend">{{ __('Also send it in their conversation') }}</label></div></div>
+        <div class="col-md-3"><button class="btn btn-outline-primary btn-sm">{{ __('Create link') }}</button></div>
+      </form></div></div>
+
   {{-- ============================== PAYMENTS ============================== --}}
   @elseif ($tab === 'payments')
     <p class="text-muted small">{{ __('Charge customers by Pix or boleto with your own Asaas account: the money goes straight to you. Paid charges close the order or deal as won.') }}</p>

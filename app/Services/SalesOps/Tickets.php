@@ -56,6 +56,7 @@ class Tickets
         $t->save();
         if (isset($was) && $was !== $t->status && in_array($t->status, ['solved', 'closed'], true)) {
             $this->emit('ticket.solved', $t);
+            app(\App\Services\Chat\Csat::class)->forContact((int) $t->user_id, $t->contact_id, 'ticket', $t->id);
         }
 
         return $t;

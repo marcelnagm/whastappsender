@@ -82,6 +82,9 @@ class SalesPipeline
             $auto->fire('deal.stage', $deal->user_id, $ctx);
             if ($wasStatus !== $stage->kind && in_array($stage->kind, ['won', 'lost'], true)) {
                 $auto->fire('deal.' . $stage->kind, $deal->user_id, $ctx);
+                if ($stage->kind === 'won') {
+                    app(\App\Services\Chat\Csat::class)->forContact((int) $deal->user_id, $deal->contact_id, 'deal', $deal->id);
+                }
             }
         }
 

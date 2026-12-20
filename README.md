@@ -2730,3 +2730,24 @@ Builds on the audio transcription of section 11, with the account's own AI agent
 - **Data-subject requests:** `GET /api/v1/contacts/{id}/data` (MCP `export_contact_data`) and `POST /api/v1/contacts/{id}/erase {confirm:true}` (MCP `erase_contact_data`, irreversible). Export and erasure now also cover **call/voice-note texts, catalogue orders (name, phone, e-mail, address) and charge descriptions**, besides conversations, tasks, activities and consent.
 - **Audit log:** `GET /api/v1/audit-log?actor_id=&q=` (MCP `list_audit_log`, team permission). The log now also records **REST and MCP changes** (any DELETE; webhooks, payment account, catalogue settings, ERP, calendar, team, privacy settings, consent records, contact imports/bulk actions, data copy and erasure), the **Sales operations** screens and the privacy actions of the contact page. Only who, what, subject, IP and time are stored, never content; MCP calls appear as `mcp:<tool>`, REST as `api:<method>:<path>`. Plain reads are not logged.
 - **Limits:** no per-account retention setting for the audit log itself (the command `audit:prune` removes old lines); order and charge records of an erased contact stay (amounts and status) for accounting.
+
+### 62. Satisfaction surveys: triggers, alert and REST/MCP
+
+Builds on the survey of "Close conversation". In **Satisfaction survey** you can now also ask **when a ticket is solved** and **when a deal is won** (to the person's latest conversation; once per ticket/deal; needs the survey on, a prior message from the customer and an open reply window) and set **Alert me when the grade is this or lower**: the person in charge (or the owner) gets one notification with a link to the conversation. Each survey remembers its source (`close`, `ticket`, `deal`, `manual`).
+- **REST/MCP:** `GET/PUT /api/v1/survey` (`get_survey_settings`, `update_survey_settings`), `GET /api/v1/survey/stats?days=` (`get_survey_stats`, average, satisfied % / NPS and average per attendant), `GET /api/v1/survey/responses?max_score=&source=` (`list_survey_responses`) and `POST /api/v1/survey/send/{chat}` (`send_survey`). Team permission.
+- **Limits:** one grade per survey (no free-text comment); the existing per-attendant panel is the dashboard; a customer with no conversation cannot be surveyed.
+
+### 63. Customer portal (magic link)
+
+**Sales operations > Customer portal.** Turn it on, then create a link for a contact (optionally sent in their conversation) with `POST /api/v1/portal/links {contact_id, send?}` (MCP `create_portal_link`). The customer opens `/portal/<token>` and sees their **tickets** (never internal notes), **contracts and proposals** (with the usual signing/answer pages), **orders, Pix/boleto charges and upcoming appointments**, and can **open or answer a ticket** (an answer reopens a solved ticket; at most 5 new tickets per hour).
+- **Security:** the 48-character token is shown once and only its hash is stored; links expire (default 30 days, 1-365), can be revoked (`POST /api/v1/portal/revoke`, MCP `revoke_portal_links`) and each page only reads data of that one contact. Pages are `noindex` and throttled.
+- **REST/MCP:** `GET/PUT /api/v1/portal` (`get_portal_settings`, `update_portal_settings`).
+- **Limits:** no password or login by phone/e-mail (staff issues the link); read-only except tickets; no file upload.
+
+### 64. Chatbot flow builder
+
+**Chatbot flows** (menu, automations permission) is a visual editor: add **blocks**, drag them to reorder and pick what comes next. Blocks: *message*, *question* (free text or options; the answer goes into a variable), *condition* (equals, contains, not empty, number greater than), *tag* (an existing tag), *deal* (opens one if the person has none), *AI* (the account's agent writes a short answer from your instruction) and *handoff* (flags the conversation for a person) and *end*. Texts accept the name of a variable between double curly braces; `name` is the contact's name.
+- **Start:** by keyword (any of a comma separated list inside the message), on the first message of a new conversation, or by hand/API. Only conversations nobody is handling start a flow; a person answering takes over, and the AI agent stays quiet while a flow runs (up to 12 h of inactivity). A second invalid option sends the conversation to a person.
+- **Safety:** messages go through the normal sender (opt-out and reply window respected); at most 60 blocks and 30 steps per turn; an invalid flow cannot be turned on.
+- **REST/MCP:** `GET/POST /api/v1/flows`, `GET/PUT/DELETE /api/v1/flows/{id}`, `POST /api/v1/flows/{id}/run/{chat}` (`list_flows`, `get_flow`, `create_flow`, `update_flow`, `delete_flow`, `run_flow`).
+- **Limits:** Typebot (menu) keeps working and wins when both are on; no loops back to a previous question beyond what blocks point to (a flow that loops is cut at 30 steps); the editor is a block list, not a free-form canvas; text only (no buttons or media).

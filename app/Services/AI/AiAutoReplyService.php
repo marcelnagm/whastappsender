@@ -70,6 +70,10 @@ class AiAutoReplyService
         }
 
         // the Typebot flow is talking to this customer: the AI agent waits until it finishes or hands over
+        if (\App\Services\Flows\FlowEngine::isActiveFor((int) $user->id, (int) ($contact->id ?? 0), (int) $instance->id)) {
+            $this->debugFlow('Aborted: chatbot flow active', ['contact_id' => $contact->id ?? null]);
+            return;
+        }
         if (\App\Services\Bots\TypebotBot::isActive((int) $user->id, (int) ($contact->id ?? 0), (int) $instance->id)) {
             $this->debugFlow('Aborted: Typebot flow active', ['contact_id' => $contact->id ?? null]);
             return;

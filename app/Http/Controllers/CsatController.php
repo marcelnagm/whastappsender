@@ -29,6 +29,7 @@ class CsatController extends Controller
             'question' => 'nullable|string|max:500',
             'thanks' => 'nullable|string|max:500',
             'expire_hours' => 'required|integer|min:1|max:168',
+            'alert_at_or_below' => 'nullable|integer|min:0|max:10',
         ]);
         CsatSetting::updateOrCreate(['user_id' => $request->user()->id], [
             'enabled' => $request->boolean('enabled'),
@@ -36,6 +37,7 @@ class CsatController extends Controller
             'question' => $data['question'] ?? null,
             'thanks' => $data['thanks'] ?? null,
             'expire_hours' => $data['expire_hours'],
+            'on_ticket' => $request->boolean('on_ticket'), 'on_deal_won' => $request->boolean('on_deal_won'), 'alert_at_or_below' => $data['alert_at_or_below'] ?? null,
         ]);
 
         return back()->with('success', __('Survey saved.'));

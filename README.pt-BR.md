@@ -135,3 +135,9 @@ Resumo e tarefas a partir de áudios recebidos (manual: `POST /api/v1/copilot/co
 ### 61. Consentimento, LGPD e auditoria por REST/MCP
 
 `GET/POST /api/v1/contacts/{id}/consent` (MCP `get_contact_consent`, `record_contact_consent`), `GET /api/v1/contacts/{id}/data` e `POST .../erase {confirm:true}` (MCP `export_contact_data`, `erase_contact_data`; agora incluem notas de chamada/áudio, pedidos e cobranças) e `GET /api/v1/audit-log` (MCP `list_audit_log`). A auditoria agora registra também alterações feitas por REST/MCP, as telas de Vendas e as ações de privacidade.
+
+### 62–64. Pesquisa de satisfação, portal do cliente e construtor de fluxos
+
+- **Pesquisa (62):** também ao resolver chamado e ao ganhar negócio, alerta de nota baixa e REST/MCP (`/api/v1/survey*`).
+- **Portal do cliente (63):** link mágico (`/portal/<token>`, expira, revogável) com chamados, contratos, propostas, pedidos, cobranças e agendamentos; o cliente abre/responde chamados. Aba Vendas > Portal do cliente, `/api/v1/portal*`.
+- **Construtor de fluxos (64):** menu "Chatbot flows", blocos (mensagem, pergunta, condição, tag, negócio, IA, transferência), início por palavra-chave ou primeira mensagem, `/api/v1/flows*` e ferramentas MCP.

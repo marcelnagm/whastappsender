@@ -34,7 +34,7 @@ class InboundHooks
                 $chat = $chat->fresh();
             }
             // a conversation answered by the Typebot flow is neither greeted nor distributed until a person is called in
-            if (!app(\App\Services\Bots\TypebotBot::class)->onInbound($chat, $owner, $m)) {
+            if (!app(\App\Services\Bots\TypebotBot::class)->onInbound($chat, $owner, $m) && !app(\App\Services\Flows\FlowEngine::class)->onInbound($chat, $owner, $m)) {
                 app(ChatAssignment::class)->autoAssign($chat, $owner);
                 app(AutoMessages::class)->onInbound($chat, $owner, $m);
             }

@@ -23,6 +23,9 @@
         <select name="scale" class="form-select"><option value="csat" @selected(old('scale', $cfg->scale) === 'csat')>{{ __('CSAT: 1 to 5') }}</option><option value="nps" @selected(old('scale', $cfg->scale) === 'nps')>{{ __('NPS: 0 to 10') }}</option></select></div>
       <div class="col-md-6"><label class="form-label small">{{ __('Valid for (hours)') }}</label><input type="number" name="expire_hours" min="1" max="168" class="form-control" value="{{ old('expire_hours', $cfg->expire_hours) }}"></div>
     </div>
+    <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox" name="on_ticket" value="1" id="csatTk" @checked(old('on_ticket', $cfg->on_ticket))><label class="form-check-label" for="csatTk">{{ __('Also ask when a ticket is solved') }}</label></div>
+    <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" name="on_deal_won" value="1" id="csatDw" @checked(old('on_deal_won', $cfg->on_deal_won))><label class="form-check-label" for="csatDw">{{ __('Also ask when a deal is won') }}</label></div>
+    <label class="form-label small">{{ __('Alert me when the grade is this or lower (empty = no alert)') }}</label><input type="number" name="alert_at_or_below" min="0" max="10" class="form-control mb-2" style="max-width:140px" value="{{ old('alert_at_or_below', $cfg->alert_at_or_below) }}">
     <label class="form-label small">{{ __('Question (empty = default)') }}</label>
     <textarea name="question" rows="2" maxlength="500" class="form-control mb-2" placeholder="{{ $cfg->questionText() }}">{{ old('question', $cfg->question) }}</textarea>
     <label class="form-label small">{{ __('Thank-you message (empty = default)') }}</label>

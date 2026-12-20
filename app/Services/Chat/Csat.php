@@ -31,7 +31,7 @@ class Csat
     }
 
     /** Sends the question when the survey is on, the customer wrote at least once and the window allows an answer. */
-    private function ask(Chat $chat): ?CsatSurvey
+    public function ask(Chat $chat, string $source = 'close', ?int $refId = null): ?CsatSurvey
     {
         $cfg = CsatSetting::for($chat->user_id);
         $chat->loadMissing('instance');
@@ -48,8 +48,24 @@ class Csat
 
         $this->say($chat, $cfg->questionText());
 
-        return CsatSurvey::create(['user_id' => $chat->user_id, 'chat_id' => $chat->id, 'agent_id' => $chat->assigned_to, 'scale' => $cfg->scale, 'status' => 'sent', 'sent_at' => now()]);
+        return CsatSurvey::create(['user_id' => $chat->user_id, 'chat_id' => $chat->id, 'agent_id' => $chat->assigned_to, 'scale' => $cfg->scale, 'status' => 'sent', 'sent_at' => now(), 'source' => $source, 'ref_id' => $refId]);
     }
+
+    /** Survey after a ticket is solved or a deal is won: goes to the person's latest conversation that has an inbound message. */
+    public function forContact(int $userId, ?int $contactId, string $source, int $refId): ?CsatSurvey
+    {
+        $cfg = CsatSetting::for($userId);
+        if (!$cfg->enabled || !$contactId || !($source === 'ticket' ? $cfg->on_ticket : $cfg->on_deal_won)) {
+            return null;
+        }
+        if (CsatSurvey::where('user_id', $userId)->where('source', $source)->where('ref_id', $refId)->exists()) {
+            return null; // once per ticket / deal
+        }
+        $chat = Chat::where('user_id', $userId)->where('contact_id', $contactId)->orderByDesc('last_message_at')->first();
+
+        return $chat ? $this->ask($chat, $source, $refId) : null;
+    }
+
 
     /** True when the inbound message was the answer (a lone number in range) to an open survey. */
     public function capture(Chat $chat, ChatMessage $m): bool
@@ -75,9 +91,26 @@ class Csat
         }
         $survey->update(['status' => 'answered', 'score' => $score, 'answered_at' => now()]);
         app(\App\Services\Webhooks\OutboundWebhooks::class)->emit('survey.answered', $chat->user_id, ['chat' => $chat, 'score' => $score, 'scale' => $survey->scale]);
+        $this->alertIfLow($chat, $survey, $cfg, $score);
         $this->say($chat, $cfg->thanksText());
 
         return true;
+    }
+
+    /** A low grade notifies the person in charge (or the owner) once. */
+    private function alertIfLow(Chat $chat, CsatSurvey $survey, CsatSetting $cfg, int $score): void
+    {
+        if ($cfg->alert_at_or_below === null || $score > $cfg->alert_at_or_below || $survey->alerted_at) {
+            return;
+        }
+        try {
+            $owner = User::find($chat->user_id);
+            $to = ($chat->assigned_to ? User::find($chat->assigned_to) : null) ?: $owner;
+            $name = $chat->name ?: ($chat->phone ?: __('Conversation'));
+            $to?->notify(new \App\Notifications\AutomationNotice(__('Low satisfaction grade (:s) from :name', ['s' => $score, 'name' => $name]), route('chat.index', ['chat' => $chat->id])));
+            $survey->update(['alerted_at' => now()]);
+        } catch (\Throwable $e) {
+        }
     }
 
     private function say(Chat $chat, string $text): void
