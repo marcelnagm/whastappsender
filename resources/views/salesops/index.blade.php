@@ -86,6 +86,33 @@
       @empty<tr><td colspan="5" class="text-center text-muted py-4">{{ __('No orders yet.') }}</td></tr>@endforelse
     </tbody></table></div></div>
 
+  {{-- ============================== CALLS ============================== --}}
+  @elseif ($tab === 'calls')
+    <p class="text-muted small">{{ __('Calls from your phone provider appear on the customer timeline. A missed incoming call creates a call-back task. Click a number to start a call in your softphone.') }}</p>
+    @if ($tel)
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+      <form method="POST" action="{{ $f('calls.settings') }}" class="row g-2">@csrf
+        <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="enabled" value="1" id="tlOn" @checked($tel['enabled'])><label class="form-check-label fw-semibold" for="tlOn">{{ __('Receive calls from the provider') }}</label></div></div>
+        <div class="col-12"><label class="form-label small">{{ __('Webhook URL (give it to your provider; it carries a secret)') }}</label><input readonly class="form-control form-control-sm" value="{{ $tel['webhook_url'] }}"><div class="form-text">{{ __('The secret is hidden here; ask for it by REST with reveal=true or rotate it.') }}</div></div>
+        <div class="col-md-6"><label class="form-label small">{{ __('Call link (use {phone})') }}</label><input name="dial_template" maxlength="200" class="form-control" value="{{ $tel['dial_template'] }}"></div>
+        <div class="col-md-3 d-flex align-items-end"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="create_contacts" value="1" id="tlCc" @checked($tel['create_contacts'])><label class="form-check-label" for="tlCc">{{ __('Unknown callers become contacts') }}</label></div></div>
+        <div class="col-md-3 d-flex align-items-end"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="task_on_missed" value="1" id="tlTm" @checked($tel['task_on_missed'])><label class="form-check-label" for="tlTm">{{ __('Missed call creates a task') }}</label></div></div>
+        <div class="col-12"><button class="btn btn-primary btn-sm">{{ __('Save') }}</button></div>
+      </form></div></div>
+    @endif
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body"><h2 class="h6 fw-bold">{{ __('Log a call') }}</h2>
+      <form method="POST" action="{{ $f('calls.log') }}" class="row g-2">@csrf
+        <div class="col-md-2"><input type="number" name="contact_id" class="form-control" required placeholder="{{ __('Contact ID') }}"></div>
+        <div class="col-md-2"><select name="direction" class="form-select"><option value="out">{{ __('Outgoing call') }}</option><option value="in">{{ __('Incoming call') }}</option></select></div>
+        <div class="col-md-2"><select name="status" class="form-select"><option value="answered">{{ __('Answered') }}</option><option value="missed">{{ __('Missed') }}</option></select></div>
+        <div class="col-md-2"><input type="number" name="duration_sec" min="0" class="form-control" placeholder="{{ __('Seconds') }}"></div>
+        <div class="col-md-3"><input name="notes" maxlength="500" class="form-control" placeholder="{{ __('Notes') }}"></div>
+        <div class="col-md-1"><button class="btn btn-outline-primary btn-sm">{{ __('Save') }}</button></div>
+      </form></div></div>
+    <div class="card border-0 shadow-sm"><div class="card-body">
+      @forelse ($calls as $c)<div class="d-flex justify-content-between small border-bottom py-1"><span><i class="bi {{ $c['status'] === 'answered' ? 'bi-telephone' : 'bi-telephone-x' }}"></i> {{ $c['direction'] === 'in' ? __('Incoming call') : __('Outgoing call') }} · {{ $c['contact'] ?: '+' . $c['number'] }} · {{ $c['duration_sec'] ? gmdate('i:s', $c['duration_sec']) : '—' }} · {{ \Illuminate\Support\Carbon::parse($c['started_at'])->format('d/m H:i') }}@if ($c['recording_url']) · <a href="{{ $c['recording_url'] }}" rel="noopener noreferrer" target="_blank">{{ __('Recording') }}</a>@endif</span></div>@empty<div class="text-muted small">{{ __('No calls yet.') }}</div>@endforelse
+    </div></div>
+
   {{-- ============================== COUPONS ============================== --}}
   @elseif ($tab === 'coupons')
     <p class="text-muted small">{{ __('Discount codes for the online catalog and for deals. The discount is applied to every item, so proposals, orders and charges show the same numbers.') }}</p>

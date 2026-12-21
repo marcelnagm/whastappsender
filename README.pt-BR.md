@@ -153,3 +153,7 @@ Vendas > Programa de indicação: recompensa (valor fixo, % do negócio ou texto
 ### 67. Cupons de desconto
 
 Vendas > Discount coupons: código com % ou valor fixo, pedido mínimo, máximo de usos, usos por cliente e validade. No catálogo online o campo "cupom" aplica o desconto a todos os itens (negócio, proposta, pedido e cobrança Pix/boleto mostram o mesmo valor); em negócios abertos: `POST /api/v1/deals/{id}/coupon`. REST `/api/v1/coupons*` e 6 ferramentas MCP.
+
+### 68. Telefonia e click-to-call
+
+Vendas > Phone calls: chamadas na linha do tempo do cliente (recebida, feita, perdida, duração, gravação). O provedor (Twilio, Zenvia, PBX) envia para `POST /api/webhooks/telephony/<conta>` com o segredo; chamada recebida perdida cria a tarefa "Call back" e avisa o dono. Link de ligação (`tel:{phone}`, `sip:`, `https://`) abre o softfone; registro manual. REST `/api/v1/telephony`, `/calls` e 5 ferramentas MCP. Limite: o clique é um link, não disca pela API do provedor.

@@ -60,6 +60,10 @@ class ContactTimeline
         DB::table('consent_logs')->where('user_id', $uid)->where('contact_id', $contact->id)->get()->each(
             fn ($c) => $add($c->created_at, 'consent', 'bi-shield-check', ($c->action === 'granted' ? __('Consent granted') : __('Consent revoked')) . ' (' . $c->source . ')')
         );
+        \App\Models\PhoneCall::where('user_id', $uid)->where('contact_id', $contact->id)->orderByDesc('started_at')->limit(30)->get()->each(function ($c) use ($add) {
+            $label = $c->direction === 'in' ? ($c->status === 'answered' ? __('Incoming call') : __('Missed call')) : __('Outgoing call');
+            $add($c->started_at, 'call', $c->status === 'answered' ? 'bi-telephone' : 'bi-telephone-x', $label . ($c->duration_sec ? ' (' . gmdate($c->duration_sec >= 3600 ? 'H:i:s' : 'i:s', $c->duration_sec) . ')' : '') . ($c->notes ? ': ' . mb_substr($c->notes, 0, 140) : ''));
+        });
         CsatSurvey::whereIn('chat_id', $chatIds)->where('status', 'answered')->get()->each(fn ($s) => $add($s->answered_at, 'survey', 'bi-emoji-smile', __('Satisfaction grade') . ': ' . $s->score));
         $add($contact->created_at, 'contact', 'bi-person-plus', __('Contact created'));
 

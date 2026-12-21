@@ -144,3 +144,7 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 ### 67. 优惠券
 
 销售运营 > Discount coupons：百分比或固定金额的优惠码，可设最低订单额、最大使用次数、每位客户使用次数和有效期。在线商城结账时输入优惠券即对所有商品生效（商机、报价、订单和 Pix/boleto 收款金额一致）；对进行中的商机：`POST /api/v1/deals/{id}/coupon`。REST `/api/v1/coupons*` 及 6 个 MCP 工具。
+
+### 68. 电话与点击拨号
+
+销售 > Phone calls：通话显示在客户时间线上（来电、去电、未接、时长、录音）。运营商（Twilio、Zenvia、PBX）向 `POST /api/webhooks/telephony/<账户>` 推送并带密钥；未接来电会创建“Call back”任务并通知负责人。拨号链接（`tel:{phone}`、`sip:`、`https://`）可打开软电话；支持手动记录。REST `/api/v1/telephony`、`/calls` 及 5 个 MCP 工具。限制：点击拨号只是链接，不通过运营商 API 拨号。

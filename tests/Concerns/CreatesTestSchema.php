@@ -219,6 +219,7 @@ trait CreatesTestSchema
             '2026_12_19_100000_create_push_subscriptions.php',
             '2026_12_19_110000_create_catalog_orders.php',
             '2026_12_20_150000_create_coupons.php',
+            '2026_12_20_160000_create_telephony.php',
             '2026_12_19_120000_create_receivables.php',
             '2026_12_13_100000_create_summary_and_layout_tables.php',
             '2026_11_10_200000_create_activities.php',

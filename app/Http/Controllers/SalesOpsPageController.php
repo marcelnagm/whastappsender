@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\CatalogController as CT;
 use App\Http\Controllers\Api\PortalController as PO;
 use App\Http\Controllers\Api\ReferralController as RF;
 use App\Http\Controllers\Api\CouponController as CP;
+use App\Http\Controllers\Api\CallsController as CL;
 use App\Http\Controllers\Api\ReceivablesController as RC;
 use App\Http\Controllers\Api\ErpController as E;
 use App\Http\Controllers\Api\PartnersController as P;
@@ -32,6 +33,7 @@ class SalesOpsPageController extends Controller
         'tickets' => ['deals', 'Support tickets', 'bi-life-preserver'],
         'orders' => ['deals', 'Orders and catalog', 'bi-bag'],
         'payments' => ['deals', 'Payments (Pix/boleto)', 'bi-qr-code'],
+        'calls' => ['contacts.view', 'Phone calls', 'bi-telephone'],
         'coupons' => ['automations', 'Discount coupons', 'bi-ticket-perforated'],
         'referrals' => ['deals', 'Referral program', 'bi-people-fill'],
         'portal' => ['automations', 'Customer portal', 'bi-person-badge'],
@@ -81,6 +83,8 @@ class SalesOpsPageController extends Controller
         'payacct.disconnect' => ['automations', RC::class, 'disconnect', []],
         'order.update' => ['deals', CT::class, 'updateOrder', ['order']],
         'catalog.update' => ['automations', CT::class, 'updateSettings', []],
+        'calls.settings' => ['automations', CL::class, 'updateSettings', []],
+        'calls.log' => ['contacts.manage', CL::class, 'store', []],
         'coupon.create' => ['automations', CP::class, 'store', []],
         'coupon.update' => ['automations', CP::class, 'update', ['coupon']],
         'coupon.delete' => ['automations', CP::class, 'destroy', ['coupon']],
@@ -121,6 +125,9 @@ class SalesOpsPageController extends Controller
                 break;
             case 'orders':
                 $d += ['orders' => $get(CT::class, 'orders', [])['orders'] ?? [], 'catalog' => $this->allowed('automations') ? $get(CT::class, 'settings') : null];
+                break;
+            case 'calls':
+                $d += ['calls' => $get(CL::class, 'index')['calls'] ?? [], 'tel' => $this->allowed('automations') ? $get(CL::class, 'settings', []) : null];
                 break;
             case 'coupons':
                 $d += ['coupons' => $get(CP::class, 'index')['coupons'] ?? []];

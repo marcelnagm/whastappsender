@@ -38,6 +38,7 @@ Route::post('/webhooks/instagram', [\App\Http\Controllers\InstagramWebhookContro
 Route::match(['get', 'post'], '/webhooks/messenger/{driver}/{instance}', [\App\Http\Controllers\MessengerWebhookController::class, 'receive'])->whereIn('driver', \App\Services\Messengers\Messengers::KEYS)->whereNumber('instance')->name('webhooks.messenger');
 Route::post('/webhooks/telegram/{instance}', [\App\Http\Controllers\TelegramWebhookController::class, 'receive'])->whereNumber('instance')->name('webhooks.telegram');
 Route::post('/webhooks/receivables/{user}', [\App\Http\Controllers\ReceivablesWebhookController::class, 'receive'])->whereNumber('user')->middleware('throttle:payment-webhooks')->name('webhooks.receivables');
+Route::post('/webhooks/telephony/{user}', [\App\Http\Controllers\TelephonyWebhookController::class, 'receive'])->whereNumber('user')->middleware('throttle:payment-webhooks')->name('webhooks.telephony');
 Route::post('/webhooks/mercadopago', [\App\Http\Controllers\MercadoPagoWebhookController::class, 'receive'])->middleware('throttle:payment-webhooks')->name('webhooks.mercadopago');
 // Asaas / Efí (appends /pix to the registered URL) / AbacatePay
 Route::post('/webhooks/{provider}/{path?}', [\App\Http\Controllers\GatewayWebhookController::class, 'receive'])
@@ -103,6 +104,11 @@ Route::prefix('v1')->group(function () {
         Route::post('/contacts/{contact}/consent', [\App\Http\Controllers\Api\PrivacyController::class, 'recordConsent'])->whereNumber('contact');
         Route::get('/contacts/{contact}/data', [\App\Http\Controllers\Api\PrivacyController::class, 'export'])->whereNumber('contact');
         Route::post('/contacts/{contact}/erase', [\App\Http\Controllers\Api\PrivacyController::class, 'erase'])->whereNumber('contact');
+        Route::get('/telephony', [\App\Http\Controllers\Api\CallsController::class, 'settings']);
+        Route::put('/telephony', [\App\Http\Controllers\Api\CallsController::class, 'updateSettings']);
+        Route::get('/calls', [\App\Http\Controllers\Api\CallsController::class, 'index']);
+        Route::post('/calls', [\App\Http\Controllers\Api\CallsController::class, 'store']);
+        Route::get('/calls/dial/{contact}', [\App\Http\Controllers\Api\CallsController::class, 'dial'])->whereNumber('contact');
         Route::get('/coupons', [\App\Http\Controllers\Api\CouponController::class, 'index']);
         Route::post('/coupons', [\App\Http\Controllers\Api\CouponController::class, 'store']);
         Route::post('/coupons/check', [\App\Http\Controllers\Api\CouponController::class, 'check']);
