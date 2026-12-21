@@ -5,7 +5,6 @@ namespace App\Services\Team;
 use App\Models\User;
 use App\Services\Billing\Entitlements;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 
 /** Creates, changes and removes the sub-users of an account. Shared by the web screen, the REST API and the MCP tools. */
 class TeamMembers
@@ -19,7 +18,7 @@ class TeamMembers
             'name' => 'required|string|max:120',
             'email' => 'required|email|max:190|unique:users,email|unique:users,username',
             'password' => 'required|string|min:8|max:100',
-            'role' => ['required', Rule::in(TeamRoles::roles())],
+            'role' => ['required', $this->roleRule($owner->id)],
         ])->validate();
 
         app(Entitlements::class)->authorizeUsage($owner, 'team_members');
@@ -36,7 +35,7 @@ class TeamMembers
         $data = Validator::make($data, [
             'name' => 'sometimes|string|max:120',
             'password' => 'nullable|string|min:8|max:100',
-            'role' => ['sometimes', Rule::in(TeamRoles::roles())],
+            'role' => ['sometimes', $this->roleRule((int) $member->parent_user_id)],
             'active' => 'sometimes|boolean',
         ])->validate();
 
@@ -71,9 +70,21 @@ class TeamMembers
     {
         return [
             'id' => $m->id, 'name' => $m->name, 'email' => $m->email, 'role' => $m->team_role,
-            'role_label' => TeamRoles::labels()[$m->team_role] ?? $m->team_role,
+            'role_label' => TeamRoles::label($m->team_role),
             'active' => (bool) $m->active, 'created_at' => optional($m->created_at)->toIso8601String(),
         ];
+    }
+
+    /** A built-in role, or a custom profile of this same account. */
+    private function roleRule(int $ownerId): \Closure
+    {
+        return function ($attr, $value, $fail) use ($ownerId) {
+            $id = TeamRoles::profileId((string) $value);
+            $ok = $id ? \App\Models\AccessProfile::where('user_id', $ownerId)->whereKey($id)->exists() : in_array($value, TeamRoles::roles(), true);
+            if (!$ok) {
+                $fail(__('The selected role is invalid.'));
+            }
+        };
     }
 
     /** The member of this owner, or 404. */

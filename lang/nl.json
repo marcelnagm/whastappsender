@@ -3161,5 +3161,13 @@
     "Seconds": "Seconden",
     "Recording": "Opname",
     "No calls yet.": "Nog geen gesprekken.",
-    "Phone calls": "Telefoongesprekken"
+    "Phone calls": "Telefoongesprekken",
+    "This profile is still given to team members. Change their role first.": "Dit profiel is nog toegewezen aan teamleden. Wijzig eerst hun rol.",
+    "The selected role is invalid.": "De geselecteerde rol is ongeldig.",
+    "Access profile saved.": "Toegangsprofiel opgeslagen.",
+    "Access profile deleted.": "Toegangsprofiel verwijderd.",
+    "Access profiles": "Toegangsprofielen",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Maak je eigen profielen met precies de rechten die je kiest en wijs ze daarna toe aan de teamleden hierboven.",
+    "Members": "Leden",
+    "Profile name": "Profielnaam"
 }

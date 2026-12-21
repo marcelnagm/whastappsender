@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 /** Sub-users: people who work for this account with a limited role. */
 class TeamController extends Controller
 {
-    public function __construct(private TeamMembers $team)
+    public function __construct(private TeamMembers $team, private \App\Services\Team\AccessProfiles $profiles)
     {
     }
 
@@ -22,8 +22,10 @@ class TeamController extends Controller
 
         return view('team.index', [
             'members' => $members,
-            'roles' => TeamRoles::labels(),
-            'descriptions' => TeamRoles::descriptions(),
+            'roles' => TeamRoles::labels() + collect($this->profiles->list($owner->id))->pluck('name', 'role')->all(),
+            'profiles' => $this->profiles->list($owner->id),
+            'permissionList' => TeamRoles::assignable(),
+            'descriptions' => TeamRoles::descriptions() + collect($this->profiles->list($owner->id))->mapWithKeys(fn ($p) => [$p['role'] => implode(', ', $p['permissions'])])->all(),
             'me' => TeamContext::actor($request),
         ]);
     }
@@ -42,6 +44,21 @@ class TeamController extends Controller
         $this->team->update($m, $request->only(['name', 'password', 'role']) + ['active' => $request->boolean('active')]);
 
         return redirect()->route('team.index')->with('success', __('Team member updated.'));
+    }
+
+    public function profileSave(Request $request, ?int $profile = null)
+    {
+        $data = ['name' => $request->input('name'), 'permissions' => (array) $request->input('permissions', [])];
+        $profile ? $this->profiles->update($request->user(), $profile, $data) : $this->profiles->create($request->user(), $data);
+
+        return redirect()->route('team.index')->with('success', __('Access profile saved.'));
+    }
+
+    public function profileDelete(Request $request, int $profile)
+    {
+        $this->profiles->delete($request->user(), $profile);
+
+        return redirect()->route('team.index')->with('success', __('Access profile deleted.'));
     }
 
     public function destroy(Request $request, int $member)

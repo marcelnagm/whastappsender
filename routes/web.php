@@ -530,6 +530,9 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         $team = \App\Http\Controllers\TeamController::class;
         Route::get('/', [$team, 'index'])->name('index');
         Route::post('/', [$team, 'store'])->name('store');
+        Route::post('/profiles', [$team, 'profileSave'])->name('profiles.store');
+        Route::put('/profiles/{profile}', [$team, 'profileSave'])->whereNumber('profile')->name('profiles.update');
+        Route::delete('/profiles/{profile}', [$team, 'profileDelete'])->whereNumber('profile')->name('profiles.destroy');
         Route::put('/{member}', [$team, 'update'])->whereNumber('member')->name('update');
         Route::delete('/{member}', [$team, 'destroy'])->whereNumber('member')->name('destroy');
     });

@@ -157,3 +157,7 @@ Ventas > Discount coupons: código con % o importe fijo, pedido mínimo, máximo
 ### 68. Telefonía y click-to-call
 
 Ventas > Phone calls: llamadas en la línea de tiempo del cliente (entrante, saliente, perdida, duración, grabación). El proveedor (Twilio, Zenvia, PBX) envía a `POST /api/webhooks/telephony/<cuenta>` con el secreto; una llamada entrante perdida crea la tarea "Call back" y avisa al dueño. Enlace de llamada (`tel:{phone}`, `sip:`, `https://`) abre el softphone; registro manual. REST `/api/v1/telephony`, `/calls` y 5 herramientas MCP. Límite: el clic es un enlace, no marca por la API del proveedor.
+
+### 69. Perfiles de acceso personalizados
+
+Equipo > Access profiles: además de los 6 roles incluidos, el dueño crea perfiles con los permisos exactos (p. ej. "Finanzas" = reports + deals) y los asigna a un miembro (`role: "profile:<id>"`). Se aplica en web, REST y MCP (denegado por defecto). El permiso `team` no puede ir en un perfil; un perfil en uso no se borra; cambiar el perfil cierra los tokens de API de sus miembros. REST `/api/v1/access-profiles*` y 4 herramientas MCP.

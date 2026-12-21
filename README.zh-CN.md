@@ -148,3 +148,7 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 ### 68. 电话与点击拨号
 
 销售 > Phone calls：通话显示在客户时间线上（来电、去电、未接、时长、录音）。运营商（Twilio、Zenvia、PBX）向 `POST /api/webhooks/telephony/<账户>` 推送并带密钥；未接来电会创建“Call back”任务并通知负责人。拨号链接（`tel:{phone}`、`sip:`、`https://`）可打开软电话；支持手动记录。REST `/api/v1/telephony`、`/calls` 及 5 个 MCP 工具。限制：点击拨号只是链接，不通过运营商 API 拨号。
+
+### 69. 自定义访问权限配置
+
+团队 > Access profiles：除 6 个内置角色外，所有者可创建权限精确的配置（如“财务” = reports + deals）并分配给成员（`role: "profile:<id>"`）。网页、REST 和 MCP 均生效（默认拒绝）。`team` 权限不能放入配置；使用中的配置不能删除；修改配置会使其成员的 API 令牌失效。REST `/api/v1/access-profiles*` 及 4 个 MCP 工具。

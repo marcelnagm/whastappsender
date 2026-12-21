@@ -3161,5 +3161,13 @@
     "Seconds": "Saniye",
     "Recording": "Kayıt",
     "No calls yet.": "Henüz arama yok.",
-    "Phone calls": "Telefon aramaları"
+    "Phone calls": "Telefon aramaları",
+    "This profile is still given to team members. Change their role first.": "Bu profil hâlâ ekip üyelerine atanmış durumda. Önce rollerini değiştirin.",
+    "The selected role is invalid.": "Seçilen rol geçersiz.",
+    "Access profile saved.": "Erişim profili kaydedildi.",
+    "Access profile deleted.": "Erişim profili silindi.",
+    "Access profiles": "Erişim profilleri",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Seçtiğiniz izinlerle kendi profillerinizi oluşturun, ardından bunları yukarıdaki ekip üyelerine verin.",
+    "Members": "Üyeler",
+    "Profile name": "Profil adı"
 }

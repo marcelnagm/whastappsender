@@ -3161,5 +3161,13 @@
     "Seconds": "Secondes",
     "Recording": "Enregistrement",
     "No calls yet.": "Aucun appel pour le moment.",
-    "Phone calls": "Appels téléphoniques"
+    "Phone calls": "Appels téléphoniques",
+    "This profile is still given to team members. Change their role first.": "Ce profil est toujours attribué à des membres de l'équipe. Modifiez d'abord leur rôle.",
+    "The selected role is invalid.": "Le rôle sélectionné n'est pas valide.",
+    "Access profile saved.": "Profil d'accès enregistré.",
+    "Access profile deleted.": "Profil d'accès supprimé.",
+    "Access profiles": "Profils d'accès",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Créez vos propres profils avec les autorisations exactes de votre choix, puis attribuez-les aux membres de l'équipe ci-dessus.",
+    "Members": "Membres",
+    "Profile name": "Nom du profil"
 }

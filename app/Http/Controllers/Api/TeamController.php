@@ -20,7 +20,8 @@ class TeamController extends ApiController
     {
         return $this->success([
             'members' => User::where('parent_user_id', Auth::id())->orderBy('name')->get()->map(fn (User $m) => $this->team->present($m))->values(),
-            'roles' => collect(TeamRoles::matrix())->map(fn ($perms, $role) => ['label' => TeamRoles::labels()[$role], 'permissions' => $perms])->all(),
+            'roles' => collect(TeamRoles::matrix())->map(fn ($perms, $role) => ['label' => TeamRoles::labels()[$role], 'permissions' => $perms])->all()
+                + collect(app(\App\Services\Team\AccessProfiles::class)->list(Auth::id()))->mapWithKeys(fn ($p) => [$p['role'] => ['label' => $p['name'], 'permissions' => $p['permissions']]])->all(),
         ]);
     }
 

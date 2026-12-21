@@ -405,6 +405,10 @@ Route::prefix('v1')->group(function () {
         });
 
         // Team (sub-users with roles)
+        Route::get('/access-profiles', [\App\Http\Controllers\Api\AccessProfilesController::class, 'index']);
+        Route::post('/access-profiles', [\App\Http\Controllers\Api\AccessProfilesController::class, 'store']);
+        Route::put('/access-profiles/{id}', [\App\Http\Controllers\Api\AccessProfilesController::class, 'update'])->whereNumber('id');
+        Route::delete('/access-profiles/{id}', [\App\Http\Controllers\Api\AccessProfilesController::class, 'destroy'])->whereNumber('id');
         Route::get('/team', [ApiTeamController::class, 'index']);
         Route::post('/team', [ApiTeamController::class, 'store']);
         Route::put('/team/{member}', [ApiTeamController::class, 'update'])->whereNumber('member');

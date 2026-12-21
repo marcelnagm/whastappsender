@@ -30,6 +30,23 @@
       </ul>
     </div></div>
 
+    <div class="card shadow-sm mb-4"><div class="card-body">
+      <h2 class="h5">{{ __('Access profiles') }}</h2>
+      <p class="small text-muted">{{ __('Create your own profiles with the exact permissions you choose, then give them to team members above.') }}</p>
+      @foreach ($profiles as $p)
+        <form method="POST" action="{{ route('team.profiles.update', $p['id']) }}" class="border rounded p-2 mb-2">@csrf @method('PUT')
+          <div class="d-flex gap-2 mb-1"><input name="name" class="form-control form-control-sm" value="{{ $p['name'] }}" required maxlength="60"><button class="btn btn-sm btn-outline-primary">{{ __('Save') }}</button><button type="submit" form="pd{{ $p['id'] }}" class="btn btn-sm btn-outline-danger">{{ __('Remove') }}</button></div>
+          <div class="small">@foreach ($permissionList as $perm)<label class="me-3"><input type="checkbox" name="permissions[]" value="{{ $perm }}" @checked(in_array($perm, $p['permissions'], true))> {{ $perm }}</label>@endforeach</div>
+          <div class="small text-muted">{{ $p['members'] }} {{ __('Members') }}</div>
+        </form>
+        <form id="pd{{ $p['id'] }}" method="POST" action="{{ route('team.profiles.destroy', $p['id']) }}">@csrf @method('DELETE')</form>
+      @endforeach
+      <form method="POST" action="{{ route('team.profiles.store') }}" class="border rounded p-2">@csrf
+        <div class="d-flex gap-2 mb-1"><input name="name" class="form-control form-control-sm" placeholder="{{ __('Profile name') }}" required maxlength="60"><button class="btn btn-sm btn-primary">{{ __('Add') }}</button></div>
+        <div class="small">@foreach ($permissionList as $perm)<label class="me-3"><input type="checkbox" name="permissions[]" value="{{ $perm }}"> {{ $perm }}</label>@endforeach</div>
+      </form>
+    </div></div>
+
     <div class="card shadow-sm">
       <div class="table-responsive">
         <table class="table align-middle mb-0">

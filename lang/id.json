@@ -3161,5 +3161,13 @@
     "Seconds": "Detik",
     "Recording": "Rekaman",
     "No calls yet.": "Belum ada panggilan.",
-    "Phone calls": "Panggilan telepon"
+    "Phone calls": "Panggilan telepon",
+    "This profile is still given to team members. Change their role first.": "Profil ini masih diberikan kepada anggota tim. Ubah peran mereka terlebih dahulu.",
+    "The selected role is invalid.": "Peran yang dipilih tidak valid.",
+    "Access profile saved.": "Profil akses disimpan.",
+    "Access profile deleted.": "Profil akses dihapus.",
+    "Access profiles": "Profil akses",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Buat profil Anda sendiri dengan izin yang tepat sesuai pilihan Anda, lalu berikan kepada anggota tim di atas.",
+    "Members": "Anggota",
+    "Profile name": "Nama profil"
 }

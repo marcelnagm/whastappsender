@@ -3161,5 +3161,13 @@
     "Seconds": "సెకన్లు",
     "Recording": "రికార్డింగ్",
     "No calls yet.": "ఇంకా కాల్స్ లేవు.",
-    "Phone calls": "ఫోన్ కాల్స్"
+    "Phone calls": "ఫోన్ కాల్స్",
+    "This profile is still given to team members. Change their role first.": "ఈ ప్రొఫైల్ ఇంకా టీమ్ సభ్యులకు ఇవ్వబడి ఉంది. ముందుగా వారి పాత్రను మార్చండి.",
+    "The selected role is invalid.": "ఎంచుకున్న పాత్ర చెల్లదు.",
+    "Access profile saved.": "యాక్సెస్ ప్రొఫైల్ సేవ్ చేయబడింది.",
+    "Access profile deleted.": "యాక్సెస్ ప్రొఫైల్ తొలగించబడింది.",
+    "Access profiles": "యాక్సెస్ ప్రొఫైల్‌లు",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "మీరు ఎంచుకున్న ఖచ్చితమైన అనుమతులతో మీ స్వంత ప్రొఫైల్‌లను సృష్టించండి, ఆ తర్వాత వాటిని పైన ఉన్న టీమ్ సభ్యులకు ఇవ్వండి.",
+    "Members": "సభ్యులు",
+    "Profile name": "ప్రొఫైల్ పేరు"
 }

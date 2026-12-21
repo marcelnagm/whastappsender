@@ -3161,5 +3161,13 @@
     "Seconds": "Sekundy",
     "Recording": "Nahrávka",
     "No calls yet.": "Zatím žádné hovory.",
-    "Phone calls": "Telefonní hovory"
+    "Phone calls": "Telefonní hovory",
+    "This profile is still given to team members. Change their role first.": "Tento profil je stále přiřazen členům týmu. Nejprve změňte jejich roli.",
+    "The selected role is invalid.": "Vybraná role je neplatná.",
+    "Access profile saved.": "Přístupový profil byl uložen.",
+    "Access profile deleted.": "Přístupový profil byl smazán.",
+    "Access profiles": "Přístupové profily",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Vytvořte si vlastní profily s přesně zvolenými oprávněními a poté je přiřaďte členům týmu výše.",
+    "Members": "Členové",
+    "Profile name": "Název profilu"
 }

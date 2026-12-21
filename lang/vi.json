@@ -3161,5 +3161,13 @@
     "Seconds": "Giây",
     "Recording": "Ghi âm",
     "No calls yet.": "Chưa có cuộc gọi nào.",
-    "Phone calls": "Cuộc gọi điện thoại"
+    "Phone calls": "Cuộc gọi điện thoại",
+    "This profile is still given to team members. Change their role first.": "Hồ sơ này vẫn đang được gán cho thành viên nhóm. Hãy thay đổi vai trò của họ trước.",
+    "The selected role is invalid.": "Vai trò đã chọn không hợp lệ.",
+    "Access profile saved.": "Đã lưu hồ sơ truy cập.",
+    "Access profile deleted.": "Đã xóa hồ sơ truy cập.",
+    "Access profiles": "Hồ sơ truy cập",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Tạo hồ sơ riêng với các quyền chính xác bạn chọn, sau đó gán chúng cho các thành viên nhóm ở trên.",
+    "Members": "Thành viên",
+    "Profile name": "Tên hồ sơ"
 }

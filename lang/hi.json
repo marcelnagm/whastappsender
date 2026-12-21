@@ -3161,5 +3161,13 @@
     "Seconds": "सेकंड",
     "Recording": "रिकॉर्डिंग",
     "No calls yet.": "अभी कोई कॉल नहीं है।",
-    "Phone calls": "फ़ोन कॉल"
+    "Phone calls": "फ़ोन कॉल",
+    "This profile is still given to team members. Change their role first.": "यह प्रोफ़ाइल अभी भी टीम के सदस्यों को दी गई है। पहले उनकी भूमिका बदलें।",
+    "The selected role is invalid.": "चुनी गई भूमिका अमान्य है।",
+    "Access profile saved.": "एक्सेस प्रोफ़ाइल सहेजी गई।",
+    "Access profile deleted.": "एक्सेस प्रोफ़ाइल हटाई गई।",
+    "Access profiles": "एक्सेस प्रोफ़ाइल",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "आप जो सटीक अनुमतियाँ चुनते हैं, उनके साथ अपनी प्रोफ़ाइल बनाएँ, फिर उन्हें ऊपर दिए गए टीम के सदस्यों को दें।",
+    "Members": "सदस्य",
+    "Profile name": "प्रोफ़ाइल का नाम"
 }

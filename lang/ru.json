@@ -3161,5 +3161,13 @@
     "Seconds": "Секунды",
     "Recording": "Запись",
     "No calls yet.": "Звонков пока нет.",
-    "Phone calls": "Телефонные звонки"
+    "Phone calls": "Телефонные звонки",
+    "This profile is still given to team members. Change their role first.": "Этот профиль всё ещё назначен членам команды. Сначала измените их роль.",
+    "The selected role is invalid.": "Выбранная роль недействительна.",
+    "Access profile saved.": "Профиль доступа сохранён.",
+    "Access profile deleted.": "Профиль доступа удалён.",
+    "Access profiles": "Профили доступа",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Создайте собственные профили с нужными вам разрешениями, затем назначьте их членам команды выше.",
+    "Members": "Участники",
+    "Profile name": "Название профиля"
 }

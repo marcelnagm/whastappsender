@@ -3161,5 +3161,13 @@
     "Seconds": "வினாடிகள்",
     "Recording": "பதிவு",
     "No calls yet.": "இன்னும் அழைப்புகள் இல்லை.",
-    "Phone calls": "தொலைபேசி அழைப்புகள்"
+    "Phone calls": "தொலைபேசி அழைப்புகள்",
+    "This profile is still given to team members. Change their role first.": "இந்த சுயவிவரம் இன்னும் குழு உறுப்பினர்களுக்கு வழங்கப்பட்டுள்ளது. முதலில் அவர்களின் பங்கை மாற்றவும்.",
+    "The selected role is invalid.": "தேர்ந்தெடுக்கப்பட்ட பங்கு தவறானது.",
+    "Access profile saved.": "அணுகல் சுயவிவரம் சேமிக்கப்பட்டது.",
+    "Access profile deleted.": "அணுகல் சுயவிவரம் நீக்கப்பட்டது.",
+    "Access profiles": "அணுகல் சுயவிவரங்கள்",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "நீங்கள் தேர்ந்தெடுக்கும் சரியான அனுமதிகளுடன் உங்கள் சொந்த சுயவிவரங்களை உருவாக்குங்கள், பின்னர் அவற்றை மேலே உள்ள குழு உறுப்பினர்களுக்கு வழங்குங்கள்.",
+    "Members": "உறுப்பினர்கள்",
+    "Profile name": "சுயவிவரப் பெயர்"
 }

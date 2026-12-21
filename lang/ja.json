@@ -3161,5 +3161,13 @@
     "Seconds": "秒",
     "Recording": "録音",
     "No calls yet.": "まだ通話はありません。",
-    "Phone calls": "電話"
+    "Phone calls": "電話",
+    "This profile is still given to team members. Change their role first.": "このプロファイルはまだチームメンバーに割り当てられています。先にそのロールを変更してください。",
+    "The selected role is invalid.": "選択されたロールは無効です。",
+    "Access profile saved.": "アクセスプロファイルを保存しました。",
+    "Access profile deleted.": "アクセスプロファイルを削除しました。",
+    "Access profiles": "アクセスプロファイル",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "選択した権限を正確に設定した独自のプロファイルを作成し、上記のチームメンバーに割り当ててください。",
+    "Members": "メンバー",
+    "Profile name": "プロファイル名"
 }

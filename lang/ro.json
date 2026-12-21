@@ -3161,5 +3161,13 @@
     "Seconds": "Secunde",
     "Recording": "Înregistrare",
     "No calls yet.": "Încă nu există apeluri.",
-    "Phone calls": "Apeluri telefonice"
+    "Phone calls": "Apeluri telefonice",
+    "This profile is still given to team members. Change their role first.": "Acest profil este încă atribuit membrilor echipei. Schimbați mai întâi rolul acestora.",
+    "The selected role is invalid.": "Rolul selectat nu este valid.",
+    "Access profile saved.": "Profilul de acces a fost salvat.",
+    "Access profile deleted.": "Profilul de acces a fost șters.",
+    "Access profiles": "Profiluri de acces",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Creați propriile profiluri cu permisiunile exacte alese de dumneavoastră, apoi atribuiți-le membrilor echipei de mai sus.",
+    "Members": "Membri",
+    "Profile name": "Nume profil"
 }

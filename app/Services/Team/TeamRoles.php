@@ -48,7 +48,33 @@ final class TeamRoles
 
     public static function valid(?string $role): bool
     {
+        if ($role !== null && ($id = self::profileId($role))) {
+            return \App\Models\AccessProfile::permsFor($id) !== null;
+        }
+
         return $role !== null && isset(self::matrix()[$role]);
+    }
+
+    /** Custom access profiles are stored as team_role "profile:<id>". */
+    public static function profileId(?string $role): ?int
+    {
+        return $role !== null && preg_match('/^profile:(\d{1,9})$/', $role, $m) ? (int) $m[1] : null;
+    }
+
+    /** Permissions an account owner may give to a custom profile ("team" is left out so a profile cannot make admins). */
+    public static function assignable(): array
+    {
+        return array_values(array_diff(self::matrix()[self::ADMIN], ['team']));
+    }
+
+    /** Label of a role or custom profile. */
+    public static function label(?string $role): string
+    {
+        if ($id = self::profileId($role)) {
+            return (string) optional(\App\Models\AccessProfile::find($id))->name ?: (string) $role;
+        }
+
+        return self::labels()[$role] ?? (string) $role;
     }
 
     /** @return array<string,string> role => label (translated) */
@@ -79,7 +105,11 @@ final class TeamRoles
 
     public static function allows(?string $role, string $permission): bool
     {
-        return $role !== null && in_array($permission, self::matrix()[$role] ?? [], true);
+        if ($role === null) {
+            return false;
+        }
+
+        return in_array($permission, self::permissionsFor($role), true);
     }
 
     // ---- what a request / tool needs ------------------------------------------------------------------------------------
@@ -151,7 +181,7 @@ final class TeamRoles
         ['automations', ['payments', 'payments/*']],
         ['deals', ['catalog/orders', 'catalog/orders/*', 'catalog/link']],
         ['automations', ['catalog', 'catalog/*']],
-        ['team', ['team*', 'webhooks', 'webhooks/*']],
+        ['team', ['team*', 'access-profiles*', 'webhooks', 'webhooks/*']],
         ['any', ['tools*']], // each tool is checked against the role by ToolDispatcher
     ];
 
@@ -161,7 +191,7 @@ final class TeamRoles
         'chat' => ['list_conversations', 'get_conversation_messages', 'send_conversation_message', 'mark_conversation_read', 'pause_conversation_ai', 'summarize_conversation', 'send_catalog', 'create_chat_cart', 'transcribe_audio', 'summarize_voice_note', 'send_voice_reply', 'translate_message', 'translate_text', 'score_conversation', 'get_customer_briefing', 'list_urgent_conversations', 'resolve_urgent_alert', 'read_payment_proof', 'summarize_call', 'list_call_notes', 'analyze_sentiment', 'suggest_objection_reply', 'get_next_offer', 'suggest_reply', 'suggest_assignee', 'assign_chat_smart'],
         'contacts.view' => ['list_calls', 'get_call_link', 'get_account_tree', 'list_custom_objects', 'list_custom_records', 'list_contacts', 'get_contact', 'get_contact_ranking', 'get_contact_channels'],
         'contacts.manage' => ['log_call', 'create_portal_link', 'revoke_portal_links', 'get_contact_consent', 'record_contact_consent', 'export_contact_data', 'erase_contact_data', 'set_buying_role', 'create_custom_record', 'update_custom_record', 'delete_custom_record', 'create_contact', 'update_contact', 'delete_contact', 'bulk_delete_contacts', 'bulk_update_contact_status', 'sync_contact_photo', 'rescore_contact', 'link_contacts', 'unlink_contact', 'check_unresponsive_contacts'],
-        'team' => ['list_audit_log', 'get_survey_settings', 'update_survey_settings', 'get_survey_stats', 'list_survey_responses', 'send_survey', 'list_webhooks', 'list_webhook_events', 'create_webhook', 'update_webhook', 'delete_webhook', 'test_webhook', 'list_webhook_deliveries', 'redeliver_webhook', 'clear_contacts', 'list_team_members', 'add_team_member', 'update_team_member', 'remove_team_member'],
+        'team' => ['list_audit_log', 'get_survey_settings', 'update_survey_settings', 'get_survey_stats', 'list_survey_responses', 'send_survey', 'list_webhooks', 'list_webhook_events', 'create_webhook', 'update_webhook', 'delete_webhook', 'test_webhook', 'list_webhook_deliveries', 'redeliver_webhook', 'clear_contacts', 'list_access_profiles', 'create_access_profile', 'update_access_profile', 'delete_access_profile', 'list_team_members', 'add_team_member', 'update_team_member', 'remove_team_member'],
         'deals' => ['check_coupon', 'apply_coupon_to_deal', 'list_referrals', 'update_referral', 'get_referral_ranking', 'create_referral_link', 'create_charge', 'list_charges', 'get_charge', 'send_charge', 'cancel_charge', 'list_orders', 'update_order', 'create_catalog_link', 'list_tickets', 'create_ticket', 'get_ticket', 'update_ticket', 'add_ticket_comment', 'get_ticket_stats', 'get_price', 'get_discount_policy', 'request_discount_approval', 'list_discount_approvals'],
         'automations' => ['get_telephony_settings', 'update_telephony_settings', 'list_coupons', 'create_coupon', 'update_coupon', 'delete_coupon', 'get_referral_settings', 'update_referral_settings', 'list_flows', 'get_flow', 'create_flow', 'update_flow', 'delete_flow', 'run_flow', 'get_portal_settings', 'update_portal_settings', 'get_payment_account', 'connect_payment_account', 'disconnect_payment_account', 'get_catalog_settings', 'update_catalog_settings', 'list_calendar_connections', 'get_calendar_connect_url', 'update_calendar_connection', 'disconnect_calendar', 'sync_calendar', 'get_erp_connection', 'connect_erp', 'disconnect_erp', 'sync_erp', 'push_deal_to_erp', 'set_company_parent', 'list_contracts', 'create_contract', 'get_contract', 'send_contract', 'cancel_contract', 'define_custom_object', 'delete_custom_object', 'list_field_permissions', 'set_field_permission', 'list_partners', 'create_partner', 'update_partner', 'list_partner_registrations', 'approve_partner_registration', 'reject_partner_registration', 'list_commissions', 'pay_commission', 'get_commission_settings', 'set_commission_settings', 'list_assignment_rules', 'create_assignment_rule', 'update_assignment_rule', 'delete_assignment_rule', 'run_lead_reassignment', 'list_price_lists', 'create_price_list', 'set_price_list_item', 'delete_price_list', 'assign_price_list', 'set_discount_policy', 'decide_discount_approval', 'get_copilot_settings', 'update_copilot_settings', 'list_copilot_drafts', 'approve_copilot_draft', 'reject_copilot_draft', 'run_copilot_followup', 'get_lead_scores', 'get_churn_risk', 'refresh_churn_risk',
             'get_payment_settings', 'update_payment_settings', 'list_payment_reminders', 'run_payment_reminders', 'mark_renewal_paid', 'confirm_order_payment',
@@ -232,7 +262,14 @@ final class TeamRoles
     /** Permissions a role holds; null = the account owner, who holds all of them. */
     public static function permissionsFor(?string $role): array
     {
-        return $role === null ? self::matrix()[self::ADMIN] : (self::matrix()[$role] ?? []);
+        if ($role === null) {
+            return self::matrix()[self::ADMIN];
+        }
+        if ($id = self::profileId($role)) {
+            return array_values(array_intersect(\App\Models\AccessProfile::permsFor($id) ?? [], self::assignable()));
+        }
+
+        return self::matrix()[$role] ?? [];
     }
 
     /** Whether a role (null = owner) may use a requirement as returned by the requiredFor* methods. null = closed to members. */

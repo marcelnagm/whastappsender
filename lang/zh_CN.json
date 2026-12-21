@@ -3161,5 +3161,13 @@
     "Seconds": "秒",
     "Recording": "录音",
     "No calls yet.": "暂无通话记录。",
-    "Phone calls": "电话通话"
+    "Phone calls": "电话通话",
+    "This profile is still given to team members. Change their role first.": "此配置文件仍分配给团队成员。请先更改他们的角色。",
+    "The selected role is invalid.": "所选角色无效。",
+    "Access profile saved.": "访问配置文件已保存。",
+    "Access profile deleted.": "访问配置文件已删除。",
+    "Access profiles": "访问配置文件",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "创建您自己的配置文件并选择确切的权限，然后将其分配给上方的团队成员。",
+    "Members": "成员",
+    "Profile name": "配置文件名称"
 }

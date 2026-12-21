@@ -3161,5 +3161,13 @@
     "Seconds": "Másodperc",
     "Recording": "Felvétel",
     "No calls yet.": "Még nincs hívás.",
-    "Phone calls": "Telefonhívások"
+    "Phone calls": "Telefonhívások",
+    "This profile is still given to team members. Change their role first.": "Ez a profil továbbra is hozzá van rendelve csapattagokhoz. Előbb módosítsa a szerepkörüket.",
+    "The selected role is invalid.": "A kiválasztott szerepkör érvénytelen.",
+    "Access profile saved.": "A hozzáférési profil mentve.",
+    "Access profile deleted.": "A hozzáférési profil törölve.",
+    "Access profiles": "Hozzáférési profilok",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Hozzon létre saját profilokat a kiválasztott pontos jogosultságokkal, majd rendelje őket a fenti csapattagokhoz.",
+    "Members": "Tagok",
+    "Profile name": "Profilnév"
 }

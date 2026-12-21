@@ -3161,5 +3161,13 @@
     "Seconds": "سیکنڈ",
     "Recording": "ریکارڈنگ",
     "No calls yet.": "ابھی تک کوئی کال نہیں۔",
-    "Phone calls": "فون کالیں"
+    "Phone calls": "فون کالیں",
+    "This profile is still given to team members. Change their role first.": "یہ پروفائل ابھی بھی ٹیم کے ارکان کو دی گئی ہے۔ پہلے ان کا کردار تبدیل کریں۔",
+    "The selected role is invalid.": "منتخب کردار غلط ہے۔",
+    "Access profile saved.": "رسائی پروفائل محفوظ ہو گئی۔",
+    "Access profile deleted.": "رسائی پروفائل حذف ہو گئی۔",
+    "Access profiles": "رسائی پروفائلز",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "اپنی پسند کی درست اجازتوں کے ساتھ اپنے پروفائلز بنائیں، پھر انہیں اوپر دی گئی ٹیم کے ارکان کو دیں۔",
+    "Members": "ارکان",
+    "Profile name": "پروفائل کا نام"
 }

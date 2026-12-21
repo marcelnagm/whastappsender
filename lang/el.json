@@ -3161,5 +3161,13 @@
     "Seconds": "Δευτερόλεπτα",
     "Recording": "Ηχογράφηση",
     "No calls yet.": "Δεν υπάρχουν κλήσεις ακόμη.",
-    "Phone calls": "Τηλεφωνικές κλήσεις"
+    "Phone calls": "Τηλεφωνικές κλήσεις",
+    "This profile is still given to team members. Change their role first.": "Αυτό το προφίλ εξακολουθεί να είναι ανατεθειμένο σε μέλη της ομάδας. Αλλάξτε πρώτα τον ρόλο τους.",
+    "The selected role is invalid.": "Ο επιλεγμένος ρόλος δεν είναι έγκυρος.",
+    "Access profile saved.": "Το προφίλ πρόσβασης αποθηκεύτηκε.",
+    "Access profile deleted.": "Το προφίλ πρόσβασης διαγράφηκε.",
+    "Access profiles": "Προφίλ πρόσβασης",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Δημιουργήστε τα δικά σας προφίλ με ακριβώς τα δικαιώματα που επιλέγετε και, στη συνέχεια, αντιστοιχίστε τα στα μέλη της ομάδας παραπάνω.",
+    "Members": "Μέλη",
+    "Profile name": "Όνομα προφίλ"
 }

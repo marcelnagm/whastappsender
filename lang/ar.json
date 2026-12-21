@@ -3161,5 +3161,13 @@
     "Seconds": "ثوانٍ",
     "Recording": "تسجيل",
     "No calls yet.": "لا توجد مكالمات بعد.",
-    "Phone calls": "المكالمات الهاتفية"
+    "Phone calls": "المكالمات الهاتفية",
+    "This profile is still given to team members. Change their role first.": "لا يزال هذا الملف الشخصي مُسنداً إلى أعضاء الفريق. غيّر أدوارهم أولاً.",
+    "The selected role is invalid.": "الدور المحدد غير صالح.",
+    "Access profile saved.": "تم حفظ ملف الوصول الشخصي.",
+    "Access profile deleted.": "تم حذف ملف الوصول الشخصي.",
+    "Access profiles": "ملفات الوصول الشخصية",
+    "Create your own profiles with the exact permissions you choose, then give them to team members above.": "أنشئ ملفاتك الشخصية بالصلاحيات الدقيقة التي تختارها، ثم امنحها لأعضاء الفريق أعلاه.",
+    "Members": "الأعضاء",
+    "Profile name": "اسم الملف الشخصي"
 }
