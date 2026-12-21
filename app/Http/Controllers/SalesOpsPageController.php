@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AccountsController as A;
 use App\Http\Controllers\Api\CalendarSyncController as CS;
 use App\Http\Controllers\Api\CatalogController as CT;
 use App\Http\Controllers\Api\PortalController as PO;
+use App\Http\Controllers\Api\ReferralController as RF;
 use App\Http\Controllers\Api\ReceivablesController as RC;
 use App\Http\Controllers\Api\ErpController as E;
 use App\Http\Controllers\Api\PartnersController as P;
@@ -30,6 +31,7 @@ class SalesOpsPageController extends Controller
         'tickets' => ['deals', 'Support tickets', 'bi-life-preserver'],
         'orders' => ['deals', 'Orders and catalog', 'bi-bag'],
         'payments' => ['deals', 'Payments (Pix/boleto)', 'bi-qr-code'],
+        'referrals' => ['deals', 'Referral program', 'bi-people-fill'],
         'portal' => ['automations', 'Customer portal', 'bi-person-badge'],
         'prices' => ['automations', 'Prices and discounts', 'bi-tags'],
         'leads' => ['automations', 'Lead assignment', 'bi-shuffle'],
@@ -77,6 +79,9 @@ class SalesOpsPageController extends Controller
         'payacct.disconnect' => ['automations', RC::class, 'disconnect', []],
         'order.update' => ['deals', CT::class, 'updateOrder', ['order']],
         'catalog.update' => ['automations', CT::class, 'updateSettings', []],
+        'referral.update' => ['automations', RF::class, 'updateSettings', []],
+        'referral.link' => ['deals', RF::class, 'link', []],
+        'referral.status' => ['deals', RF::class, 'update', ['referral']],
         'portal.update' => ['automations', PO::class, 'updateSettings', []],
         'portal.link' => ['contacts.manage', PO::class, 'createLink', []],
         'portal.revoke' => ['contacts.manage', PO::class, 'revoke', []],
@@ -111,6 +116,9 @@ class SalesOpsPageController extends Controller
                 break;
             case 'orders':
                 $d += ['orders' => $get(CT::class, 'orders', [])['orders'] ?? [], 'catalog' => $this->allowed('automations') ? $get(CT::class, 'settings') : null];
+                break;
+            case 'referrals':
+                $d += ['ref' => $get(RF::class, 'settings'), 'referrals' => $get(RF::class, 'index')['referrals'] ?? [], 'ranking' => $get(RF::class, 'ranking')['ranking'] ?? [], 'canConfig' => $this->allowed('automations')];
                 break;
             case 'portal':
                 $d += ['portal' => $get(PO::class, 'settings')];
@@ -170,7 +178,7 @@ class SalesOpsPageController extends Controller
             return back()->withInput()->withErrors(['op' => $message ?: __('Something went wrong.')]);
         }
 
-        return back()->with('success', $op === 'portal.link' ? __('Link:') . ' ' . $message : __('Saved.'));
+        return back()->with('success', in_array($op, ['portal.link', 'referral.link'], true) ? __('Link:') . ' ' . $message : __('Saved.'));
     }
 
     /** Sends the person to Google / Microsoft to authorize the calendar. */

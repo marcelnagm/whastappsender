@@ -136,3 +136,7 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 ### 65. 自定义报表构建器
 
 菜单 “Custom reports”：选择对象（商机、联系人、工单、订单、收款、任务）、指标（计数、求和、平均）、分组（字段或时间段）、筛选和最近 N 天；可保存并导出 CSV。REST `/api/v1/custom-reports*` 及 MCP 工具 `list_custom_reports`、`run_custom_report`、`save_custom_report`、`run_saved_report`、`delete_custom_report`。
+
+### 66. 推荐奖励计划
+
+销售运营 > 推荐计划：奖励（固定金额、商机金额百分比或文字）、每位客户的专属链接（`/r/<code>`，`POST /api/v1/referrals/links`），朋友成为联系人 + 商机（来源 `referral`）；商机赢单后推荐生效并计算奖励，可标记为已发放。推荐人排行。REST `/api/v1/referrals*` 及 6 个 MCP 工具。

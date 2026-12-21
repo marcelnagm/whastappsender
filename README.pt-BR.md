@@ -145,3 +145,7 @@ Resumo e tarefas a partir de áudios recebidos (manual: `POST /api/v1/copilot/co
 ### 65. Construtor de relatórios personalizados
 
 Menu "Custom reports": escolha o objeto (negócios, contatos, chamados, pedidos, cobranças, tarefas), métrica (contagem, soma, média), agrupamento (campo ou período), filtros e últimos N dias; salve e exporte CSV. REST `/api/v1/custom-reports*` e ferramentas MCP `list_custom_reports`, `run_custom_report`, `save_custom_report`, `run_saved_report`, `delete_custom_report`.
+
+### 66. Programa de indicação
+
+Vendas > Programa de indicação: recompensa (valor fixo, % do negócio ou texto), link pessoal por cliente (`/r/<código>`, `POST /api/v1/referrals/links`), amigo vira contato + negócio (origem `referral`); ao ganhar o negócio a indicação qualifica e a recompensa é calculada; marque como paga. Ranking de indicadores. REST `/api/v1/referrals*` e 6 ferramentas MCP.

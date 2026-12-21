@@ -86,6 +86,35 @@
       @empty<tr><td colspan="5" class="text-center text-muted py-4">{{ __('No orders yet.') }}</td></tr>@endforelse
     </tbody></table></div></div>
 
+  {{-- ============================== REFERRALS ============================== --}}
+  @elseif ($tab === 'referrals')
+    <p class="text-muted small">{{ __('Customers share a personal link; a friend who leaves their data becomes a contact and a deal. When that deal is won the referral qualifies and you pay the reward.') }}</p>
+    @if ($canConfig)
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+      <form method="POST" action="{{ $f('referral.update') }}" class="row g-2">@csrf
+        <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="enabled" value="1" id="rfOn" @checked($ref['enabled'])><label class="form-check-label fw-semibold" for="rfOn">{{ __('Referral program is on') }}</label></div></div>
+        <div class="col-md-4"><label class="form-label small">{{ __('Reward') }}</label><select name="reward_type" class="form-select"><option value="fixed" @selected($ref['reward_type'] === 'fixed')>{{ __('Fixed amount') }}</option><option value="percent" @selected($ref['reward_type'] === 'percent')>{{ __('% of the deal') }}</option><option value="text" @selected($ref['reward_type'] === 'text')>{{ __('Other (text)') }}</option></select></div>
+        <div class="col-md-3"><label class="form-label small">{{ __('Value') }}</label><input type="number" step="0.01" min="0" name="reward_value" class="form-control" value="{{ $ref['reward_value'] }}"></div>
+        <div class="col-md-5"><label class="form-label small">{{ __('Reward text') }}</label><input name="reward_text" maxlength="200" class="form-control" value="{{ $ref['reward_text'] }}"></div>
+        <div class="col-md-6"><label class="form-label small">{{ __('Title') }}</label><input name="title" maxlength="120" class="form-control" value="{{ $ref['title'] }}"></div>
+        <div class="col-md-6"><label class="form-label small">{{ __('Terms') }}</label><textarea name="terms" rows="2" maxlength="2000" class="form-control">{{ $ref['terms'] }}</textarea></div>
+        <div class="col-12"><button class="btn btn-primary btn-sm">{{ __('Save') }}</button></div>
+      </form></div></div>
+    @endif
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+      <h2 class="h6 fw-bold">{{ __('Personal link of a customer') }}</h2>
+      <form method="POST" action="{{ $f('referral.link') }}" class="row g-2">@csrf
+        <div class="col-md-4"><input type="number" name="contact_id" class="form-control" required placeholder="{{ __('Contact ID') }}"></div>
+        <div class="col-md-5 d-flex align-items-center"><div class="form-check"><input class="form-check-input" type="checkbox" name="send" value="1" id="rfSend" checked><label class="form-check-label" for="rfSend">{{ __('Also send it in their conversation') }}</label></div></div>
+        <div class="col-md-3"><button class="btn btn-outline-primary btn-sm">{{ __('Create link') }}</button></div>
+      </form></div></div>
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body"><h2 class="h6 fw-bold">{{ __('Ranking') }}</h2>
+      @forelse ($ranking as $r)<div class="d-flex justify-content-between small border-bottom py-1"><span>{{ $r['name'] }}</span><span>{{ $r['qualified'] }}/{{ $r['referrals'] }} · {{ number_format($r['reward_pending'], 2) }}</span></div>@empty<div class="text-muted small">—</div>@endforelse</div></div>
+    <div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h6 fw-bold">{{ __('Referrals') }}</h2>
+      @forelse ($referrals as $r)<div class="d-flex justify-content-between align-items-center small border-bottom py-1"><span>{{ $r['referrer'] }} → {{ $r['referred'] }} <span class="badge bg-secondary">{{ __(ucfirst($r['status'])) }}</span>@if ($r['reward_amount']) · {{ number_format($r['reward_amount'], 2) }}@endif @if ($r['reward_text']) · {{ $r['reward_text'] }}@endif</span>
+        <span>@if ($r['status'] === 'qualified')<form method="POST" action="{{ $f('referral.status') }}" class="d-inline">@csrf<input type="hidden" name="referral" value="{{ $r['id'] }}"><input type="hidden" name="status" value="rewarded"><button class="btn btn-link btn-sm p-0">{{ __('Mark as rewarded') }}</button></form>@endif
+        @if (in_array($r['status'], ['new', 'qualified'], true))<form method="POST" action="{{ $f('referral.status') }}" class="d-inline ms-2">@csrf<input type="hidden" name="referral" value="{{ $r['id'] }}"><input type="hidden" name="status" value="rejected"><button class="btn btn-link btn-sm text-danger p-0">{{ __('Reject') }}</button></form>@endif</span></div>@empty<div class="text-muted small">{{ __('No referrals yet.') }}</div>@endforelse</div></div>
+
   {{-- ============================== PORTAL ============================== --}}
   @elseif ($tab === 'portal')
     <p class="text-muted small">{{ __('A private link (valid for some days) where the customer sees their tickets, contracts, proposals, payments and appointments, and can open or answer a ticket.') }}</p>

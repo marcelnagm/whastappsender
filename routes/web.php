@@ -66,6 +66,10 @@ Route::prefix('p')->name('proposals.public.')->group(function () {
     Route::post('/{token}/decline', [$pp, 'decline'])->middleware('throttle:10,1')->name('decline');
 });
 
+// Referral program: the personal code is the access
+Route::get('/r/{code}', [\App\Http\Controllers\PublicReferralController::class, 'show'])->middleware('throttle:60,1')->name('referral.show');
+Route::post('/r/{code}', [\App\Http\Controllers\PublicReferralController::class, 'submit'])->middleware('throttle:10,1')->name('referral.submit');
+
 // Customer portal (magic link): the 48-character token is the access
 Route::prefix('portal')->name('portal.')->group(function () {
     $pp = \App\Http\Controllers\PublicPortalController::class;

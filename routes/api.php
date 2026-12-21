@@ -103,6 +103,12 @@ Route::prefix('v1')->group(function () {
         Route::post('/contacts/{contact}/consent', [\App\Http\Controllers\Api\PrivacyController::class, 'recordConsent'])->whereNumber('contact');
         Route::get('/contacts/{contact}/data', [\App\Http\Controllers\Api\PrivacyController::class, 'export'])->whereNumber('contact');
         Route::post('/contacts/{contact}/erase', [\App\Http\Controllers\Api\PrivacyController::class, 'erase'])->whereNumber('contact');
+        Route::get('/referrals/settings', [\App\Http\Controllers\Api\ReferralController::class, 'settings']);
+        Route::put('/referrals/settings', [\App\Http\Controllers\Api\ReferralController::class, 'updateSettings']);
+        Route::post('/referrals/links', [\App\Http\Controllers\Api\ReferralController::class, 'link']);
+        Route::get('/referrals/ranking', [\App\Http\Controllers\Api\ReferralController::class, 'ranking']);
+        Route::get('/referrals', [\App\Http\Controllers\Api\ReferralController::class, 'index']);
+        Route::put('/referrals/{referral}', [\App\Http\Controllers\Api\ReferralController::class, 'update'])->whereNumber('referral');
         Route::get('/custom-reports', [\App\Http\Controllers\Api\CustomReportsController::class, 'index']);
         Route::post('/custom-reports/preview', [\App\Http\Controllers\Api\CustomReportsController::class, 'preview']);
         Route::post('/custom-reports', [\App\Http\Controllers\Api\CustomReportsController::class, 'store']);
