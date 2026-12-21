@@ -3185,5 +3185,22 @@
     "Rates": "Árfolyamok",
     "No rates yet.": "Még nincs árfolyam.",
     "Open deals in other currencies": "Nyitott üzletek más pénznemekben",
-    "Currencies": "Pénznemek"
+    "Currencies": "Pénznemek",
+    "Every variant must be one of your campaign messages.": "Minden változatnak a kampányüzeneteid egyikének kell lennie.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "A változatoknak új üzeneteknek kell lenniük: nem üdvözlő folyamatnak és nem már elküldötteknek.",
+    "This test was already started.": "Ez a teszt már elindult.",
+    "Sending is paused (panic mode).": "A küldés szüneteltetve van (pánikmód).",
+    "The audience is too small for this test.": "A célközönség túl kicsi ehhez a teszthez.",
+    "Only a running test can send its winner.": "Csak futó teszt küldheti el a győztest.",
+    "There is no winner yet: choose a variant.": "Még nincs győztes: válassz egy változatot.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "Hasonlíts össze 2–4 kampányüzenetet a célközönség véletlenszerű mintáján (WhatsApp), a győztest pedig küldd el mindenki másnak. Teszteket REST-en vagy MCP-n keresztül hozhatsz létre, kiválasztva az üzeneteket, a mintát és a mérőszámot.",
+    "Leading": "Vezet",
+    "replies": "válaszok",
+    "The difference is statistically significant.": "A különbség statisztikailag szignifikáns.",
+    "Start test": "Teszt indítása",
+    "Send the winner to the rest": "A győztes küldése a többieknek",
+    "No A/B tests yet.": "Még nincsenek A/B tesztek.",
+    "A/B tests": "A/B tesztek",
+    "Running": "Fut",
+    "Completed": "Befejezett"
 }

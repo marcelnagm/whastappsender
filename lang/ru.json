@@ -3185,5 +3185,22 @@
     "Rates": "Курсы",
     "No rates yet.": "Курсов пока нет.",
     "Open deals in other currencies": "Открытые сделки в других валютах",
-    "Currencies": "Валюты"
+    "Currencies": "Валюты",
+    "Every variant must be one of your campaign messages.": "Каждый вариант должен быть одним из ваших сообщений кампании.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "Варианты должны быть новыми сообщениями: не из приветственного сценария и не уже отправленными.",
+    "This test was already started.": "Этот тест уже запущен.",
+    "Sending is paused (panic mode).": "Отправка приостановлена (режим паники).",
+    "The audience is too small for this test.": "Аудитория слишком мала для этого теста.",
+    "Only a running test can send its winner.": "Победителя может отправить только запущенный тест.",
+    "There is no winner yet: choose a variant.": "Победителя пока нет: выберите вариант.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "Сравните от 2 до 4 сообщений кампании на случайной выборке аудитории (WhatsApp) и отправьте победителя всем остальным. Создавайте тесты через REST или MCP, выбирая сообщения, выборку и метрику.",
+    "Leading": "Лидирует",
+    "replies": "ответов",
+    "The difference is statistically significant.": "Разница статистически значима.",
+    "Start test": "Запустить тест",
+    "Send the winner to the rest": "Отправить победителя остальным",
+    "No A/B tests yet.": "A/B-тестов пока нет.",
+    "A/B tests": "A/B-тесты",
+    "Running": "Выполняется",
+    "Completed": "Завершён"
 }

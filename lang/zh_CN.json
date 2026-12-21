@@ -3185,5 +3185,22 @@
     "Rates": "汇率",
     "No rates yet.": "暂无汇率。",
     "Open deals in other currencies": "其他货币的未结交易",
-    "Currencies": "货币"
+    "Currencies": "货币",
+    "Every variant must be one of your campaign messages.": "每个变体都必须是你的营销活动消息之一。",
+    "Variants must be new messages: not a welcome flow and not already sent.": "变体必须是新消息：不能是欢迎流程，也不能是已发送过的消息。",
+    "This test was already started.": "此测试已经启动。",
+    "Sending is paused (panic mode).": "发送已暂停（紧急模式）。",
+    "The audience is too small for this test.": "受众规模太小，无法进行此测试。",
+    "Only a running test can send its winner.": "只有正在运行的测试才能发送其获胜变体。",
+    "There is no winner yet: choose a variant.": "尚无获胜者：请选择一个变体。",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "在随机抽取的受众样本（WhatsApp）中比较 2 到 4 条营销消息，并将获胜者发送给其余受众。可通过 REST 或 MCP 创建测试，选择消息、样本和指标。",
+    "Leading": "领先",
+    "replies": "回复",
+    "The difference is statistically significant.": "差异具有统计显著性。",
+    "Start test": "开始测试",
+    "Send the winner to the rest": "将获胜者发送给其余受众",
+    "No A/B tests yet.": "暂无 A/B 测试。",
+    "A/B tests": "A/B 测试",
+    "Running": "运行中",
+    "Completed": "已完成"
 }

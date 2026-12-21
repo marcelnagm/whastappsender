@@ -165,3 +165,7 @@ Equipo > Access profiles: además de los 6 roles incluidos, el dueño crea perfi
 ### 70. Multimoneda y tipos de cambio
 
 Ventas > Currencies: moneda base de la cuenta y tipos de cambio con fecha. Un negocio puede tener otra moneda (campo "Currency" del formulario); `value` sigue en la moneda base, así informes, previsión y metas siguen correctos; guarda `currency`, `original_value` y `fx_rate`. "Revalue" recalcula negocios abiertos; al ganar/perder, la tasa del día queda fija. REST `/api/v1/currencies*`, `PUT /deals/{id}/currency` y 6 herramientas MCP. Límites: tasas manuales; cambiar la moneda base no convierte valores; negocios con ítems, pedidos y cobros quedan en la moneda base.
+
+### 71. Pruebas A/B de mensajes de campaña
+
+Ventas > A/B tests: compara 2 a 4 mensajes de campaña en una muestra aleatoria de la audiencia (WhatsApp); cada persona recibe uno solo. Métrica: entregado, leído, respuesta (en la ventana) o conversión (negocio ganado en 14 días). Muestra líder y significancia (z-test, p<0,05, ≥30 envíos por variante). "Send the winner" envía la ganadora a quienes quedaron fuera de la muestra, o automático al terminar la ventana con diferencia significativa. REST `/api/v1/ab-tests*` y 6 herramientas MCP. Límite: solo WhatsApp.

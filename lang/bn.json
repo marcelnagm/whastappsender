@@ -3185,5 +3185,22 @@
     "Rates": "হারসমূহ",
     "No rates yet.": "এখনও কোনো হার নেই।",
     "Open deals in other currencies": "অন্য মুদ্রার খোলা ডিল",
-    "Currencies": "মুদ্রাসমূহ"
+    "Currencies": "মুদ্রাসমূহ",
+    "Every variant must be one of your campaign messages.": "প্রতিটি ভেরিয়েন্ট আপনার ক্যাম্পেইন বার্তাগুলোর একটি হতে হবে।",
+    "Variants must be new messages: not a welcome flow and not already sent.": "ভেরিয়েন্ট অবশ্যই নতুন বার্তা হতে হবে: স্বাগত প্রবাহ বা আগে পাঠানো বার্তা হওয়া যাবে না।",
+    "This test was already started.": "এই পরীক্ষা ইতিমধ্যে শুরু হয়েছে।",
+    "Sending is paused (panic mode).": "পাঠানো বিরতিতে আছে (প্যানিক মোড)।",
+    "The audience is too small for this test.": "এই পরীক্ষার জন্য দর্শক সংখ্যা খুবই কম।",
+    "Only a running test can send its winner.": "শুধুমাত্র চলমান পরীক্ষাই তার বিজয়ী পাঠাতে পারে।",
+    "There is no winner yet: choose a variant.": "এখনও কোনো বিজয়ী নেই: একটি ভেরিয়েন্ট বেছে নিন।",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "দর্শকদের একটি এলোমেলো নমুনায় (WhatsApp) ২ থেকে ৪টি ক্যাম্পেইন বার্তার তুলনা করুন এবং বিজয়ীটি বাকিদের কাছে পাঠান। REST বা MCP-এর মাধ্যমে পরীক্ষা তৈরি করুন, বার্তা, নমুনা ও মেট্রিক বেছে নিয়ে।",
+    "Leading": "এগিয়ে আছে",
+    "replies": "উত্তর",
+    "The difference is statistically significant.": "পার্থক্যটি পরিসংখ্যানগতভাবে তাৎপর্যপূর্ণ।",
+    "Start test": "পরীক্ষা শুরু করুন",
+    "Send the winner to the rest": "বাকিদের কাছে বিজয়ী পাঠান",
+    "No A/B tests yet.": "এখনও কোনো A/B পরীক্ষা নেই।",
+    "A/B tests": "A/B পরীক্ষা",
+    "Running": "চলছে",
+    "Completed": "সম্পন্ন"
 }

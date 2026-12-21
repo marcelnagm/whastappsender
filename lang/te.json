@@ -3185,5 +3185,22 @@
     "Rates": "రేట్లు",
     "No rates yet.": "ఇంకా రేట్లు లేవు.",
     "Open deals in other currencies": "ఇతర కరెన్సీల్లో ఓపెన్ డీల్స్",
-    "Currencies": "కరెన్సీలు"
+    "Currencies": "కరెన్సీలు",
+    "Every variant must be one of your campaign messages.": "ప్రతి వేరియంట్ మీ క్యాంపెయిన్ సందేశాలలో ఒకటిగా ఉండాలి.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "వేరియంట్లు కొత్త సందేశాలై ఉండాలి: స్వాగత ప్రవాహం కాకూడదు, ఇప్పటికే పంపినవి కాకూడదు.",
+    "This test was already started.": "ఈ పరీక్ష ఇప్పటికే ప్రారంభమైంది.",
+    "Sending is paused (panic mode).": "పంపడం పాజ్ చేయబడింది (పానిక్ మోడ్).",
+    "The audience is too small for this test.": "ఈ పరీక్షకు ప్రేక్షకులు చాలా తక్కువగా ఉన్నారు.",
+    "Only a running test can send its winner.": "నడుస్తున్న పరీక్ష మాత్రమే దాని విజేతను పంపగలదు.",
+    "There is no winner yet: choose a variant.": "ఇంకా విజేత లేరు: ఒక వేరియంట్‌ను ఎంచుకోండి.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "ప్రేక్షకుల యాదృచ్ఛిక నమూనాపై 2 నుండి 4 క్యాంపెయిన్ సందేశాలను పోల్చండి (WhatsApp) మరియు విజేతను మిగతా అందరికీ పంపండి. సందేశాలు, నమూనా, మెట్రిక్ ఎంచుకుని REST లేదా MCP ద్వారా పరీక్షలను సృష్టించండి.",
+    "Leading": "ముందంజలో",
+    "replies": "ప్రతిస్పందనలు",
+    "The difference is statistically significant.": "ఈ వ్యత్యాసం గణాంకపరంగా ముఖ్యమైనది.",
+    "Start test": "పరీక్షను ప్రారంభించు",
+    "Send the winner to the rest": "విజేతను మిగతావారికి పంపు",
+    "No A/B tests yet.": "ఇంకా A/B పరీక్షలు లేవు.",
+    "A/B tests": "A/B పరీక్షలు",
+    "Running": "నడుస్తోంది",
+    "Completed": "పూర్తయింది"
 }

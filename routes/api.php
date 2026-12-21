@@ -104,6 +104,12 @@ Route::prefix('v1')->group(function () {
         Route::post('/contacts/{contact}/consent', [\App\Http\Controllers\Api\PrivacyController::class, 'recordConsent'])->whereNumber('contact');
         Route::get('/contacts/{contact}/data', [\App\Http\Controllers\Api\PrivacyController::class, 'export'])->whereNumber('contact');
         Route::post('/contacts/{contact}/erase', [\App\Http\Controllers\Api\PrivacyController::class, 'erase'])->whereNumber('contact');
+        Route::get('/ab-tests', [\App\Http\Controllers\Api\AbTestsController::class, 'index']);
+        Route::post('/ab-tests', [\App\Http\Controllers\Api\AbTestsController::class, 'store']);
+        Route::get('/ab-tests/{id}', [\App\Http\Controllers\Api\AbTestsController::class, 'show'])->whereNumber('id');
+        Route::post('/ab-tests/{id}/start', [\App\Http\Controllers\Api\AbTestsController::class, 'start'])->whereNumber('id');
+        Route::post('/ab-tests/{id}/winner', [\App\Http\Controllers\Api\AbTestsController::class, 'winner'])->whereNumber('id');
+        Route::post('/ab-tests/{id}/cancel', [\App\Http\Controllers\Api\AbTestsController::class, 'cancel'])->whereNumber('id');
         Route::get('/currencies', [\App\Http\Controllers\Api\CurrencyController::class, 'show']);
         Route::put('/currencies/base', [\App\Http\Controllers\Api\CurrencyController::class, 'setBase']);
         Route::post('/currencies/rates', [\App\Http\Controllers\Api\CurrencyController::class, 'setRate']);

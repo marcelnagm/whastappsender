@@ -3185,5 +3185,22 @@
     "Rates": "Tỷ giá",
     "No rates yet.": "Chưa có tỷ giá nào.",
     "Open deals in other currencies": "Giao dịch đang mở bằng tiền tệ khác",
-    "Currencies": "Danh sách tiền tệ"
+    "Currencies": "Danh sách tiền tệ",
+    "Every variant must be one of your campaign messages.": "Mỗi biến thể phải là một trong các tin nhắn chiến dịch của bạn.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "Biến thể phải là tin nhắn mới: không thuộc luồng chào mừng và chưa từng được gửi.",
+    "This test was already started.": "Thử nghiệm này đã được bắt đầu.",
+    "Sending is paused (panic mode).": "Việc gửi đang tạm dừng (chế độ hoảng loạn).",
+    "The audience is too small for this test.": "Đối tượng quá nhỏ cho thử nghiệm này.",
+    "Only a running test can send its winner.": "Chỉ thử nghiệm đang chạy mới có thể gửi người chiến thắng.",
+    "There is no winner yet: choose a variant.": "Chưa có người chiến thắng: hãy chọn một biến thể.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "So sánh 2 đến 4 tin nhắn chiến dịch trên một mẫu ngẫu nhiên của đối tượng (WhatsApp) và gửi người chiến thắng cho tất cả những người còn lại. Tạo thử nghiệm qua REST hoặc MCP, chọn tin nhắn, mẫu và chỉ số.",
+    "Leading": "Dẫn trước",
+    "replies": "phản hồi",
+    "The difference is statistically significant.": "Sự khác biệt có ý nghĩa thống kê.",
+    "Start test": "Bắt đầu thử nghiệm",
+    "Send the winner to the rest": "Gửi người chiến thắng cho những người còn lại",
+    "No A/B tests yet.": "Chưa có thử nghiệm A/B nào.",
+    "A/B tests": "Thử nghiệm A/B",
+    "Running": "Đang chạy",
+    "Completed": "Đã hoàn thành"
 }

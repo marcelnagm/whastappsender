@@ -3185,5 +3185,22 @@
     "Rates": "الأسعار",
     "No rates yet.": "لا توجد أسعار بعد.",
     "Open deals in other currencies": "الصفقات المفتوحة بعملات أخرى",
-    "Currencies": "العملات"
+    "Currencies": "العملات",
+    "Every variant must be one of your campaign messages.": "يجب أن يكون كل متغير واحدًا من رسائل حملتك.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "يجب أن تكون المتغيرات رسائل جديدة: ليست من سلسلة الترحيب ولم يسبق إرسالها.",
+    "This test was already started.": "لقد بدأ هذا الاختبار بالفعل.",
+    "Sending is paused (panic mode).": "الإرسال متوقف مؤقتًا (وضع الطوارئ).",
+    "The audience is too small for this test.": "الجمهور صغير جدًا لهذا الاختبار.",
+    "Only a running test can send its winner.": "الاختبار الجاري فقط يمكنه إرسال الفائز.",
+    "There is no winner yet: choose a variant.": "لا يوجد فائز بعد: اختر متغيرًا.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "قارن بين 2 و4 رسائل حملة على عينة عشوائية من الجمهور (واتساب) وأرسل الفائز إلى الباقين. أنشئ الاختبارات عبر REST أو MCP، واختر الرسائل والعينة والمقياس.",
+    "Leading": "المتصدّر",
+    "replies": "ردود",
+    "The difference is statistically significant.": "الفرق ذو دلالة إحصائية.",
+    "Start test": "بدء الاختبار",
+    "Send the winner to the rest": "إرسال الفائز إلى الباقين",
+    "No A/B tests yet.": "لا توجد اختبارات A/B بعد.",
+    "A/B tests": "اختبارات A/B",
+    "Running": "قيد التشغيل",
+    "Completed": "مكتمل"
 }

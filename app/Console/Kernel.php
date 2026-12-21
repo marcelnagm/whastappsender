@@ -38,6 +38,7 @@ class Kernel extends ConsoleKernel
         }
 
         // Renewal invoices, grace period, blocking for non-payment (cheap: only touches live subscriptions)
+        $schedule->call(fn () => app(\App\Services\Campaigns\AbTests::class)->autoSend())->name('abtests:auto-send')->hourly()->withoutOverlapping()->onOneServer();
         $schedule->command('billing:run')->hourly()->withoutOverlapping()->onOneServer();
 
         // Stop wasting sends on numbers whose messages never arrive

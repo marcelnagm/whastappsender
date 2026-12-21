@@ -3185,5 +3185,22 @@
     "Rates": "شرحیں",
     "No rates yet.": "ابھی تک کوئی شرح نہیں۔",
     "Open deals in other currencies": "دوسری کرنسیوں میں کھلے سودے",
-    "Currencies": "کرنسیاں"
+    "Currencies": "کرنسیاں",
+    "Every variant must be one of your campaign messages.": "ہر ویریئنٹ آپ کے مہم کے پیغامات میں سے ایک ہونا چاہیے۔",
+    "Variants must be new messages: not a welcome flow and not already sent.": "ویریئنٹس نئے پیغامات ہونے چاہئیں: نہ ویلکم فلو اور نہ ہی پہلے سے بھیجے گئے۔",
+    "This test was already started.": "یہ ٹیسٹ پہلے ہی شروع ہو چکا ہے۔",
+    "Sending is paused (panic mode).": "بھیجنا روک دیا گیا ہے (پینک موڈ)۔",
+    "The audience is too small for this test.": "اس ٹیسٹ کے لیے سامعین کی تعداد بہت کم ہے۔",
+    "Only a running test can send its winner.": "صرف چلنے والا ٹیسٹ ہی اپنا فاتح بھیج سکتا ہے۔",
+    "There is no winner yet: choose a variant.": "ابھی تک کوئی فاتح نہیں ہے: ایک ویریئنٹ منتخب کریں۔",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "سامعین کے بے ترتیب نمونے پر 2 سے 4 مہم پیغامات کا موازنہ کریں (واٹس ایپ) اور فاتح کو باقی سب کو بھیجیں۔ REST یا MCP کے ذریعے ٹیسٹ بنائیں، پیغامات، نمونہ اور میٹرک منتخب کرتے ہوئے۔",
+    "Leading": "آگے",
+    "replies": "جوابات",
+    "The difference is statistically significant.": "فرق شماریاتی لحاظ سے اہم ہے۔",
+    "Start test": "ٹیسٹ شروع کریں",
+    "Send the winner to the rest": "فاتح کو باقی سب کو بھیجیں",
+    "No A/B tests yet.": "ابھی تک کوئی A/B ٹیسٹ نہیں ہے۔",
+    "A/B tests": "A/B ٹیسٹ",
+    "Running": "چل رہا ہے",
+    "Completed": "مکمل"
 }

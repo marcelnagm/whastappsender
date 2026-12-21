@@ -3185,5 +3185,22 @@
     "Rates": "Koersen",
     "No rates yet.": "Nog geen koersen.",
     "Open deals in other currencies": "Open deals in andere valuta's",
-    "Currencies": "Valuta's"
+    "Currencies": "Valuta's",
+    "Every variant must be one of your campaign messages.": "Elke variant moet een van je campagneberichten zijn.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "Varianten moeten nieuwe berichten zijn: geen welkomstflow en niet al verzonden.",
+    "This test was already started.": "Deze test is al gestart.",
+    "Sending is paused (panic mode).": "Verzenden is gepauzeerd (paniekmodus).",
+    "The audience is too small for this test.": "Het publiek is te klein voor deze test.",
+    "Only a running test can send its winner.": "Alleen een lopende test kan de winnaar verzenden.",
+    "There is no winner yet: choose a variant.": "Er is nog geen winnaar: kies een variant.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "Vergelijk 2 tot 4 campagneberichten op een willekeurige steekproef van het publiek (WhatsApp) en stuur de winnaar naar iedereen. Maak tests via REST of MCP door de berichten, de steekproef en de meetwaarde te kiezen.",
+    "Leading": "Voorop",
+    "replies": "reacties",
+    "The difference is statistically significant.": "Het verschil is statistisch significant.",
+    "Start test": "Test starten",
+    "Send the winner to the rest": "Stuur de winnaar naar de rest",
+    "No A/B tests yet.": "Nog geen A/B-tests.",
+    "A/B tests": "A/B-tests",
+    "Running": "Actief",
+    "Completed": "Voltooid"
 }

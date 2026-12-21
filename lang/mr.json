@@ -3185,5 +3185,22 @@
     "Rates": "दर",
     "No rates yet.": "अजून दर नाहीत.",
     "Open deals in other currencies": "इतर चलनातील खुले व्यवहार",
-    "Currencies": "चलने"
+    "Currencies": "चलने",
+    "Every variant must be one of your campaign messages.": "प्रत्येक व्हेरिएंट तुमच्या मोहिमेच्या संदेशांपैकी एक असणे आवश्यक आहे.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "व्हेरिएंट नवीन संदेश असले पाहिजेत: स्वागत प्रवाह नसावा आणि आधीच पाठवलेले नसावेत.",
+    "This test was already started.": "ही चाचणी आधीच सुरू झाली आहे.",
+    "Sending is paused (panic mode).": "पाठवणे थांबवले आहे (पॅनिक मोड).",
+    "The audience is too small for this test.": "या चाचणीसाठी प्रेक्षकवर्ग खूप लहान आहे.",
+    "Only a running test can send its winner.": "फक्त चालू असलेली चाचणीच तिचा विजेता पाठवू शकते.",
+    "There is no winner yet: choose a variant.": "अजून विजेता नाही: एक व्हेरिएंट निवडा.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "प्रेक्षकवर्गाच्या यादृच्छिक नमुन्यावर 2 ते 4 मोहीम संदेशांची तुलना करा (WhatsApp) आणि विजेता उर्वरित सर्वांना पाठवा. REST किंवा MCP द्वारे चाचण्या तयार करा, संदेश, नमुना आणि मेट्रिक निवडून.",
+    "Leading": "आघाडीवर",
+    "replies": "प्रतिसाद",
+    "The difference is statistically significant.": "फरक सांख्यिकीयदृष्ट्या महत्त्वपूर्ण आहे.",
+    "Start test": "चाचणी सुरू करा",
+    "Send the winner to the rest": "विजेता उर्वरितांना पाठवा",
+    "No A/B tests yet.": "अद्याप A/B चाचण्या नाहीत.",
+    "A/B tests": "A/B चाचण्या",
+    "Running": "सुरू आहे",
+    "Completed": "पूर्ण झाले"
 }

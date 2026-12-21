@@ -156,3 +156,7 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 ### 70. 多币种与汇率
 
 销售 > Currencies：设置账户基础货币和带日期的汇率。商机可使用其他货币（表单中的“Currency”字段）；`value` 始终为基础货币金额，因此报表、预测和目标不受影响；同时保存 `currency`、`original_value` 和 `fx_rate`。“Revalue”按最新汇率重算未结商机；成交/丢单时固定当天汇率。REST `/api/v1/currencies*`、`PUT /deals/{id}/currency` 及 6 个 MCP 工具。限制：汇率手动录入；更改基础货币不会换算现有金额；带明细的商机、订单和收款仍为基础货币。
+
+### 71. 营销消息 A/B 测试
+
+销售 > A/B tests：在受众的随机样本（WhatsApp）上比较 2–4 条营销消息，每人只收到一条。指标：送达、已读、回复（窗口内）或转化（14 天内成交）。显示领先者与显著性（z 检验，p<0.05，每个版本至少 30 条）。“Send the winner”把胜出消息发给样本之外的人，也可在窗口结束且差异显著时自动发送。REST `/api/v1/ab-tests*` 及 6 个 MCP 工具。限制：仅 WhatsApp。

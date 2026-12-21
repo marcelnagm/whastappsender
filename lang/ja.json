@@ -3185,5 +3185,22 @@
     "Rates": "レート",
     "No rates yet.": "まだレートがありません。",
     "Open deals in other currencies": "他の通貨の未完了の取引",
-    "Currencies": "通貨一覧"
+    "Currencies": "通貨一覧",
+    "Every variant must be one of your campaign messages.": "すべてのバリアントは、キャンペーンメッセージのいずれかである必要があります。",
+    "Variants must be new messages: not a welcome flow and not already sent.": "バリアントは新しいメッセージでなければなりません。ウェルカムフローでも、送信済みのものでも不可です。",
+    "This test was already started.": "このテストはすでに開始されています。",
+    "Sending is paused (panic mode).": "送信は一時停止中です（パニックモード）。",
+    "The audience is too small for this test.": "このテストには対象者が少なすぎます。",
+    "Only a running test can send its winner.": "実行中のテストだけが勝者を送信できます。",
+    "There is no winner yet: choose a variant.": "まだ勝者がいません。バリアントを選択してください。",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "対象者からランダムに抽出したサンプルで、2～4件のキャンペーンメッセージ（WhatsApp）を比較し、勝者をそれ以外の全員に送信します。REST または MCP でテストを作成し、メッセージ、サンプル、指標を選択します。",
+    "Leading": "リード中",
+    "replies": "返信",
+    "The difference is statistically significant.": "その差は統計的に有意です。",
+    "Start test": "テストを開始",
+    "Send the winner to the rest": "残りの全員に勝者を送信",
+    "No A/B tests yet.": "A/Bテストはまだありません。",
+    "A/B tests": "A/Bテスト",
+    "Running": "実行中",
+    "Completed": "完了"
 }

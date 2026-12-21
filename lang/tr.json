@@ -3185,5 +3185,22 @@
     "Rates": "Kurlar",
     "No rates yet.": "Henüz kur yok.",
     "Open deals in other currencies": "Diğer para birimlerindeki açık anlaşmalar",
-    "Currencies": "Para birimleri"
+    "Currencies": "Para birimleri",
+    "Every variant must be one of your campaign messages.": "Her varyant kampanya mesajlarınızdan biri olmalıdır.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "Varyantlar yeni mesajlar olmalıdır: karşılama akışı olmamalı ve daha önce gönderilmemiş olmalıdır.",
+    "This test was already started.": "Bu test zaten başlatıldı.",
+    "Sending is paused (panic mode).": "Gönderim duraklatıldı (panik modu).",
+    "The audience is too small for this test.": "Bu test için kitle çok küçük.",
+    "Only a running test can send its winner.": "Yalnızca çalışan bir test kazananını gönderebilir.",
+    "There is no winner yet: choose a variant.": "Henüz kazanan yok: bir varyant seçin.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "Kitlenin rastgele bir örneğinde 2 ila 4 kampanya mesajını karşılaştırın (WhatsApp) ve kazananı diğer herkese gönderin. Mesajları, örneği ve metriği seçerek REST veya MCP ile testler oluşturun.",
+    "Leading": "Önde",
+    "replies": "yanıt",
+    "The difference is statistically significant.": "Fark istatistiksel olarak anlamlıdır.",
+    "Start test": "Testi başlat",
+    "Send the winner to the rest": "Kazananı geri kalanlara gönder",
+    "No A/B tests yet.": "Henüz A/B testi yok.",
+    "A/B tests": "A/B testleri",
+    "Running": "Çalışıyor",
+    "Completed": "Tamamlandı"
 }

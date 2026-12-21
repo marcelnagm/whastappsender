@@ -3185,5 +3185,22 @@
     "Rates": "Ισοτιμίες",
     "No rates yet.": "Δεν υπάρχουν ακόμη ισοτιμίες.",
     "Open deals in other currencies": "Ανοιχτές συμφωνίες σε άλλα νομίσματα",
-    "Currencies": "Νομίσματα"
+    "Currencies": "Νομίσματα",
+    "Every variant must be one of your campaign messages.": "Κάθε παραλλαγή πρέπει να είναι ένα από τα μηνύματα της καμπάνιας σας.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "Οι παραλλαγές πρέπει να είναι νέα μηνύματα: όχι ροή καλωσορίσματος και όχι ήδη σταλμένα.",
+    "This test was already started.": "Αυτό το τεστ έχει ήδη ξεκινήσει.",
+    "Sending is paused (panic mode).": "Η αποστολή είναι σε παύση (λειτουργία έκτακτης ανάγκης).",
+    "The audience is too small for this test.": "Το κοινό είναι πολύ μικρό για αυτό το τεστ.",
+    "Only a running test can send its winner.": "Μόνο ένα τεστ που εκτελείται μπορεί να στείλει τον νικητή του.",
+    "There is no winner yet: choose a variant.": "Δεν υπάρχει ακόμη νικητής: επιλέξτε μια παραλλαγή.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "Συγκρίνετε από 2 έως 4 μηνύματα καμπάνιας σε τυχαίο δείγμα του κοινού (WhatsApp) και στείλτε τον νικητή στους υπόλοιπους. Δημιουργήστε τεστ μέσω REST ή MCP, επιλέγοντας τα μηνύματα, το δείγμα και τη μέτρηση.",
+    "Leading": "Προηγείται",
+    "replies": "απαντήσεις",
+    "The difference is statistically significant.": "Η διαφορά είναι στατιστικά σημαντική.",
+    "Start test": "Έναρξη τεστ",
+    "Send the winner to the rest": "Αποστολή του νικητή στους υπόλοιπους",
+    "No A/B tests yet.": "Δεν υπάρχουν ακόμη τεστ A/B.",
+    "A/B tests": "Τεστ A/B",
+    "Running": "Σε εξέλιξη",
+    "Completed": "Ολοκληρώθηκε"
 }

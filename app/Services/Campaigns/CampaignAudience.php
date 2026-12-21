@@ -44,6 +44,14 @@ class CampaignAudience
             $out['segment_id'] = (int) $in['segment_id'];
         }
 
+        // A/B test slices (set by AbTests only): one variant's sample, or everyone left out of the sample
+        if (!empty($in['ab']['test']) && !empty($in['ab']['item'])) {
+            $out['ab'] = ['test' => (int) $in['ab']['test'], 'item' => (int) $in['ab']['item']];
+        }
+        if (!empty($in['ab_rest'])) {
+            $out['ab_rest'] = (int) $in['ab_rest'];
+        }
+
         return $out;
     }
 
@@ -56,6 +64,13 @@ class CampaignAudience
         $q = Contact::query()->where('user_id', $userId)->withConsent($userId)->where(fn ($w) => $w->whereNull('ignore_me')->orWhere('ignore_me', 0));
 
         $q->where('status', $channel === 'whatsapp' ? 'ativo' : $channel);
+
+        if (!empty($a['ab'])) {
+            $q->whereIn('contacts.id', DB::table('ab_assignments')->where('ab_test_id', $a['ab']['test'])->where('item_id', $a['ab']['item'])->select('contact_id'));
+        }
+        if (!empty($a['ab_rest'])) {
+            $q->whereNotIn('contacts.id', DB::table('ab_assignments')->where('ab_test_id', $a['ab_rest'])->select('contact_id'));
+        }
 
         if (!empty($a['segment_id'])) {
             $seg = \App\Models\ContactSegment::where('user_id', $userId)->find($a['segment_id']);

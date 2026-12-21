@@ -3185,5 +3185,22 @@
     "Rates": "விகிதங்கள்",
     "No rates yet.": "இன்னும் விகிதங்கள் இல்லை.",
     "Open deals in other currencies": "பிற நாணயங்களில் திறந்த ஒப்பந்தங்கள்",
-    "Currencies": "நாணயங்கள்"
+    "Currencies": "நாணயங்கள்",
+    "Every variant must be one of your campaign messages.": "ஒவ்வொரு மாறுபாடும் உங்கள் பிரச்சார செய்திகளில் ஒன்றாக இருக்க வேண்டும்.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "மாறுபாடுகள் புதிய செய்திகளாக இருக்க வேண்டும்: வரவேற்பு ஓட்டமாகவோ ஏற்கனவே அனுப்பப்பட்டவையாகவோ இருக்கக்கூடாது.",
+    "This test was already started.": "இந்தச் சோதனை ஏற்கனவே தொடங்கப்பட்டுவிட்டது.",
+    "Sending is paused (panic mode).": "அனுப்புதல் இடைநிறுத்தப்பட்டுள்ளது (பீதி முறை).",
+    "The audience is too small for this test.": "இந்தச் சோதனைக்கு பார்வையாளர்கள் மிகக் குறைவாக உள்ளனர்.",
+    "Only a running test can send its winner.": "இயங்கும் சோதனை மட்டுமே அதன் வெற்றியாளரை அனுப்ப முடியும்.",
+    "There is no winner yet: choose a variant.": "இன்னும் வெற்றியாளர் இல்லை: ஒரு மாறுபாட்டைத் தேர்ந்தெடுக்கவும்.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "பார்வையாளர்களின் சீரற்ற மாதிரியில் 2 முதல் 4 பிரச்சார செய்திகளை ஒப்பிட்டு (WhatsApp), வெற்றியாளரை மற்ற அனைவருக்கும் அனுப்புங்கள். செய்திகள், மாதிரி, அளவீடு ஆகியவற்றைத் தேர்ந்தெடுத்து REST அல்லது MCP மூலம் சோதனைகளை உருவாக்குங்கள்.",
+    "Leading": "முன்னிலையில்",
+    "replies": "பதில்கள்",
+    "The difference is statistically significant.": "வேறுபாடு புள்ளியியல் ரீதியாக முக்கியமானது.",
+    "Start test": "சோதனையைத் தொடங்கு",
+    "Send the winner to the rest": "வெற்றியாளரை மற்றவர்களுக்கு அனுப்பு",
+    "No A/B tests yet.": "இன்னும் A/B சோதனைகள் இல்லை.",
+    "A/B tests": "A/B சோதனைகள்",
+    "Running": "இயங்குகிறது",
+    "Completed": "முடிந்தது"
 }

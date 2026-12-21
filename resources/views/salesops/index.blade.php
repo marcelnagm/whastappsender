@@ -86,6 +86,22 @@
       @empty<tr><td colspan="5" class="text-center text-muted py-4">{{ __('No orders yet.') }}</td></tr>@endforelse
     </tbody></table></div></div>
 
+  {{-- ============================== A/B TESTS ============================== --}}
+  @elseif ($tab === 'abtests')
+    <p class="text-muted small">{{ __('Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.') }}</p>
+    @forelse ($tests as $t)
+      <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <div class="d-flex justify-content-between flex-wrap gap-2"><strong>{{ $t['name'] }}</strong><span class="badge bg-secondary">{{ __(ucfirst($t['status'])) }}</span></div>
+        <div class="small text-muted mb-2">{{ __('Metric') }}: {{ $t['metric'] }} · {{ $t['sample_pct'] }}% · {{ $t['window_hours'] }}h</div>
+        @if (!empty($t['results']))
+          @foreach ($t['results']['variants'] as $v)<div class="d-flex justify-content-between small border-bottom py-1"><span>{{ $v['name'] }} @if ($t['results']['leader'] === $v['item_id'])<span class="badge bg-success">{{ __('Leading') }}</span>@endif</span><span>{{ $v['sent'] }} {{ __('sent') }} · {{ $v['replied'] }} {{ __('replies') }} · {{ $v['rate_pct'] ?? '—' }}%</span></div>@endforeach
+          @if ($t['results']['significant'])<div class="small text-success mt-1">{{ __('The difference is statistically significant.') }}</div>@endif
+        @endif
+        @if ($canSend && $t['status'] === 'draft')<form method="POST" action="{{ $f('ab.start') }}" class="mt-2">@csrf<input type="hidden" name="id" value="{{ $t['id'] }}"><button class="btn btn-primary btn-sm">{{ __('Start test') }}</button></form>@endif
+        @if ($canSend && $t['status'] === 'running')<div class="d-flex gap-2 mt-2"><form method="POST" action="{{ $f('ab.winner') }}">@csrf<input type="hidden" name="id" value="{{ $t['id'] }}"><button class="btn btn-success btn-sm">{{ __('Send the winner to the rest') }}</button></form><form method="POST" action="{{ $f('ab.cancel') }}">@csrf<input type="hidden" name="id" value="{{ $t['id'] }}"><button class="btn btn-outline-danger btn-sm">{{ __('Cancel') }}</button></form></div>@endif
+      </div></div>
+    @empty<div class="text-muted small">{{ __('No A/B tests yet.') }}</div>@endforelse
+
   {{-- ============================== CURRENCIES ============================== --}}
   @elseif ($tab === 'currencies')
     <p class="text-muted small">{{ __('Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.') }}</p>

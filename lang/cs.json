@@ -3185,5 +3185,22 @@
     "Rates": "Kurzy",
     "No rates yet.": "Zatím žádné kurzy.",
     "Open deals in other currencies": "Otevřené obchody v jiných měnách",
-    "Currencies": "Měny"
+    "Currencies": "Měny",
+    "Every variant must be one of your campaign messages.": "Každá varianta musí být jednou z vašich kampaňových zpráv.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "Varianty musí být nové zprávy: ne uvítací tok a ne již odeslané.",
+    "This test was already started.": "Tento test už byl spuštěn.",
+    "Sending is paused (panic mode).": "Odesílání je pozastaveno (režim nouze).",
+    "The audience is too small for this test.": "Publikum je pro tento test příliš malé.",
+    "Only a running test can send its winner.": "Vítěze může odeslat pouze běžící test.",
+    "There is no winner yet: choose a variant.": "Vítěz zatím není: vyberte variantu.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "Porovnejte 2 až 4 kampaňové zprávy na náhodném vzorku publika (WhatsApp) a vítěznou odešlete ostatním. Vytvářejte testy přes REST nebo MCP a vyberte zprávy, vzorek i metriku.",
+    "Leading": "Vede",
+    "replies": "odpovědi",
+    "The difference is statistically significant.": "Rozdíl je statisticky významný.",
+    "Start test": "Spustit test",
+    "Send the winner to the rest": "Odeslat vítěze ostatním",
+    "No A/B tests yet.": "Zatím žádné A/B testy.",
+    "A/B tests": "A/B testy",
+    "Running": "Probíhá",
+    "Completed": "Dokončeno"
 }

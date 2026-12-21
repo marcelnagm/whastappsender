@@ -3185,5 +3185,22 @@
     "Rates": "Kurs",
     "No rates yet.": "Belum ada kurs.",
     "Open deals in other currencies": "Kesepakatan terbuka dalam mata uang lain",
-    "Currencies": "Daftar mata uang"
+    "Currencies": "Daftar mata uang",
+    "Every variant must be one of your campaign messages.": "Setiap varian harus berupa salah satu pesan kampanye Anda.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "Varian harus berupa pesan baru: bukan alur sambutan dan belum pernah dikirim.",
+    "This test was already started.": "Pengujian ini sudah dimulai.",
+    "Sending is paused (panic mode).": "Pengiriman dijeda (mode panik).",
+    "The audience is too small for this test.": "Audiens terlalu kecil untuk pengujian ini.",
+    "Only a running test can send its winner.": "Hanya pengujian yang sedang berjalan yang dapat mengirim pemenangnya.",
+    "There is no winner yet: choose a variant.": "Belum ada pemenang: pilih varian.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "Bandingkan 2 sampai 4 pesan kampanye pada sampel acak audiens (WhatsApp) dan kirim pemenang ke semua yang lain. Buat pengujian melalui REST atau MCP dengan memilih pesan, sampel, dan metrik.",
+    "Leading": "Unggul",
+    "replies": "balasan",
+    "The difference is statistically significant.": "Selisihnya signifikan secara statistik.",
+    "Start test": "Mulai pengujian",
+    "Send the winner to the rest": "Kirim pemenang ke sisanya",
+    "No A/B tests yet.": "Belum ada pengujian A/B.",
+    "A/B tests": "Pengujian A/B",
+    "Running": "Berjalan",
+    "Completed": "Selesai"
 }

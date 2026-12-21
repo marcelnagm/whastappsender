@@ -3185,5 +3185,22 @@
     "Rates": "Курси",
     "No rates yet.": "Курсів ще немає.",
     "Open deals in other currencies": "Відкриті угоди в інших валютах",
-    "Currencies": "Валюти"
+    "Currencies": "Валюти",
+    "Every variant must be one of your campaign messages.": "Кожен варіант має бути одним із ваших повідомлень кампанії.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "Варіанти мають бути новими повідомленнями: не привітальним сценарієм і не тими, що вже надіслано.",
+    "This test was already started.": "Цей тест вже запущено.",
+    "Sending is paused (panic mode).": "Надсилання призупинено (режим паніки).",
+    "The audience is too small for this test.": "Аудиторія занадто мала для цього тесту.",
+    "Only a running test can send its winner.": "Переможця може надіслати лише тест, що виконується.",
+    "There is no winner yet: choose a variant.": "Переможця ще немає: оберіть варіант.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "Порівняйте від 2 до 4 повідомлень кампанії на випадковій вибірці аудиторії (WhatsApp) і надішліть переможця всім іншим. Створюйте тести через REST або MCP, обираючи повідомлення, вибірку та метрику.",
+    "Leading": "Лідирує",
+    "replies": "відповіді",
+    "The difference is statistically significant.": "Різниця статистично значуща.",
+    "Start test": "Запустити тест",
+    "Send the winner to the rest": "Надіслати переможця решті",
+    "No A/B tests yet.": "Ще немає A/B тестів.",
+    "A/B tests": "A/B тести",
+    "Running": "Виконується",
+    "Completed": "Завершено"
 }

@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\PortalController as PO;
 use App\Http\Controllers\Api\ReferralController as RF;
 use App\Http\Controllers\Api\CouponController as CP;
 use App\Http\Controllers\Api\CallsController as CL;
+use App\Http\Controllers\Api\AbTestsController as AB;
 use App\Http\Controllers\Api\CurrencyController as CY;
 use App\Http\Controllers\Api\ReceivablesController as RC;
 use App\Http\Controllers\Api\ErpController as E;
@@ -34,6 +35,7 @@ class SalesOpsPageController extends Controller
         'tickets' => ['deals', 'Support tickets', 'bi-life-preserver'],
         'orders' => ['deals', 'Orders and catalog', 'bi-bag'],
         'payments' => ['deals', 'Payments (Pix/boleto)', 'bi-qr-code'],
+        'abtests' => ['campaigns.view', 'A/B tests', 'bi-shuffle'],
         'currencies' => ['deals', 'Currencies', 'bi-currency-exchange'],
         'calls' => ['contacts.view', 'Phone calls', 'bi-telephone'],
         'coupons' => ['automations', 'Discount coupons', 'bi-ticket-perforated'],
@@ -85,6 +87,9 @@ class SalesOpsPageController extends Controller
         'payacct.disconnect' => ['automations', RC::class, 'disconnect', []],
         'order.update' => ['deals', CT::class, 'updateOrder', ['order']],
         'catalog.update' => ['automations', CT::class, 'updateSettings', []],
+        'ab.start' => ['campaigns.send', AB::class, 'start', ['id']],
+        'ab.winner' => ['campaigns.send', AB::class, 'winner', ['id']],
+        'ab.cancel' => ['campaigns.send', AB::class, 'cancel', ['id']],
         'fx.base' => ['automations', CY::class, 'setBase', []],
         'fx.rate' => ['automations', CY::class, 'setRate', []],
         'fx.revalue' => ['automations', CY::class, 'revalue', []],
@@ -130,6 +135,10 @@ class SalesOpsPageController extends Controller
                 break;
             case 'orders':
                 $d += ['orders' => $get(CT::class, 'orders', [])['orders'] ?? [], 'catalog' => $this->allowed('automations') ? $get(CT::class, 'settings') : null];
+                break;
+            case 'abtests':
+                $svc = app(\App\Services\Campaigns\AbTests::class);
+                $d += ['tests' => \App\Models\AbTest::where('user_id', \Illuminate\Support\Facades\Auth::id())->orderByDesc('id')->limit(50)->get()->map(fn ($t) => $svc->present($t))->all(), 'canSend' => $this->allowed('campaigns.send')];
                 break;
             case 'currencies':
                 $d += ['fx' => $get(CY::class, 'show', []), 'canConfig' => $this->allowed('automations')];

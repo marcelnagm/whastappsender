@@ -3185,5 +3185,22 @@
     "Rates": "Cursuri",
     "No rates yet.": "Nu există cursuri încă.",
     "Open deals in other currencies": "Tranzacții deschise în alte monede",
-    "Currencies": "Monede"
+    "Currencies": "Monede",
+    "Every variant must be one of your campaign messages.": "Fiecare variantă trebuie să fie unul dintre mesajele tale de campanie.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "Variantele trebuie să fie mesaje noi: nu un flux de bun venit și nu deja trimise.",
+    "This test was already started.": "Acest test a fost deja pornit.",
+    "Sending is paused (panic mode).": "Trimiterea este suspendată (mod de urgență).",
+    "The audience is too small for this test.": "Audiența este prea mică pentru acest test.",
+    "Only a running test can send its winner.": "Doar un test în desfășurare poate trimite câștigătorul.",
+    "There is no winner yet: choose a variant.": "Încă nu există un câștigător: alege o variantă.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "Compară între 2 și 4 mesaje de campanie pe un eșantion aleatoriu al audienței (WhatsApp) și trimite câștigătorul tuturor celorlalți. Creează teste prin REST sau MCP, alegând mesajele, eșantionul și metrica.",
+    "Leading": "În frunte",
+    "replies": "răspunsuri",
+    "The difference is statistically significant.": "Diferența este semnificativă din punct de vedere statistic.",
+    "Start test": "Pornește testul",
+    "Send the winner to the rest": "Trimite câștigătorul restului",
+    "No A/B tests yet.": "Încă nu există teste A/B.",
+    "A/B tests": "Teste A/B",
+    "Running": "În desfășurare",
+    "Completed": "Finalizat"
 }

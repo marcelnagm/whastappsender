@@ -165,3 +165,7 @@ Equipe > Access profiles: além dos 6 papéis prontos, o dono cria perfis com as
 ### 70. Multimoeda e câmbio
 
 Vendas > Currencies: moeda-base da conta e taxas de câmbio com data. O negócio pode ter outra moeda (campo "Currency" no formulário); o `value` continua na moeda-base, então relatórios, previsão e metas seguem corretos; guarda `currency`, `original_value` e `fx_rate`. "Revalue" recalcula negócios abertos; ao ganhar/perder, a taxa do dia fica fixa. REST `/api/v1/currencies*`, `PUT /deals/{id}/currency` e 6 ferramentas MCP. Limites: taxas manuais; trocar a moeda-base não converte valores; negócios com itens, pedidos e cobranças ficam na moeda-base.
+
+### 71. Testes A/B de mensagens de campanha
+
+Vendas > A/B tests: compara 2 a 4 mensagens de campanha numa amostra aleatória do público (WhatsApp), cada pessoa recebe uma só. Métrica: entregue, lida, resposta (na janela) ou conversão (negócio ganho em 14 dias). Mostra líder e significância (z-test, p<0,05, ≥30 envios por variante). "Send the winner" envia a vencedora a quem ficou fora da amostra, ou automático quando a janela acaba e a diferença é significativa. REST `/api/v1/ab-tests*` e 6 ferramentas MCP. Limite: só WhatsApp.

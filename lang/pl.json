@@ -3185,5 +3185,22 @@
     "Rates": "Kursy",
     "No rates yet.": "Brak kursów.",
     "Open deals in other currencies": "Otwarte transakcje w innych walutach",
-    "Currencies": "Waluty"
+    "Currencies": "Waluty",
+    "Every variant must be one of your campaign messages.": "Każdy wariant musi być jedną z Twoich wiadomości kampanii.",
+    "Variants must be new messages: not a welcome flow and not already sent.": "Warianty muszą być nowymi wiadomościami: nie przepływem powitalnym i nie wysłanymi wcześniej.",
+    "This test was already started.": "Ten test został już uruchomiony.",
+    "Sending is paused (panic mode).": "Wysyłka jest wstrzymana (tryb awaryjny).",
+    "The audience is too small for this test.": "Grupa odbiorców jest za mała dla tego testu.",
+    "Only a running test can send its winner.": "Tylko trwający test może wysłać wygrywający wariant.",
+    "There is no winner yet: choose a variant.": "Nie ma jeszcze zwycięzcy: wybierz wariant.",
+    "Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.": "Porównaj od 2 do 4 wiadomości kampanii na losowej próbce odbiorców (WhatsApp) i wyślij zwycięzcę wszystkim pozostałym. Twórz testy przez REST lub MCP, wybierając wiadomości, próbkę i metrykę.",
+    "Leading": "Prowadzi",
+    "replies": "odpowiedzi",
+    "The difference is statistically significant.": "Różnica jest istotna statystycznie.",
+    "Start test": "Uruchom test",
+    "Send the winner to the rest": "Wyślij zwycięzcę do pozostałych",
+    "No A/B tests yet.": "Brak testów A/B.",
+    "A/B tests": "Testy A/B",
+    "Running": "W toku",
+    "Completed": "Zakończony"
 }
