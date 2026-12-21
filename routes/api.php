@@ -104,6 +104,13 @@ Route::prefix('v1')->group(function () {
         Route::post('/contacts/{contact}/consent', [\App\Http\Controllers\Api\PrivacyController::class, 'recordConsent'])->whereNumber('contact');
         Route::get('/contacts/{contact}/data', [\App\Http\Controllers\Api\PrivacyController::class, 'export'])->whereNumber('contact');
         Route::post('/contacts/{contact}/erase', [\App\Http\Controllers\Api\PrivacyController::class, 'erase'])->whereNumber('contact');
+        Route::get('/currencies', [\App\Http\Controllers\Api\CurrencyController::class, 'show']);
+        Route::put('/currencies/base', [\App\Http\Controllers\Api\CurrencyController::class, 'setBase']);
+        Route::post('/currencies/rates', [\App\Http\Controllers\Api\CurrencyController::class, 'setRate']);
+        Route::get('/currencies/rates/{currency}', [\App\Http\Controllers\Api\CurrencyController::class, 'history'])->where('currency', '[A-Za-z]{3}');
+        Route::get('/currencies/convert', [\App\Http\Controllers\Api\CurrencyController::class, 'convert']);
+        Route::post('/currencies/revalue', [\App\Http\Controllers\Api\CurrencyController::class, 'revalue']);
+        Route::put('/deals/{deal}/currency', [\App\Http\Controllers\Api\CurrencyController::class, 'dealCurrency'])->whereNumber('deal');
         Route::get('/telephony', [\App\Http\Controllers\Api\CallsController::class, 'settings']);
         Route::put('/telephony', [\App\Http\Controllers\Api\CallsController::class, 'updateSettings']);
         Route::get('/calls', [\App\Http\Controllers\Api\CallsController::class, 'index']);

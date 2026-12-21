@@ -3169,5 +3169,21 @@
     "Access profiles": "एक्सेस प्रोफ़ाइल",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "आप जो सटीक अनुमतियाँ चुनते हैं, उनके साथ अपनी प्रोफ़ाइल बनाएँ, फिर उन्हें ऊपर दिए गए टीम के सदस्यों को दें।",
     "Members": "सदस्य",
-    "Profile name": "प्रोफ़ाइल का नाम"
+    "Profile name": "प्रोफ़ाइल का नाम",
+    "Use a 3-letter currency code, such as USD.": "3 अक्षरों वाला मुद्रा कोड उपयोग करें, जैसे USD।",
+    "The base currency always has rate 1.": "आधार मुद्रा की दर हमेशा 1 होती है।",
+    "The rate must be greater than zero.": "दर शून्य से अधिक होनी चाहिए।",
+    "A deal with items is priced in the base currency.": "आइटम वाले सौदे का मूल्य आधार मुद्रा में तय होता है।",
+    "No exchange rate for :c yet. Add one first.": ":c के लिए अभी कोई विनिमय दर नहीं है। पहले एक जोड़ें।",
+    "No exchange rate for this currency yet. Add one first.": "इस मुद्रा के लिए अभी कोई विनिमय दर नहीं है। पहले एक जोड़ें।",
+    "Currency": "मुद्रा",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "रिपोर्ट, पूर्वानुमान और लक्ष्य हमेशा आधार मुद्रा में जुड़ते हैं। किसी अन्य मुद्रा के सौदे की राशि अपनी ही रहती है और उस दिन की दर से परिवर्तित होती है; बंद हो चुके सौदे उस दिन की दर रखते हैं जब वे बंद हुए थे।",
+    "Base currency": "आधार मुद्रा",
+    "Rate (base per 1 unit)": "दर (प्रति 1 इकाई आधार)",
+    "Set rate": "दर सेट करें",
+    "Revalue open deals at the latest rates": "खुले सौदों का नवीनतम दरों पर पुनर्मूल्यांकन करें",
+    "Rates": "दरें",
+    "No rates yet.": "अभी कोई दर नहीं है।",
+    "Open deals in other currencies": "अन्य मुद्राओं के खुले सौदे",
+    "Currencies": "मुद्राएँ"
 }

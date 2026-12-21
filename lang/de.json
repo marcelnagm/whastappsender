@@ -3169,5 +3169,21 @@
     "Access profiles": "Zugriffsprofile",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Erstellen Sie eigene Profile mit genau den Berechtigungen Ihrer Wahl und weisen Sie diese anschließend den oben genannten Teammitgliedern zu.",
     "Members": "Mitglieder",
-    "Profile name": "Profilname"
+    "Profile name": "Profilname",
+    "Use a 3-letter currency code, such as USD.": "Verwenden Sie einen 3-stelligen Währungscode, z. B. USD.",
+    "The base currency always has rate 1.": "Die Basiswährung hat immer den Kurs 1.",
+    "The rate must be greater than zero.": "Der Kurs muss größer als null sein.",
+    "A deal with items is priced in the base currency.": "Ein Geschäft mit Positionen wird in der Basiswährung bepreist.",
+    "No exchange rate for :c yet. Add one first.": "Für :c gibt es noch keinen Wechselkurs. Bitte zuerst einen hinzufügen.",
+    "No exchange rate for this currency yet. Add one first.": "Für diese Währung gibt es noch keinen Wechselkurs. Bitte zuerst einen hinzufügen.",
+    "Currency": "Währung",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Berichte, Prognosen und Ziele werden immer in der Basiswährung addiert. Ein Geschäft in einer anderen Währung behält seinen eigenen Betrag und wird mit dem Tageskurs umgerechnet; abgeschlossene Geschäfte behalten den Kurs des Tages, an dem sie abgeschlossen wurden.",
+    "Base currency": "Basiswährung",
+    "Rate (base per 1 unit)": "Kurs (Basis pro 1 Einheit)",
+    "Set rate": "Kurs festlegen",
+    "Revalue open deals at the latest rates": "Offene Geschäfte zu den neuesten Kursen neu bewerten",
+    "Rates": "Kurse",
+    "No rates yet.": "Noch keine Kurse.",
+    "Open deals in other currencies": "Offene Geschäfte in anderen Währungen",
+    "Currencies": "Währungen"
 }

@@ -3169,5 +3169,21 @@
     "Access profiles": "Профілі доступу",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Створюйте власні профілі з точно обраними дозволами, а потім призначайте їх учасникам команди вище.",
     "Members": "Учасники",
-    "Profile name": "Назва профілю"
+    "Profile name": "Назва профілю",
+    "Use a 3-letter currency code, such as USD.": "Використовуйте 3-літерний код валюти, наприклад USD.",
+    "The base currency always has rate 1.": "Базова валюта завжди має курс 1.",
+    "The rate must be greater than zero.": "Курс має бути більшим за нуль.",
+    "A deal with items is priced in the base currency.": "Угода з товарами оцінюється в базовій валюті.",
+    "No exchange rate for :c yet. Add one first.": "Для :c ще немає обмінного курсу. Спершу додайте його.",
+    "No exchange rate for this currency yet. Add one first.": "Для цієї валюти ще немає обмінного курсу. Спершу додайте його.",
+    "Currency": "Валюта",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Звіти, прогнози та цілі завжди підсумовуються в базовій валюті. Угода в іншій валюті зберігає власну суму і конвертується за курсом дня; закриті угоди зберігають курс дня закриття.",
+    "Base currency": "Базова валюта",
+    "Rate (base per 1 unit)": "Курс (базових одиниць за 1 одиницю)",
+    "Set rate": "Встановити курс",
+    "Revalue open deals at the latest rates": "Переоцінити відкриті угоди за останніми курсами",
+    "Rates": "Курси",
+    "No rates yet.": "Курсів ще немає.",
+    "Open deals in other currencies": "Відкриті угоди в інших валютах",
+    "Currencies": "Валюти"
 }

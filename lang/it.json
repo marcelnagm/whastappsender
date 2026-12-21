@@ -3161,5 +3161,21 @@
     "Access profiles": "Profili di accesso",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Crea i tuoi profili con esattamente i permessi che scegli, poi assegnali ai membri del team sopra.",
     "Members": "Membri",
-    "Profile name": "Nome profilo"
+    "Profile name": "Nome profilo",
+    "Use a 3-letter currency code, such as USD.": "Usa un codice valuta di 3 lettere, ad esempio USD.",
+    "The base currency always has rate 1.": "La valuta di base ha sempre tasso 1.",
+    "The rate must be greater than zero.": "Il tasso deve essere maggiore di zero.",
+    "A deal with items is priced in the base currency.": "Una trattativa con articoli è prezzata nella valuta di base.",
+    "No exchange rate for :c yet. Add one first.": "Nessun tasso di cambio per :c. Aggiungine prima uno.",
+    "No exchange rate for this currency yet. Add one first.": "Nessun tasso di cambio per questa valuta. Aggiungine prima uno.",
+    "Currency": "Valuta",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Report, previsioni e obiettivi sono sempre sommati nella valuta di base. Una trattativa in un'altra valuta mantiene il proprio importo e viene convertita con il tasso del giorno; le trattative chiuse mantengono il tasso del giorno in cui sono state chiuse.",
+    "Base currency": "Valuta di base",
+    "Rate (base per 1 unit)": "Tasso (di base per 1 unità)",
+    "Set rate": "Imposta tasso",
+    "Revalue open deals at the latest rates": "Rivaluta le trattative aperte ai tassi più recenti",
+    "Rates": "Tassi",
+    "No rates yet.": "Nessun tasso ancora.",
+    "Open deals in other currencies": "Trattative aperte in altre valute",
+    "Currencies": "Valute"
 }

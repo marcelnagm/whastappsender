@@ -3169,5 +3169,21 @@
     "Access profiles": "Toegangsprofielen",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Maak je eigen profielen met precies de rechten die je kiest en wijs ze daarna toe aan de teamleden hierboven.",
     "Members": "Leden",
-    "Profile name": "Profielnaam"
+    "Profile name": "Profielnaam",
+    "Use a 3-letter currency code, such as USD.": "Gebruik een valutacode van 3 letters, zoals USD.",
+    "The base currency always has rate 1.": "De basisvaluta heeft altijd koers 1.",
+    "The rate must be greater than zero.": "De koers moet groter zijn dan nul.",
+    "A deal with items is priced in the base currency.": "Een deal met artikelen wordt geprijsd in de basisvaluta.",
+    "No exchange rate for :c yet. Add one first.": "Nog geen wisselkoers voor :c. Voeg eerst een koers toe.",
+    "No exchange rate for this currency yet. Add one first.": "Nog geen wisselkoers voor deze valuta. Voeg eerst een koers toe.",
+    "Currency": "Valuta",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Rapporten, prognoses en doelen tellen altijd op in de basisvaluta. Een deal in een andere valuta behoudt zijn eigen bedrag en wordt omgerekend met de koers van die dag; gesloten deals behouden de koers van de dag waarop ze gesloten zijn.",
+    "Base currency": "Basisvaluta",
+    "Rate (base per 1 unit)": "Koers (basis per 1 eenheid)",
+    "Set rate": "Koers instellen",
+    "Revalue open deals at the latest rates": "Open deals herwaarderen tegen de laatste koersen",
+    "Rates": "Koersen",
+    "No rates yet.": "Nog geen koersen.",
+    "Open deals in other currencies": "Open deals in andere valuta's",
+    "Currencies": "Valuta's"
 }

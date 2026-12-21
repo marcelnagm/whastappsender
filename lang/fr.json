@@ -3169,5 +3169,21 @@
     "Access profiles": "Profils d'accès",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Créez vos propres profils avec les autorisations exactes de votre choix, puis attribuez-les aux membres de l'équipe ci-dessus.",
     "Members": "Membres",
-    "Profile name": "Nom du profil"
+    "Profile name": "Nom du profil",
+    "Use a 3-letter currency code, such as USD.": "Utilisez un code de devise à 3 lettres, par exemple USD.",
+    "The base currency always has rate 1.": "La devise de base a toujours un taux de 1.",
+    "The rate must be greater than zero.": "Le taux doit être supérieur à zéro.",
+    "A deal with items is priced in the base currency.": "Une affaire avec des articles est facturée dans la devise de base.",
+    "No exchange rate for :c yet. Add one first.": "Aucun taux de change pour :c pour l'instant. Ajoutez-en un d'abord.",
+    "No exchange rate for this currency yet. Add one first.": "Aucun taux de change pour cette devise pour l'instant. Ajoutez-en un d'abord.",
+    "Currency": "Devise",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Les rapports, prévisions et objectifs sont toujours additionnés dans la devise de base. Une affaire dans une autre devise conserve son propre montant et est convertie au taux du jour ; les affaires clôturées conservent le taux du jour de leur clôture.",
+    "Base currency": "Devise de base",
+    "Rate (base per 1 unit)": "Taux (base pour 1 unité)",
+    "Set rate": "Définir le taux",
+    "Revalue open deals at the latest rates": "Réévaluer les affaires en cours aux derniers taux",
+    "Rates": "Taux",
+    "No rates yet.": "Aucun taux pour le moment.",
+    "Open deals in other currencies": "Affaires en cours dans d'autres devises",
+    "Currencies": "Devises"
 }

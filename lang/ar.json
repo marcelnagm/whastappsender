@@ -3169,5 +3169,21 @@
     "Access profiles": "ملفات الوصول الشخصية",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "أنشئ ملفاتك الشخصية بالصلاحيات الدقيقة التي تختارها، ثم امنحها لأعضاء الفريق أعلاه.",
     "Members": "الأعضاء",
-    "Profile name": "اسم الملف الشخصي"
+    "Profile name": "اسم الملف الشخصي",
+    "Use a 3-letter currency code, such as USD.": "استخدم رمز عملة مكوناً من 3 أحرف، مثل USD.",
+    "The base currency always has rate 1.": "لعملة الأساس دائماً سعر صرف يساوي 1.",
+    "The rate must be greater than zero.": "يجب أن يكون سعر الصرف أكبر من صفر.",
+    "A deal with items is priced in the base currency.": "تُسعَّر الصفقة التي تتضمن بنوداً بعملة الأساس.",
+    "No exchange rate for :c yet. Add one first.": "لا يوجد سعر صرف لـ :c بعد. أضف سعراً أولاً.",
+    "No exchange rate for this currency yet. Add one first.": "لا يوجد سعر صرف لهذه العملة بعد. أضف سعراً أولاً.",
+    "Currency": "العملة",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "تُجمع التقارير والتوقعات والأهداف دائماً بعملة الأساس. تحتفظ الصفقة بعملة أخرى بمبلغها الخاص وتُحوَّل بسعر اليوم، وتحتفظ الصفقات المغلقة بسعر اليوم الذي أُغلقت فيه.",
+    "Base currency": "عملة الأساس",
+    "Rate (base per 1 unit)": "السعر (وحدات الأساس لكل وحدة 1)",
+    "Set rate": "تعيين السعر",
+    "Revalue open deals at the latest rates": "إعادة تقييم الصفقات المفتوحة بأحدث الأسعار",
+    "Rates": "الأسعار",
+    "No rates yet.": "لا توجد أسعار بعد.",
+    "Open deals in other currencies": "الصفقات المفتوحة بعملات أخرى",
+    "Currencies": "العملات"
 }

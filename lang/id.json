@@ -3169,5 +3169,21 @@
     "Access profiles": "Profil akses",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Buat profil Anda sendiri dengan izin yang tepat sesuai pilihan Anda, lalu berikan kepada anggota tim di atas.",
     "Members": "Anggota",
-    "Profile name": "Nama profil"
+    "Profile name": "Nama profil",
+    "Use a 3-letter currency code, such as USD.": "Gunakan kode mata uang 3 huruf, seperti USD.",
+    "The base currency always has rate 1.": "Mata uang dasar selalu memiliki kurs 1.",
+    "The rate must be greater than zero.": "Kurs harus lebih besar dari nol.",
+    "A deal with items is priced in the base currency.": "Kesepakatan dengan item dihargai dalam mata uang dasar.",
+    "No exchange rate for :c yet. Add one first.": "Belum ada kurs untuk :c. Tambahkan dulu.",
+    "No exchange rate for this currency yet. Add one first.": "Belum ada kurs untuk mata uang ini. Tambahkan dulu.",
+    "Currency": "Mata uang",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Laporan, perkiraan, dan target selalu dijumlahkan dalam mata uang dasar. Kesepakatan dalam mata uang lain tetap menggunakan jumlahnya sendiri dan dikonversi dengan kurs hari ini; kesepakatan yang sudah ditutup menggunakan kurs pada hari penutupannya.",
+    "Base currency": "Mata uang dasar",
+    "Rate (base per 1 unit)": "Kurs (dasar per 1 unit)",
+    "Set rate": "Atur kurs",
+    "Revalue open deals at the latest rates": "Nilai ulang kesepakatan terbuka dengan kurs terbaru",
+    "Rates": "Kurs",
+    "No rates yet.": "Belum ada kurs.",
+    "Open deals in other currencies": "Kesepakatan terbuka dalam mata uang lain",
+    "Currencies": "Daftar mata uang"
 }

@@ -3169,5 +3169,21 @@
     "Access profiles": "Hozzáférési profilok",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Hozzon létre saját profilokat a kiválasztott pontos jogosultságokkal, majd rendelje őket a fenti csapattagokhoz.",
     "Members": "Tagok",
-    "Profile name": "Profilnév"
+    "Profile name": "Profilnév",
+    "Use a 3-letter currency code, such as USD.": "Használjon 3 betűs pénznemkódot, például USD-t.",
+    "The base currency always has rate 1.": "Az alapvaluta árfolyama mindig 1.",
+    "The rate must be greater than zero.": "Az árfolyamnak nullánál nagyobbnak kell lennie.",
+    "A deal with items is priced in the base currency.": "A tételeket tartalmazó üzlet árát az alapvalutában adjuk meg.",
+    "No exchange rate for :c yet. Add one first.": "A(z) :c-hez még nincs árfolyam. Először adjon hozzá egyet.",
+    "No exchange rate for this currency yet. Add one first.": "Ehhez a pénznemhez még nincs árfolyam. Először adjon hozzá egyet.",
+    "Currency": "Pénznem",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "A jelentések, az előrejelzés és a célok mindig az alapvalutában adódnak össze. Más pénznemben lévő üzlet megtartja saját összegét, és a napi árfolyammal váltjuk át; a lezárt üzletek a lezárásuk napi árfolyamát tartják meg.",
+    "Base currency": "Alapvaluta",
+    "Rate (base per 1 unit)": "Árfolyam (alapvaluta 1 egységre)",
+    "Set rate": "Árfolyam beállítása",
+    "Revalue open deals at the latest rates": "Nyitott üzletek újraértékelése a legfrissebb árfolyamokon",
+    "Rates": "Árfolyamok",
+    "No rates yet.": "Még nincs árfolyam.",
+    "Open deals in other currencies": "Nyitott üzletek más pénznemekben",
+    "Currencies": "Pénznemek"
 }

@@ -3169,5 +3169,21 @@
     "Access profiles": "Profiluri de acces",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Creați propriile profiluri cu permisiunile exacte alese de dumneavoastră, apoi atribuiți-le membrilor echipei de mai sus.",
     "Members": "Membri",
-    "Profile name": "Nume profil"
+    "Profile name": "Nume profil",
+    "Use a 3-letter currency code, such as USD.": "Folosiți un cod de monedă din 3 litere, de exemplu USD.",
+    "The base currency always has rate 1.": "Moneda de bază are întotdeauna cursul 1.",
+    "The rate must be greater than zero.": "Cursul trebuie să fie mai mare decât zero.",
+    "A deal with items is priced in the base currency.": "O tranzacție cu produse este prețuită în moneda de bază.",
+    "No exchange rate for :c yet. Add one first.": "Nu există încă un curs de schimb pentru :c. Adăugați mai întâi unul.",
+    "No exchange rate for this currency yet. Add one first.": "Nu există încă un curs de schimb pentru această monedă. Adăugați mai întâi unul.",
+    "Currency": "Monedă",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Rapoartele, prognoza și obiectivele se adună întotdeauna în moneda de bază. O tranzacție în altă monedă își păstrează propria sumă și se convertește cu cursul zilei; tranzacțiile închise păstrează cursul din ziua închiderii.",
+    "Base currency": "Moneda de bază",
+    "Rate (base per 1 unit)": "Curs (de bază pentru 1 unitate)",
+    "Set rate": "Setați cursul",
+    "Revalue open deals at the latest rates": "Reevaluați tranzacțiile deschise la cursurile cele mai recente",
+    "Rates": "Cursuri",
+    "No rates yet.": "Nu există cursuri încă.",
+    "Open deals in other currencies": "Tranzacții deschise în alte monede",
+    "Currencies": "Monede"
 }

@@ -86,6 +86,31 @@
       @empty<tr><td colspan="5" class="text-center text-muted py-4">{{ __('No orders yet.') }}</td></tr>@endforelse
     </tbody></table></div></div>
 
+  {{-- ============================== CURRENCIES ============================== --}}
+  @elseif ($tab === 'currencies')
+    <p class="text-muted small">{{ __('Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.') }}</p>
+    @if ($canConfig)
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body row g-2">
+      <form method="POST" action="{{ $f('fx.base') }}" class="col-md-4 d-flex gap-2 align-items-end">@csrf
+        <div><label class="form-label small">{{ __('Base currency') }}</label><input name="base" maxlength="3" class="form-control text-uppercase" value="{{ $fx['base'] }}" required></div>
+        <button class="btn btn-outline-primary btn-sm">{{ __('Save') }}</button></form>
+      <form method="POST" action="{{ $f('fx.rate') }}" class="col-md-8 d-flex gap-2 align-items-end flex-wrap">@csrf
+        <div><label class="form-label small">{{ __('Currency') }}</label><input name="currency" maxlength="3" class="form-control text-uppercase" placeholder="USD" required></div>
+        <div><label class="form-label small">{{ __('Rate (base per 1 unit)') }}</label><input name="rate" type="number" step="0.00000001" min="0.00000001" class="form-control" required></div>
+        <div><label class="form-label small">{{ __('From') }}</label><input name="effective_on" type="date" class="form-control"></div>
+        <button class="btn btn-primary btn-sm">{{ __('Set rate') }}</button></form>
+      <form method="POST" action="{{ $f('fx.revalue') }}" class="col-12">@csrf<button class="btn btn-outline-secondary btn-sm">{{ __('Revalue open deals at the latest rates') }}</button></form>
+    </div></div>
+    @endif
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+      <h2 class="h6 fw-bold">{{ __('Rates') }}</h2>
+      @forelse ($fx['rates'] as $r)<div class="d-flex justify-content-between small border-bottom py-1"><span>1 {{ $r['currency'] }} = {{ $r['rate'] }} {{ $fx['base'] }}</span><span class="text-muted">{{ $r['effective_on'] }}</span></div>@empty<div class="text-muted small">{{ __('No rates yet.') }}</div>@endforelse
+    </div></div>
+    <div class="card border-0 shadow-sm"><div class="card-body">
+      <h2 class="h6 fw-bold">{{ __('Open deals in other currencies') }}</h2>
+      @forelse ($fx['open_by_currency'] as $r)<div class="d-flex justify-content-between small border-bottom py-1"><span>{{ $r['currency'] }} {{ number_format($r['original'], 2) }} · {{ $r['deals'] }}</span><span>≈ {{ $fx['base'] }} {{ number_format($r['in_base'], 2) }}</span></div>@empty<div class="text-muted small">—</div>@endforelse
+    </div></div>
+
   {{-- ============================== CALLS ============================== --}}
   @elseif ($tab === 'calls')
     <p class="text-muted small">{{ __('Calls from your phone provider appear on the customer timeline. A missed incoming call creates a call-back task. Click a number to start a call in your softphone.') }}</p>

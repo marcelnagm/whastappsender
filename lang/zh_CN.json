@@ -3169,5 +3169,21 @@
     "Access profiles": "访问配置文件",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "创建您自己的配置文件并选择确切的权限，然后将其分配给上方的团队成员。",
     "Members": "成员",
-    "Profile name": "配置文件名称"
+    "Profile name": "配置文件名称",
+    "Use a 3-letter currency code, such as USD.": "使用 3 位货币代码，例如 USD。",
+    "The base currency always has rate 1.": "基准货币的汇率始终为 1。",
+    "The rate must be greater than zero.": "汇率必须大于零。",
+    "A deal with items is priced in the base currency.": "包含商品的交易以基准货币定价。",
+    "No exchange rate for :c yet. Add one first.": "尚无 :c 的汇率。请先添加。",
+    "No exchange rate for this currency yet. Add one first.": "此货币尚无汇率。请先添加。",
+    "Currency": "货币",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "报表、预测和目标始终以基准货币汇总。使用其他货币的交易保留其自身金额，并按当日汇率换算；已关闭的交易保留其关闭当日的汇率。",
+    "Base currency": "基准货币",
+    "Rate (base per 1 unit)": "汇率（每 1 单位对应的基准货币）",
+    "Set rate": "设置汇率",
+    "Revalue open deals at the latest rates": "按最新汇率重新估值未结交易",
+    "Rates": "汇率",
+    "No rates yet.": "暂无汇率。",
+    "Open deals in other currencies": "其他货币的未结交易",
+    "Currencies": "货币"
 }

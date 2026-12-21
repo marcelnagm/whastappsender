@@ -3169,5 +3169,21 @@
     "Access profiles": "Perfis de acesso",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Crie seus próprios perfis com exatamente as permissões que você escolher e, em seguida, atribua-os aos membros da equipe acima.",
     "Members": "Membros",
-    "Profile name": "Nome do perfil"
+    "Profile name": "Nome do perfil",
+    "Use a 3-letter currency code, such as USD.": "Use um código de moeda de 3 letras, como USD.",
+    "The base currency always has rate 1.": "A moeda base sempre tem taxa 1.",
+    "The rate must be greater than zero.": "A taxa deve ser maior que zero.",
+    "A deal with items is priced in the base currency.": "Um negócio com itens é precificado na moeda base.",
+    "No exchange rate for :c yet. Add one first.": "Ainda não há taxa de câmbio para :c. Adicione uma primeiro.",
+    "No exchange rate for this currency yet. Add one first.": "Ainda não há taxa de câmbio para esta moeda. Adicione uma primeiro.",
+    "Currency": "Moeda",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Relatórios, previsões e metas sempre somam na moeda base. Um negócio em outra moeda mantém seu próprio valor e é convertido pela taxa do dia; negócios fechados mantêm a taxa do dia em que foram fechados.",
+    "Base currency": "Moeda base",
+    "Rate (base per 1 unit)": "Taxa (base por 1 unidade)",
+    "Set rate": "Definir taxa",
+    "Revalue open deals at the latest rates": "Reavaliar negócios abertos pelas taxas mais recentes",
+    "Rates": "Taxas",
+    "No rates yet.": "Nenhuma taxa ainda.",
+    "Open deals in other currencies": "Negócios abertos em outras moedas",
+    "Currencies": "Moedas"
 }

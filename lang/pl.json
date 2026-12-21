@@ -3169,5 +3169,21 @@
     "Access profiles": "Profile dostępu",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Twórz własne profile z dokładnie wybranymi uprawnieniami, a następnie przypisz je członkom zespołu powyżej.",
     "Members": "Członkowie",
-    "Profile name": "Nazwa profilu"
+    "Profile name": "Nazwa profilu",
+    "Use a 3-letter currency code, such as USD.": "Użyj 3-literowego kodu waluty, np. USD.",
+    "The base currency always has rate 1.": "Waluta bazowa zawsze ma kurs 1.",
+    "The rate must be greater than zero.": "Kurs musi być większy od zera.",
+    "A deal with items is priced in the base currency.": "Transakcja z pozycjami jest wyceniana w walucie bazowej.",
+    "No exchange rate for :c yet. Add one first.": "Brak kursu wymiany dla :c. Najpierw dodaj kurs.",
+    "No exchange rate for this currency yet. Add one first.": "Brak kursu wymiany dla tej waluty. Najpierw dodaj kurs.",
+    "Currency": "Waluta",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Raporty, prognozy i cele zawsze sumują się w walucie bazowej. Transakcja w innej walucie zachowuje swoją kwotę i jest przeliczana kursem dnia; zamknięte transakcje zachowują kurs dnia zamknięcia.",
+    "Base currency": "Waluta bazowa",
+    "Rate (base per 1 unit)": "Kurs (bazowa za 1 jednostkę)",
+    "Set rate": "Ustaw kurs",
+    "Revalue open deals at the latest rates": "Przewartościuj otwarte transakcje według najnowszych kursów",
+    "Rates": "Kursy",
+    "No rates yet.": "Brak kursów.",
+    "Open deals in other currencies": "Otwarte transakcje w innych walutach",
+    "Currencies": "Waluty"
 }

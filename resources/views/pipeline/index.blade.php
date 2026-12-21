@@ -54,7 +54,7 @@
               <div class="d-flex justify-content-between gap-2">
                 <strong class="text-break">{{ $d->title }}</strong>
                 <a href="#" class="small text-decoration-none" data-bs-toggle="modal" data-bs-target="#dealModal"
-                   data-edit="{{ json_encode(['id' => $d->id, 'title' => $d->title, 'value' => $d->value, 'contact_id' => $d->contact_id, 'origin' => $d->origin, 'cycle' => $d->billing_cycle, 'date' => optional($d->expected_close_date)->format('Y-m-d')]) }}"
+                   data-edit="{{ json_encode(['id' => $d->id, 'title' => $d->title, 'value' => $d->currency ? $d->original_value : $d->value, 'currency' => $d->currency, 'contact_id' => $d->contact_id, 'origin' => $d->origin, 'cycle' => $d->billing_cycle, 'date' => optional($d->expected_close_date)->format('Y-m-d')]) }}"
                    onclick="editDeal(JSON.parse(this.dataset.edit))"><i class="bi bi-pencil"></i></a>
               </div>
               <div class="small">{{ $money($d->value) }}
@@ -82,7 +82,8 @@
   <div class="modal-body vstack gap-3">
     <div><label class="form-label">{{ __('Title') }}</label><input name="title" id="dTitle" class="form-control" required maxlength="160"></div>
     <div class="row g-2">
-      <div class="col-6"><label class="form-label">{{ __('Value') }}</label><input name="value" id="dValue" type="number" step="0.01" min="0" class="form-control"></div>
+      <div class="col-4"><label class="form-label">{{ __('Value') }}</label><input name="value" id="dValue" type="number" step="0.01" min="0" class="form-control"></div>
+      <div class="col-2"><label class="form-label">{{ __('Currency') }}</label><select name="currency" id="dCur" class="form-select px-1"><option value="">{{ $baseCurrency }}</option>@foreach ($fxRates as $r)<option value="{{ $r['currency'] }}">{{ $r['currency'] }}</option>@endforeach</select></div>
       <div class="col-6"><label class="form-label">{{ __('Expected close') }}</label><input name="expected_close_date" id="dDate" type="date" class="form-control"></div>
     </div>
     <div class="d-none" id="followBox"><div class="d-flex align-items-center gap-2 flex-wrap"><button type="button" class="btn btn-sm btn-outline-secondary" id="followBtn"></button><span class="small text-muted" id="followWho"></span></div></div>
@@ -166,7 +167,7 @@ function setDeal(url, method, title, d) {
   const f = document.getElementById('dealForm'); f.action = url;
   document.getElementById('dealMethod').value = method;
   document.getElementById('dealTitle').textContent = title;
-  document.getElementById('dTitle').value = d.title || ''; document.getElementById('dValue').value = d.value || '';
+  document.getElementById('dTitle').value = d.title || ''; document.getElementById('dValue').value = d.value || ''; document.getElementById('dCur').value = d.currency || '';
   document.getElementById('dDate').value = d.date || ''; document.getElementById('dOrigin').value = d.origin || ''; document.getElementById('dCycle').value = d.cycle || ''; document.getElementById('dContact').value = d.contact_id || '';
   const del = document.getElementById('dealDeleteBtn');
   loadItems(d.id || null);

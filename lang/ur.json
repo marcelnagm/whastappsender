@@ -3169,5 +3169,21 @@
     "Access profiles": "رسائی پروفائلز",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "اپنی پسند کی درست اجازتوں کے ساتھ اپنے پروفائلز بنائیں، پھر انہیں اوپر دی گئی ٹیم کے ارکان کو دیں۔",
     "Members": "ارکان",
-    "Profile name": "پروفائل کا نام"
+    "Profile name": "پروفائل کا نام",
+    "Use a 3-letter currency code, such as USD.": "USD جیسا 3 حروف کا کرنسی کوڈ استعمال کریں۔",
+    "The base currency always has rate 1.": "بنیادی کرنسی کی شرح ہمیشہ 1 ہوتی ہے۔",
+    "The rate must be greater than zero.": "شرح صفر سے زیادہ ہونی چاہیے۔",
+    "A deal with items is priced in the base currency.": "اشیا والے سودے کی قیمت بنیادی کرنسی میں طے ہوتی ہے۔",
+    "No exchange rate for :c yet. Add one first.": ":c کے لیے ابھی کوئی شرح مبادلہ نہیں۔ پہلے ایک شامل کریں۔",
+    "No exchange rate for this currency yet. Add one first.": "اس کرنسی کے لیے ابھی کوئی شرح مبادلہ نہیں۔ پہلے ایک شامل کریں۔",
+    "Currency": "کرنسی",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "رپورٹس، پیش گوئی اور اہداف ہمیشہ بنیادی کرنسی میں جمع ہوتے ہیں۔ کسی دوسری کرنسی کا سودا اپنی رقم برقرار رکھتا ہے اور اس دن کی شرح سے تبدیل ہوتا ہے؛ بند سودے اپنے بند ہونے کے دن کی شرح برقرار رکھتے ہیں۔",
+    "Base currency": "بنیادی کرنسی",
+    "Rate (base per 1 unit)": "شرح (بنیادی کرنسی فی 1 اکائی)",
+    "Set rate": "شرح مقرر کریں",
+    "Revalue open deals at the latest rates": "کھلے سودوں کی قدر تازہ ترین شرحوں پر دوبارہ طے کریں",
+    "Rates": "شرحیں",
+    "No rates yet.": "ابھی تک کوئی شرح نہیں۔",
+    "Open deals in other currencies": "دوسری کرنسیوں میں کھلے سودے",
+    "Currencies": "کرنسیاں"
 }

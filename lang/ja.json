@@ -3169,5 +3169,21 @@
     "Access profiles": "アクセスプロファイル",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "選択した権限を正確に設定した独自のプロファイルを作成し、上記のチームメンバーに割り当ててください。",
     "Members": "メンバー",
-    "Profile name": "プロファイル名"
+    "Profile name": "プロファイル名",
+    "Use a 3-letter currency code, such as USD.": "USD のような 3 文字の通貨コードを使用してください。",
+    "The base currency always has rate 1.": "基準通貨のレートは常に 1 です。",
+    "The rate must be greater than zero.": "レートは 0 より大きい値である必要があります。",
+    "A deal with items is priced in the base currency.": "品目を含む取引は基準通貨で価格設定されます。",
+    "No exchange rate for :c yet. Add one first.": ":c の為替レートはまだありません。先に追加してください。",
+    "No exchange rate for this currency yet. Add one first.": "この通貨の為替レートはまだありません。先に追加してください。",
+    "Currency": "通貨",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "レポート、予測、目標は常に基準通貨で集計されます。他の通貨の取引は独自の金額を保持し、その日のレートで換算されます。成約済みの取引は成約日のレートを保持します。",
+    "Base currency": "基準通貨",
+    "Rate (base per 1 unit)": "レート（1 単位あたりの基準通貨）",
+    "Set rate": "レートを設定",
+    "Revalue open deals at the latest rates": "未完了の取引を最新のレートで再評価",
+    "Rates": "レート",
+    "No rates yet.": "まだレートがありません。",
+    "Open deals in other currencies": "他の通貨の未完了の取引",
+    "Currencies": "通貨一覧"
 }

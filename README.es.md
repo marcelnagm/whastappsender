@@ -161,3 +161,7 @@ Ventas > Phone calls: llamadas en la línea de tiempo del cliente (entrante, sal
 ### 69. Perfiles de acceso personalizados
 
 Equipo > Access profiles: además de los 6 roles incluidos, el dueño crea perfiles con los permisos exactos (p. ej. "Finanzas" = reports + deals) y los asigna a un miembro (`role: "profile:<id>"`). Se aplica en web, REST y MCP (denegado por defecto). El permiso `team` no puede ir en un perfil; un perfil en uso no se borra; cambiar el perfil cierra los tokens de API de sus miembros. REST `/api/v1/access-profiles*` y 4 herramientas MCP.
+
+### 70. Multimoneda y tipos de cambio
+
+Ventas > Currencies: moneda base de la cuenta y tipos de cambio con fecha. Un negocio puede tener otra moneda (campo "Currency" del formulario); `value` sigue en la moneda base, así informes, previsión y metas siguen correctos; guarda `currency`, `original_value` y `fx_rate`. "Revalue" recalcula negocios abiertos; al ganar/perder, la tasa del día queda fija. REST `/api/v1/currencies*`, `PUT /deals/{id}/currency` y 6 herramientas MCP. Límites: tasas manuales; cambiar la moneda base no convierte valores; negocios con ítems, pedidos y cobros quedan en la moneda base.

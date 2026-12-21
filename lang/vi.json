@@ -3169,5 +3169,21 @@
     "Access profiles": "Hồ sơ truy cập",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Tạo hồ sơ riêng với các quyền chính xác bạn chọn, sau đó gán chúng cho các thành viên nhóm ở trên.",
     "Members": "Thành viên",
-    "Profile name": "Tên hồ sơ"
+    "Profile name": "Tên hồ sơ",
+    "Use a 3-letter currency code, such as USD.": "Dùng mã tiền tệ gồm 3 ký tự, chẳng hạn USD.",
+    "The base currency always has rate 1.": "Tiền tệ cơ sở luôn có tỷ giá 1.",
+    "The rate must be greater than zero.": "Tỷ giá phải lớn hơn 0.",
+    "A deal with items is priced in the base currency.": "Giao dịch có hạng mục được định giá bằng tiền tệ cơ sở.",
+    "No exchange rate for :c yet. Add one first.": "Chưa có tỷ giá cho :c. Hãy thêm tỷ giá trước.",
+    "No exchange rate for this currency yet. Add one first.": "Chưa có tỷ giá cho tiền tệ này. Hãy thêm tỷ giá trước.",
+    "Currency": "Tiền tệ",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Báo cáo, dự báo và mục tiêu luôn được cộng theo tiền tệ cơ sở. Giao dịch bằng tiền tệ khác giữ nguyên số tiền gốc và được quy đổi theo tỷ giá của ngày; giao dịch đã chốt giữ tỷ giá của ngày chốt.",
+    "Base currency": "Tiền tệ cơ sở",
+    "Rate (base per 1 unit)": "Tỷ giá (cơ sở trên 1 đơn vị)",
+    "Set rate": "Đặt tỷ giá",
+    "Revalue open deals at the latest rates": "Đánh giá lại giao dịch đang mở theo tỷ giá mới nhất",
+    "Rates": "Tỷ giá",
+    "No rates yet.": "Chưa có tỷ giá nào.",
+    "Open deals in other currencies": "Giao dịch đang mở bằng tiền tệ khác",
+    "Currencies": "Danh sách tiền tệ"
 }

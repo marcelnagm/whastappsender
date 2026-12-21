@@ -3169,5 +3169,21 @@
     "Access profiles": "Přístupové profily",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Vytvořte si vlastní profily s přesně zvolenými oprávněními a poté je přiřaďte členům týmu výše.",
     "Members": "Členové",
-    "Profile name": "Název profilu"
+    "Profile name": "Název profilu",
+    "Use a 3-letter currency code, such as USD.": "Použijte třípísmenný kód měny, například USD.",
+    "The base currency always has rate 1.": "Základní měna má vždy kurz 1.",
+    "The rate must be greater than zero.": "Kurz musí být větší než nula.",
+    "A deal with items is priced in the base currency.": "Obchod s položkami se oceňuje v základní měně.",
+    "No exchange rate for :c yet. Add one first.": "Pro :c zatím není směnný kurz. Nejprve jej přidejte.",
+    "No exchange rate for this currency yet. Add one first.": "Pro tuto měnu zatím není směnný kurz. Nejprve jej přidejte.",
+    "Currency": "Měna",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Přehledy, předpovědi a cíle se vždy sčítají v základní měně. Obchod v jiné měně si ponechá svou částku a převádí se kurzem dne; uzavřené obchody si ponechají kurz dne uzavření.",
+    "Base currency": "Základní měna",
+    "Rate (base per 1 unit)": "Kurz (základní za 1 jednotku)",
+    "Set rate": "Nastavit kurz",
+    "Revalue open deals at the latest rates": "Přeoceňovat otevřené obchody podle nejnovějších kurzů",
+    "Rates": "Kurzy",
+    "No rates yet.": "Zatím žádné kurzy.",
+    "Open deals in other currencies": "Otevřené obchody v jiných měnách",
+    "Currencies": "Měny"
 }

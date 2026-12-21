@@ -3169,5 +3169,21 @@
     "Access profiles": "Профили доступа",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Создайте собственные профили с нужными вам разрешениями, затем назначьте их членам команды выше.",
     "Members": "Участники",
-    "Profile name": "Название профиля"
+    "Profile name": "Название профиля",
+    "Use a 3-letter currency code, such as USD.": "Используйте трёхбуквенный код валюты, например USD.",
+    "The base currency always has rate 1.": "Базовая валюта всегда имеет курс 1.",
+    "The rate must be greater than zero.": "Курс должен быть больше нуля.",
+    "A deal with items is priced in the base currency.": "Сделка с позициями оценивается в базовой валюте.",
+    "No exchange rate for :c yet. Add one first.": "Курс для :c пока не задан. Сначала добавьте его.",
+    "No exchange rate for this currency yet. Add one first.": "Курс для этой валюты пока не задан. Сначала добавьте его.",
+    "Currency": "Валюта",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Отчёты, прогнозы и цели всегда суммируются в базовой валюте. Сделка в другой валюте сохраняет свою сумму и пересчитывается по курсу дня; закрытые сделки сохраняют курс дня закрытия.",
+    "Base currency": "Базовая валюта",
+    "Rate (base per 1 unit)": "Курс (базовой валюты за 1 единицу)",
+    "Set rate": "Установить курс",
+    "Revalue open deals at the latest rates": "Переоценить открытые сделки по последним курсам",
+    "Rates": "Курсы",
+    "No rates yet.": "Курсов пока нет.",
+    "Open deals in other currencies": "Открытые сделки в других валютах",
+    "Currencies": "Валюты"
 }

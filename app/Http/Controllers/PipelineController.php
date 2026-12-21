@@ -37,6 +37,8 @@ class PipelineController extends Controller
             'origins' => app(\App\Services\Reports\SourceReport::class)->known($owner),
             'scores' => $scores,
             'weighted' => $forecast->weightedValue($deals, $scores),
+            'baseCurrency' => app(\App\Services\Currency\Fx::class)->base($owner->id),
+            'fxRates' => app(\App\Services\Currency\Fx::class)->latest($owner->id),
             'pipelines' => $pipelines,
             'pipeline' => $current,
             'stages' => $stages,
@@ -198,7 +200,12 @@ class PipelineController extends Controller
         $p = $this->pipeline($request, $pipeline);
         $data = $this->dealData($request);
         $stage = $request->filled('stage_id') ? PipelineStage::where('pipeline_id', $p->id)->findOrFail((int) $request->input('stage_id')) : null;
-        $this->funnel->open($p, $data, $stage);
+        $cur = $data['currency'] ?? null;
+        unset($data['currency']);
+        $deal = $this->funnel->open($p, $data, $stage);
+        if ($cur) {
+            app(\App\Services\Currency\Fx::class)->applyToDeal($deal, $cur, (float) $data['value']);
+        }
 
         return redirect()->route('pipeline.index', ['pipeline' => $p->id])->with('success', __('Deal created.'));
     }
@@ -210,7 +217,13 @@ class PipelineController extends Controller
         if ($d->items()->exists()) {
             unset($data['value']); // the value of a deal with items is their total
         }
+        $cur = $data['currency'] ?? null;
+        unset($data['currency']);
+        $hasItems = $d->items()->exists();
         $d->fill($data)->save();
+        if (!$hasItems) {
+            app(\App\Services\Currency\Fx::class)->applyToDeal($d, $cur, (float) $data['value']);
+        }
 
         return redirect()->route('pipeline.index', ['pipeline' => $d->pipeline_id])->with('success', __('Deal saved.'));
     }
@@ -244,7 +257,14 @@ class PipelineController extends Controller
             'expected_close_date' => 'nullable|date',
             'origin' => 'nullable|string|max:80',
             'billing_cycle' => 'nullable|in:monthly,quarterly,yearly',
+            'currency' => 'nullable|string|max:3',
         ]);
+        $fx = app(\App\Services\Currency\Fx::class);
+        $cur = $data['currency'] ?? null ? \App\Services\Currency\Fx::code($data['currency']) : null;
+        if ($cur && $cur !== $fx->base($request->user()->id) && !$fx->rateOn($request->user()->id, $cur)) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['currency' => __('No exchange rate for :c yet. Add one first.', ['c' => $cur])]);
+        }
+        $data['currency'] = $cur;
         $data['billing_cycle'] = $data['billing_cycle'] ?? null;
         $data['value'] = $data['value'] ?? 0;
         $data['contact_id'] = !empty($data['contact_id']) && Contact::where('user_id', $request->user()->id)->where('id', $data['contact_id'])->exists() ? (int) $data['contact_id'] : null;

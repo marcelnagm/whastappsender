@@ -3169,5 +3169,21 @@
     "Access profiles": "அணுகல் சுயவிவரங்கள்",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "நீங்கள் தேர்ந்தெடுக்கும் சரியான அனுமதிகளுடன் உங்கள் சொந்த சுயவிவரங்களை உருவாக்குங்கள், பின்னர் அவற்றை மேலே உள்ள குழு உறுப்பினர்களுக்கு வழங்குங்கள்.",
     "Members": "உறுப்பினர்கள்",
-    "Profile name": "சுயவிவரப் பெயர்"
+    "Profile name": "சுயவிவரப் பெயர்",
+    "Use a 3-letter currency code, such as USD.": "USD போன்ற 3 எழுத்து நாணயக் குறியீட்டைப் பயன்படுத்தவும்.",
+    "The base currency always has rate 1.": "அடிப்படை நாணயத்தின் விகிதம் எப்போதும் 1.",
+    "The rate must be greater than zero.": "விகிதம் பூஜ்ஜியத்தை விட அதிகமாக இருக்க வேண்டும்.",
+    "A deal with items is priced in the base currency.": "பொருட்களுடன் கூடிய ஒப்பந்தம் அடிப்படை நாணயத்தில் விலையிடப்படும்.",
+    "No exchange rate for :c yet. Add one first.": ":c க்கான மாற்று விகிதம் இன்னும் இல்லை. முதலில் ஒன்றைச் சேர்க்கவும்.",
+    "No exchange rate for this currency yet. Add one first.": "இந்த நாணயத்துக்கான மாற்று விகிதம் இன்னும் இல்லை. முதலில் ஒன்றைச் சேர்க்கவும்.",
+    "Currency": "நாணயம்",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "அறிக்கைகள், முன்னறிவிப்பு மற்றும் இலக்குகள் எப்போதும் அடிப்படை நாணயத்தில் கூட்டப்படும். வேறு நாணயத்திலான ஒப்பந்தம் அதன் சொந்தத் தொகையைத் தக்கவைத்து, அன்றைய விகிதத்தில் மாற்றப்படும்; முடிந்த ஒப்பந்தங்கள் அவை முடிந்த நாளின் விகிதத்தைத் தக்கவைக்கும்.",
+    "Base currency": "அடிப்படை நாணயம்",
+    "Rate (base per 1 unit)": "விகிதம் (1 அலகுக்கு அடிப்படை நாணயம்)",
+    "Set rate": "விகிதத்தை அமை",
+    "Revalue open deals at the latest rates": "திறந்த ஒப்பந்தங்களை சமீபத்திய விகிதங்களில் மறுமதிப்பிடு",
+    "Rates": "விகிதங்கள்",
+    "No rates yet.": "இன்னும் விகிதங்கள் இல்லை.",
+    "Open deals in other currencies": "பிற நாணயங்களில் திறந்த ஒப்பந்தங்கள்",
+    "Currencies": "நாணயங்கள்"
 }

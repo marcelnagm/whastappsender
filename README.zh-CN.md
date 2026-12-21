@@ -152,3 +152,7 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 ### 69. 自定义访问权限配置
 
 团队 > Access profiles：除 6 个内置角色外，所有者可创建权限精确的配置（如“财务” = reports + deals）并分配给成员（`role: "profile:<id>"`）。网页、REST 和 MCP 均生效（默认拒绝）。`team` 权限不能放入配置；使用中的配置不能删除；修改配置会使其成员的 API 令牌失效。REST `/api/v1/access-profiles*` 及 4 个 MCP 工具。
+
+### 70. 多币种与汇率
+
+销售 > Currencies：设置账户基础货币和带日期的汇率。商机可使用其他货币（表单中的“Currency”字段）；`value` 始终为基础货币金额，因此报表、预测和目标不受影响；同时保存 `currency`、`original_value` 和 `fx_rate`。“Revalue”按最新汇率重算未结商机；成交/丢单时固定当天汇率。REST `/api/v1/currencies*`、`PUT /deals/{id}/currency` 及 6 个 MCP 工具。限制：汇率手动录入；更改基础货币不会换算现有金额；带明细的商机、订单和收款仍为基础货币。

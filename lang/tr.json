@@ -3169,5 +3169,21 @@
     "Access profiles": "Erişim profilleri",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Seçtiğiniz izinlerle kendi profillerinizi oluşturun, ardından bunları yukarıdaki ekip üyelerine verin.",
     "Members": "Üyeler",
-    "Profile name": "Profil adı"
+    "Profile name": "Profil adı",
+    "Use a 3-letter currency code, such as USD.": "USD gibi 3 harfli bir para birimi kodu kullanın.",
+    "The base currency always has rate 1.": "Temel para biriminin kuru her zaman 1'dir.",
+    "The rate must be greater than zero.": "Kur sıfırdan büyük olmalıdır.",
+    "A deal with items is priced in the base currency.": "Ürün içeren bir anlaşma temel para biriminde fiyatlandırılır.",
+    "No exchange rate for :c yet. Add one first.": ":c için henüz döviz kuru yok. Önce bir tane ekleyin.",
+    "No exchange rate for this currency yet. Add one first.": "Bu para birimi için henüz döviz kuru yok. Önce bir tane ekleyin.",
+    "Currency": "Para birimi",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Raporlar, tahmin ve hedefler her zaman temel para biriminde toplanır. Başka para birimindeki bir anlaşma kendi tutarını korur ve o günün kuruyla çevrilir; kapanan anlaşmalar kapandıkları günün kurunu korur.",
+    "Base currency": "Temel para birimi",
+    "Rate (base per 1 unit)": "Kur (1 birim başına temel para)",
+    "Set rate": "Kuru ayarla",
+    "Revalue open deals at the latest rates": "Açık anlaşmaları en son kurlarla yeniden değerle",
+    "Rates": "Kurlar",
+    "No rates yet.": "Henüz kur yok.",
+    "Open deals in other currencies": "Diğer para birimlerindeki açık anlaşmalar",
+    "Currencies": "Para birimleri"
 }

@@ -3169,5 +3169,21 @@
     "Access profiles": "अॅक्सेस प्रोफाइल",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "तुम्ही निवडलेल्या अचूक परवानग्यांसह तुमचे स्वतःचे प्रोफाइल तयार करा, नंतर ते वरील टीम सदस्यांना द्या.",
     "Members": "सदस्य",
-    "Profile name": "प्रोफाइल नाव"
+    "Profile name": "प्रोफाइल नाव",
+    "Use a 3-letter currency code, such as USD.": "USD सारखा 3 अक्षरी चलन कोड वापरा.",
+    "The base currency always has rate 1.": "मूळ चलनाचा दर नेहमी 1 असतो.",
+    "The rate must be greater than zero.": "दर शून्यापेक्षा जास्त असला पाहिजे.",
+    "A deal with items is priced in the base currency.": "वस्तू असलेला व्यवहार मूळ चलनात किंमत केला जातो.",
+    "No exchange rate for :c yet. Add one first.": ":c साठी अजून विनिमय दर नाही. आधी एक जोडा.",
+    "No exchange rate for this currency yet. Add one first.": "या चलनासाठी अजून विनिमय दर नाही. आधी एक जोडा.",
+    "Currency": "चलन",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "अहवाल, अंदाज आणि उद्दिष्टे नेहमी मूळ चलनात जोडली जातात. इतर चलनातील व्यवहार स्वतःची रक्कम ठेवतो आणि त्या दिवसाच्या दराने रूपांतरित होतो; बंद झालेले व्यवहार बंद झालेल्या दिवसाचा दर ठेवतात.",
+    "Base currency": "मूळ चलन",
+    "Rate (base per 1 unit)": "दर (प्रति 1 एककासाठी मूळ चलन)",
+    "Set rate": "दर सेट करा",
+    "Revalue open deals at the latest rates": "खुल्या व्यवहारांचे मूल्य नवीनतम दरांनुसार पुन्हा ठरवा",
+    "Rates": "दर",
+    "No rates yet.": "अजून दर नाहीत.",
+    "Open deals in other currencies": "इतर चलनातील खुले व्यवहार",
+    "Currencies": "चलने"
 }

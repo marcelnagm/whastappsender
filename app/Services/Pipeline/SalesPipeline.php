@@ -69,6 +69,14 @@ class SalesPipeline
         $at = $position === null ? count($siblings) : max(0, min($position, count($siblings)));
         array_splice($siblings, $at, 0, [$deal->id]);
 
+        if ($wasStatus !== $stage->kind && in_array($stage->kind, ['won', 'lost'], true) && $deal->currency && $deal->original_value !== null && $deal->items()->doesntExist()) {
+            // a closed foreign-currency deal is fixed at the rate of the day it closed
+            $rate = app(\App\Services\Currency\Fx::class)->rateOn((int) $deal->user_id, (string) $deal->currency);
+            if ($rate) {
+                $deal->fx_rate = $rate;
+                $deal->value = min(9999999999, round((float) $deal->original_value * $rate, 2));
+            }
+        }
         $deal->save();
         foreach ($siblings as $i => $id) {
             Deal::where('id', $id)->update(['position' => $i]);

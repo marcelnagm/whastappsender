@@ -3169,5 +3169,21 @@
     "Access profiles": "অ্যাক্সেস প্রোফাইলসমূহ",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "আপনার পছন্দমতো সঠিক অনুমতি দিয়ে নিজস্ব প্রোফাইল তৈরি করুন, তারপর উপরের দলের সদস্যদের সেগুলো দিন।",
     "Members": "সদস্যগণ",
-    "Profile name": "প্রোফাইলের নাম"
+    "Profile name": "প্রোফাইলের নাম",
+    "Use a 3-letter currency code, such as USD.": "৩ অক্ষরের মুদ্রা কোড ব্যবহার করুন, যেমন USD।",
+    "The base currency always has rate 1.": "বেস মুদ্রার হার সবসময় ১ থাকে।",
+    "The rate must be greater than zero.": "হার শূন্যের চেয়ে বেশি হতে হবে।",
+    "A deal with items is priced in the base currency.": "আইটেমসহ ডিলের মূল্য বেস মুদ্রায় নির্ধারিত হয়।",
+    "No exchange rate for :c yet. Add one first.": ":c-এর জন্য এখনও কোনো বিনিময় হার নেই। আগে একটি যোগ করুন।",
+    "No exchange rate for this currency yet. Add one first.": "এই মুদ্রার জন্য এখনও কোনো বিনিময় হার নেই। আগে একটি যোগ করুন।",
+    "Currency": "মুদ্রা",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "রিপোর্ট, পূর্বাভাস ও লক্ষ্য সবসময় বেস মুদ্রায় যোগ হয়। অন্য মুদ্রার ডিল নিজের পরিমাণ রাখে এবং সেদিনের হারে রূপান্তরিত হয়; বন্ধ হওয়া ডিল যেদিন বন্ধ হয়েছিল সেদিনের হার রাখে।",
+    "Base currency": "বেস মুদ্রা",
+    "Rate (base per 1 unit)": "হার (প্রতি ১ একক বেসের জন্য)",
+    "Set rate": "হার সেট করুন",
+    "Revalue open deals at the latest rates": "খোলা ডিলগুলো সর্বশেষ হারে পুনর্মূল্যায়ন করুন",
+    "Rates": "হারসমূহ",
+    "No rates yet.": "এখনও কোনো হার নেই।",
+    "Open deals in other currencies": "অন্য মুদ্রার খোলা ডিল",
+    "Currencies": "মুদ্রাসমূহ"
 }

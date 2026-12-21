@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\PortalController as PO;
 use App\Http\Controllers\Api\ReferralController as RF;
 use App\Http\Controllers\Api\CouponController as CP;
 use App\Http\Controllers\Api\CallsController as CL;
+use App\Http\Controllers\Api\CurrencyController as CY;
 use App\Http\Controllers\Api\ReceivablesController as RC;
 use App\Http\Controllers\Api\ErpController as E;
 use App\Http\Controllers\Api\PartnersController as P;
@@ -33,6 +34,7 @@ class SalesOpsPageController extends Controller
         'tickets' => ['deals', 'Support tickets', 'bi-life-preserver'],
         'orders' => ['deals', 'Orders and catalog', 'bi-bag'],
         'payments' => ['deals', 'Payments (Pix/boleto)', 'bi-qr-code'],
+        'currencies' => ['deals', 'Currencies', 'bi-currency-exchange'],
         'calls' => ['contacts.view', 'Phone calls', 'bi-telephone'],
         'coupons' => ['automations', 'Discount coupons', 'bi-ticket-perforated'],
         'referrals' => ['deals', 'Referral program', 'bi-people-fill'],
@@ -83,6 +85,9 @@ class SalesOpsPageController extends Controller
         'payacct.disconnect' => ['automations', RC::class, 'disconnect', []],
         'order.update' => ['deals', CT::class, 'updateOrder', ['order']],
         'catalog.update' => ['automations', CT::class, 'updateSettings', []],
+        'fx.base' => ['automations', CY::class, 'setBase', []],
+        'fx.rate' => ['automations', CY::class, 'setRate', []],
+        'fx.revalue' => ['automations', CY::class, 'revalue', []],
         'calls.settings' => ['automations', CL::class, 'updateSettings', []],
         'calls.log' => ['contacts.manage', CL::class, 'store', []],
         'coupon.create' => ['automations', CP::class, 'store', []],
@@ -125,6 +130,9 @@ class SalesOpsPageController extends Controller
                 break;
             case 'orders':
                 $d += ['orders' => $get(CT::class, 'orders', [])['orders'] ?? [], 'catalog' => $this->allowed('automations') ? $get(CT::class, 'settings') : null];
+                break;
+            case 'currencies':
+                $d += ['fx' => $get(CY::class, 'show', []), 'canConfig' => $this->allowed('automations')];
                 break;
             case 'calls':
                 $d += ['calls' => $get(CL::class, 'index')['calls'] ?? [], 'tel' => $this->allowed('automations') ? $get(CL::class, 'settings', []) : null];

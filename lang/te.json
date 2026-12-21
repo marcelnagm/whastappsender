@@ -3169,5 +3169,21 @@
     "Access profiles": "యాక్సెస్ ప్రొఫైల్‌లు",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "మీరు ఎంచుకున్న ఖచ్చితమైన అనుమతులతో మీ స్వంత ప్రొఫైల్‌లను సృష్టించండి, ఆ తర్వాత వాటిని పైన ఉన్న టీమ్ సభ్యులకు ఇవ్వండి.",
     "Members": "సభ్యులు",
-    "Profile name": "ప్రొఫైల్ పేరు"
+    "Profile name": "ప్రొఫైల్ పేరు",
+    "Use a 3-letter currency code, such as USD.": "USD వంటి 3-అక్షరాల కరెన్సీ కోడ్‌ను ఉపయోగించండి.",
+    "The base currency always has rate 1.": "బేస్ కరెన్సీకి ఎల్లప్పుడూ రేటు 1 ఉంటుంది.",
+    "The rate must be greater than zero.": "రేటు సున్నా కంటే ఎక్కువగా ఉండాలి.",
+    "A deal with items is priced in the base currency.": "వస్తువులతో కూడిన డీల్ బేస్ కరెన్సీలో ధర నిర్ణయించబడుతుంది.",
+    "No exchange rate for :c yet. Add one first.": ":c కోసం ఇంకా మారకపు రేటు లేదు. ముందుగా ఒకదాన్ని జోడించండి.",
+    "No exchange rate for this currency yet. Add one first.": "ఈ కరెన్సీకి ఇంకా మారకపు రేటు లేదు. ముందుగా ఒకదాన్ని జోడించండి.",
+    "Currency": "కరెన్సీ",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "నివేదికలు, అంచనా మరియు లక్ష్యాలు ఎల్లప్పుడూ బేస్ కరెన్సీలోనే లెక్కించబడతాయి. వేరే కరెన్సీలోని డీల్ తన సొంత మొత్తాన్ని ఉంచుకుని, ఆ రోజు రేటుతో మార్చబడుతుంది; ముగిసిన డీల్స్ అవి ముగిసిన రోజు రేటును ఉంచుతాయి.",
+    "Base currency": "బేస్ కరెన్సీ",
+    "Rate (base per 1 unit)": "రేటు (1 యూనిట్‌కు బేస్)",
+    "Set rate": "రేటు సెట్ చేయి",
+    "Revalue open deals at the latest rates": "ఓపెన్ డీల్స్‌ను తాజా రేట్ల ప్రకారం తిరిగి విలువ కట్టు",
+    "Rates": "రేట్లు",
+    "No rates yet.": "ఇంకా రేట్లు లేవు.",
+    "Open deals in other currencies": "ఇతర కరెన్సీల్లో ఓపెన్ డీల్స్",
+    "Currencies": "కరెన్సీలు"
 }

@@ -3169,5 +3169,21 @@
     "Access profiles": "Προφίλ πρόσβασης",
     "Create your own profiles with the exact permissions you choose, then give them to team members above.": "Δημιουργήστε τα δικά σας προφίλ με ακριβώς τα δικαιώματα που επιλέγετε και, στη συνέχεια, αντιστοιχίστε τα στα μέλη της ομάδας παραπάνω.",
     "Members": "Μέλη",
-    "Profile name": "Όνομα προφίλ"
+    "Profile name": "Όνομα προφίλ",
+    "Use a 3-letter currency code, such as USD.": "Χρησιμοποιήστε κωδικό νομίσματος 3 χαρακτήρων, όπως USD.",
+    "The base currency always has rate 1.": "Το βασικό νόμισμα έχει πάντα ισοτιμία 1.",
+    "The rate must be greater than zero.": "Η ισοτιμία πρέπει να είναι μεγαλύτερη από το μηδέν.",
+    "A deal with items is priced in the base currency.": "Μια συμφωνία με είδη τιμολογείται στο βασικό νόμισμα.",
+    "No exchange rate for :c yet. Add one first.": "Δεν υπάρχει ακόμη συναλλαγματική ισοτιμία για το :c. Προσθέστε πρώτα μία.",
+    "No exchange rate for this currency yet. Add one first.": "Δεν υπάρχει ακόμη συναλλαγματική ισοτιμία για αυτό το νόμισμα. Προσθέστε πρώτα μία.",
+    "Currency": "Νόμισμα",
+    "Reports, forecast and goals always add up in the base currency. A deal in another currency keeps its own amount and is converted with the rate of the day; closed deals keep the rate of the day they closed.": "Οι αναφορές, οι προβλέψεις και οι στόχοι αθροίζονται πάντα στο βασικό νόμισμα. Μια συμφωνία σε άλλο νόμισμα διατηρεί το δικό της ποσό και μετατρέπεται με την ισοτιμία της ημέρας· οι κλειστές συμφωνίες διατηρούν την ισοτιμία της ημέρας κλεισίματος.",
+    "Base currency": "Βασικό νόμισμα",
+    "Rate (base per 1 unit)": "Ισοτιμία (βασικού ανά 1 μονάδα)",
+    "Set rate": "Ορισμός ισοτιμίας",
+    "Revalue open deals at the latest rates": "Επαναπροσδιορισμός ανοιχτών συμφωνιών με τις πιο πρόσφατες ισοτιμίες",
+    "Rates": "Ισοτιμίες",
+    "No rates yet.": "Δεν υπάρχουν ακόμη ισοτιμίες.",
+    "Open deals in other currencies": "Ανοιχτές συμφωνίες σε άλλα νομίσματα",
+    "Currencies": "Νομίσματα"
 }
