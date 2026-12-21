@@ -149,3 +149,7 @@ Menú "Custom reports": elija el objeto (negocios, contactos, tickets, pedidos, 
 ### 66. Programa de referidos
 
 Ventas > Programa de referidos: recompensa (importe fijo, % del negocio o texto), enlace personal por cliente (`/r/<código>`, `POST /api/v1/referrals/links`), el amigo pasa a ser contacto + negocio (origen `referral`); al ganar el negocio el referido califica y se calcula la recompensa; márquela como pagada. Ranking de referidores. REST `/api/v1/referrals*` y 6 herramientas MCP.
+
+### 67. Cupones de descuento
+
+Ventas > Discount coupons: código con % o importe fijo, pedido mínimo, máximo de usos, usos por cliente y vigencia. En el catálogo online el campo "cupón" aplica el descuento a todos los artículos (negocio, propuesta, pedido y cobro Pix/boleto muestran el mismo valor); en negocios abiertos: `POST /api/v1/deals/{id}/coupon`. REST `/api/v1/coupons*` y 6 herramientas MCP.

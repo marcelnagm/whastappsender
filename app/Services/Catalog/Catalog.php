@@ -104,21 +104,31 @@ class Catalog
             $contact ??= Contact::create(['user_id' => $s->user_id, 'contact' => $phone, 'name' => mb_substr((string) $customer['name'], 0, 120), 'email' => $customer['email'] ?? null, 'status' => 'ativo']);
 
             $q = $this->quote($s, $cart, $contact);
+            $coupon = null;
+            $pct = 0.0;
+            if (trim((string) ($customer['coupon'] ?? '')) !== '') {
+                $coupon = app(\App\Services\Coupons\Coupons::class)->check((int) $s->user_id, (string) $customer['coupon'], $q['total'], $contact);
+                $pct = $coupon['pct'];
+            }
             $number = 1 + (int) Order::where('user_id', $s->user_id)->lockForUpdate()->max('number');
             $deal = $this->funnel->open($this->funnel->defaultFor($owner), ['title' => __('Order #:n', ['n' => $number]) . ' · ' . $contact->name, 'contact_id' => $contact->id, 'source' => 'catalog']);
             foreach ($q['lines'] as $l) {
-                $this->items->add($deal, ['product_id' => $l['product']->id, 'quantity' => $l['qty'], 'unit_price' => $l['price']]);
+                $this->items->add($deal, ['product_id' => $l['product']->id, 'quantity' => $l['qty'], 'unit_price' => $l['price']] + ($pct > 0 ? ['discount_pct' => $pct] : []));
                 if ($l['product']->stock !== null) {
                     $l['product']->decrement('stock', $l['qty']); // until the next ERP sync brings the real number
                 }
             }
             $deal = $deal->fresh();
+            $final = $pct > 0 ? $this->items->total($deal) : $q['total'];
             $proposal = $this->proposals->createFor($deal, $owner->id);
             $order = Order::create([
                 'user_id' => $s->user_id, 'number' => $number, 'token' => Str::lower(Str::random(40)), 'deal_id' => $deal->id, 'proposal_id' => $proposal->id, 'contact_id' => $contact->id,
-                'status' => 'new', 'total' => $q['total'], 'customer_name' => mb_substr((string) $customer['name'], 0, 120), 'customer_phone' => $phone, 'customer_email' => $customer['email'] ?? null,
+                'status' => 'new', 'total' => $final, 'coupon_code' => $coupon['coupon']->code ?? null, 'discount' => round($q['total'] - $final, 2), 'customer_name' => mb_substr((string) $customer['name'], 0, 120), 'customer_phone' => $phone, 'customer_email' => $customer['email'] ?? null,
                 'address' => $s->ask_address ? ($customer['address'] ?? null) : null, 'note' => $customer['note'] ?? null,
             ]);
+            if ($coupon) {
+                abort_unless(app(\App\Services\Coupons\Coupons::class)->redeem($coupon['coupon'], $contact->id, round($q['total'] - $final, 2), $deal->id, $order->id), 422, __('This coupon is not valid.'));
+            }
             $owner->notify(new AutomationNotice(__('New order #:n from :name: :t', ['n' => $number, 'name' => $order->customer_name, 't' => number_format($q['total'], 2)]), route('salesops.index', 'orders')));
             app(OutboundWebhooks::class)->emit('order.created', $s->user_id, ['deal' => $deal, 'extra' => ['order' => $this->row($order)]]);
 
@@ -128,7 +138,7 @@ class Catalog
 
     public function row(Order $o): array
     {
-        return ['id' => $o->id, 'number' => $o->number, 'status' => $o->status, 'total' => (float) $o->total, 'customer_name' => $o->customer_name, 'customer_phone' => $o->customer_phone,
+        return ['id' => $o->id, 'number' => $o->number, 'status' => $o->status, 'total' => (float) $o->total, 'coupon' => $o->coupon_code, 'discount' => (float) $o->discount, 'customer_name' => $o->customer_name, 'customer_phone' => $o->customer_phone,
             'customer_email' => $o->customer_email, 'address' => $o->address, 'note' => $o->note, 'deal_id' => $o->deal_id, 'paid_at' => optional($o->paid_at)->toIso8601String(), 'created_at' => optional($o->created_at)->toIso8601String()];
     }
 

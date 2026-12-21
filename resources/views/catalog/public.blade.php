@@ -23,6 +23,7 @@
   <label>{{ __('Phone / WhatsApp') }}<input type="tel" name="phone" required maxlength="40" value="{{ old('phone', $contact->contact ?? '') }}"></label>
   <label>{{ __('E-mail (optional)') }}<input type="email" name="email" maxlength="160" value="{{ old('email', $contact->email ?? '') }}"></label>
   @if ($cfg->ask_address)<label>{{ __('Delivery address') }}<textarea name="address" rows="2" required maxlength="500">{{ old('address') }}</textarea></label>@endif
+  <label>{{ __('Discount coupon (optional)') }}<input name="coupon" maxlength="32" autocomplete="off" value="{{ old('coupon') }}"></label>
   <label>{{ __('Notes (optional)') }}<textarea name="note" rows="2" maxlength="500">{{ old('note') }}</textarea></label>
 </div>
 <div class="bar"><div class="in"><div><div class="muted"><span id="n">0</span> {{ __('items') }}</div><div class="price" id="total">0.00</div></div><button type="button" id="next" disabled>{{ __('Continue') }}</button><button id="send" hidden>{{ __('Place order') }}</button></div></div>

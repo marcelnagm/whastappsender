@@ -140,3 +140,7 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 ### 66. 推荐奖励计划
 
 销售运营 > 推荐计划：奖励（固定金额、商机金额百分比或文字）、每位客户的专属链接（`/r/<code>`，`POST /api/v1/referrals/links`），朋友成为联系人 + 商机（来源 `referral`）；商机赢单后推荐生效并计算奖励，可标记为已发放。推荐人排行。REST `/api/v1/referrals*` 及 6 个 MCP 工具。
+
+### 67. 优惠券
+
+销售运营 > Discount coupons：百分比或固定金额的优惠码，可设最低订单额、最大使用次数、每位客户使用次数和有效期。在线商城结账时输入优惠券即对所有商品生效（商机、报价、订单和 Pix/boleto 收款金额一致）；对进行中的商机：`POST /api/v1/deals/{id}/coupon`。REST `/api/v1/coupons*` 及 6 个 MCP 工具。

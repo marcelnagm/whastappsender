@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\CalendarSyncController as CS;
 use App\Http\Controllers\Api\CatalogController as CT;
 use App\Http\Controllers\Api\PortalController as PO;
 use App\Http\Controllers\Api\ReferralController as RF;
+use App\Http\Controllers\Api\CouponController as CP;
 use App\Http\Controllers\Api\ReceivablesController as RC;
 use App\Http\Controllers\Api\ErpController as E;
 use App\Http\Controllers\Api\PartnersController as P;
@@ -31,6 +32,7 @@ class SalesOpsPageController extends Controller
         'tickets' => ['deals', 'Support tickets', 'bi-life-preserver'],
         'orders' => ['deals', 'Orders and catalog', 'bi-bag'],
         'payments' => ['deals', 'Payments (Pix/boleto)', 'bi-qr-code'],
+        'coupons' => ['automations', 'Discount coupons', 'bi-ticket-perforated'],
         'referrals' => ['deals', 'Referral program', 'bi-people-fill'],
         'portal' => ['automations', 'Customer portal', 'bi-person-badge'],
         'prices' => ['automations', 'Prices and discounts', 'bi-tags'],
@@ -79,6 +81,9 @@ class SalesOpsPageController extends Controller
         'payacct.disconnect' => ['automations', RC::class, 'disconnect', []],
         'order.update' => ['deals', CT::class, 'updateOrder', ['order']],
         'catalog.update' => ['automations', CT::class, 'updateSettings', []],
+        'coupon.create' => ['automations', CP::class, 'store', []],
+        'coupon.update' => ['automations', CP::class, 'update', ['coupon']],
+        'coupon.delete' => ['automations', CP::class, 'destroy', ['coupon']],
         'referral.update' => ['automations', RF::class, 'updateSettings', []],
         'referral.link' => ['deals', RF::class, 'link', []],
         'referral.status' => ['deals', RF::class, 'update', ['referral']],
@@ -116,6 +121,9 @@ class SalesOpsPageController extends Controller
                 break;
             case 'orders':
                 $d += ['orders' => $get(CT::class, 'orders', [])['orders'] ?? [], 'catalog' => $this->allowed('automations') ? $get(CT::class, 'settings') : null];
+                break;
+            case 'coupons':
+                $d += ['coupons' => $get(CP::class, 'index')['coupons'] ?? []];
                 break;
             case 'referrals':
                 $d += ['ref' => $get(RF::class, 'settings'), 'referrals' => $get(RF::class, 'index')['referrals'] ?? [], 'ranking' => $get(RF::class, 'ranking')['ranking'] ?? [], 'canConfig' => $this->allowed('automations')];

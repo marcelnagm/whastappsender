@@ -40,7 +40,7 @@ class PublicCatalogController extends Controller
         $d = $request->validate([
             'name' => 'required|string|min:2|max:120', 'phone' => 'required|string|max:40', 'email' => 'nullable|email|max:160',
             'address' => ($cfg->ask_address ? 'required' : 'nullable') . '|string|max:500', 'note' => 'nullable|string|max:500',
-            'items' => 'required|array|min:1|max:' . Catalog::MAX_LINES, 'items.*' => 'integer|min:0|max:' . Catalog::MAX_QTY, 'c' => 'nullable|string|max:400',
+            'items' => 'required|array|min:1|max:' . Catalog::MAX_LINES, 'items.*' => 'integer|min:0|max:' . Catalog::MAX_QTY, 'c' => 'nullable|string|max:400', 'coupon' => 'nullable|string|max:32',
         ]);
         try {
             $order = $this->catalog->place($cfg, $d, $d['items'], $this->catalog->contactFromLink($cfg, $d['c'] ?? null));

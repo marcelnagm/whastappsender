@@ -103,6 +103,12 @@ Route::prefix('v1')->group(function () {
         Route::post('/contacts/{contact}/consent', [\App\Http\Controllers\Api\PrivacyController::class, 'recordConsent'])->whereNumber('contact');
         Route::get('/contacts/{contact}/data', [\App\Http\Controllers\Api\PrivacyController::class, 'export'])->whereNumber('contact');
         Route::post('/contacts/{contact}/erase', [\App\Http\Controllers\Api\PrivacyController::class, 'erase'])->whereNumber('contact');
+        Route::get('/coupons', [\App\Http\Controllers\Api\CouponController::class, 'index']);
+        Route::post('/coupons', [\App\Http\Controllers\Api\CouponController::class, 'store']);
+        Route::post('/coupons/check', [\App\Http\Controllers\Api\CouponController::class, 'check']);
+        Route::put('/coupons/{coupon}', [\App\Http\Controllers\Api\CouponController::class, 'update'])->whereNumber('coupon');
+        Route::delete('/coupons/{coupon}', [\App\Http\Controllers\Api\CouponController::class, 'destroy'])->whereNumber('coupon');
+        Route::post('/deals/{deal}/coupon', [\App\Http\Controllers\Api\CouponController::class, 'apply'])->whereNumber('deal');
         Route::get('/referrals/settings', [\App\Http\Controllers\Api\ReferralController::class, 'settings']);
         Route::put('/referrals/settings', [\App\Http\Controllers\Api\ReferralController::class, 'updateSettings']);
         Route::post('/referrals/links', [\App\Http\Controllers\Api\ReferralController::class, 'link']);

@@ -86,6 +86,27 @@
       @empty<tr><td colspan="5" class="text-center text-muted py-4">{{ __('No orders yet.') }}</td></tr>@endforelse
     </tbody></table></div></div>
 
+  {{-- ============================== COUPONS ============================== --}}
+  @elseif ($tab === 'coupons')
+    <p class="text-muted small">{{ __('Discount codes for the online catalog and for deals. The discount is applied to every item, so proposals, orders and charges show the same numbers.') }}</p>
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+      <form method="POST" action="{{ $f('coupon.create') }}" class="row g-2">@csrf
+        <div class="col-md-3"><label class="form-label small">{{ __('Code') }}</label><input name="code" required minlength="3" maxlength="32" class="form-control text-uppercase"></div>
+        <div class="col-md-3"><label class="form-label small">{{ __('Type') }}</label><select name="type" class="form-select"><option value="percent">{{ __('Percent') }}</option><option value="fixed">{{ __('Fixed amount') }}</option></select></div>
+        <div class="col-md-2"><label class="form-label small">{{ __('Value') }}</label><input type="number" step="0.01" min="0.01" name="value" required class="form-control"></div>
+        <div class="col-md-2"><label class="form-label small">{{ __('Minimum order') }}</label><input type="number" step="0.01" min="0" name="min_total" class="form-control"></div>
+        <div class="col-md-2"><label class="form-label small">{{ __('Max uses') }}</label><input type="number" min="1" name="max_uses" class="form-control"></div>
+        <div class="col-md-3"><label class="form-label small">{{ __('Valid from') }}</label><input type="date" name="starts_at" class="form-control"></div>
+        <div class="col-md-3"><label class="form-label small">{{ __('Valid until') }}</label><input type="date" name="ends_at" class="form-control"></div>
+        <div class="col-md-3"><label class="form-label small">{{ __('Uses per customer') }}</label><input type="number" min="0" name="per_contact" class="form-control" value="1"></div>
+        <div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary btn-sm">{{ __('Create coupon') }}</button></div>
+      </form></div></div>
+    <div class="card border-0 shadow-sm"><div class="card-body">
+      @forelse ($coupons as $c)<div class="d-flex justify-content-between align-items-center small border-bottom py-1"><span><strong>{{ $c['code'] }}</strong> · {{ $c['type'] === 'percent' ? $c['value'] . '%' : number_format($c['value'], 2) }} · {{ $c['used_count'] }}{{ $c['max_uses'] ? '/' . $c['max_uses'] : '' }} {{ __('uses') }} · {{ number_format($c['discount_given'], 2) }} @if (! $c['active'])<span class="badge bg-secondary">{{ __('Off') }}</span>@endif</span>
+        <span><form method="POST" action="{{ $f('coupon.update') }}" class="d-inline">@csrf<input type="hidden" name="coupon" value="{{ $c['id'] }}"><input type="hidden" name="active" value="{{ $c['active'] ? 0 : 1 }}"><button class="btn btn-link btn-sm p-0">{{ $c['active'] ? __('Turn off') : __('Turn on') }}</button></form>
+        <form method="POST" action="{{ $f('coupon.delete') }}" class="d-inline ms-2" onsubmit="return confirm('{{ __('Delete this coupon?') }}')">@csrf<input type="hidden" name="coupon" value="{{ $c['id'] }}"><button class="btn btn-link btn-sm text-danger p-0">{{ __('Delete') }}</button></form></span></div>@empty<div class="text-muted small">{{ __('No coupons yet.') }}</div>@endforelse
+    </div></div>
+
   {{-- ============================== REFERRALS ============================== --}}
   @elseif ($tab === 'referrals')
     <p class="text-muted small">{{ __('Customers share a personal link; a friend who leaves their data becomes a contact and a deal. When that deal is won the referral qualifies and you pay the reward.') }}</p>
