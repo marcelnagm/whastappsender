@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "ابھی تک کوئی A/B ٹیسٹ نہیں ہے۔",
     "A/B tests": "A/B ٹیسٹ",
     "Running": "چل رہا ہے",
-    "Completed": "مکمل"
+    "Completed": "مکمل",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "ماہ (2026-12) یا سہ ماہی (2026-Q4) استعمال کریں۔",
+    "Choose someone from your team.": "اپنی ٹیم کا کوئی فرد منتخب کریں۔",
+    "The target must be greater than zero.": "ہدف صفر سے زیادہ ہونا چاہیے۔",
+    "Quota": "کوٹا",
+    "Projected": "متوقع",
+    "Set a quota": "کوٹا مقرر کریں",
+    "Sales quotas": "سیلز کوٹے",
+    "Reached": "حاصل ہو گیا",
+    "On track": "ہدف کے مطابق",
+    "Behind": "پیچھے"
 }

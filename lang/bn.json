@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "এখনও কোনো A/B পরীক্ষা নেই।",
     "A/B tests": "A/B পরীক্ষা",
     "Running": "চলছে",
-    "Completed": "সম্পন্ন"
+    "Completed": "সম্পন্ন",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "একটি মাস (2026-12) বা একটি ত্রৈমাসিক (2026-Q4) ব্যবহার করুন।",
+    "Choose someone from your team.": "আপনার দল থেকে একজনকে বেছে নিন।",
+    "The target must be greater than zero.": "লক্ষ্যমাত্রা শূন্যের চেয়ে বেশি হতে হবে।",
+    "Quota": "কোটা",
+    "Projected": "অনুমিত",
+    "Set a quota": "কোটা নির্ধারণ করুন",
+    "Sales quotas": "বিক্রয় কোটা",
+    "Reached": "অর্জিত",
+    "On track": "সঠিক পথে",
+    "Behind": "পিছিয়ে"
 }

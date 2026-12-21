@@ -104,6 +104,10 @@ Route::prefix('v1')->group(function () {
         Route::post('/contacts/{contact}/consent', [\App\Http\Controllers\Api\PrivacyController::class, 'recordConsent'])->whereNumber('contact');
         Route::get('/contacts/{contact}/data', [\App\Http\Controllers\Api\PrivacyController::class, 'export'])->whereNumber('contact');
         Route::post('/contacts/{contact}/erase', [\App\Http\Controllers\Api\PrivacyController::class, 'erase'])->whereNumber('contact');
+        Route::get('/quotas', [\App\Http\Controllers\Api\QuotasController::class, 'index']);
+        Route::get('/quotas/attainment', [\App\Http\Controllers\Api\QuotasController::class, 'attainment']);
+        Route::put('/quotas', [\App\Http\Controllers\Api\QuotasController::class, 'set']);
+        Route::delete('/quotas/{id}', [\App\Http\Controllers\Api\QuotasController::class, 'destroy'])->whereNumber('id');
         Route::get('/ab-tests', [\App\Http\Controllers\Api\AbTestsController::class, 'index']);
         Route::post('/ab-tests', [\App\Http\Controllers\Api\AbTestsController::class, 'store']);
         Route::get('/ab-tests/{id}', [\App\Http\Controllers\Api\AbTestsController::class, 'show'])->whereNumber('id');

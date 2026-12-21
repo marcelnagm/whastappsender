@@ -86,6 +86,30 @@
       @empty<tr><td colspan="5" class="text-center text-muted py-4">{{ __('No orders yet.') }}</td></tr>@endforelse
     </tbody></table></div></div>
 
+  {{-- ============================== QUOTAS ============================== --}}
+  @elseif ($tab === 'quotas')
+    <form method="GET" class="d-flex gap-2 align-items-end mb-3">
+      <div><label class="form-label small">{{ __('Period') }}</label><input name="period" value="{{ $period }}" class="form-control form-control-sm" placeholder="2026-12 / 2026-Q4" pattern="\d{4}-(\d{2}|[Qq][1-4])"></div>
+      <button class="btn btn-outline-secondary btn-sm">{{ __('Show') }}</button>
+    </form>
+    @php($rows = array_merge([['name' => __('Team')] + $att['team']], $att['people']))
+    <div class="card border-0 shadow-sm mb-3"><div class="table-responsive"><table class="table table-sm align-middle mb-0">
+      <thead class="table-light"><tr><th></th><th class="text-end">{{ __('Quota') }}</th><th class="text-end">{{ __('Won') }}</th><th class="text-end">{{ __('Projected') }}</th><th class="text-end">%</th><th>{{ __('Status') }}</th></tr></thead>
+      <tbody>@foreach ($rows as $r)<tr><td>{{ $r['name'] }}</td><td class="text-end">{{ $r['target'] !== null ? number_format($r['target'], 2) : '—' }}</td><td class="text-end">{{ number_format($r['won'], 2) }}</td><td class="text-end">{{ number_format($r['projected'], 2) }}</td><td class="text-end">{{ $r['pct'] ?? '—' }}</td><td>@if ($r['status'] === 'no_goal')<span class="text-muted">—</span>@else<span class="badge bg-{{ ['reached' => 'success', 'on_track' => 'primary', 'behind' => 'warning'][$r['status']] ?? 'secondary' }}">{{ __(['reached' => 'Reached', 'on_track' => 'On track', 'behind' => 'Behind'][$r['status']] ?? $r['status']) }}</span>@endif</td></tr>@endforeach</tbody>
+    </table></div></div>
+    @if ($canConfig)
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+      <h2 class="h6 fw-bold">{{ __('Set a quota') }}</h2>
+      <form method="POST" action="{{ $f('quota.set') }}" class="row g-2">@csrf
+        <div class="col-md-3"><select name="member_id" class="form-select"><option value="0">{{ __('Team') }}</option>@foreach ($members as $m)<option value="{{ $m['id'] }}">{{ $m['name'] }}</option>@endforeach</select></div>
+        <div class="col-md-3"><input name="period" value="{{ $period }}" class="form-control" required></div>
+        <div class="col-md-3"><input type="number" step="0.01" min="0.01" name="target" class="form-control" placeholder="{{ __('Target') }}" required></div>
+        <div class="col-md-2"><button class="btn btn-primary btn-sm">{{ __('Save') }}</button></div>
+      </form>
+      @foreach ($quotaList as $q)<form method="POST" action="{{ $f('quota.delete') }}" class="d-flex justify-content-between small border-bottom py-1">@csrf<input type="hidden" name="id" value="{{ $q['id'] }}"><span>{{ $q['name'] ?? __('Team') }} · {{ $q['period'] }} · {{ number_format($q['target'], 2) }}</span><button class="btn btn-sm btn-link text-danger p-0">{{ __('Remove') }}</button></form>@endforeach
+    </div></div>
+    @endif
+
   {{-- ============================== A/B TESTS ============================== --}}
   @elseif ($tab === 'abtests')
     <p class="text-muted small">{{ __('Compare 2 to 4 campaign messages on a random sample of the audience (WhatsApp) and send the winner to everyone else. Create tests by REST or MCP, choosing the messages, the sample and the metric.') }}</p>

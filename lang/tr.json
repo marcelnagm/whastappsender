@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "Henüz A/B testi yok.",
     "A/B tests": "A/B testleri",
     "Running": "Çalışıyor",
-    "Completed": "Tamamlandı"
+    "Completed": "Tamamlandı",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "Bir ay (2026-12) veya bir çeyrek (2026-Q4) kullanın.",
+    "Choose someone from your team.": "Ekibinizden birini seçin.",
+    "The target must be greater than zero.": "Hedef sıfırdan büyük olmalıdır.",
+    "Quota": "Kota",
+    "Projected": "Öngörülen",
+    "Set a quota": "Kota belirle",
+    "Sales quotas": "Satış kotaları",
+    "Reached": "Ulaşıldı",
+    "On track": "Hedefte",
+    "Behind": "Geride"
 }

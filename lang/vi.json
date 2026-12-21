@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "Chưa có thử nghiệm A/B nào.",
     "A/B tests": "Thử nghiệm A/B",
     "Running": "Đang chạy",
-    "Completed": "Đã hoàn thành"
+    "Completed": "Đã hoàn thành",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "Sử dụng tháng (2026-12) hoặc quý (2026-Q4).",
+    "Choose someone from your team.": "Chọn một người trong nhóm của bạn.",
+    "The target must be greater than zero.": "Mục tiêu phải lớn hơn không.",
+    "Quota": "Hạn ngạch",
+    "Projected": "Dự kiến",
+    "Set a quota": "Đặt hạn ngạch",
+    "Sales quotas": "Hạn ngạch bán hàng",
+    "Reached": "Đã đạt",
+    "On track": "Đúng tiến độ",
+    "Behind": "Chậm tiến độ"
 }

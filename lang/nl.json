@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "Nog geen A/B-tests.",
     "A/B tests": "A/B-tests",
     "Running": "Actief",
-    "Completed": "Voltooid"
+    "Completed": "Voltooid",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "Gebruik een maand (2026-12) of een kwartaal (2026-Q4).",
+    "Choose someone from your team.": "Kies iemand uit je team.",
+    "The target must be greater than zero.": "Het doel moet groter zijn dan nul.",
+    "Quota": "Quotum",
+    "Projected": "Geprojecteerd",
+    "Set a quota": "Stel een quotum in",
+    "Sales quotas": "Verkoopquota",
+    "Reached": "Bereikt",
+    "On track": "Op koers",
+    "Behind": "Achter"
 }

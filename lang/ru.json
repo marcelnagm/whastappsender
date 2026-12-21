@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "A/B-тестов пока нет.",
     "A/B tests": "A/B-тесты",
     "Running": "Выполняется",
-    "Completed": "Завершён"
+    "Completed": "Завершён",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "Укажите месяц (2026-12) или квартал (2026-Q4).",
+    "Choose someone from your team.": "Выберите сотрудника из вашей команды.",
+    "The target must be greater than zero.": "Цель должна быть больше нуля.",
+    "Quota": "Квота",
+    "Projected": "Прогноз",
+    "Set a quota": "Установить квоту",
+    "Sales quotas": "Квоты продаж",
+    "Reached": "Достигнуто",
+    "On track": "В графике",
+    "Behind": "Отстает"
 }

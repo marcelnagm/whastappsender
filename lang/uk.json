@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "Ще немає A/B тестів.",
     "A/B tests": "A/B тести",
     "Running": "Виконується",
-    "Completed": "Завершено"
+    "Completed": "Завершено",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "Використовуйте місяць (2026-12) або квартал (2026-Q4).",
+    "Choose someone from your team.": "Виберіть когось із вашої команди.",
+    "The target must be greater than zero.": "Ціль має бути більшою за нуль.",
+    "Quota": "Квота",
+    "Projected": "Прогнозовано",
+    "Set a quota": "Установити квоту",
+    "Sales quotas": "Квоти продажів",
+    "Reached": "Досягнуто",
+    "On track": "За планом",
+    "Behind": "Відстає"
 }

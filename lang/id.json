@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "Belum ada pengujian A/B.",
     "A/B tests": "Pengujian A/B",
     "Running": "Berjalan",
-    "Completed": "Selesai"
+    "Completed": "Selesai",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "Gunakan bulan (2026-12) atau kuartal (2026-Q4).",
+    "Choose someone from your team.": "Pilih seseorang dari tim Anda.",
+    "The target must be greater than zero.": "Target harus lebih besar dari nol.",
+    "Quota": "Kuota",
+    "Projected": "Proyeksi",
+    "Set a quota": "Atur kuota",
+    "Sales quotas": "Kuota penjualan",
+    "Reached": "Tercapai",
+    "On track": "Sesuai target",
+    "Behind": "Tertinggal"
 }

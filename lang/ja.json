@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "A/Bテストはまだありません。",
     "A/B tests": "A/Bテスト",
     "Running": "実行中",
-    "Completed": "完了"
+    "Completed": "完了",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "月（2026-12）または四半期（2026-Q4）を使用してください。",
+    "Choose someone from your team.": "チームのメンバーを選択してください。",
+    "The target must be greater than zero.": "目標値は0より大きい必要があります。",
+    "Quota": "クオータ",
+    "Projected": "予測",
+    "Set a quota": "クオータを設定",
+    "Sales quotas": "営業クオータ",
+    "Reached": "達成",
+    "On track": "順調",
+    "Behind": "未達"
 }

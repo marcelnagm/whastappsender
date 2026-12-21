@@ -169,3 +169,7 @@ Vendas > Currencies: moeda-base da conta e taxas de câmbio com data. O negócio
 ### 71. Testes A/B de mensagens de campanha
 
 Vendas > A/B tests: compara 2 a 4 mensagens de campanha numa amostra aleatória do público (WhatsApp), cada pessoa recebe uma só. Métrica: entregue, lida, resposta (na janela) ou conversão (negócio ganho em 14 dias). Mostra líder e significância (z-test, p<0,05, ≥30 envios por variante). "Send the winner" envia a vencedora a quem ficou fora da amostra, ou automático quando a janela acaba e a diferença é significativa. REST `/api/v1/ab-tests*` e 6 ferramentas MCP. Limite: só WhatsApp.
+
+### 72. Metas de vendas por pessoa e período
+
+Vendas > Sales quotas: meta de valor ganho por pessoa (ou do time), por mês (`2026-12`) ou trimestre (`2026-Q4`). Mostra meta, ganho, projeção, % e situação (atingida, no ritmo, atrasada). Projeção = maior entre o ritmo e ganho + pipeline ponderado até o fim do período; período encerrado projeta o que foi ganho. Meta do time = valor próprio ou soma das pessoas; mês sem meta usa a meta mensal fixa antiga. Histórico de 6 meses. REST `/api/v1/quotas*` e 4 ferramentas MCP. Limite: só valor ganho.

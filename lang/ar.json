@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "لا توجد اختبارات A/B بعد.",
     "A/B tests": "اختبارات A/B",
     "Running": "قيد التشغيل",
-    "Completed": "مكتمل"
+    "Completed": "مكتمل",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "استخدم شهرًا (2026-12) أو ربعًا (2026-Q4).",
+    "Choose someone from your team.": "اختر شخصًا من فريقك.",
+    "The target must be greater than zero.": "يجب أن يكون الهدف أكبر من الصفر.",
+    "Quota": "الحصة",
+    "Projected": "متوقع",
+    "Set a quota": "تعيين حصة",
+    "Sales quotas": "حصص المبيعات",
+    "Reached": "تم الوصول",
+    "On track": "على المسار الصحيح",
+    "Behind": "متأخر"
 }

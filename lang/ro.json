@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "Încă nu există teste A/B.",
     "A/B tests": "Teste A/B",
     "Running": "În desfășurare",
-    "Completed": "Finalizat"
+    "Completed": "Finalizat",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "Folosiți o lună (2026-12) sau un trimestru (2026-Q4).",
+    "Choose someone from your team.": "Alegeți o persoană din echipa dvs.",
+    "The target must be greater than zero.": "Ținta trebuie să fie mai mare decât zero.",
+    "Quota": "Cotă",
+    "Projected": "Proiectat",
+    "Set a quota": "Setați o cotă",
+    "Sales quotas": "Cote de vânzări",
+    "Reached": "Atins",
+    "On track": "Pe drumul cel bun",
+    "Behind": "În urmă"
 }

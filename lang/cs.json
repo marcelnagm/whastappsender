@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "Zatím žádné A/B testy.",
     "A/B tests": "A/B testy",
     "Running": "Probíhá",
-    "Completed": "Dokončeno"
+    "Completed": "Dokončeno",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "Použijte měsíc (2026-12) nebo čtvrtletí (2026-Q4).",
+    "Choose someone from your team.": "Vyberte někoho z vašeho týmu.",
+    "The target must be greater than zero.": "Cíl musí být větší než nula.",
+    "Quota": "Kvóta",
+    "Projected": "Předpokládané",
+    "Set a quota": "Nastavit kvótu",
+    "Sales quotas": "Prodejní kvóty",
+    "Reached": "Dosaženo",
+    "On track": "V plánu",
+    "Behind": "Pozadu"
 }

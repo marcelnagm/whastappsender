@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "अद्याप A/B चाचण्या नाहीत.",
     "A/B tests": "A/B चाचण्या",
     "Running": "सुरू आहे",
-    "Completed": "पूर्ण झाले"
+    "Completed": "पूर्ण झाले",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "महिना (2026-12) किंवा तिमाही (2026-Q4) वापरा.",
+    "Choose someone from your team.": "तुमच्या टीममधील एखादी व्यक्ती निवडा.",
+    "The target must be greater than zero.": "लक्ष्य शून्यापेक्षा जास्त असणे आवश्यक आहे.",
+    "Quota": "कोटा",
+    "Projected": "अंदाजित",
+    "Set a quota": "कोटा सेट करा",
+    "Sales quotas": "विक्री कोटा",
+    "Reached": "गाठले",
+    "On track": "योग्य मार्गावर",
+    "Behind": "मागे"
 }

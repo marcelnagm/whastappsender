@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "Még nincsenek A/B tesztek.",
     "A/B tests": "A/B tesztek",
     "Running": "Fut",
-    "Completed": "Befejezett"
+    "Completed": "Befejezett",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "Használjon hónapot (2026-12) vagy negyedévet (2026-Q4).",
+    "Choose someone from your team.": "Válasszon valakit a csapatából.",
+    "The target must be greater than zero.": "A célértéknek nullánál nagyobbnak kell lennie.",
+    "Quota": "Kvóta",
+    "Projected": "Előrejelzett",
+    "Set a quota": "Kvóta beállítása",
+    "Sales quotas": "Értékesítési kvóták",
+    "Reached": "Elérve",
+    "On track": "Jó úton",
+    "Behind": "Lemaradásban"
 }

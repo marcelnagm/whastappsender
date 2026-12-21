@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\PortalController as PO;
 use App\Http\Controllers\Api\ReferralController as RF;
 use App\Http\Controllers\Api\CouponController as CP;
 use App\Http\Controllers\Api\CallsController as CL;
+use App\Http\Controllers\Api\QuotasController as QU;
 use App\Http\Controllers\Api\AbTestsController as AB;
 use App\Http\Controllers\Api\CurrencyController as CY;
 use App\Http\Controllers\Api\ReceivablesController as RC;
@@ -35,6 +36,7 @@ class SalesOpsPageController extends Controller
         'tickets' => ['deals', 'Support tickets', 'bi-life-preserver'],
         'orders' => ['deals', 'Orders and catalog', 'bi-bag'],
         'payments' => ['deals', 'Payments (Pix/boleto)', 'bi-qr-code'],
+        'quotas' => ['reports', 'Sales quotas', 'bi-bullseye'],
         'abtests' => ['campaigns.view', 'A/B tests', 'bi-shuffle'],
         'currencies' => ['deals', 'Currencies', 'bi-currency-exchange'],
         'calls' => ['contacts.view', 'Phone calls', 'bi-telephone'],
@@ -87,6 +89,8 @@ class SalesOpsPageController extends Controller
         'payacct.disconnect' => ['automations', RC::class, 'disconnect', []],
         'order.update' => ['deals', CT::class, 'updateOrder', ['order']],
         'catalog.update' => ['automations', CT::class, 'updateSettings', []],
+        'quota.set' => ['automations', QU::class, 'set', []],
+        'quota.delete' => ['automations', QU::class, 'destroy', ['id']],
         'ab.start' => ['campaigns.send', AB::class, 'start', ['id']],
         'ab.winner' => ['campaigns.send', AB::class, 'winner', ['id']],
         'ab.cancel' => ['campaigns.send', AB::class, 'cancel', ['id']],
@@ -135,6 +139,12 @@ class SalesOpsPageController extends Controller
                 break;
             case 'orders':
                 $d += ['orders' => $get(CT::class, 'orders', [])['orders'] ?? [], 'catalog' => $this->allowed('automations') ? $get(CT::class, 'settings') : null];
+                break;
+            case 'quotas':
+                $per = preg_match('/^\d{4}-(\d{2}|Q[1-4])$/i', (string) $request->query('period')) ? strtoupper((string) $request->query('period')) : \App\Services\Copilot\SalesQuotas::current();
+                $owner = Auth::user();
+                $d += ['period' => $per, 'att' => app(\App\Services\Copilot\SalesQuotas::class)->attainment($owner, $per), 'quotaList' => app(\App\Services\Copilot\SalesQuotas::class)->list($owner, $per), 'canConfig' => $this->allowed('automations'),
+                    'members' => \App\Models\User::where('parent_user_id', $owner->id)->orderBy('name')->get(['id', 'name'])->prepend($owner)->map(fn ($u) => ['id' => $u->id, 'name' => $u->name])->all()];
                 break;
             case 'abtests':
                 $svc = app(\App\Services\Campaigns\AbTests::class);

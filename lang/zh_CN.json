@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "暂无 A/B 测试。",
     "A/B tests": "A/B 测试",
     "Running": "运行中",
-    "Completed": "已完成"
+    "Completed": "已完成",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "使用月份（2026-12）或季度（2026-Q4）。",
+    "Choose someone from your team.": "从您的团队中选择一人。",
+    "The target must be greater than zero.": "目标值必须大于零。",
+    "Quota": "配额",
+    "Projected": "预计",
+    "Set a quota": "设置配额",
+    "Sales quotas": "销售配额",
+    "Reached": "已达成",
+    "On track": "进展正常",
+    "Behind": "落后"
 }

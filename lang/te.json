@@ -3202,5 +3202,15 @@
     "No A/B tests yet.": "ఇంకా A/B పరీక్షలు లేవు.",
     "A/B tests": "A/B పరీక్షలు",
     "Running": "నడుస్తోంది",
-    "Completed": "పూర్తయింది"
+    "Completed": "పూర్తయింది",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "నెల (2026-12) లేదా త్రైమాసికం (2026-Q4) ఉపయోగించండి.",
+    "Choose someone from your team.": "మీ బృందం నుండి ఒకరిని ఎంచుకోండి.",
+    "The target must be greater than zero.": "లక్ష్యం సున్నా కంటే ఎక్కువగా ఉండాలి.",
+    "Quota": "కోటా",
+    "Projected": "అంచనా వేసినది",
+    "Set a quota": "కోటాను సెట్ చేయండి",
+    "Sales quotas": "విక్రయ కోటాలు",
+    "Reached": "చేరుకున్నది",
+    "On track": "సరైన దిశలో",
+    "Behind": "వెనుకబడి"
 }

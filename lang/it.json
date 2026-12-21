@@ -3194,5 +3194,15 @@
     "No A/B tests yet.": "Nessun test A/B ancora.",
     "A/B tests": "Test A/B",
     "Running": "In corso",
-    "Completed": "Completato"
+    "Completed": "Completato",
+    "Use a month (2026-12) or a quarter (2026-Q4).": "Usa un mese (2026-12) o un trimestre (2026-Q4).",
+    "Choose someone from your team.": "Scegli una persona del tuo team.",
+    "The target must be greater than zero.": "L'obiettivo deve essere maggiore di zero.",
+    "Quota": "Quota",
+    "Projected": "Proiettato",
+    "Set a quota": "Imposta una quota",
+    "Sales quotas": "Quote di vendita",
+    "Reached": "Raggiunto",
+    "On track": "In linea",
+    "Behind": "In ritardo"
 }

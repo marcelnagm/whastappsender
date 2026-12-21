@@ -169,3 +169,7 @@ Ventas > Currencies: moneda base de la cuenta y tipos de cambio con fecha. Un ne
 ### 71. Pruebas A/B de mensajes de campaña
 
 Ventas > A/B tests: compara 2 a 4 mensajes de campaña en una muestra aleatoria de la audiencia (WhatsApp); cada persona recibe uno solo. Métrica: entregado, leído, respuesta (en la ventana) o conversión (negocio ganado en 14 días). Muestra líder y significancia (z-test, p<0,05, ≥30 envíos por variante). "Send the winner" envía la ganadora a quienes quedaron fuera de la muestra, o automático al terminar la ventana con diferencia significativa. REST `/api/v1/ab-tests*` y 6 herramientas MCP. Límite: solo WhatsApp.
+
+### 72. Cuotas de ventas por persona y período
+
+Ventas > Sales quotas: cuota de valor ganado por persona (o del equipo), por mes (`2026-12`) o trimestre (`2026-Q4`). Muestra cuota, ganado, proyección, % y estado (cumplida, en ritmo, atrasada). Proyección = el mayor entre el ritmo y ganado + pipeline ponderado hasta el fin del período; un período cerrado proyecta lo ganado. Cuota del equipo = propia o suma de las personas; un mes sin cuota usa la meta mensual fija anterior. Historial de 6 meses. REST `/api/v1/quotas*` y 4 herramientas MCP. Límite: solo valor ganado.
