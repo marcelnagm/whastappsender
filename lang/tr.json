@@ -3212,5 +3212,17 @@
     "Sales quotas": "Satış kotaları",
     "Reached": "Ulaşıldı",
     "On track": "Hedefte",
-    "Behind": "Geride"
+    "Behind": "Geride",
+    "Choose one of your contact fields.": "İletişim alanlarınızdan birini seçin.",
+    "Choose one of your segments.": "Segmentlerinizden birini seçin.",
+    "The minimum value cannot be above the maximum.": "Minimum değer maksimum değerden büyük olamaz.",
+    "Regions, comma separated (SP, RJ)": "Bölgeler, virgülle ayrılmış (SP, RJ)",
+    "Contact field (state)": "Kişi alanı (eyalet)",
+    "Any segment": "Herhangi bir segment",
+    "Deal value from": "Fırsat değeri başlangıç",
+    "Deal value up to": "Fırsat değeri bitiş",
+    "Territory coverage": "Bölge kapsamı",
+    "unassigned": "atanmamış",
+    "contacts are not covered by any rule.": "kişiler hiçbir kural kapsamında değil.",
+    "Assign open deals without an owner": "Sahibi olmayan açık fırsatları ata"
 }

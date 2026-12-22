@@ -49,6 +49,9 @@ class SalesPipeline
         $deal->position = 1 + (int) Deal::where('stage_id', $stage->id)->max('position');
         $this->place($deal, $stage);
         $deal->save();
+        if (!$deal->assigned_to) {
+            app(\App\Services\SalesOps\LeadAssigner::class)->assignDeal($deal); // territory / routing rules, when one matches
+        }
         \App\Services\Reports\FunnelReport::record($deal);
         app(\App\Services\Automation\Automations::class)->fire('deal.created', $p->user_id, ['deal' => $deal, 'stage_id' => $stage->id]);
 

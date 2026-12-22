@@ -3212,5 +3212,17 @@
     "Sales quotas": "سیلز کوٹے",
     "Reached": "حاصل ہو گیا",
     "On track": "ہدف کے مطابق",
-    "Behind": "پیچھے"
+    "Behind": "پیچھے",
+    "Choose one of your contact fields.": "اپنے رابطہ کے فیلڈز میں سے ایک منتخب کریں۔",
+    "Choose one of your segments.": "اپنے سیگمنٹس میں سے ایک منتخب کریں۔",
+    "The minimum value cannot be above the maximum.": "کم از کم قدر زیادہ سے زیادہ قدر سے بڑھ نہیں سکتی۔",
+    "Regions, comma separated (SP, RJ)": "علاقے، کامے سے الگ کیے ہوئے (SP, RJ)",
+    "Contact field (state)": "رابطہ فیلڈ (ریاست)",
+    "Any segment": "کوئی بھی سیگمنٹ",
+    "Deal value from": "ڈیل کی قدر از",
+    "Deal value up to": "ڈیل کی قدر تک",
+    "Territory coverage": "علاقائی کوریج",
+    "unassigned": "غیر تفویض شدہ",
+    "contacts are not covered by any rule.": "رابطے کسی بھی اصول کے تحت نہیں آتے۔",
+    "Assign open deals without an owner": "بغیر مالک کے کھلی ڈیلز تفویض کریں"
 }

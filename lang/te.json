@@ -3212,5 +3212,17 @@
     "Sales quotas": "విక్రయ కోటాలు",
     "Reached": "చేరుకున్నది",
     "On track": "సరైన దిశలో",
-    "Behind": "వెనుకబడి"
+    "Behind": "వెనుకబడి",
+    "Choose one of your contact fields.": "మీ కాంటాక్ట్ ఫీల్డ్‌లలో ఒకదాన్ని ఎంచుకోండి.",
+    "Choose one of your segments.": "మీ సెగ్మెంట్‌లలో ఒకదాన్ని ఎంచుకోండి.",
+    "The minimum value cannot be above the maximum.": "కనిష్ట విలువ గరిష్ట విలువ కంటే ఎక్కువ ఉండకూడదు.",
+    "Regions, comma separated (SP, RJ)": "ప్రాంతాలు, కామాతో వేరు చేయబడినవి (SP, RJ)",
+    "Contact field (state)": "కాంటాక్ట్ ఫీల్డ్ (రాష్ట్రం)",
+    "Any segment": "ఏదైనా సెగ్మెంట్",
+    "Deal value from": "డీల్ విలువ నుండి",
+    "Deal value up to": "డీల్ విలువ వరకు",
+    "Territory coverage": "టెరిటరీ కవరేజ్",
+    "unassigned": "కేటాయించబడలేదు",
+    "contacts are not covered by any rule.": "కాంటాక్ట్‌లు ఏ నియమం ద్వారా కవర్ కావు.",
+    "Assign open deals without an owner": "యజమాని లేని ఓపెన్ డీల్స్‌ను కేటాయించండి"
 }

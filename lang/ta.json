@@ -3212,5 +3212,17 @@
     "Sales quotas": "விற்பனை ஒதுக்கீடுகள்",
     "Reached": "எட்டப்பட்டது",
     "On track": "சரியான பாதையில்",
-    "Behind": "பின்தங்கியது"
+    "Behind": "பின்தங்கியது",
+    "Choose one of your contact fields.": "உங்கள் தொடர்பு புலங்களில் ஒன்றைத் தேர்ந்தெடுக்கவும்.",
+    "Choose one of your segments.": "உங்கள் பிரிவுகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.",
+    "The minimum value cannot be above the maximum.": "குறைந்தபட்ச மதிப்பு அதிகபட்ச மதிப்பை விட அதிகமாக இருக்கக் கூடாது.",
+    "Regions, comma separated (SP, RJ)": "பகுதிகள், கமாவால் பிரிக்கப்பட்டவை (SP, RJ)",
+    "Contact field (state)": "தொடர்பு புலம் (மாநிலம்)",
+    "Any segment": "எந்தப் பிரிவும்",
+    "Deal value from": "ஒப்பந்த மதிப்பு முதல்",
+    "Deal value up to": "ஒப்பந்த மதிப்பு வரை",
+    "Territory coverage": "பிராந்தியப் பரப்பளவு",
+    "unassigned": "ஒதுக்கப்படாதவை",
+    "contacts are not covered by any rule.": "தொடர்புகள் எந்த விதிக்கும் உட்படவில்லை.",
+    "Assign open deals without an owner": "உரிமையாளர் இல்லாத திறந்த ஒப்பந்தங்களை ஒதுக்கவும்"
 }

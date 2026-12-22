@@ -3212,5 +3212,17 @@
     "Sales quotas": "Квоти продажів",
     "Reached": "Досягнуто",
     "On track": "За планом",
-    "Behind": "Відстає"
+    "Behind": "Відстає",
+    "Choose one of your contact fields.": "Оберіть одне з полів контакту.",
+    "Choose one of your segments.": "Оберіть один із сегментів.",
+    "The minimum value cannot be above the maximum.": "Мінімальне значення не може перевищувати максимальне.",
+    "Regions, comma separated (SP, RJ)": "Регіони через кому (SP, RJ)",
+    "Contact field (state)": "Поле контакту (штат)",
+    "Any segment": "Будь-який сегмент",
+    "Deal value from": "Сума угоди від",
+    "Deal value up to": "Сума угоди до",
+    "Territory coverage": "Покриття територій",
+    "unassigned": "не призначено",
+    "contacts are not covered by any rule.": "контактів не охоплює жодне правило.",
+    "Assign open deals without an owner": "Призначити відкриті угоди без власника"
 }

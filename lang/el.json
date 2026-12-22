@@ -3212,5 +3212,17 @@
     "Sales quotas": "Ποσοστώσεις πωλήσεων",
     "Reached": "Επιτεύχθηκε",
     "On track": "Σύμφωνα με το πλάνο",
-    "Behind": "Πίσω από το πλάνο"
+    "Behind": "Πίσω από το πλάνο",
+    "Choose one of your contact fields.": "Επιλέξτε ένα από τα πεδία επαφής σας.",
+    "Choose one of your segments.": "Επιλέξτε ένα από τα τμήματα σας.",
+    "The minimum value cannot be above the maximum.": "Η ελάχιστη τιμή δεν μπορεί να είναι μεγαλύτερη από τη μέγιστη.",
+    "Regions, comma separated (SP, RJ)": "Περιοχές, διαχωρισμένες με κόμμα (SP, RJ)",
+    "Contact field (state)": "Πεδίο επαφής (πολιτεία)",
+    "Any segment": "Οποιοδήποτε τμήμα",
+    "Deal value from": "Αξία συμφωνίας από",
+    "Deal value up to": "Αξία συμφωνίας έως",
+    "Territory coverage": "Κάλυψη περιοχών",
+    "unassigned": "χωρίς ανάθεση",
+    "contacts are not covered by any rule.": "επαφές δεν καλύπτονται από κανέναν κανόνα.",
+    "Assign open deals without an owner": "Ανάθεση ανοιχτών συμφωνιών χωρίς υπεύθυνο"
 }

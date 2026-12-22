@@ -3212,5 +3212,17 @@
     "Sales quotas": "Cote de vânzări",
     "Reached": "Atins",
     "On track": "Pe drumul cel bun",
-    "Behind": "În urmă"
+    "Behind": "În urmă",
+    "Choose one of your contact fields.": "Alegeți unul dintre câmpurile de contact.",
+    "Choose one of your segments.": "Alegeți unul dintre segmentele dvs.",
+    "The minimum value cannot be above the maximum.": "Valoarea minimă nu poate fi mai mare decât cea maximă.",
+    "Regions, comma separated (SP, RJ)": "Regiuni, separate prin virgulă (SP, RJ)",
+    "Contact field (state)": "Câmp contact (stat)",
+    "Any segment": "Orice segment",
+    "Deal value from": "Valoarea afacerii de la",
+    "Deal value up to": "Valoarea afacerii până la",
+    "Territory coverage": "Acoperirea teritoriului",
+    "unassigned": "neatribuite",
+    "contacts are not covered by any rule.": "contacte nu sunt acoperite de nicio regulă.",
+    "Assign open deals without an owner": "Atribuie afacerile deschise fără proprietar"
 }

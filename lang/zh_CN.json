@@ -3212,5 +3212,17 @@
     "Sales quotas": "销售配额",
     "Reached": "已达成",
     "On track": "进展正常",
-    "Behind": "落后"
+    "Behind": "落后",
+    "Choose one of your contact fields.": "请选择一个联系人字段。",
+    "Choose one of your segments.": "请选择一个分群。",
+    "The minimum value cannot be above the maximum.": "最小值不能大于最大值。",
+    "Regions, comma separated (SP, RJ)": "地区，用逗号分隔 (SP, RJ)",
+    "Contact field (state)": "联系人字段 (state)",
+    "Any segment": "任意分群",
+    "Deal value from": "交易金额起",
+    "Deal value up to": "交易金额至",
+    "Territory coverage": "销售区域覆盖",
+    "unassigned": "未分配",
+    "contacts are not covered by any rule.": "联系人未被任何规则覆盖。",
+    "Assign open deals without an owner": "为没有负责人的未结交易分配负责人"
 }

@@ -173,3 +173,7 @@ Vendas > A/B tests: compara 2 a 4 mensagens de campanha numa amostra aleatória 
 ### 72. Metas de vendas por pessoa e período
 
 Vendas > Sales quotas: meta de valor ganho por pessoa (ou do time), por mês (`2026-12`) ou trimestre (`2026-Q4`). Mostra meta, ganho, projeção, % e situação (atingida, no ritmo, atrasada). Projeção = maior entre o ritmo e ganho + pipeline ponderado até o fim do período; período encerrado projeta o que foi ganho. Meta do time = valor próprio ou soma das pessoas; mês sem meta usa a meta mensal fixa antiga. Histórico de 6 meses. REST `/api/v1/quotas*` e 4 ferramentas MCP. Limite: só valor ganho.
+
+### 73. Territórios na distribuição de leads
+
+As regras de atribuição (Vendas > Leads) agora são territórios: além de canal, prefixo e origem, casam por regiões (valores de um campo do contato, padrão `state`, sem diferenciar maiúsculas/acentos), segmento e faixa de valor (só negócios). Negócios novos sem responsável são distribuídos pela primeira regra que casar; "Assign open deals without an owner" aplica aos existentes. Cobertura por território (contatos, negócios abertos, valor, sem dono) e contatos sem nenhuma regra. REST/MCP: campos novos nas regras e ferramentas `get_territory_coverage`, `apply_assignment_rules`. Limite: um contato pertence só ao primeiro território que casar.

@@ -173,3 +173,7 @@ Ventas > A/B tests: compara 2 a 4 mensajes de campaña en una muestra aleatoria 
 ### 72. Cuotas de ventas por persona y período
 
 Ventas > Sales quotas: cuota de valor ganado por persona (o del equipo), por mes (`2026-12`) o trimestre (`2026-Q4`). Muestra cuota, ganado, proyección, % y estado (cumplida, en ritmo, atrasada). Proyección = el mayor entre el ritmo y ganado + pipeline ponderado hasta el fin del período; un período cerrado proyecta lo ganado. Cuota del equipo = propia o suma de las personas; un mes sin cuota usa la meta mensual fija anterior. Historial de 6 meses. REST `/api/v1/quotas*` y 4 herramientas MCP. Límite: solo valor ganado.
+
+### 73. Territorios en la distribución de leads
+
+Las reglas de asignación (Ventas > Leads) ahora son territorios: además de canal, prefijo y origen, coinciden por regiones (valores de un campo del contacto, por defecto `state`, sin distinguir mayúsculas/acentos), segmento y rango de valor (solo negocios). Los negocios nuevos sin responsable se reparten con la primera regla que coincida; "Assign open deals without an owner" aplica a los existentes. Cobertura por territorio (contactos, negocios abiertos, valor, sin dueño) y contactos sin ninguna regla. REST/MCP: campos nuevos y herramientas `get_territory_coverage`, `apply_assignment_rules`. Límite: un contacto pertenece solo al primer territorio que coincida.

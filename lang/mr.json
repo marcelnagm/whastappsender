@@ -3212,5 +3212,17 @@
     "Sales quotas": "विक्री कोटा",
     "Reached": "गाठले",
     "On track": "योग्य मार्गावर",
-    "Behind": "मागे"
+    "Behind": "मागे",
+    "Choose one of your contact fields.": "तुमच्या संपर्क फील्डपैकी एक निवडा.",
+    "Choose one of your segments.": "तुमच्या सेगमेंटपैकी एक निवडा.",
+    "The minimum value cannot be above the maximum.": "किमान मूल्य कमाल मूल्यापेक्षा जास्त असू शकत नाही.",
+    "Regions, comma separated (SP, RJ)": "प्रदेश, स्वल्पविरामाने वेगळे (SP, RJ)",
+    "Contact field (state)": "संपर्क फील्ड (राज्य)",
+    "Any segment": "कोणताही सेगमेंट",
+    "Deal value from": "डील मूल्य पासून",
+    "Deal value up to": "डील मूल्य पर्यंत",
+    "Territory coverage": "टेरिटरी कव्हरेज",
+    "unassigned": "नियुक्त नाही",
+    "contacts are not covered by any rule.": "संपर्कांना कोणत्याही नियमाने कव्हर केलेले नाही.",
+    "Assign open deals without an owner": "मालक नसलेले खुले डील नियुक्त करा"
 }

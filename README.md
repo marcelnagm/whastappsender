@@ -2819,3 +2819,15 @@ Builds on the survey of "Close conversation". In **Satisfaction survey** you can
 - **History:** `history=true` adds the attainment % of the last 6 months for a person or the team.
 - **REST/MCP:** `GET /api/v1/quotas[?period=]`, `PUT /api/v1/quotas {member_id?, period, target}` (replaces the same person and period), `DELETE /api/v1/quotas/{id}`, `GET /api/v1/quotas/attainment?period=&history=&member_id=`; tools `get_quota_attainment`, `list_sales_quotas`, `set_sales_quota`, `delete_sales_quota`. Viewing needs the reports permission, changing quotas the automations one.
 - **Limits:** the quota is on **value won** only (no deal-count or activity quotas); a deal counts for the person it is assigned to when it closes; with several currencies the values are in the base currency; no automatic copy of quotas to the next period or notifications when someone falls behind.
+
+### 73. Territories in lead distribution
+
+The **assignment rules** of *Sales operations > Leads* are now **territories**. Besides channel, phone prefix and source, a rule can match by:
+- **Regions:** a list of values (states, cities, neighbourhoods...) compared with a **contact field** you choose (`region_field`, default the field `state`); case and accents are ignored (`são paulo` = `Sao Paulo`).
+- **Segment:** the contact must belong to one of your saved segments.
+- **Deal value range:** minimum and/or maximum, for **deals only** (a conversation has no value, so such a rule never matches one).
+All the conditions that are set must hold; rules are tried by priority and the first match gives the owner with *round-robin* or *least loaded*, as before. Put a rule without conditions last as the catch-all.
+- **New deals are routed too:** every deal created without an owner is handed to the people of the first matching rule (a deal created with an owner keeps it). **Assign open deals without an owner** (button, `POST /api/v1/salesops/assignment-rules/apply`) does the same for deals that already exist (up to 500 per run).
+- **Coverage:** the screen and `GET /api/v1/salesops/assignment-rules/coverage` show, per territory, how many contacts, open deals and open value it covers and how many deals have no owner, plus the **contacts that no rule covers** (gaps in the map).
+- **REST/MCP:** the existing rule endpoints and tools (`list/create/update_assignment_rule`) accept `match_regions`, `region_field`, `match_segment_id`, `match_min_value`, `match_max_value`; new tools `get_territory_coverage` and `apply_assignment_rules` (automations permission).
+- **Limits:** a contact belongs to the first matching territory only (no overlapping ownership or shared accounts); regions come from a contact field you fill (no postcode or map lookup); coverage counts WhatsApp-active contacts and reads up to 50,000 contacts and 20,000 open deals.

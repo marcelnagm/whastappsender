@@ -350,6 +350,11 @@
         <div class="col-md-2"><input name="match_prefix" class="form-control" placeholder="{{ __('Phone prefix') }}" maxlength="20"></div>
         <div class="col-md-2"><select name="strategy" class="form-select"><option value="round_robin">{{ __('Round-robin') }}</option><option value="least_loaded">{{ __('Least loaded') }}</option></select></div>
         <div class="col-md-2"><input name="fallback_hours" type="number" min="1" max="720" class="form-control" placeholder="{{ __('Reassign after (h)') }}"></div>
+        <div class="col-md-3"><input name="match_regions" class="form-control" placeholder="{{ __('Regions, comma separated (SP, RJ)') }}" maxlength="500"></div>
+        <div class="col-md-2"><input name="region_field" class="form-control" placeholder="{{ __('Contact field (state)') }}" maxlength="40"></div>
+        <div class="col-md-3"><select name="match_segment_id" class="form-select"><option value="">{{ __('Any segment') }}</option>@foreach ($segments as $sg)<option value="{{ $sg->id }}">{{ $sg->name }}</option>@endforeach</select></div>
+        <div class="col-md-2"><input name="match_min_value" type="number" min="0" step="0.01" class="form-control" placeholder="{{ __('Deal value from') }}"></div>
+        <div class="col-md-2"><input name="match_max_value" type="number" min="0" step="0.01" class="form-control" placeholder="{{ __('Deal value up to') }}"></div>
         <div class="col-md-8"><select name="agents[]" class="form-select" multiple required size="3">@foreach ($team as $u)<option value="{{ $u->id }}">{{ $u->name }}</option>@endforeach</select></div>
         <div class="col-md-2"><button class="btn btn-primary w-100">{{ __('Add rule') }}</button></div>
       </form>
@@ -358,13 +363,17 @@
       <thead><tr><th>#</th><th>{{ __('Name') }}</th><th>{{ __('Matches') }}</th><th>{{ __('Strategy') }}</th><th>{{ __('Team') }}</th><th></th></tr></thead><tbody>
       @forelse ($rules as $r)
         <tr><td>{{ $r['priority'] }}</td><td>{{ $r['name'] }}</td>
-          <td class="small">{{ collect([$r['match_channel'], $r['match_prefix'], $r['match_source']])->filter()->implode(' · ') ?: __('Everything') }}</td>
+          <td class="small">{{ collect([$r['match_channel'], $r['match_prefix'], $r['match_source'], $r['match_regions'] ? implode('/', $r['match_regions']) : null, $r['match_segment_id'] ? __('Segment') . ' #' . $r['match_segment_id'] : null, ($r['match_min_value'] !== null || $r['match_max_value'] !== null) ? (($r['match_min_value'] ?? 0) . '–' . ($r['match_max_value'] ?? '∞')) : null])->filter()->implode(' · ') ?: __('Everything') }}</td>
           <td>{{ $r['strategy'] === 'least_loaded' ? __('Least loaded') : __('Round-robin') }}</td>
           <td class="small">{{ $team->whereIn('id', $r['agents'] ?? [])->pluck('name')->implode(', ') }}</td>
           <td><form method="POST" action="{{ $f('rule.delete') }}" onsubmit="return confirm('{{ __('Remove this rule?') }}')">@csrf<input type="hidden" name="rule" value="{{ $r['id'] }}"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td></tr>
       @empty<tr><td colspan="6" class="text-center text-muted py-3">{{ __('No rules yet.') }}</td></tr>@endforelse
       </tbody></table></div></div>
-    <form method="POST" action="{{ $f('rule.run') }}">@csrf<button class="btn btn-outline-secondary">{{ __('Reassign stale leads now') }}</button></form>
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body"><h2 class="h6 fw-bold">{{ __('Territory coverage') }}</h2>
+      @foreach ($coverage['territories'] as $c)<div class="d-flex justify-content-between small border-bottom py-1"><span>{{ $c['name'] }}</span><span>{{ $c['contacts'] }} {{ __('contacts') }} · {{ $c['open_deals'] }} {{ __('open deals') }} ({{ number_format($c['open_value'], 2) }}) · {{ $c['unassigned_deals'] }} {{ __('unassigned') }}</span></div>@endforeach
+      <div class="small text-muted mt-1">{{ $coverage['contacts_uncovered'] }} / {{ $coverage['contacts_total'] }} {{ __('contacts are not covered by any rule.') }}</div></div></div>
+    <div class="d-flex gap-2"><form method="POST" action="{{ $f('rule.run') }}">@csrf<button class="btn btn-outline-secondary">{{ __('Reassign stale leads now') }}</button></form>
+    <form method="POST" action="{{ $f('rule.apply') }}">@csrf<button class="btn btn-outline-secondary">{{ __('Assign open deals without an owner') }}</button></form></div>
 
   {{-- ============================== CONTRACTS ============================== --}}
   @elseif ($tab === 'contracts')

@@ -3212,5 +3212,17 @@
     "Sales quotas": "営業クオータ",
     "Reached": "達成",
     "On track": "順調",
-    "Behind": "未達"
+    "Behind": "未達",
+    "Choose one of your contact fields.": "連絡先フィールドを 1 つ選択してください。",
+    "Choose one of your segments.": "セグメントを 1 つ選択してください。",
+    "The minimum value cannot be above the maximum.": "最小値は最大値を超えることはできません。",
+    "Regions, comma separated (SP, RJ)": "地域（カンマ区切り）(SP, RJ)",
+    "Contact field (state)": "連絡先フィールド（州）",
+    "Any segment": "すべてのセグメント",
+    "Deal value from": "商談金額（下限）",
+    "Deal value up to": "商談金額（上限）",
+    "Territory coverage": "営業テリトリーのカバレッジ",
+    "unassigned": "未割り当て",
+    "contacts are not covered by any rule.": "どのルールにも該当しない連絡先です。",
+    "Assign open deals without an owner": "所有者のない未完了の商談を割り当てる"
 }

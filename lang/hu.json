@@ -3212,5 +3212,17 @@
     "Sales quotas": "Értékesítési kvóták",
     "Reached": "Elérve",
     "On track": "Jó úton",
-    "Behind": "Lemaradásban"
+    "Behind": "Lemaradásban",
+    "Choose one of your contact fields.": "Válasszon egyet a kapcsolattartási mezők közül.",
+    "Choose one of your segments.": "Válasszon egyet a szegmensei közül.",
+    "The minimum value cannot be above the maximum.": "A minimum érték nem lehet nagyobb a maximumnál.",
+    "Regions, comma separated (SP, RJ)": "Régiók, vesszővel elválasztva (SP, RJ)",
+    "Contact field (state)": "Kapcsolati mező (állam)",
+    "Any segment": "Bármely szegmens",
+    "Deal value from": "Üzletérték-tól",
+    "Deal value up to": "Üzletérték-ig",
+    "Territory coverage": "Területi lefedettség",
+    "unassigned": "nincs hozzárendelve",
+    "contacts are not covered by any rule.": "kapcsolatot nem fed le egyetlen szabály sem.",
+    "Assign open deals without an owner": "Nyitott üzletek hozzárendelése tulajdonos nélkül"
 }

@@ -3212,5 +3212,17 @@
     "Sales quotas": "حصص المبيعات",
     "Reached": "تم الوصول",
     "On track": "على المسار الصحيح",
-    "Behind": "متأخر"
+    "Behind": "متأخر",
+    "Choose one of your contact fields.": "اختر أحد حقول جهات الاتصال لديك.",
+    "Choose one of your segments.": "اختر أحد شرائحك.",
+    "The minimum value cannot be above the maximum.": "لا يمكن أن تكون القيمة الدنيا أعلى من القيمة القصوى.",
+    "Regions, comma separated (SP, RJ)": "المناطق، مفصولة بفواصل (SP, RJ)",
+    "Contact field (state)": "حقل جهة الاتصال (state)",
+    "Any segment": "أي شريحة",
+    "Deal value from": "قيمة الصفقة من",
+    "Deal value up to": "قيمة الصفقة حتى",
+    "Territory coverage": "تغطية النطاقات الجغرافية",
+    "unassigned": "غير مُعيَّن",
+    "contacts are not covered by any rule.": "جهات الاتصال غير مشمولة بأي قاعدة.",
+    "Assign open deals without an owner": "تعيين الصفقات المفتوحة التي لا يوجد لها مالك"
 }

@@ -30,12 +30,29 @@ class SalesOpsController extends ApiController
 
     private function ruleData(Request $r, bool $create): array
     {
+        if (is_string($r->input('match_regions'))) {
+            $r->merge(['match_regions' => explode(',', $r->input('match_regions'))]);
+        }
         $d = $r->validate([
             'name' => ($create ? 'required' : 'sometimes') . '|string|max:120', 'active' => 'sometimes|boolean', 'priority' => 'sometimes|integer|min:1|max:9999',
             'match_channel' => 'nullable|string|max:30', 'match_prefix' => 'nullable|string|max:20', 'match_source' => 'nullable|string|max:60',
             'strategy' => 'sometimes|in:round_robin,least_loaded', 'agents' => ($create ? 'required' : 'sometimes') . '|array|min:1', 'agents.*' => 'integer',
             'fallback_hours' => 'nullable|integer|min:1|max:720',
+            'match_regions' => 'nullable|array|max:100', 'match_regions.*' => 'string|max:60', 'region_field' => 'nullable|string|max:40',
+            'match_segment_id' => 'nullable|integer', 'match_min_value' => 'nullable|numeric|min:0', 'match_max_value' => 'nullable|numeric|min:0',
         ]);
+        if (isset($d['match_regions'])) {
+            $d['match_regions'] = array_values(array_filter(array_map('trim', $d['match_regions']), 'strlen')) ?: null;
+        }
+        if (!empty($d['region_field'])) {
+            abort_unless(\App\Models\ContactField::where('user_id', Auth::id())->where('key', $d['region_field'])->exists(), 422, __('Choose one of your contact fields.'));
+        }
+        if (!empty($d['match_segment_id'])) {
+            abort_unless(\App\Models\ContactSegment::where('user_id', Auth::id())->whereKey($d['match_segment_id'])->exists(), 422, __('Choose one of your segments.'));
+        }
+        if (isset($d['match_min_value'], $d['match_max_value']) && $d['match_min_value'] > $d['match_max_value']) {
+            abort(422, __('The minimum value cannot be above the maximum.'));
+        }
         if (isset($d['agents'])) {
             $allowed = User::where(fn ($q) => $q->where('id', Auth::id())->orWhere('parent_user_id', Auth::id()))->pluck('id')->all();
             $d['agents'] = array_values(array_intersect(array_map('intval', $d['agents']), $allowed));
@@ -63,6 +80,16 @@ class SalesOpsController extends ApiController
         AssignmentRule::where('user_id', Auth::id())->findOrFail($rule)->delete();
 
         return $this->success(['id' => $rule]);
+    }
+
+    public function territoryCoverage(LeadAssigner $a)
+    {
+        return $this->success($a->coverage((int) Auth::id()));
+    }
+
+    public function applyRules(LeadAssigner $a)
+    {
+        return $this->success(['assigned' => $a->assignOpenDeals((int) Auth::id())]);
     }
 
     public function reassignNow(LeadAssigner $a)

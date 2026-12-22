@@ -66,6 +66,7 @@ class SalesOpsPageController extends Controller
         'rule.update' => ['automations', S::class, 'updateRule', ['rule']],
         'rule.delete' => ['automations', S::class, 'deleteRule', ['rule']],
         'rule.run' => ['automations', S::class, 'reassignNow', []],
+        'rule.apply' => ['automations', S::class, 'applyRules', []],
         'contract.create' => ['automations', A::class, 'createContract', []],
         'contract.send' => ['automations', A::class, 'sendContract', ['contract']],
         'contract.cancel' => ['automations', A::class, 'cancelContract', ['contract']],
@@ -176,7 +177,7 @@ class SalesOpsPageController extends Controller
                     'products' => Product::where('user_id', Auth::id())->orderBy('name')->get(['id', 'name', 'sku'])];
                 break;
             case 'leads':
-                $d += ['rules' => $get(S::class, 'rules')['rules'] ?? []];
+                $d += ['rules' => $get(S::class, 'rules')['rules'] ?? [], 'coverage' => $get(S::class, 'territoryCoverage'), 'segments' => \App\Models\ContactSegment::where('user_id', Auth::id())->orderBy('name')->get(['id', 'name'])];
                 break;
             case 'contracts':
                 $d += ['contracts' => $get(A::class, 'contracts')['contracts'] ?? []];

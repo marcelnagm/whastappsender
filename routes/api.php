@@ -301,6 +301,8 @@ Route::prefix('v1')->group(function () {
         Route::post('/salesops/assignment-rules', [\App\Http\Controllers\Api\SalesOpsController::class, 'createRule']);
         Route::put('/salesops/assignment-rules/{rule}', [\App\Http\Controllers\Api\SalesOpsController::class, 'updateRule'])->whereNumber('rule');
         Route::delete('/salesops/assignment-rules/{rule}', [\App\Http\Controllers\Api\SalesOpsController::class, 'deleteRule'])->whereNumber('rule');
+        Route::get('/salesops/assignment-rules/coverage', [\App\Http\Controllers\Api\SalesOpsController::class, 'territoryCoverage']);
+        Route::post('/salesops/assignment-rules/apply', [\App\Http\Controllers\Api\SalesOpsController::class, 'applyRules']);
         Route::post('/salesops/assignment-rules/run', [\App\Http\Controllers\Api\SalesOpsController::class, 'reassignNow']);
         Route::get('/salesops/price-lists', [\App\Http\Controllers\Api\SalesOpsController::class, 'priceLists']);
         Route::post('/salesops/price-lists', [\App\Http\Controllers\Api\SalesOpsController::class, 'createPriceList']);

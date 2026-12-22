@@ -3212,5 +3212,17 @@
     "Sales quotas": "Kuota penjualan",
     "Reached": "Tercapai",
     "On track": "Sesuai target",
-    "Behind": "Tertinggal"
+    "Behind": "Tertinggal",
+    "Choose one of your contact fields.": "Pilih salah satu bidang kontak Anda.",
+    "Choose one of your segments.": "Pilih salah satu segmen Anda.",
+    "The minimum value cannot be above the maximum.": "Nilai minimum tidak boleh melebihi nilai maksimum.",
+    "Regions, comma separated (SP, RJ)": "Wilayah, dipisahkan koma (SP, RJ)",
+    "Contact field (state)": "Bidang kontak (negara bagian)",
+    "Any segment": "Segmen apa pun",
+    "Deal value from": "Nilai kesepakatan dari",
+    "Deal value up to": "Nilai kesepakatan hingga",
+    "Territory coverage": "Cakupan wilayah penjualan",
+    "unassigned": "belum ditetapkan",
+    "contacts are not covered by any rule.": "kontak tidak tercakup oleh aturan apa pun.",
+    "Assign open deals without an owner": "Tetapkan peluang terbuka yang tidak memiliki pemilik"
 }

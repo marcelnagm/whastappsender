@@ -3212,5 +3212,17 @@
     "Sales quotas": "Kwoty sprzedażowe",
     "Reached": "Osiągnięte",
     "On track": "Zgodnie z planem",
-    "Behind": "Opóźnione"
+    "Behind": "Opóźnione",
+    "Choose one of your contact fields.": "Wybierz jedno z pól kontaktu.",
+    "Choose one of your segments.": "Wybierz jeden z segmentów.",
+    "The minimum value cannot be above the maximum.": "Wartość minimalna nie może być większa niż maksymalna.",
+    "Regions, comma separated (SP, RJ)": "Regiony, oddzielone przecinkami (SP, RJ)",
+    "Contact field (state)": "Pole kontaktu (stan)",
+    "Any segment": "Dowolny segment",
+    "Deal value from": "Wartość transakcji od",
+    "Deal value up to": "Wartość transakcji do",
+    "Territory coverage": "Pokrycie terytorium",
+    "unassigned": "nieprzypisane",
+    "contacts are not covered by any rule.": "kontaktów nie obejmuje żadna reguła.",
+    "Assign open deals without an owner": "Przypisz otwarte transakcje bez właściciela"
 }

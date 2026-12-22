@@ -3212,5 +3212,17 @@
     "Sales quotas": "Verkoopquota",
     "Reached": "Bereikt",
     "On track": "Op koers",
-    "Behind": "Achter"
+    "Behind": "Achter",
+    "Choose one of your contact fields.": "Kies een van je contactvelden.",
+    "Choose one of your segments.": "Kies een van je segmenten.",
+    "The minimum value cannot be above the maximum.": "De minimumwaarde mag niet hoger zijn dan het maximum.",
+    "Regions, comma separated (SP, RJ)": "Regio's, komma-gescheiden (SP, RJ)",
+    "Contact field (state)": "Contactveld (staat)",
+    "Any segment": "Elk segment",
+    "Deal value from": "Dealwaarde vanaf",
+    "Deal value up to": "Dealwaarde tot",
+    "Territory coverage": "Gebiedsdekking",
+    "unassigned": "niet toegewezen",
+    "contacts are not covered by any rule.": "contacten vallen onder geen enkele regel.",
+    "Assign open deals without an owner": "Open deals zonder eigenaar toewijzen"
 }

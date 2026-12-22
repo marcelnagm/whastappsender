@@ -3212,5 +3212,17 @@
     "Sales quotas": "Hạn ngạch bán hàng",
     "Reached": "Đã đạt",
     "On track": "Đúng tiến độ",
-    "Behind": "Chậm tiến độ"
+    "Behind": "Chậm tiến độ",
+    "Choose one of your contact fields.": "Chọn một trong các trường liên hệ của bạn.",
+    "Choose one of your segments.": "Chọn một trong các phân khúc của bạn.",
+    "The minimum value cannot be above the maximum.": "Giá trị tối thiểu không được lớn hơn giá trị tối đa.",
+    "Regions, comma separated (SP, RJ)": "Khu vực, phân tách bằng dấu phẩy (SP, RJ)",
+    "Contact field (state)": "Trường liên hệ (bang)",
+    "Any segment": "Bất kỳ phân khúc nào",
+    "Deal value from": "Giá trị giao dịch từ",
+    "Deal value up to": "Giá trị giao dịch đến",
+    "Territory coverage": "Phạm vi lãnh thổ",
+    "unassigned": "chưa phân công",
+    "contacts are not covered by any rule.": "liên hệ không thuộc quy tắc nào.",
+    "Assign open deals without an owner": "Phân công các giao dịch đang mở chưa có chủ sở hữu"
 }

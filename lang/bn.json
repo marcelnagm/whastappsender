@@ -3212,5 +3212,17 @@
     "Sales quotas": "বিক্রয় কোটা",
     "Reached": "অর্জিত",
     "On track": "সঠিক পথে",
-    "Behind": "পিছিয়ে"
+    "Behind": "পিছিয়ে",
+    "Choose one of your contact fields.": "আপনার যোগাযোগ ক্ষেত্রগুলোর একটি বেছে নিন।",
+    "Choose one of your segments.": "আপনার সেগমেন্টগুলোর একটি বেছে নিন।",
+    "The minimum value cannot be above the maximum.": "সর্বনিম্ন মান সর্বোচ্চ মানের চেয়ে বেশি হতে পারবে না।",
+    "Regions, comma separated (SP, RJ)": "অঞ্চলসমূহ, কমা দিয়ে আলাদা (SP, RJ)",
+    "Contact field (state)": "যোগাযোগ ক্ষেত্র (state)",
+    "Any segment": "যেকোনো সেগমেন্ট",
+    "Deal value from": "ডিলের মূল্য থেকে",
+    "Deal value up to": "ডিলের মূল্য পর্যন্ত",
+    "Territory coverage": "অঞ্চল কভারেজ",
+    "unassigned": "বরাদ্দ করা হয়নি",
+    "contacts are not covered by any rule.": "কোনো যোগাযোগ কোনো নিয়মের আওতায় নেই।",
+    "Assign open deals without an owner": "মালিকবিহীন খোলা ডিলগুলো বরাদ্দ করুন"
 }
