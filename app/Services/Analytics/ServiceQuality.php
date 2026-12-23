@@ -42,7 +42,7 @@ class ServiceQuality
             $hour[$h]['chats'] = ($hour[$h]['chats'] ?? 0) + 1;
             if ($reply) {
                 $answered++;
-                $w = max(0, $first->created_at->diffInSeconds($reply->created_at) / 60);
+                $w = max(0, (int) $first->created_at->diffInSeconds($reply->created_at, true) / 60);
                 $waits[] = $w;
                 $hour[$h]['waits'][] = $w;
                 $person[$who]['answered'] = ($person[$who]['answered'] ?? 0) + 1;

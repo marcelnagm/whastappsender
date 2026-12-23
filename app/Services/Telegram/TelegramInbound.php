@@ -78,7 +78,7 @@ class TelegramInbound
                 'quoted_message_id' => $parsed['quoted_id'] ? $chatId . ':' . $parsed['quoted_id'] : null,
                 'quoted_preview' => $parsed['quoted_preview'],
                 'status' => 'received',
-                'message_timestamp' => isset($msg['date']) ? Carbon::createFromTimestamp((int) $msg['date']) : now(),
+                'message_timestamp' => isset($msg['date']) ? Carbon::createFromTimestamp((int) $msg['date'], config('app.timezone')) : now(),
             ]);
         } catch (QueryException $e) {
             return ChatMessage::where('instance_id', $instance->id)->where('message_id', $messageId)->first(); // delivered twice

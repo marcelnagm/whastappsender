@@ -45,7 +45,7 @@ class SalesCoach
             $seen[$m->chat_id] = $m->message_timestamp;
             $reply = ChatMessage::where('chat_id', $m->chat_id)->where('from_me', true)->where('message_timestamp', '>', $m->message_timestamp)->orderBy('message_timestamp')->value('message_timestamp');
             if ($reply) {
-                $gaps[] = max(0, \Illuminate\Support\Carbon::parse($reply)->diffInMinutes($m->message_timestamp));
+                $gaps[] = max(0, (int) \Illuminate\Support\Carbon::parse($reply)->diffInMinutes($m->message_timestamp, true));
             }
         }
         sort($gaps);

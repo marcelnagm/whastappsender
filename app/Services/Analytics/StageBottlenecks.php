@@ -22,7 +22,7 @@ class StageBottlenecks
         $since = now()->subDays($days)->startOfDay();
         $stages = PipelineStage::where('user_id', $userId)->where(fn ($q) => $q->whereNull('kind')->orWhere('kind', 'open'))->orderBy('pipeline_id')->orderBy('position')->get();
         $done = DealStageEntry::where('user_id', $userId)->whereNotNull('left_at')->where('entered_at', '>=', $since)->get(['stage_id', 'entered_at', 'left_at'])
-            ->groupBy('stage_id')->map(fn ($g) => $g->map(fn ($e) => max(0, $e->entered_at->floatDiffInDays($e->left_at)))->sort()->values());
+            ->groupBy('stage_id')->map(fn ($g) => $g->map(fn ($e) => max(0, $e->entered_at->floatDiffInDays($e->left_at, true)))->sort()->values());
         $open = Deal::where('user_id', $userId)->where('status', 'open')->get(['id', 'title', 'stage_id', 'value']);
         $enteredAt = DealStageEntry::where('user_id', $userId)->whereNull('left_at')->whereIn('deal_id', $open->pluck('id'))->get(['deal_id', 'stage_id', 'entered_at'])->keyBy(fn ($e) => $e->deal_id . ':' . $e->stage_id);
 
@@ -35,7 +35,7 @@ class StageBottlenecks
             $stuck = [];
             foreach ($deals as $d) {
                 $e = $enteredAt->get($d->id . ':' . $s->id);
-                $age = $e ? round($e->entered_at->floatDiffInDays(now()), 1) : null;
+                $age = $e ? round($e->entered_at->floatDiffInDays(now(), true), 1) : null;
                 if ($limit !== null && $age !== null && $age > $limit) {
                     $stuck[] = ['deal_id' => $d->id, 'title' => $d->title, 'value' => round((float) $d->value, 2), 'days_in_stage' => $age];
                 }

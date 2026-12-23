@@ -458,8 +458,8 @@ class SubscriptionService
             return 0;
         }
 
-        $total = max(1, $paid->period_end->diffInSeconds($paid->period_start));
-        $left = max(0, $paid->period_end->diffInSeconds($now));
+        $total = max(1, (int) $paid->period_end->diffInSeconds($paid->period_start, true));
+        $left = max(0, (int) $paid->period_end->diffInSeconds($now, true));
 
         // an invoice paid in another currency gives credit in the base currency, like the plan prices
         return Currencies::toBase((int) round($paid->amount_cents * min(1, $left / $total)), $paid->currency);

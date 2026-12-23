@@ -17,7 +17,7 @@ class SalesCycle
         $prev = [];
         $months = [];
         foreach (Deal::where('user_id', $userId)->where('status', 'won')->whereNotNull('closed_at')->where('closed_at', '>=', $from)->get(['created_at', 'closed_at']) as $d) {
-            $n = max(0, $d->created_at->floatDiffInDays($d->closed_at));
+            $n = max(0, $d->created_at->floatDiffInDays($d->closed_at, true));
             if ($d->closed_at >= $cut) {
                 $cur[] = $n;
                 $months[$d->closed_at->format('Y-m')][] = $n;

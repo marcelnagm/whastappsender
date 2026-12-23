@@ -66,7 +66,7 @@ class MessengerInbound
             $message = ChatMessage::create([
                 'chat_id' => $chat->id, 'instance_id' => $instance->id, 'user_id' => $instance->user_id, 'message_id' => $messageId,
                 'from_me' => false, 'type' => $type, 'body' => $body, 'status' => 'received',
-                'message_timestamp' => !empty($event['timestamp']) ? Carbon::createFromTimestamp((int) $event['timestamp']) : now(),
+                'message_timestamp' => !empty($event['timestamp']) ? Carbon::createFromTimestamp((int) $event['timestamp'], config('app.timezone')) : now(),
             ]);
         } catch (QueryException $e) {
             return ChatMessage::where('instance_id', $instance->id)->where('message_id', $messageId)->first(); // delivered twice

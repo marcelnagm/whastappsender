@@ -65,7 +65,7 @@ class TeamReportController extends Controller
             try {
                 $from = Carbon::parse((string) $request->query('from'))->startOfDay();
                 $to = Carbon::parse((string) $request->query('to'))->endOfDay();
-                if ($from->lte($to) && $from->diffInDays($to) <= 366) {
+                if ($from->lte($to) && (int) $from->diffInDays($to, true) <= 366) {
                     return [$from, $to, 'custom'];
                 }
             } catch (\Throwable $e) {

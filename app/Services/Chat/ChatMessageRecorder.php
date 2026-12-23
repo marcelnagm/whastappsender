@@ -533,7 +533,7 @@ class ChatMessageRecorder
         }
 
         if (is_numeric($value) && (int) $value > 0) {
-            return Carbon::createFromTimestamp((int) $value);
+            return Carbon::createFromTimestamp((int) $value, config('app.timezone'));
         }
 
         return now();

@@ -40,7 +40,7 @@ class FunnelReport
             $rows[] = [
                 'stage' => $s->name, 'color' => $s->color, 'reached' => $reached->count(), 'advanced' => $advanced,
                 'conversion' => $reached->count() ? round(100 * $advanced / $reached->count(), 1) : null,
-                'avg_days' => $stays->count() ? round($stays->avg(fn ($e) => $e->entered_at->diffInSeconds($e->left_at)) / 86400, 1) : null,
+                'avg_days' => $stays->count() ? round($stays->avg(fn ($e) => (int) $e->entered_at->diffInSeconds($e->left_at, true)) / 86400, 1) : null,
             ];
         }
 
@@ -48,9 +48,9 @@ class FunnelReport
         $won = $closed->where('status', 'won');
         $winRate = $closed->count() ? $won->count() / $closed->count() : null;
         $avgValue = $won->count() ? (float) $won->avg('value') : null;
-        $cycle = $won->count() ? $won->avg(fn ($d) => $d->created_at->diffInSeconds($d->closed_at) / 86400) : null;
+        $cycle = $won->count() ? $won->avg(fn ($d) => (int) $d->created_at->diffInSeconds($d->closed_at, true) / 86400) : null;
         $open = Deal::where('pipeline_id', $pipeline->id)->where('status', 'open')->count();
-        $days = max(1, $from->diffInDays($to));
+        $days = max(1, (int) $from->diffInDays($to, true));
 
         return [
             'rows' => $rows, 'won' => $won->count(), 'lost' => $closed->count() - $won->count(),

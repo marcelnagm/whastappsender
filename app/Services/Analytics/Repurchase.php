@@ -24,7 +24,7 @@ class Repurchase
             $dates = $g->pluck('closed_at')->values();
             $gaps = [];
             for ($i = 1; $i < $dates->count(); $i++) {
-                $gaps[] = $dates[$i - 1]->floatDiffInDays($dates[$i]);
+                $gaps[] = $dates[$i - 1]->floatDiffInDays($dates[$i], true);
             }
             $intervals = array_merge($intervals, $gaps);
             $people[$cid] = ['purchases' => $g->count(), 'value' => (float) $g->sum('value'), 'last' => $dates->last(), 'avg_gap' => $gaps ? array_sum($gaps) / count($gaps) : null];
@@ -36,7 +36,7 @@ class Repurchase
         $due = [];
         foreach ($people as $cid => $p) {
             $usual = $p['avg_gap'] ?? $median;
-            $since_last = $p['last']->floatDiffInDays(now());
+            $since_last = $p['last']->floatDiffInDays(now(), true);
             if ($usual !== null && $usual > 0 && $since_last > $usual * self::LATE_FACTOR) {
                 $due[] = ['contact_id' => (int) $cid, 'name' => $names[$cid] ?? '#' . $cid, 'purchases' => $p['purchases'], 'total_value' => round($p['value'], 2), 'days_since_last' => (int) round($since_last), 'usual_days' => (int) round($usual), 'late_days' => (int) round($since_last - $usual)];
             }

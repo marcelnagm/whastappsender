@@ -13,7 +13,7 @@ class PipelineVelocity
     {
         $since = Period::since($days);
         $cycle = fn (string $status) => Deal::where('user_id', $userId)->where('status', $status)->whereNotNull('closed_at')->where('closed_at', '>=', $since)->get(['created_at', 'closed_at'])
-            ->map(fn ($d) => max(0, $d->created_at->diffInSeconds($d->closed_at) / 86400));
+            ->map(fn ($d) => max(0, (int) $d->created_at->diffInSeconds($d->closed_at, true) / 86400));
         $won = $cycle('won');
         $lost = $cycle('lost');
 

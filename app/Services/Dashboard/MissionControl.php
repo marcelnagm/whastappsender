@@ -97,7 +97,7 @@ class MissionControl
         return $rows->map(function (Chat $c) use ($now, $lateAfter) {
             $waitingFor = !$c->last_message_from_me;
             $from = $waitingFor ? ($c->waiting_since ? \Illuminate\Support\Carbon::parse($c->waiting_since) : $c->last_message_at) : ($c->needs_human_at ?: $c->pending_at ?: $c->last_message_at);
-            $waited = $from ? max(0, (int) $from->diffInMinutes($now)) : 0;
+            $waited = $from ? max(0, (int) $from->diffInMinutes($now, true)) : 0;
             $late = $waitingFor && $waited >= $lateAfter;
             $score = ($c->needs_human_at ? 1000 : 0) + ($late ? 500 : 0) + ($c->pending_at ? 200 : 0) + ($waitingFor ? 100 : 0) + min(99, intdiv($waited, 15));
 

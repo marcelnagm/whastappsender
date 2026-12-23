@@ -22,7 +22,7 @@ class SourceReport
             $won = $deals->where('status', 'won');
             $lost = $deals->where('status', 'lost');
             $closed = $won->count() + $lost->count();
-            $days = $won->filter(fn ($d) => $d->closed_at)->map(fn ($d) => $d->created_at->diffInSeconds($d->closed_at) / 86400);
+            $days = $won->filter(fn ($d) => $d->closed_at)->map(fn ($d) => (int) $d->created_at->diffInSeconds($d->closed_at, true) / 86400);
             $rows[] = [
                 'origin' => $origin === '' ? null : $origin,
                 'created' => $deals->count(),

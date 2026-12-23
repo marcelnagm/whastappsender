@@ -32,7 +32,7 @@ class StaleDeals
         $now = $now ?? now();
         $out = collect();
         Deal::with(['contact', 'stage'])->where('user_id', $userId)->where('status', 'open')->where('updated_at', '<=', $now->copy()->subDays($days))->get()->each(function (Deal $d) use ($days, $now, $out) {
-            $idle = (int) $this->lastActivity($d)->diffInDays($now);
+            $idle = (int) $this->lastActivity($d)->diffInDays($now, true);
             if ($idle >= $days) {
                 $out->push(['deal' => $d, 'idle' => $idle]);
             }

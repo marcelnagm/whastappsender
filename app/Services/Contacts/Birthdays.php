@@ -69,7 +69,7 @@ class Birthdays
                 }
             }
 
-            return ['contact' => $c, 'date' => $next, 'in_days' => $today->diffInDays($next), 'turns' => $next->year - $c->birthday->year];
+            return ['contact' => $c, 'date' => $next, 'in_days' => (int) $today->diffInDays($next, true), 'turns' => $next->year - $c->birthday->year];
         })->filter(fn ($r) => $r['in_days'] <= $days)->sortBy('in_days')->values();
     }
 }

@@ -257,6 +257,6 @@ class EnviarMensagemJob implements ShouldQueue
             $next->addDay();
         }
 
-        return max(1, $now->diffInSeconds($next, false));
+        return max(1, (int) $now->diffInSeconds($next, false));
     }
 }

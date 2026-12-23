@@ -22,7 +22,7 @@ class ColdLeads
         $chats = $q->orderBy('last_message_at')->limit(max(1, min($limit, 200)))->get(['id', 'name', 'phone', 'contact_id', 'assigned_to', 'last_message_preview', 'last_message_at']);
         $names = User::whereIn('id', $chats->pluck('assigned_to')->filter()->unique())->pluck('name', 'id');
         $list = $chats->map(fn ($c) => ['chat_id' => $c->id, 'name' => $c->name ?: $c->phone, 'phone' => $c->phone, 'contact_id' => $c->contact_id, 'assigned_to' => $c->assigned_to ? ($names[$c->assigned_to] ?? '#' . $c->assigned_to) : null,
-            'hours_waiting' => (int) $c->last_message_at->diffInHours(now()), 'last_message' => $c->last_message_preview])->all();
+            'hours_waiting' => (int) $c->last_message_at->diffInHours(now(), true), 'last_message' => $c->last_message_preview])->all();
 
         return ['days' => $days, 'after_hours' => $afterHours, 'count' => $count, 'longest_wait_hours' => $list[0]['hours_waiting'] ?? null, 'leads' => $list];
     }

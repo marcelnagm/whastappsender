@@ -89,7 +89,7 @@ class DealForecast
                 if (!$in) {
                     $add(-10, __('The customer has not written'));
                 } else {
-                    $days = $in->diffInHours($now) / 24;
+                    $days = (int) $in->diffInHours($now, true) / 24;
                     [$delta, $why] = match (true) {
                         $days <= 1 => [20, __('The customer wrote in the last day')],
                         $days <= 3 => [12, __('The customer wrote in the last 3 days')],
@@ -101,7 +101,7 @@ class DealForecast
                         $add($delta, $why);
                     }
                     if (!$out_ || $out_->lt($in)) {
-                        $waiting = (int) $in->diffInHours($now);
+                        $waiting = (int) $in->diffInHours($now, true);
                     }
                 }
                 if (($recentIn[$d->chat_id] ?? 0) >= 5) {
@@ -109,7 +109,7 @@ class DealForecast
                 }
             }
 
-            $age = $d->created_at ? $d->created_at->diffInDays($now) : 0;
+            $age = $d->created_at ? (int) $d->created_at->diffInDays($now, true) : 0;
             if ($age > 60) {
                 $add(-10, __('Open for over 60 days'));
             } elseif ($age > 30) {
@@ -145,7 +145,7 @@ class DealForecast
             $next = match (true) {
                 $waiting !== null && $waiting >= 1 => __('Reply to the customer, who has been waiting :h h', ['h' => $waiting]),
                 $overdue > 0 => __('Do the overdue follow-up'),
-                $open->isEmpty() && (!$in || $in->diffInDays($now) >= 3) => __('Schedule a follow-up'),
+                $open->isEmpty() && (!$in || (int) $in->diffInDays($now, true) >= 3) => __('Schedule a follow-up'),
                 !$d->expected_close_date => __('Set an expected close date'),
                 default => __('Keep the deal moving'),
             };

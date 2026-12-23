@@ -80,7 +80,7 @@ class TikTokInbound
 
         $type = strtoupper((string) ($c['message_type'] ?? 'TEXT'));
         $ts = $c['timestamp'] ?? $c['create_time'] ?? null;
-        $ts = $ts ? Carbon::createFromTimestamp((int) ($ts > 1e12 ? $ts / 1000 : $ts)) : now();
+        $ts = $ts ? Carbon::createFromTimestamp((int) ($ts > 1e12 ? $ts / 1000 : $ts), config('app.timezone')) : now();
 
         $text = is_array($c['text'] ?? null) ? ($c['text']['body'] ?? null) : ($c['text'] ?? null);
         $item = ['type' => 'text', 'body' => $text, 'media' => null, 'mimetype' => null];

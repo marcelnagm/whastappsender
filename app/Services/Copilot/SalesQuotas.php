@@ -78,8 +78,8 @@ class SalesQuotas
     {
         [$from, $to, $key] = self::range($period);
         $at = ($at ?? now())->copy();
-        $days = (int) $from->diffInDays($to) + 1;
-        $elapsed = $at->lt($from) ? 0 : ($at->gt($to) ? $days : (int) $from->diffInDays($at->copy()->startOfDay()) + 1);
+        $days = (int) $from->diffInDays($to, true) + 1;
+        $elapsed = $at->lt($from) ? 0 : ($at->gt($to) ? $days : (int) $from->diffInDays($at->copy()->startOfDay(), true) + 1);
         $left = $days - $elapsed;
 
         $won = Deal::where('user_id', $owner->id)->where('status', 'won')->whereBetween('closed_at', [$from, $to->copy()->endOfDay()])->get(['id', 'assigned_to', 'value']);

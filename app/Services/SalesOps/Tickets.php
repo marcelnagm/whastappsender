@@ -84,8 +84,8 @@ class Tickets
             'overdue' => (clone $q)->whereIn('status', ['open', 'pending'])->where('due_at', '<', now())->count(),
             'created' => $recent->count(),
             'solved' => $recent->whereIn('status', ['solved', 'closed'])->count(),
-            'avg_first_response_min' => $mins($recent->filter(fn ($t) => $t->first_response_at)->map(fn ($t) => $t->created_at->diffInMinutes($t->first_response_at))),
-            'avg_resolution_hours' => $mins($recent->filter(fn ($t) => $t->solved_at)->map(fn ($t) => $t->created_at->diffInMinutes($t->solved_at) / 60)),
+            'avg_first_response_min' => $mins($recent->filter(fn ($t) => $t->first_response_at)->map(fn ($t) => (int) $t->created_at->diffInMinutes($t->first_response_at, true))),
+            'avg_resolution_hours' => $mins($recent->filter(fn ($t) => $t->solved_at)->map(fn ($t) => (int) $t->created_at->diffInMinutes($t->solved_at, true) / 60)),
             'by_priority' => (clone $q)->whereIn('status', ['open', 'pending'])->select('priority', DB::raw('count(*) c'))->groupBy('priority')->pluck('c', 'priority')->all(),
         ];
     }

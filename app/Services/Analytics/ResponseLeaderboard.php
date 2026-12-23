@@ -30,7 +30,7 @@ class ResponseLeaderboard
                 $open ??= $m;
             } elseif ($open) {
                 $who = (int) ($m->sent_by ?: ($assignee[$m->chat_id] ?? 0));
-                $waits[$who][] = max(0, $open->created_at->diffInSeconds($m->created_at) / 60);
+                $waits[$who][] = max(0, (int) $open->created_at->diffInSeconds($m->created_at, true) / 60);
                 $open = null;
             }
         }

@@ -72,7 +72,7 @@ class SlaMonitor
             return 0;
         }
         if (!$cfg->business_only) {
-            return (int) $since->diffInMinutes($now);
+            return (int) $since->diffInMinutes($now, true);
         }
         $hours = ServiceHours::for($cfg->user_id);
         $tz = $hours->timezone ?: config('ai.business_hours.timezone');
@@ -92,7 +92,7 @@ class SlaMonitor
             $a = $open->max($from);
             $b = $close->min($to);
             if ($b->gt($a)) {
-                $total += (int) $a->diffInMinutes($b);
+                $total += (int) $a->diffInMinutes($b, true);
             }
         }
 

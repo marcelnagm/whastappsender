@@ -90,7 +90,7 @@ class RegionalGatewaysTest extends TestCase
     }
 
     /** provider => [currency, fake responses of the charge, expected id, piece of the redirect url] */
-    public function charges(): array
+    public static function charges(): array
     {
         return [
             'razorpay' => ['razorpay', 'INR', ['api.razorpay.com/v1/payment_links' => ['id' => 'plink_1', 'short_url' => 'https://rzp.io/i/x']], 'plink_1', 'rzp.io'],

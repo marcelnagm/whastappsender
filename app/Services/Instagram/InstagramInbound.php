@@ -69,7 +69,7 @@ class InstagramInbound
         $jid = $this->jidFor($customer);
         $contact = $this->contact($instance, $jid);
         $chat = $this->chat($instance, $jid, $customer, $contact);
-        $ts = isset($event['timestamp']) ? Carbon::createFromTimestampMs((int) $event['timestamp']) : now();
+        $ts = isset($event['timestamp']) ? Carbon::createFromTimestampMs((int) $event['timestamp'], config('app.timezone')) : now();
 
         [$quotedId, $quotedPreview] = $this->quoted($instance, $msg);
         $items = $this->items($msg);

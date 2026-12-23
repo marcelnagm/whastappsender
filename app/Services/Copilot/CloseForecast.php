@@ -26,7 +26,7 @@ class CloseForecast
     {
         return Cache::remember("close-cycle:{$userId}", 600, function () use ($userId) {
             $d = Deal::where('user_id', $userId)->where('status', 'won')->whereNotNull('closed_at')->where('closed_at', '>=', now()->subYear())->get(['created_at', 'closed_at'])
-                ->map(fn ($x) => max(0, $x->created_at->diffInDays($x->closed_at)))->sort()->values();
+                ->map(fn ($x) => max(0, (int) $x->created_at->diffInDays($x->closed_at, true)))->sort()->values();
             if ($d->count() < self::MIN_WON) {
                 return null;
             }
@@ -52,7 +52,7 @@ class CloseForecast
             [$date, $basis] = $this->date($d, $cycle, $today);
 
             return ['deal_id' => $d->id, 'title' => $d->title, 'value' => (float) $d->value, 'chance' => $scores[$d->id]['score'] ?? null, 'level' => $scores[$d->id]['level'] ?? null,
-                'estimated_close' => $date?->toDateString(), 'basis' => $basis, 'days_open' => (int) $d->created_at->copy()->startOfDay()->diffInDays($today),
+                'estimated_close' => $date?->toDateString(), 'basis' => $basis, 'days_open' => (int) $d->created_at->copy()->startOfDay()->diffInDays($today, true),
                 'overdue' => $d->expected_close_date ? $d->expected_close_date->lt($today) : false, 'cycle_days' => $cycle];
         })->all();
         usort($out, fn ($a, $b) => [$a['estimated_close'] === null, $a['estimated_close']] <=> [$b['estimated_close'] === null, $b['estimated_close']]);

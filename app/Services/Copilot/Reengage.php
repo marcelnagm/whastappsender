@@ -48,7 +48,7 @@ class Reengage
                 continue;
             }
             $g = $won[$c->id];
-            $out[] = ['chat_id' => $chat->id, 'name' => $chat->displayName(), 'days_silent' => (int) $chat->last_message_at->diffInDays(now()), 'deals_won' => $g->count(), 'total_won' => round((float) $g->sum('value'), 2),
+            $out[] = ['chat_id' => $chat->id, 'name' => $chat->displayName(), 'days_silent' => (int) $chat->last_message_at->diffInDays(now(), true), 'deals_won' => $g->count(), 'total_won' => round((float) $g->sum('value'), 2),
                 'last_deal' => optional($g->sortByDesc('closed_at')->first())->title];
         }
         usort($out, fn ($a, $b) => $b['total_won'] <=> $a['total_won']);
