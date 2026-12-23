@@ -18,7 +18,7 @@
 
 Pick one path. Both end with the app on http://localhost:8000 and an administrator login.
 
-**1. Try it on your machine** (PHP 8.1+, Composer and Docker installed): Docker only runs MySQL, Evolution API (WhatsApp), MinIO and Mailpit.
+**1. Try it on your machine** (PHP 8.2+, Composer and Docker installed): Docker only runs MySQL, Evolution API (WhatsApp), MinIO and Mailpit.
 
 ```bash
 git clone https://github.com/marcelnagm/whastappsender.git && cd whastappsender
@@ -2358,7 +2358,7 @@ Gateway credentials (Asaas, Efí, AbacatePay, Stone, Stripe, PayPal, PagBank, Me
 ```bash
 git clone https://github.com/marcelnagm/whastappsender.git && cd whastappsender   # ⭐ star + follow @marcelnagm, thanks!
 
-# Local machine (PHP 8.1+, Composer and MySQL already installed)
+# Local machine (PHP 8.2+, Composer and MySQL already installed)
 ./install.sh local --create-db --admin-email you@example.com --start
 
 # Fresh Debian/Ubuntu VPS (as root): Nginx + PHP-FPM + MySQL + Supervisor workers + scheduler + Let's Encrypt SSL

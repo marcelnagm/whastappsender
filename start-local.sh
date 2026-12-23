@@ -108,7 +108,7 @@ preflight() {
   docker info >/dev/null 2>&1 || die "The Docker daemon is not running (or your user cannot reach it). Start Docker; on Linux: sudo systemctl start docker, and add yourself to the 'docker' group."
   ok "Docker $(docker version --format '{{.Server.Version}}' 2>/dev/null || echo ok), compose $(docker compose version --short 2>/dev/null || echo ok)"
   have curl || die "curl is required for the health checks."
-  if have php; then ok "PHP $(php -r 'echo PHP_VERSION;') on this machine"; else warn "php not found: migrations and the PHP checks are skipped (install PHP 8.1+ to run the app)."; fi
+  if have php; then ok "PHP $(php -r 'echo PHP_VERSION;') on this machine"; else warn "php not found: migrations and the PHP checks are skipped (install PHP 8.2+ to run the app)."; fi
   [[ -d "$APP_DIR/vendor" ]] || warn "vendor/ missing: run 'composer install' before starting PHP."
   [[ -f "$APP_DIR/$COMPOSE_FILE" ]] || die "$COMPOSE_FILE not found next to this script."
 }

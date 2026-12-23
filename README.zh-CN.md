@@ -8,7 +8,7 @@
 
 ## ⚡ 快速开始
 
-**1. 在本机试用**（PHP 8.1+、Composer 和 Docker）。Docker 仅运行 MySQL、Evolution API（WhatsApp）、MinIO 和 Mailpit：
+**1. 在本机试用**（PHP 8.2+、Composer 和 Docker）。Docker 仅运行 MySQL、Evolution API（WhatsApp）、MinIO 和 Mailpit：
 
 ```bash
 git clone https://github.com/marcelnagm/whastappsender.git && cd whastappsender

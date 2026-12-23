@@ -8,7 +8,7 @@
 
 ## ⚡ Início rápido
 
-**1. Testar na sua máquina** (PHP 8.1+, Composer e Docker). O Docker roda só MySQL, Evolution API (WhatsApp), MinIO e Mailpit:
+**1. Testar na sua máquina** (PHP 8.2+, Composer e Docker). O Docker roda só MySQL, Evolution API (WhatsApp), MinIO e Mailpit:
 
 ```bash
 git clone https://github.com/marcelnagm/whastappsender.git && cd whastappsender

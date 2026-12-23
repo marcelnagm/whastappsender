@@ -1,17 +1,22 @@
-# Upgrade para o Laravel 12 (branch `upgrade/laravel-12`)
+# Upgrade para o Laravel 12
 
-**Atenção:** nesta branch o `composer.lock` ainda é o do Laravel 9. Não faça deploy dela antes de gerar o novo lock.
-Nada aqui foi executado com o Laravel 12: as versões do `composer.json` ainda não foram resolvidas nem testadas.
+Laravel 9.46 → 12.78, PHP mínimo 8.2. Verificado: suíte completa (1322 testes) com PHP 8.2, `composer audit` sem alertas, e a demo com MySQL.
 
-Em uma cópia de desenvolvimento, com PHP 8.2 ou mais novo:
+## Publicar
+
+1. Faça backup do banco e do diretório da aplicação.
+2. Confirme PHP 8.2+ no servidor web, na fila e no cron (e na imagem Docker `meu-php`, se usada).
+3. Publique o código e rode:
 
 ```bash
-git checkout upgrade/laravel-12
-composer update --with-all-dependencies
-php artisan test
-composer audit
+composer install --no-dev --optimize-autoloader
+rm -f bootstrap/cache/packages.php bootstrap/cache/services.php
+php artisan package:discover
+php artisan migrate --force
+php artisan optimize:clear
+php artisan queue:restart
 ```
 
-Depois, faça commit do `composer.lock`. Se o `composer update` ou os testes falharem, guarde a saída completa para ajustar o código.
+4. Teste no ambiente real: login, envio de campanha, importação de planilha, e-mail (IMAP), upload para o S3 e Redis, se usado. A suíte não cobre esses serviços reais.
 
-Antes de publicar: backup do banco, `php artisan migrate --force`, `php artisan optimize:clear` e um teste de login, envio de campanha, importação de planilha e e-mail (IMAP).
+Para voltar atrás: restaure o código anterior e rode `composer install` de novo.
