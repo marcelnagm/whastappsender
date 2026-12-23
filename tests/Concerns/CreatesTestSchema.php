@@ -225,6 +225,7 @@ trait CreatesTestSchema
             '2026_12_21_120000_create_ab_tests.php',
             '2026_12_21_130000_create_sales_quotas.php',
             '2026_12_21_140000_territories_on_assignment_rules.php',
+            '2026_12_22_100000_create_landing_pages.php',
             '2026_12_19_120000_create_receivables.php',
             '2026_12_13_100000_create_summary_and_layout_tables.php',
             '2026_11_10_200000_create_activities.php',

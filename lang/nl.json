@@ -3224,5 +3224,19 @@
     "Territory coverage": "Gebiedsdekking",
     "unassigned": "niet toegewezen",
     "contacts are not covered by any rule.": "contacten vallen onder geen enkele regel.",
-    "Assign open deals without an owner": "Open deals zonder eigenaar toewijzen"
+    "Assign open deals without an owner": "Open deals zonder eigenaar toewijzen",
+    "Choose one of your forms.": "Kies een van je formulieren.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "Gehoste pagina's met een kop, tekst en een van je formulieren. Deel de link met ?utm_source=...&utm_campaign=... om te zien welke bron leads oplevert.",
+    "Page name": "Paginanaam",
+    "Address (optional)": "Adres (optioneel)",
+    "Headline": "Kop",
+    "Subheadline": "Subkop",
+    "Text (lines starting with - become a list)": "Tekst (regels die beginnen met - worden een lijst)",
+    "Create page": "Pagina aanmaken",
+    "Remove this page?": "Deze pagina verwijderen?",
+    "visits": "bezoeken",
+    "leads": "leads",
+    "deals won": "gewonnen deals",
+    "No landing pages yet.": "Nog geen landingspagina's.",
+    "Landing pages": "Landingspagina's"
 }

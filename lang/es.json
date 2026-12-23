@@ -3224,5 +3224,19 @@
     "Territory coverage": "Cobertura de territorios",
     "unassigned": "sin asignar",
     "contacts are not covered by any rule.": "los contactos no están cubiertos por ninguna regla.",
-    "Assign open deals without an owner": "Asignar negocios abiertos sin propietario"
+    "Assign open deals without an owner": "Asignar negocios abiertos sin propietario",
+    "Choose one of your forms.": "Elige uno de tus formularios.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "Páginas alojadas con un titular, texto y uno de tus formularios. Comparte el enlace con ?utm_source=...&utm_campaign=... para ver qué fuente trae los leads.",
+    "Page name": "Nombre de la página",
+    "Address (optional)": "Dirección (opcional)",
+    "Headline": "Titular",
+    "Subheadline": "Subtítulo",
+    "Text (lines starting with - become a list)": "Texto (las líneas que empiezan con - se convierten en lista)",
+    "Create page": "Crear página",
+    "Remove this page?": "¿Eliminar esta página?",
+    "visits": "visitas",
+    "leads": "leads",
+    "deals won": "negocios ganados",
+    "No landing pages yet.": "Aún no hay páginas de destino.",
+    "Landing pages": "Páginas de destino"
 }

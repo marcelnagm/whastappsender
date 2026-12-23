@@ -52,7 +52,11 @@ class ToolDispatcher
         $method = $handler[1];
 
         $routeParams = $this->resolveRouteParams($handler, $arguments);
-        $request->merge($arguments);
+        // the tool's arguments are the whole input: the wrapper keys (name, arguments) must not leak into it, and GET-style
+        // controllers that read ->query() must see them too
+        $request->attributes->set('mcp_tool', $toolName);
+        $request->replace($arguments);
+        $request->query->add($arguments);
 
         try {
             $controller = app($controllerClass);

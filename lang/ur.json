@@ -3224,5 +3224,19 @@
     "Territory coverage": "علاقائی کوریج",
     "unassigned": "غیر تفویض شدہ",
     "contacts are not covered by any rule.": "رابطے کسی بھی اصول کے تحت نہیں آتے۔",
-    "Assign open deals without an owner": "بغیر مالک کے کھلی ڈیلز تفویض کریں"
+    "Assign open deals without an owner": "بغیر مالک کے کھلی ڈیلز تفویض کریں",
+    "Choose one of your forms.": "اپنے فارمز میں سے ایک منتخب کریں۔",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "سرخی، متن اور آپ کے فارمز میں سے ایک کے ساتھ ہوسٹ کیے گئے صفحات۔ یہ دیکھنے کے لیے کہ کون سا ذریعہ لیڈز لا رہا ہے، لنک کو ?utm_source=...&utm_campaign=... کے ساتھ شیئر کریں۔",
+    "Page name": "صفحے کا نام",
+    "Address (optional)": "پتہ (اختیاری)",
+    "Headline": "سرخی",
+    "Subheadline": "ذیلی سرخی",
+    "Text (lines starting with - become a list)": "متن (- سے شروع ہونے والی لائنیں فہرست بن جاتی ہیں)",
+    "Create page": "صفحہ بنائیں",
+    "Remove this page?": "کیا یہ صفحہ ہٹانا ہے؟",
+    "visits": "وزٹس",
+    "leads": "لیڈز",
+    "deals won": "کامیاب ڈیلز",
+    "No landing pages yet.": "ابھی تک کوئی لینڈنگ پیج نہیں۔",
+    "Landing pages": "لینڈنگ پیجز"
 }

@@ -3224,5 +3224,19 @@
     "Territory coverage": "Pokrytí území",
     "unassigned": "nepřiřazeno",
     "contacts are not covered by any rule.": "kontaktů nepokrývá žádné pravidlo.",
-    "Assign open deals without an owner": "Přiřadit otevřené obchody bez vlastníka"
+    "Assign open deals without an owner": "Přiřadit otevřené obchody bez vlastníka",
+    "Choose one of your forms.": "Vyberte jeden ze svých formulářů.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "Hostované stránky s nadpisem, textem a jedním z vašich formulářů. Sdílejte odkaz s ?utm_source=...&utm_campaign=..., abyste zjistili, který zdroj přivádí leady.",
+    "Page name": "Název stránky",
+    "Address (optional)": "Adresa (volitelné)",
+    "Headline": "Nadpis",
+    "Subheadline": "Podnadpis",
+    "Text (lines starting with - become a list)": "Text (řádky začínající na - se stanou seznamem)",
+    "Create page": "Vytvořit stránku",
+    "Remove this page?": "Odstranit tuto stránku?",
+    "visits": "návštěvy",
+    "leads": "leady",
+    "deals won": "uzavřené obchody",
+    "No landing pages yet.": "Zatím žádné vstupní stránky.",
+    "Landing pages": "Vstupní stránky"
 }

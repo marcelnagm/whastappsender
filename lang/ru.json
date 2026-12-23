@@ -3224,5 +3224,19 @@
     "Territory coverage": "Охват территорий",
     "unassigned": "не назначено",
     "contacts are not covered by any rule.": "контакты не охвачены ни одним правилом.",
-    "Assign open deals without an owner": "Назначить открытые сделки без владельца"
+    "Assign open deals without an owner": "Назначить открытые сделки без владельца",
+    "Choose one of your forms.": "Выберите одну из ваших форм.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "Размещённые страницы с заголовком, текстом и одной из ваших форм. Поделитесь ссылкой с ?utm_source=...&utm_campaign=..., чтобы узнать, какой источник приносит лиды.",
+    "Page name": "Название страницы",
+    "Address (optional)": "Адрес (необязательно)",
+    "Headline": "Заголовок",
+    "Subheadline": "Подзаголовок",
+    "Text (lines starting with - become a list)": "Текст (строки, начинающиеся с -, станут списком)",
+    "Create page": "Создать страницу",
+    "Remove this page?": "Удалить эту страницу?",
+    "visits": "визиты",
+    "leads": "лиды",
+    "deals won": "выигранные сделки",
+    "No landing pages yet.": "Посадочных страниц пока нет.",
+    "Landing pages": "Посадочные страницы"
 }

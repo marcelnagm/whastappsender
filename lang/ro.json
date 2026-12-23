@@ -3224,5 +3224,19 @@
     "Territory coverage": "Acoperirea teritoriului",
     "unassigned": "neatribuite",
     "contacts are not covered by any rule.": "contacte nu sunt acoperite de nicio regulă.",
-    "Assign open deals without an owner": "Atribuie afacerile deschise fără proprietar"
+    "Assign open deals without an owner": "Atribuie afacerile deschise fără proprietar",
+    "Choose one of your forms.": "Alegeți unul dintre formularele dvs.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "Pagini găzduite cu un titlu, text și unul dintre formularele dvs. Partajați linkul cu ?utm_source=...&utm_campaign=... pentru a vedea ce sursă aduce clienți potențiali.",
+    "Page name": "Numele paginii",
+    "Address (optional)": "Adresa (opțional)",
+    "Headline": "Titlu",
+    "Subheadline": "Subtitlu",
+    "Text (lines starting with - become a list)": "Text (rândurile care încep cu - devin listă)",
+    "Create page": "Creați pagina",
+    "Remove this page?": "Eliminați această pagină?",
+    "visits": "vizite",
+    "leads": "clienți potențiali",
+    "deals won": "oferte câștigate",
+    "No landing pages yet.": "Nu există încă pagini de destinație.",
+    "Landing pages": "Pagini de destinație"
 }

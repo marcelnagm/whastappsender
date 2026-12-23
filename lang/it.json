@@ -3216,5 +3216,19 @@
     "Territory coverage": "Copertura territorio",
     "unassigned": "non assegnati",
     "contacts are not covered by any rule.": "contatti non sono coperti da alcuna regola.",
-    "Assign open deals without an owner": "Assegna le trattative aperte senza un responsabile"
+    "Assign open deals without an owner": "Assegna le trattative aperte senza un responsabile",
+    "Choose one of your forms.": "Scegli uno dei tuoi moduli.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "Pagine ospitate con un titolo, un testo e uno dei tuoi moduli. Condividi il link con ?utm_source=...&utm_campaign=... per vedere quale fonte porta i contatti.",
+    "Page name": "Nome pagina",
+    "Address (optional)": "Indirizzo (facoltativo)",
+    "Headline": "Titolo",
+    "Subheadline": "Sottotitolo",
+    "Text (lines starting with - become a list)": "Testo (le righe che iniziano con - diventano un elenco)",
+    "Create page": "Crea pagina",
+    "Remove this page?": "Rimuovere questa pagina?",
+    "visits": "visite",
+    "leads": "contatti",
+    "deals won": "trattative vinte",
+    "No landing pages yet.": "Nessuna landing page ancora.",
+    "Landing pages": "Landing page"
 }

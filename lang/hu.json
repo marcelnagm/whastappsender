@@ -3224,5 +3224,19 @@
     "Territory coverage": "Területi lefedettség",
     "unassigned": "nincs hozzárendelve",
     "contacts are not covered by any rule.": "kapcsolatot nem fed le egyetlen szabály sem.",
-    "Assign open deals without an owner": "Nyitott üzletek hozzárendelése tulajdonos nélkül"
+    "Assign open deals without an owner": "Nyitott üzletek hozzárendelése tulajdonos nélkül",
+    "Choose one of your forms.": "Válasszon egyet az űrlapjai közül.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "Címmel, szöveggel és egy űrlappal ellátott tárhelyes oldalak. Ossza meg a hivatkozást a ?utm_source=...&utm_campaign=... paraméterrel, hogy lássa, melyik forrás hozza a leadeket.",
+    "Page name": "Oldal neve",
+    "Address (optional)": "Cím (opcionális)",
+    "Headline": "Címsor",
+    "Subheadline": "Alcím",
+    "Text (lines starting with - become a list)": "Szöveg (a - jellel kezdődő sorok listává válnak)",
+    "Create page": "Oldal létrehozása",
+    "Remove this page?": "Eltávolítja ezt az oldalt?",
+    "visits": "látogatások",
+    "leads": "leadek",
+    "deals won": "megnyert üzletek",
+    "No landing pages yet.": "Még nincsenek céloldalak.",
+    "Landing pages": "Céloldalak"
 }

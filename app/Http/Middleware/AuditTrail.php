@@ -40,7 +40,7 @@ class AuditTrail
             $tool = null;
             if ($api && !$name) {
                 $path = substr($request->path(), strlen('api/v1/'));
-                $tool = $path === 'tools/call' ? (string) $request->input('name') : null;
+                $tool = $path === 'tools/call' ? (string) ($request->attributes->get('mcp_tool') ?: $request->input('name')) : null;
                 $name = $tool !== null ? 'mcp:' . $tool : 'api:' . strtolower($request->method()) . ':' . $path;
             }
             if (!$route || !$user || !$name || $response->getStatusCode() >= 400) {
@@ -63,7 +63,7 @@ class AuditTrail
             $actor = app(TeamContext::class)->member() ?? $user;
             $subject = collect($route->parameters())->first(fn ($v) => is_scalar($v));
             if ($subject === null && $tool !== null) {
-                $subject = collect((array) $request->input('arguments', []))->first(fn ($v) => is_scalar($v) && !is_bool($v));
+                $subject = collect((array) ($request->input('arguments') ?: $request->except(['name'])))->first(fn ($v) => is_scalar($v) && !is_bool($v));
             }
             AuditLog::create([
                 'user_id' => $user->id, 'actor_id' => $actor->id, 'actor_name' => mb_substr((string) $actor->name, 0, 120), 'action' => mb_substr($name, 0, 80),

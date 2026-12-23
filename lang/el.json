@@ -3224,5 +3224,19 @@
     "Territory coverage": "Κάλυψη περιοχών",
     "unassigned": "χωρίς ανάθεση",
     "contacts are not covered by any rule.": "επαφές δεν καλύπτονται από κανέναν κανόνα.",
-    "Assign open deals without an owner": "Ανάθεση ανοιχτών συμφωνιών χωρίς υπεύθυνο"
+    "Assign open deals without an owner": "Ανάθεση ανοιχτών συμφωνιών χωρίς υπεύθυνο",
+    "Choose one of your forms.": "Επιλέξτε μία από τις φόρμες σας.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "Φιλοξενούμενες σελίδες με κεφαλίδα, κείμενο και μία από τις φόρμες σας. Μοιραστείτε τον σύνδεσμο με ?utm_source=...&utm_campaign=... για να δείτε ποια πηγή φέρνει τα leads.",
+    "Page name": "Όνομα σελίδας",
+    "Address (optional)": "Διεύθυνση (προαιρετικό)",
+    "Headline": "Κεφαλίδα",
+    "Subheadline": "Υπότιτλος",
+    "Text (lines starting with - become a list)": "Κείμενο (οι γραμμές που ξεκινούν με - γίνονται λίστα)",
+    "Create page": "Δημιουργία σελίδας",
+    "Remove this page?": "Να καταργηθεί αυτή η σελίδα;",
+    "visits": "επισκέψεις",
+    "leads": "leads",
+    "deals won": "κερδισμένες συμφωνίες",
+    "No landing pages yet.": "Δεν υπάρχουν ακόμη σελίδες προορισμού.",
+    "Landing pages": "Σελίδες προορισμού"
 }

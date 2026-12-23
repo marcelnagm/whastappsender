@@ -86,6 +86,31 @@
       @empty<tr><td colspan="5" class="text-center text-muted py-4">{{ __('No orders yet.') }}</td></tr>@endforelse
     </tbody></table></div></div>
 
+  {{-- ============================== LANDING PAGES ============================== --}}
+  @elseif ($tab === 'landing')
+    <p class="text-muted small">{{ __('Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.') }}</p>
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+      <form method="POST" action="{{ $f('landing.create') }}" class="row g-2">@csrf
+        <div class="col-md-3"><input name="name" class="form-control" placeholder="{{ __('Page name') }}" required maxlength="120"></div>
+        <div class="col-md-3"><input name="slug" class="form-control" placeholder="{{ __('Address (optional)') }}" maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*"></div>
+        <div class="col-md-3"><select name="contact_form_id" class="form-select" required><option value="">{{ __('Form') }}</option>@foreach ($forms as $fm)<option value="{{ $fm->id }}">{{ $fm->name }}</option>@endforeach</select></div>
+        <div class="col-md-3"><input name="accent_color" class="form-control" placeholder="#0d6efd" maxlength="9"></div>
+        <div class="col-md-6"><input name="headline" class="form-control" placeholder="{{ __('Headline') }}" required maxlength="160"></div>
+        <div class="col-md-6"><input name="subheadline" class="form-control" placeholder="{{ __('Subheadline') }}" maxlength="300"></div>
+        <div class="col-12"><textarea name="body" rows="3" class="form-control" maxlength="5000" placeholder="{{ __('Text (lines starting with - become a list)') }}"></textarea></div>
+        <div class="col-12"><button class="btn btn-primary btn-sm">{{ __('Create page') }}</button></div>
+      </form></div></div>
+    @forelse ($pages as $p)
+      <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <div class="d-flex justify-content-between flex-wrap gap-2"><div><strong>{{ $p['name'] }}</strong> @unless ($p['active'])<span class="badge bg-secondary">{{ __('Inactive') }}</span>@endunless<div class="small"><a href="{{ $p['url'] }}" target="_blank" rel="noopener">{{ $p['url'] }}</a></div></div>
+          <div class="d-flex gap-2 align-items-start">
+            <form method="POST" action="{{ $f('landing.update') }}">@csrf<input type="hidden" name="id" value="{{ $p['id'] }}"><input type="hidden" name="active" value="{{ $p['active'] ? 0 : 1 }}"><button class="btn btn-sm btn-outline-secondary">{{ $p['active'] ? __('Turn off') : __('Turn on') }}</button></form>
+            <form method="POST" action="{{ $f('landing.delete') }}" onsubmit="return confirm('{{ __('Remove this page?') }}')">@csrf<input type="hidden" name="id" value="{{ $p['id'] }}"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></div></div>
+        <div class="small text-muted mt-2">{{ __('Last 30 days') }}: {{ $p['stats']['visits'] }} {{ __('visits') }} · {{ $p['stats']['leads'] }} {{ __('leads') }} · {{ $p['stats']['conversion_pct'] ?? '—' }}% · {{ $p['stats']['won_deals'] }} {{ __('deals won') }} ({{ number_format($p['stats']['won_value'], 2) }})</div>
+        @foreach ($p['stats']['by_source'] as $r)<div class="d-flex justify-content-between small border-bottom py-1"><span>{{ $r['source'] }}</span><span>{{ $r['visits'] }} {{ __('visits') }} · {{ $r['leads'] }} {{ __('leads') }} · {{ $r['conversion_pct'] ?? '—' }}% · {{ number_format($r['won_value'], 2) }}</span></div>@endforeach
+      </div></div>
+    @empty<div class="text-muted small">{{ __('No landing pages yet.') }}</div>@endforelse
+
   {{-- ============================== QUOTAS ============================== --}}
   @elseif ($tab === 'quotas')
     <form method="GET" class="d-flex gap-2 align-items-end mb-3">

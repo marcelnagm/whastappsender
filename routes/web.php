@@ -54,6 +54,7 @@ Route::get('/', 'App\Http\Controllers\HomeController@index')->name('home.index')
 Route::get('/language/{locale}', [\App\Http\Controllers\LanguageController::class, 'switch'])->name('language.switch');
 
 // Public JS import of an embeddable contact form (CORS open; the form itself checks allowed sites)
+Route::get('/lp/{slug}', [\App\Http\Controllers\PublicLandingController::class, 'show'])->where('slug', '[a-z0-9-]+')->middleware('throttle:120,1')->name('landing.public');
 Route::get('/f/{key}.js', [\App\Http\Controllers\PublicFormController::class, 'script'])->where('key', '[a-z0-9]+')->name('forms.script');
 
 Route::get('/w/{key}.js', [\App\Http\Controllers\PublicWebchatController::class, 'script'])->where('key', '[a-z0-9-]+')->name('webchat.script');

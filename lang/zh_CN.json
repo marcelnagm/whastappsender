@@ -3224,5 +3224,19 @@
     "Territory coverage": "销售区域覆盖",
     "unassigned": "未分配",
     "contacts are not covered by any rule.": "联系人未被任何规则覆盖。",
-    "Assign open deals without an owner": "为没有负责人的未结交易分配负责人"
+    "Assign open deals without an owner": "为没有负责人的未结交易分配负责人",
+    "Choose one of your forms.": "选择您的一个表单。",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "包含标题、文本和您某个表单的托管页面。分享链接时附加 ?utm_source=...&utm_campaign=...，即可查看哪个来源带来了线索。",
+    "Page name": "页面名称",
+    "Address (optional)": "地址（可选）",
+    "Headline": "标题",
+    "Subheadline": "副标题",
+    "Text (lines starting with - become a list)": "文本（以 - 开头的行将变为列表）",
+    "Create page": "创建页面",
+    "Remove this page?": "删除此页面？",
+    "visits": "访问",
+    "leads": "线索",
+    "deals won": "赢单",
+    "No landing pages yet.": "还没有落地页。",
+    "Landing pages": "落地页"
 }

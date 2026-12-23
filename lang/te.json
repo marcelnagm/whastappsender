@@ -3224,5 +3224,19 @@
     "Territory coverage": "టెరిటరీ కవరేజ్",
     "unassigned": "కేటాయించబడలేదు",
     "contacts are not covered by any rule.": "కాంటాక్ట్‌లు ఏ నియమం ద్వారా కవర్ కావు.",
-    "Assign open deals without an owner": "యజమాని లేని ఓపెన్ డీల్స్‌ను కేటాయించండి"
+    "Assign open deals without an owner": "యజమాని లేని ఓపెన్ డీల్స్‌ను కేటాయించండి",
+    "Choose one of your forms.": "మీ ఫారాలలో ఒకదాన్ని ఎంచుకోండి.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "హెడ్‌లైన్, టెక్స్ట్ మరియు మీ ఫారాలలో ఒకదానితో హోస్ట్ చేసిన పేజీలు. ఏ మూలం లీడ్స్ తెస్తుందో చూడడానికి ?utm_source=...&utm_campaign=... తో లింక్‌ను షేర్ చేయండి.",
+    "Page name": "పేజీ పేరు",
+    "Address (optional)": "చిరునామా (ఐచ్ఛికం)",
+    "Headline": "హెడ్‌లైన్",
+    "Subheadline": "సబ్‌హెడ్‌లైన్",
+    "Text (lines starting with - become a list)": "టెక్స్ట్ (- తో మొదలయ్యే లైన్లు జాబితాగా మారతాయి)",
+    "Create page": "పేజీని సృష్టించు",
+    "Remove this page?": "ఈ పేజీని తొలగించాలా?",
+    "visits": "సందర్శనలు",
+    "leads": "లీడ్స్",
+    "deals won": "గెలిచిన డీల్స్",
+    "No landing pages yet.": "ఇంకా ల్యాండింగ్ పేజీలు లేవు.",
+    "Landing pages": "ల్యాండింగ్ పేజీలు"
 }

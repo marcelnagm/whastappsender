@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\PortalController as PO;
 use App\Http\Controllers\Api\ReferralController as RF;
 use App\Http\Controllers\Api\CouponController as CP;
 use App\Http\Controllers\Api\CallsController as CL;
+use App\Http\Controllers\Api\LandingPagesController as LP;
 use App\Http\Controllers\Api\QuotasController as QU;
 use App\Http\Controllers\Api\AbTestsController as AB;
 use App\Http\Controllers\Api\CurrencyController as CY;
@@ -36,6 +37,7 @@ class SalesOpsPageController extends Controller
         'tickets' => ['deals', 'Support tickets', 'bi-life-preserver'],
         'orders' => ['deals', 'Orders and catalog', 'bi-bag'],
         'payments' => ['deals', 'Payments (Pix/boleto)', 'bi-qr-code'],
+        'landing' => ['forms', 'Landing pages', 'bi-window'],
         'quotas' => ['reports', 'Sales quotas', 'bi-bullseye'],
         'abtests' => ['campaigns.view', 'A/B tests', 'bi-shuffle'],
         'currencies' => ['deals', 'Currencies', 'bi-currency-exchange'],
@@ -90,6 +92,9 @@ class SalesOpsPageController extends Controller
         'payacct.disconnect' => ['automations', RC::class, 'disconnect', []],
         'order.update' => ['deals', CT::class, 'updateOrder', ['order']],
         'catalog.update' => ['automations', CT::class, 'updateSettings', []],
+        'landing.create' => ['forms', LP::class, 'store', []],
+        'landing.update' => ['forms', LP::class, 'update', ['id']],
+        'landing.delete' => ['forms', LP::class, 'destroy', ['id']],
         'quota.set' => ['automations', QU::class, 'set', []],
         'quota.delete' => ['automations', QU::class, 'destroy', ['id']],
         'ab.start' => ['campaigns.send', AB::class, 'start', ['id']],
@@ -140,6 +145,11 @@ class SalesOpsPageController extends Controller
                 break;
             case 'orders':
                 $d += ['orders' => $get(CT::class, 'orders', [])['orders'] ?? [], 'catalog' => $this->allowed('automations') ? $get(CT::class, 'settings') : null];
+                break;
+            case 'landing':
+                $svc = app(\App\Services\Landing\LandingPages::class);
+                $d += ['pages' => \App\Models\LandingPage::where('user_id', Auth::id())->orderByDesc('id')->limit(100)->get()->map(fn ($p) => $svc->present($p) + ['stats' => $svc->stats($p, 30)])->all(),
+                    'forms' => \App\Models\ContactForm::where('user_id', Auth::id())->orderBy('name')->get(['id', 'name'])];
                 break;
             case 'quotas':
                 $per = preg_match('/^\d{4}-(\d{2}|Q[1-4])$/i', (string) $request->query('period')) ? strtoupper((string) $request->query('period')) : \App\Services\Copilot\SalesQuotas::current();

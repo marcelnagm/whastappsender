@@ -3224,5 +3224,19 @@
     "Territory coverage": "تغطية النطاقات الجغرافية",
     "unassigned": "غير مُعيَّن",
     "contacts are not covered by any rule.": "جهات الاتصال غير مشمولة بأي قاعدة.",
-    "Assign open deals without an owner": "تعيين الصفقات المفتوحة التي لا يوجد لها مالك"
+    "Assign open deals without an owner": "تعيين الصفقات المفتوحة التي لا يوجد لها مالك",
+    "Choose one of your forms.": "اختر أحد نماذجك.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "صفحات مستضافة تتضمن عنوانًا رئيسيًا ونصًا وأحد نماذجك. شارك الرابط مع ?utm_source=...&utm_campaign=... لمعرفة المصدر الذي يجلب العملاء المحتملين.",
+    "Page name": "اسم الصفحة",
+    "Address (optional)": "العنوان (اختياري)",
+    "Headline": "العنوان الرئيسي",
+    "Subheadline": "العنوان الفرعي",
+    "Text (lines starting with - become a list)": "النص (تتحول الأسطر التي تبدأ بـ - إلى قائمة)",
+    "Create page": "إنشاء صفحة",
+    "Remove this page?": "هل تريد حذف هذه الصفحة؟",
+    "visits": "الزيارات",
+    "leads": "العملاء المحتملون",
+    "deals won": "الصفقات المربوحة",
+    "No landing pages yet.": "لا توجد صفحات هبوط بعد.",
+    "Landing pages": "صفحات الهبوط"
 }

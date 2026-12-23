@@ -104,6 +104,12 @@ Route::prefix('v1')->group(function () {
         Route::post('/contacts/{contact}/consent', [\App\Http\Controllers\Api\PrivacyController::class, 'recordConsent'])->whereNumber('contact');
         Route::get('/contacts/{contact}/data', [\App\Http\Controllers\Api\PrivacyController::class, 'export'])->whereNumber('contact');
         Route::post('/contacts/{contact}/erase', [\App\Http\Controllers\Api\PrivacyController::class, 'erase'])->whereNumber('contact');
+        Route::get('/landing-pages', [\App\Http\Controllers\Api\LandingPagesController::class, 'index']);
+        Route::post('/landing-pages', [\App\Http\Controllers\Api\LandingPagesController::class, 'store']);
+        Route::get('/landing-pages/{id}', [\App\Http\Controllers\Api\LandingPagesController::class, 'show'])->whereNumber('id');
+        Route::put('/landing-pages/{id}', [\App\Http\Controllers\Api\LandingPagesController::class, 'update'])->whereNumber('id');
+        Route::delete('/landing-pages/{id}', [\App\Http\Controllers\Api\LandingPagesController::class, 'destroy'])->whereNumber('id');
+        Route::get('/landing-pages/{id}/stats', [\App\Http\Controllers\Api\LandingPagesController::class, 'stats'])->whereNumber('id');
         Route::get('/quotas', [\App\Http\Controllers\Api\QuotasController::class, 'index']);
         Route::get('/quotas/attainment', [\App\Http\Controllers\Api\QuotasController::class, 'attainment']);
         Route::put('/quotas', [\App\Http\Controllers\Api\QuotasController::class, 'set']);

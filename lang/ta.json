@@ -3224,5 +3224,19 @@
     "Territory coverage": "பிராந்தியப் பரப்பளவு",
     "unassigned": "ஒதுக்கப்படாதவை",
     "contacts are not covered by any rule.": "தொடர்புகள் எந்த விதிக்கும் உட்படவில்லை.",
-    "Assign open deals without an owner": "உரிமையாளர் இல்லாத திறந்த ஒப்பந்தங்களை ஒதுக்கவும்"
+    "Assign open deals without an owner": "உரிமையாளர் இல்லாத திறந்த ஒப்பந்தங்களை ஒதுக்கவும்",
+    "Choose one of your forms.": "உங்கள் படிவங்களில் ஒன்றைத் தேர்ந்தெடுக்கவும்.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "தலைப்பு, உரை மற்றும் உங்கள் படிவங்களில் ஒன்றுடன் கூடிய ஹோஸ்ட் செய்யப்பட்ட பக்கங்கள். எந்த மூலம் லீட்களைக் கொண்டு வருகிறது என்பதைப் பார்க்க ?utm_source=...&utm_campaign=... உடன் இணைப்பைப் பகிரவும்.",
+    "Page name": "பக்கத்தின் பெயர்",
+    "Address (optional)": "முகவரி (விருப்பத்தேர்வு)",
+    "Headline": "தலைப்பு",
+    "Subheadline": "துணைத் தலைப்பு",
+    "Text (lines starting with - become a list)": "உரை (- உடன் தொடங்கும் வரிகள் பட்டியலாகும்)",
+    "Create page": "பக்கத்தை உருவாக்கு",
+    "Remove this page?": "இந்தப் பக்கத்தை அகற்றவா?",
+    "visits": "வருகைகள்",
+    "leads": "லீட்கள்",
+    "deals won": "வெற்றி பெற்ற ஒப்பந்தங்கள்",
+    "No landing pages yet.": "இன்னும் லேண்டிங் பக்கங்கள் இல்லை.",
+    "Landing pages": "லேண்டிங் பக்கங்கள்"
 }

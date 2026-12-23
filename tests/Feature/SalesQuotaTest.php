@@ -134,7 +134,8 @@ class SalesQuotaTest extends TestCase
         $this->assertSame(50, $nov['pct']);
         $this->postJson('/api/v1/tools/call', ['name' => 'set_sales_quota', 'arguments' => ['period' => '2027-01', 'target' => 10, 'member_id' => $this->beto->id]])->assertSuccessful();
         $this->postJson('/api/v1/tools/call', ['name' => 'list_sales_quotas', 'arguments' => []])->assertSuccessful();
-        $this->postJson('/api/v1/tools/call', ['name' => 'get_quota_attainment', 'arguments' => ['period' => '2026-12']])->assertSuccessful();
+        $this->postJson('/api/v1/tools/call', ['name' => 'get_quota_attainment', 'arguments' => ['period' => '2026-12']])->assertSuccessful()->assertSee('2026-12');
+        $this->postJson('/api/v1/tools/call', ['name' => 'get_quota_attainment', 'arguments' => ['period' => '2026-Q4']])->assertSuccessful()->assertSee('2026-Q4')->assertDontSee('"period":"2026-12"', false);
         $id = SalesQuota::first()->id;
         $this->postJson('/api/v1/tools/call', ['name' => 'delete_sales_quota', 'arguments' => ['quota_id' => $id]])->assertSuccessful();
         Sanctum::actingAs($this->ana);

@@ -3224,5 +3224,19 @@
     "Territory coverage": "क्षेत्र कवरेज",
     "unassigned": "असाइन नहीं किया गया",
     "contacts are not covered by any rule.": "संपर्क किसी भी नियम से कवर नहीं हैं।",
-    "Assign open deals without an owner": "बिना मालिक वाले खुले डील असाइन करें"
+    "Assign open deals without an owner": "बिना मालिक वाले खुले डील असाइन करें",
+    "Choose one of your forms.": "अपने फ़ॉर्म में से एक चुनें।",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "शीर्षक, टेक्स्ट और आपके किसी फ़ॉर्म वाले होस्टेड पेज। लिंक को ?utm_source=...&utm_campaign=... के साथ साझा करें, ताकि पता चले कि कौन सा स्रोत लीड ला रहा है।",
+    "Page name": "पेज का नाम",
+    "Address (optional)": "पता (वैकल्पिक)",
+    "Headline": "शीर्षक",
+    "Subheadline": "उप-शीर्षक",
+    "Text (lines starting with - become a list)": "टेक्स्ट (- से शुरू होने वाली पंक्तियाँ सूची बन जाती हैं)",
+    "Create page": "पेज बनाएँ",
+    "Remove this page?": "यह पेज हटाएँ?",
+    "visits": "विज़िट",
+    "leads": "लीड",
+    "deals won": "जीती गई डील",
+    "No landing pages yet.": "अभी तक कोई लैंडिंग पेज नहीं है।",
+    "Landing pages": "लैंडिंग पेज"
 }

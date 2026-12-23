@@ -177,3 +177,7 @@ Ventas > Sales quotas: cuota de valor ganado por persona (o del equipo), por mes
 ### 73. Territorios en la distribución de leads
 
 Las reglas de asignación (Ventas > Leads) ahora son territorios: además de canal, prefijo y origen, coinciden por regiones (valores de un campo del contacto, por defecto `state`, sin distinguir mayúsculas/acentos), segmento y rango de valor (solo negocios). Los negocios nuevos sin responsable se reparten con la primera regla que coincida; "Assign open deals without an owner" aplica a los existentes. Cobertura por territorio (contactos, negocios abiertos, valor, sin dueño) y contactos sin ninguna regla. REST/MCP: campos nuevos y herramientas `get_territory_coverage`, `apply_assignment_rules`. Límite: un contacto pertenece solo al primer territorio que coincida.
+
+### 74. Landing pages con formulario y seguimiento de origen
+
+Ventas > Landing pages: página alojada en `/lp/<dirección>` con título, subtítulo, texto (líneas con `-` son lista), imagen https, color y uno de tus formularios. Enlaces con `?utm_source=...` registran cada visita (sin robots y sin guardar IP) y los leads del formulario llevan el mismo origen. Estadísticas por origen: visitas, únicos, leads, conversión, negocios ganados y valor. REST `/api/v1/landing-pages*` y 5 herramientas MCP. Corrección: las herramientas MCP ya no heredan el campo `name` del envoltorio y reciben argumentos de consulta (`period`, `days`). Límite: diseño fijo, sin dominio propio por página.

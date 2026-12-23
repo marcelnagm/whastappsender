@@ -3224,5 +3224,19 @@
     "Territory coverage": "Покриття територій",
     "unassigned": "не призначено",
     "contacts are not covered by any rule.": "контактів не охоплює жодне правило.",
-    "Assign open deals without an owner": "Призначити відкриті угоди без власника"
+    "Assign open deals without an owner": "Призначити відкриті угоди без власника",
+    "Choose one of your forms.": "Оберіть одну зі своїх форм.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "Розміщені сторінки із заголовком, текстом і однією з ваших форм. Поділіться посиланням з ?utm_source=...&utm_campaign=..., щоб побачити, яке джерело приносить ліди.",
+    "Page name": "Назва сторінки",
+    "Address (optional)": "Адреса (необов'язково)",
+    "Headline": "Заголовок",
+    "Subheadline": "Підзаголовок",
+    "Text (lines starting with - become a list)": "Текст (рядки, що починаються з - , стають списком)",
+    "Create page": "Створити сторінку",
+    "Remove this page?": "Видалити цю сторінку?",
+    "visits": "відвідування",
+    "leads": "ліди",
+    "deals won": "виграні угоди",
+    "No landing pages yet.": "Посадкових сторінок ще немає.",
+    "Landing pages": "Посадкові сторінки"
 }

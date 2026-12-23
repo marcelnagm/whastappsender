@@ -143,6 +143,7 @@ final class TeamRoles
     private const API = [
         ['any', ['push', 'push/*', 'auth/me', 'auth/permissions', 'auth/logout', 'notifications*', 'dashboard/overview', 'dashboard/layout']],
         ['chat', ['conversations*']],
+        ['forms', ['landing-pages', 'landing-pages/*']],
         ['chat', ['copilot/conversations*', 'copilot/translate', 'copilot/briefing', 'copilot/next-offer', 'copilot/urgent*', 'copilot/calls']],
         ['any', ['salesops/calendar']],
         ['contacts.view', ['salesops/companies/*/tree', 'salesops/objects', 'salesops/objects/*/records'], 'R'],
@@ -195,6 +196,7 @@ final class TeamRoles
 
     /** MCP tool => permission. Not listed = denied for members. */
     private const TOOLS = [
+        'forms' => ['list_landing_pages', 'create_landing_page', 'update_landing_page', 'delete_landing_page', 'get_landing_stats'],
         'any' => ['get_push_status', 'register_push_subscription', 'remove_push_subscription', 'send_test_push', 'get_calendar_feed', 'get_dashboard_overview', 'get_dashboard_layout', 'set_dashboard_layout', 'list_notifications', 'mark_notifications_read', 'get_my_permissions'],
         'chat' => ['list_conversations', 'get_conversation_messages', 'send_conversation_message', 'mark_conversation_read', 'pause_conversation_ai', 'summarize_conversation', 'send_catalog', 'create_chat_cart', 'transcribe_audio', 'summarize_voice_note', 'send_voice_reply', 'translate_message', 'translate_text', 'score_conversation', 'get_customer_briefing', 'list_urgent_conversations', 'resolve_urgent_alert', 'read_payment_proof', 'summarize_call', 'list_call_notes', 'analyze_sentiment', 'suggest_objection_reply', 'get_next_offer', 'suggest_reply', 'suggest_assignee', 'assign_chat_smart'],
         'contacts.view' => ['list_calls', 'get_call_link', 'get_account_tree', 'list_custom_objects', 'list_custom_records', 'list_contacts', 'get_contact', 'get_contact_ranking', 'get_contact_channels'],

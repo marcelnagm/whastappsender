@@ -3224,5 +3224,19 @@
     "Territory coverage": "Cakupan wilayah penjualan",
     "unassigned": "belum ditetapkan",
     "contacts are not covered by any rule.": "kontak tidak tercakup oleh aturan apa pun.",
-    "Assign open deals without an owner": "Tetapkan peluang terbuka yang tidak memiliki pemilik"
+    "Assign open deals without an owner": "Tetapkan peluang terbuka yang tidak memiliki pemilik",
+    "Choose one of your forms.": "Pilih salah satu formulir Anda.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "Halaman yang di-hosting dengan judul, teks, dan salah satu formulir Anda. Bagikan tautannya dengan ?utm_source=...&utm_campaign=... untuk melihat sumber mana yang menghasilkan prospek.",
+    "Page name": "Nama halaman",
+    "Address (optional)": "Alamat (opsional)",
+    "Headline": "Judul",
+    "Subheadline": "Subjudul",
+    "Text (lines starting with - become a list)": "Teks (baris yang diawali - menjadi daftar)",
+    "Create page": "Buat halaman",
+    "Remove this page?": "Hapus halaman ini?",
+    "visits": "kunjungan",
+    "leads": "prospek",
+    "deals won": "kesepakatan berhasil",
+    "No landing pages yet.": "Belum ada halaman arahan.",
+    "Landing pages": "Halaman arahan"
 }

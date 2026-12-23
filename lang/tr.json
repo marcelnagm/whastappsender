@@ -3224,5 +3224,19 @@
     "Territory coverage": "Bölge kapsamı",
     "unassigned": "atanmamış",
     "contacts are not covered by any rule.": "kişiler hiçbir kural kapsamında değil.",
-    "Assign open deals without an owner": "Sahibi olmayan açık fırsatları ata"
+    "Assign open deals without an owner": "Sahibi olmayan açık fırsatları ata",
+    "Choose one of your forms.": "Formlarınızdan birini seçin.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "Bir başlık, metin ve formlarınızdan biriyle barındırılan sayfalar. Hangi kaynağın potansiyel müşteri getirdiğini görmek için bağlantıyı ?utm_source=...&utm_campaign=... ile paylaşın.",
+    "Page name": "Sayfa adı",
+    "Address (optional)": "Adres (isteğe bağlı)",
+    "Headline": "Başlık",
+    "Subheadline": "Alt başlık",
+    "Text (lines starting with - become a list)": "Metin (- ile başlayan satırlar liste olur)",
+    "Create page": "Sayfa oluştur",
+    "Remove this page?": "Bu sayfa kaldırılsın mı?",
+    "visits": "ziyaret",
+    "leads": "potansiyel müşteri",
+    "deals won": "kazanılan anlaşmalar",
+    "No landing pages yet.": "Henüz açılış sayfası yok.",
+    "Landing pages": "Açılış sayfaları"
 }

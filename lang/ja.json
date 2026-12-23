@@ -3224,5 +3224,19 @@
     "Territory coverage": "営業テリトリーのカバレッジ",
     "unassigned": "未割り当て",
     "contacts are not covered by any rule.": "どのルールにも該当しない連絡先です。",
-    "Assign open deals without an owner": "所有者のない未完了の商談を割り当てる"
+    "Assign open deals without an owner": "所有者のない未完了の商談を割り当てる",
+    "Choose one of your forms.": "フォームのいずれかを選択してください。",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "見出し、テキスト、フォームのいずれかで構成されたホスティングページです。?utm_source=...&utm_campaign=... を付けてリンクを共有すると、どの流入元からリードが来ているかを確認できます。",
+    "Page name": "ページ名",
+    "Address (optional)": "住所（任意）",
+    "Headline": "見出し",
+    "Subheadline": "サブ見出し",
+    "Text (lines starting with - become a list)": "テキスト（- で始まる行はリストになります）",
+    "Create page": "ページを作成",
+    "Remove this page?": "このページを削除しますか？",
+    "visits": "訪問数",
+    "leads": "リード",
+    "deals won": "成約案件",
+    "No landing pages yet.": "ランディングページはまだありません。",
+    "Landing pages": "ランディングページ"
 }

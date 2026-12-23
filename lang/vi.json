@@ -3224,5 +3224,19 @@
     "Territory coverage": "Phạm vi lãnh thổ",
     "unassigned": "chưa phân công",
     "contacts are not covered by any rule.": "liên hệ không thuộc quy tắc nào.",
-    "Assign open deals without an owner": "Phân công các giao dịch đang mở chưa có chủ sở hữu"
+    "Assign open deals without an owner": "Phân công các giao dịch đang mở chưa có chủ sở hữu",
+    "Choose one of your forms.": "Chọn một trong các biểu mẫu của bạn.",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "Các trang được lưu trữ với tiêu đề, nội dung và một trong các biểu mẫu của bạn. Chia sẻ liên kết kèm ?utm_source=...&utm_campaign=... để xem nguồn nào mang lại khách hàng tiềm năng.",
+    "Page name": "Tên trang",
+    "Address (optional)": "Địa chỉ (tùy chọn)",
+    "Headline": "Tiêu đề",
+    "Subheadline": "Tiêu đề phụ",
+    "Text (lines starting with - become a list)": "Nội dung (các dòng bắt đầu bằng - sẽ thành danh sách)",
+    "Create page": "Tạo trang",
+    "Remove this page?": "Xóa trang này?",
+    "visits": "lượt truy cập",
+    "leads": "khách hàng tiềm năng",
+    "deals won": "giao dịch thành công",
+    "No landing pages yet.": "Chưa có trang đích nào.",
+    "Landing pages": "Trang đích"
 }

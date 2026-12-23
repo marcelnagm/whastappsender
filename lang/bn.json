@@ -3224,5 +3224,19 @@
     "Territory coverage": "অঞ্চল কভারেজ",
     "unassigned": "বরাদ্দ করা হয়নি",
     "contacts are not covered by any rule.": "কোনো যোগাযোগ কোনো নিয়মের আওতায় নেই।",
-    "Assign open deals without an owner": "মালিকবিহীন খোলা ডিলগুলো বরাদ্দ করুন"
+    "Assign open deals without an owner": "মালিকবিহীন খোলা ডিলগুলো বরাদ্দ করুন",
+    "Choose one of your forms.": "আপনার একটি ফর্ম বেছে নিন।",
+    "Hosted pages with a headline, text and one of your forms. Share the link with ?utm_source=...&utm_campaign=... to see which source brings the leads.": "শিরোনাম, লেখা এবং আপনার একটি ফর্মসহ হোস্টেড পেজ। কোন সূত্র লিড আনছে তা দেখতে লিংকটি ?utm_source=...&utm_campaign=... সহ শেয়ার করুন।",
+    "Page name": "পেজের নাম",
+    "Address (optional)": "ঠিকানা (ঐচ্ছিক)",
+    "Headline": "শিরোনাম",
+    "Subheadline": "উপ-শিরোনাম",
+    "Text (lines starting with - become a list)": "লেখা (- দিয়ে শুরু হওয়া লাইনগুলো তালিকায় পরিণত হবে)",
+    "Create page": "পেজ তৈরি করুন",
+    "Remove this page?": "এই পেজটি মুছে ফেলবেন?",
+    "visits": "ভিজিট",
+    "leads": "লিড",
+    "deals won": "জেতা ডিল",
+    "No landing pages yet.": "এখনও কোনো ল্যান্ডিং পেজ নেই।",
+    "Landing pages": "ল্যান্ডিং পেজ"
 }
