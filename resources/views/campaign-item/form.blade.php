@@ -56,14 +56,14 @@
                                 @endif
 
                                 <div class="mb-4">
-                                    {{ Form::label('name', 'Item name', ['class' => 'form-label fw-bold']) }}
-                                    {{ Form::text('name', $campaignItem->name, ['class' => 'form-control' . ($errors->has('name') ? ' is-invalid' : ''), 'required']) }}
+                                    <label for="name" class="form-label fw-bold">Item name</label>
+                                    <input type="text" name="name" value="{{ old('name', $campaignItem->name) }}" class="form-control{{ $errors->has('name') ? ' is-invalid' : '' }}" id="name" required>
                                     <small class="text-muted">{{ __('Internal label for batch control.') }}</small>
                                 </div>
 
                                 <div class="mb-4">
-                                    {{ Form::label('campaign_id', 'Link to campaign', ['class' => 'form-label fw-bold']) }}
-                                    {{ Form::select('campaign_id', $campaigns, $campaignItem->campaign_id, ['class' => 'form-select', 'required']) }}
+                                    <label for="campaign_id" class="form-label fw-bold">Link to campaign</label>
+                                    <select name="campaign_id" class="form-select" id="campaign_id" required>@foreach ($campaigns as $key => $option)<option value="{{ $key }}" @selected((string) old('campaign_id', $campaignItem->campaign_id) === (string) $key)>{{ $option }}</option>@endforeach</select>
                                 </div>
 
                                 <div class="mb-4">
@@ -96,7 +96,7 @@
                                     <div id="url_container" class="{{ $campaignItem->image && !filter_var($campaignItem->image, FILTER_VALIDATE_URL) ? 'd-none' : '' }}">
                                         <div class="input-group">
                                             <span class="input-group-text"><i class="bi bi-link-45deg"></i></span>
-                                            {{ Form::text('image_url', filter_var($campaignItem->image, FILTER_VALIDATE_URL) ? $campaignItem->image : '', ['class' => 'form-control', 'id' => 'image_url', 'placeholder' => 'https://...']) }}
+                                            <input type="text" name="image_url" value="{{ old('image_url', filter_var($campaignItem->image, FILTER_VALIDATE_URL) ? $campaignItem->image : '') }}" class="form-control" id="image_url" placeholder="https://...">
                                         </div>
                                     </div>
 
@@ -117,8 +117,8 @@
                                 </div>
 
                                 <div class="mb-4">
-                                    {{ Form::label('text', 'Message body', ['class' => 'form-label fw-bold']) }}
-                                    {{ Form::textarea('text', $campaignItem->text, ['class' => 'form-control', 'id' => 'message_text', 'rows' => '6']) }}
+                                    <label for="text" class="form-label fw-bold">Message body</label>
+                                    <textarea name="text" id="message_text" class="form-control" rows="6">{{ old('text', $campaignItem->text) }}</textarea>
                                     <div class="d-flex justify-content-between mt-2">
                                         <div class="btn-group border shadow-sm">
                                             <button type="button" class="btn btn-sm btn-light" onclick="insertFormat('*')"><b>B</b></button>

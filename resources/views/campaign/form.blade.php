@@ -16,14 +16,10 @@
             <div class="row">
                 <div class="col-md-8">
                     <div class="mb-4">
-                        {{ Form::label('name', 'Campaign name', ['class' => 'form-label fw-bold']) }}
+                        <label for="name" class="form-label fw-bold">Campaign name</label>
                         <div class="input-group">
                             <span class="input-group-text bg-light"><i class="bi bi-tag-fill text-primary"></i></span>
-                            {{ Form::text('name', $campaign->name, [
-                                'class' => 'form-control form-control-lg' . ($errors->has('name') ? ' is-invalid' : ''), 
-                                'placeholder' => 'e.g. March 2026 launch — Segment A', 
-                                'required'
-                            ]) }}
+                            <input type="text" name="name" value="{{ old('name', $campaign->name) }}" class="form-control form-control-lg{{ $errors->has('name') ? ' is-invalid' : '' }}" id="name" placeholder="e.g. March 2026 launch — Segment A" required>
                             {!! $errors->first('name', '<div class="invalid-feedback">:message</div>') !!}
                         </div>
                         <small class="text-muted">{{ __('Use clear names to identify the contact batch and offer.') }}</small>

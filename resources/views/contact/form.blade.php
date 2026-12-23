@@ -17,26 +17,16 @@
             {{-- Row 1: name & WhatsApp --}}
             <div class="col-md-6">
                 <div class="form-floating mb-3">
-                    {{ Form::text('name', $contact->name, [
-                        'class' => 'form-control border-0 shadow-sm' . ($errors->has('name') ? ' is-invalid' : ''), 
-                        'placeholder' => 'Full name',
-                        'id' => 'name',
-                        'required' => 'required'
-                    ]) }}
-                    {{ Form::label('name', 'Contact name') }}
+                    <input type="text" name="name" value="{{ old('name', $contact->name) }}" class="form-control border-0 shadow-sm{{ $errors->has('name') ? ' is-invalid' : '' }}" placeholder="Full name" id="name" required>
+                    <label for="name">Contact name</label>
                     {!! $errors->first('name', '<div class="invalid-feedback">:message</div>') !!}
                 </div>
             </div>
 
             <div class="col-md-6">
                 <div class="form-floating mb-3">
-                    {{ Form::text('contact', $contact->contactFormat(), [
-                        'class' => 'form-control border-0 shadow-sm' . ($errors->has('contact') ? ' is-invalid' : ''), 
-                        'placeholder' => 'Number',
-                        'id' => 'contact',
-                        'required' => 'required'
-                    ]) }}
-                    {{ Form::label('contact', 'Phone / WhatsApp number') }}
+                    <input type="text" name="contact" value="{{ old('contact', $contact->contactFormat()) }}" class="form-control border-0 shadow-sm{{ $errors->has('contact') ? ' is-invalid' : '' }}" placeholder="Number" id="contact" required>
+                    <label for="contact">Phone / WhatsApp number</label>
                     {!! $errors->first('contact', '<div class="invalid-feedback">:message</div>') !!}
                 </div>
             </div>
@@ -44,62 +34,40 @@
             {{-- Row 2: email & LID --}}
             <div class="col-md-8">
                 <div class="form-floating mb-3">
-                    {{ Form::email('email', $contact->email, [
-                        'class' => 'form-control border-0 shadow-sm' . ($errors->has('email') ? ' is-invalid' : ''), 
-                        'placeholder' => 'E-mail',
-                        'id' => 'email'
-                    ]) }}
-                    {{ Form::label('email', 'Email address') }}
+                    <input type="email" name="email" value="{{ old('email', $contact->email) }}" class="form-control border-0 shadow-sm{{ $errors->has('email') ? ' is-invalid' : '' }}" placeholder="E-mail" id="email">
+                    <label for="email">Email address</label>
                     {!! $errors->first('email', '<div class="invalid-feedback">:message</div>') !!}
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="form-floating mb-3">
-                    {{ Form::text('lid', $contact->lid, [
-                        'class' => 'form-control border-0 shadow-sm' . ($errors->has('lid') ? ' is-invalid' : ''), 
-                        'placeholder' => 'LID / source',
-                        'id' => 'lid',
-                        'readonly' => 'readonly'
-                    ]) }}
-                    {{ Form::label('lid', 'LID (lead source)') }}
+                    <input type="text" name="lid" value="{{ old('lid', $contact->lid) }}" class="form-control border-0 shadow-sm{{ $errors->has('lid') ? ' is-invalid' : '' }}" placeholder="LID / source" id="lid" readonly>
+                    <label for="lid">LID (lead source)</label>
                     {!! $errors->first('lid', '<div class="invalid-feedback">:message</div>') !!}
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="form-floating mb-3">
-                    {{ Form::date('birthday', optional($contact->birthday)->format('Y-m-d'), ['class' => 'form-control border-0 shadow-sm', 'id' => 'birthday', 'placeholder' => 'Birthday']) }}
-                    {{ Form::label('birthday', __('Birthday')) }}
+                    <input type="date" name="birthday" value="{{ old('birthday', optional($contact->birthday)->format('Y-m-d')) }}" class="form-control border-0 shadow-sm" id="birthday" placeholder="Birthday">
+                    <label for="birthday">{{ __('Birthday') }}</label>
                 </div>
             </div>
 
             {{-- Row 3: status & score --}}
             <div class="col-md-6">
                 <div class="form-floating mb-3">
-                    {{ Form::select('status', [
-                        'ativo' => 'Active',
-                        'inativo' => 'Inactive',
-                        'no-whatsapp' => 'No WhatsApp'
-                    ], $contact->status, [
-                        'class' => 'form-select border-0 shadow-sm' . ($errors->has('status') ? ' is-invalid' : ''),
-                        'id' => 'status'
-                    ]) }}
-                    {{ Form::label('status', 'Record status') }}
+                    <select name="status" class="form-select border-0 shadow-sm{{ $errors->has('status') ? ' is-invalid' : '' }}" id="status">@foreach (['ativo' => 'Active', 'inativo' => 'Inactive', 'no-whatsapp' => 'No WhatsApp'] as $key => $option)<option value="{{ $key }}" @selected((string) old('status', $contact->status) === (string) $key)>{{ $option }}</option>@endforeach</select>
+                    <label for="status">Record status</label>
                     {!! $errors->first('status', '<div class="invalid-feedback">:message</div>') !!}
                 </div>
             </div>
 
             <div class="col-md-6">
                 <div class="form-floating mb-3">
-                    {{ Form::number('score', $contact->score, [
-                        'class' => 'form-control border-0 shadow-sm' . ($errors->has('score') ? ' is-invalid' : ''), 
-                        'placeholder' => 'Score',
-                        'id' => 'score',
-                        'min' => 0,
-                        'max' => 100
-                    ]) }}
-                    {{ Form::label('score', 'Score / temperature (0-100)') }}
+                    <input type="number" name="score" value="{{ old('score', $contact->score) }}" class="form-control border-0 shadow-sm{{ $errors->has('score') ? ' is-invalid' : '' }}" placeholder="Score" id="score" min="0" max="100">
+                    <label for="score">Score / temperature (0-100)</label>
                     {!! $errors->first('score', '<div class="invalid-feedback">:message</div>') !!}
                 </div>
             </div>
