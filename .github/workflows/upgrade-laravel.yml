@@ -1,0 +1,41 @@
+# Resolves the Laravel 12 dependencies, commits composer.lock and runs the tests. Temporary: remove after the upgrade.
+name: upgrade-laravel
+
+on:
+  push:
+    branches: [upgrade/laravel-12]
+
+permissions:
+  contents: write
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_sqlite, gd, zip, xml, openssl, curl
+          coverage: none
+      - name: Resolve dependencies
+        run: composer update --with-all-dependencies --no-interaction --no-scripts --no-plugins
+      - name: Commit the new lock file
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git add composer.lock
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "composer.lock for Laravel 12"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:${GITHUB_REF_NAME}
+      - name: Security audit
+        run: composer audit --locked || true
+      - name: Tests
+        run: |
+          cp .env.example .env
+          php artisan package:discover
+          php artisan key:generate
+          php vendor/bin/phpunit --no-coverage
