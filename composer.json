@@ -8,29 +8,27 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.0.2",
-        "guzzlehttp/guzzle": "^7.2",
-        "laravel/framework": "^9.2",
-        "laravel/sanctum": "^2.14.1",
-        "laravel/tinker": "^2.7",
-        "laravelcollective/html": "*",
+        "php": "^8.2",
+        "guzzlehttp/guzzle": "^7.15.2",
+        "laravel/framework": "^12.74",
+        "laravel/sanctum": "^4.0",
+        "laravel/tinker": "^2.10",
         "league/flysystem-aws-s3-v3": "^3.0",
-        "maatwebsite/excel": "^3.1",
-        "predis/predis": "*",
-        "spatie/laravel-html": "^3.5",
+        "maatwebsite/excel": "^3.1.64",
+        "predis/predis": "^2.3",
         "webklex/php-imap": "^6.2"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.16",
-        "fakerphp/faker": "^1.9.1",
-        "ibex/crud-generator": "^1.3",
-        "larastan/larastan": "^2.3",
-        "laravel/sail": "^1.0.1",
+        "fakerphp/faker": "^1.23",
+        "ibex/crud-generator": "^2.1",
+        "larastan/larastan": "^3.0",
+        "laravel/sail": "^1.41",
         "laravel/telescope": "^5.20",
-        "mockery/mockery": "^1.4.4",
-        "nunomaduro/collision": "^6.1",
-        "phpunit/phpunit": "^9.5.10",
-        "spatie/laravel-ignition": "^1.0"
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.1",
+        "phpunit/phpunit": "^11.5",
+        "spatie/laravel-ignition": "^2.9"
     },
     "autoload": {
         "psr-4": {
@@ -67,8 +65,11 @@
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
-        "sort-packages": true
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true
 }
