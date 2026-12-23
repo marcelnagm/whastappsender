@@ -181,3 +181,6 @@ As regras de atribuição (Vendas > Leads) agora são territórios: além de can
 ### 74. Landing pages com formulário e rastreio de origem
 
 Vendas > Landing pages: página hospedada em `/lp/<endereço>` com título, subtítulo, texto (linhas com `-` viram lista), imagem https, cor e um dos seus formulários. Links com `?utm_source=...` registram cada visita (sem robôs e sem guardar IP) e os leads do formulário levam a mesma origem. Estatísticas por origem: visitas, únicos, leads, conversão, negócios ganhos e valor. REST `/api/v1/landing-pages*` e 5 ferramentas MCP. Correção: ferramentas MCP não herdam mais o campo `name` do envelope e passam a receber argumentos de consulta (`period`, `days`). Limite: layout fixo, sem domínio próprio por página.
+
+## 75. Gateways de pagamento regionais (pelo menos um por idioma)
+16 novos provedores: Razorpay (hi, mr, te, ta), Tap e PayTabs (ar), Mollie (nl, de, fr, it), YooKassa (ru), Xendit (id), PayU (pl, cs, hu, ro), Barion (hu), KOMOJU (ja), PayTR (tr), VNPAY (vi), SSLCOMMERZ (bn), Viva.com (el), LiqPay (uk), Antom/Alipay (zh_CN) e Safepay (ur). O cliente paga na página do provedor; defina a cotação da moeda (`BILLING_RATE_*`) para ela aparecer. Testados apenas com HTTP simulado: faça um pagamento em sandbox antes de produção. Sem renovação automática. Detalhes no README.md §75.

@@ -3,7 +3,7 @@
 @section('content')
 @php
     $s = fn ($k) => old($k, $gateway->setting($k)); $chk = fn ($k) => old('_token') ? old($k) : $gateway->setting($k);
-    $isMp = $provider === 'mercadopago'; $isEfi = $provider === 'efi'; $isStripe = $provider === 'stripe'; $isPaypal = $provider === 'paypal'; $isKeyEnv = in_array($provider, ['stripe', 'pagarme']); $hasSecretQuery = in_array($provider, ['efi', 'abacatepay', 'pagarme', 'pagbank']); $label = $info['label'];
+    $isMp = $provider === 'mercadopago'; $isEfi = $provider === 'efi'; $isStripe = $provider === 'stripe'; $isPaypal = $provider === 'paypal'; $isKeyEnv = in_array($provider, ['stripe', 'pagarme']); $hasSecretQuery = in_array($provider, ['efi', 'abacatepay', 'pagarme', 'pagbank']); $label = $info['label']; $isLocal = !empty($info['driver']);
 @endphp
 <div class="container py-4" style="max-width: 860px;">
     @include('layouts.partials.messages')
@@ -12,7 +12,7 @@
 
     <h2 class="fw-bold mb-3"><i class="bi bi-credit-card-2-front text-primary me-2"></i>{{ __('Payment gateway') }}</h2>
     <p class="small text-muted">{{ __('Enable one or more providers: when more than one is active the customer chooses at checkout.') }}</p>
-    <ul class="nav nav-pills mb-3">
+    <ul class="nav flex-wrap nav-pills mb-3">
         @foreach($tabs as $key => $tab)
             <li class="nav-item"><a class="nav-link {{ $key === $provider ? 'active' : '' }}" href="{{ route('admin.gateway.edit', $key === 'mercadopago' ? [] : ['provider' => $key]) }}">
                 {{ $tab['label'] }} @if($tab['ready'])<i class="bi bi-check-circle-fill text-success ms-1" title="{{ __('active') }}"></i>@endif</a></li>
@@ -23,6 +23,7 @@
         Pix {{ $info['fees']['pix'] }} · {{ __('card') }} {{ $info['fees']['card'] }} · {{ __('settlement') }}: {{ $info['fees']['settlement'] }}
         · <a href="{{ $info['docs'] }}" target="_blank" rel="noopener">{{ __('Documentation') }}</a>
     </div>
+    @if($isLocal)<p class="small mb-1"><i class="bi bi-globe me-1"></i>{{ __('Popular in:') }} {{ $info['market'] }}</p>@endif
     <p class="text-muted">{{ $label }} · {{ $gateway->isReady() ? __('active') : __('inactive') }}
         @if($gateway->isConfigured())<span class="badge {{ $gateway->isSandbox() ? 'bg-warning text-dark' : 'bg-success' }}">{{ $gateway->isSandbox() ? __('test mode') : __('production') }}</span>@endif
     </p>
@@ -39,15 +40,15 @@
             <h6 class="fw-bold">{{ __('Credentials') }}</h6>
             <div class="mb-3">
                 <label class="form-label small" for="access_token">
-                    @if($isEfi){{ __('Client secret') }}@elseif($isMp){{ __('Access token') }}@elseif($isPaypal){{ __('Client secret') }}@elseif($isStripe || $provider === 'pagarme'){{ __('Secret key') }}@elseif($provider === 'pagbank'){{ __('Token') }}@else{{ __('API key') }}@endif
+                    @if($isLocal){{ __($info['secret']) }}@elseif($isEfi){{ __('Client secret') }}@elseif($isMp){{ __('Access token') }}@elseif($isPaypal){{ __('Client secret') }}@elseif($isStripe || $provider === 'pagarme'){{ __('Secret key') }}@elseif($provider === 'pagbank'){{ __('Token') }}@else{{ __('API key') }}@endif
                 </label>
                 <input type="password" class="form-control" id="access_token" name="access_token" placeholder="{{ $maskedToken ?: ($isMp ? 'APP_USR-… / TEST-…' : '') }}" autocomplete="new-password">
                 <div class="form-text">{{ __('Stored encrypted. Leave blank to keep the current one.') }} <a href="{{ $info['keys'] }}" target="_blank" rel="noopener">{{ __('Where do I find it?') }}</a></div>
             </div>
-            @if($isMp || $isEfi || $isPaypal)
+            @if($isMp || $isEfi || $isPaypal || ($isLocal && $info['public']))
             <div class="mb-3">
-                <label class="form-label small" for="public_key">{{ ($isEfi || $isPaypal) ? __('Client ID') : __('Public key') }}</label>
-                <input type="text" class="form-control" id="public_key" name="public_key" value="{{ old('public_key', $gateway->public_key) }}" placeholder="{{ $isMp ? 'APP_USR-… / TEST-…' : 'Client_Id_…' }}">
+                <label class="form-label small" for="public_key">{{ $isLocal ? __($info['public']) : (($isEfi || $isPaypal) ? __('Client ID') : __('Public key')) }}</label>
+                <input type="text" class="form-control" id="public_key" name="public_key" value="{{ old('public_key', $gateway->public_key) }}" placeholder="{{ $isMp ? 'APP_USR-… / TEST-…' : ($isLocal ? '' : 'Client_Id_…') }}">
                 @if($isMp)<div class="form-text">{{ __('Used in the browser to turn the card data into a token. Required for card payments.') }}</div>@endif
             </div>
             @endif
@@ -57,6 +58,18 @@
                 <label class="form-check-label" for="sandbox">{{ __('Test mode (sandbox)') }}@if($provider === 'abacatepay') — {{ __('AbacatePay uses the key type: a dev-mode key already creates test charges') }}@endif</label>
             </div>
             @endunless
+            @if($isLocal)
+            @foreach($info['extra'] ?? [] as $key => $field)
+            <div class="mb-3">
+                <label class="form-label small" for="{{ $key }}">{{ __($field['label']) }}</label>
+                <input type="text" class="form-control" id="{{ $key }}" name="{{ $key }}" value="{{ $s($key) }}">
+            </div>
+            @endforeach
+            <div class="mb-3">
+                <label class="form-label small" for="currencies">{{ __('Currencies (comma separated, empty = provider default)') }}</label>
+                <input type="text" class="form-control" id="currencies" name="currencies" value="{{ $s('currencies') }}" placeholder="{{ implode(',', app(\App\Services\Payments\GatewayManager::class)->driver($provider)->currencies()) }}">
+            </div>
+            @endif
             @if($isEfi)
             <div class="row g-3 mb-3">
                 <div class="col-md-7">
@@ -71,12 +84,12 @@
             </div>
             @endif
             <div class="mb-4">
-                <label class="form-label small" for="webhook_secret">{{ $isMp ? __('Webhook secret (signature)') : ($isStripe ? __('Signing secret (whsec_…)') : ($isPaypal ? __('Webhook ID') : __('Webhook secret'))) }}</label>
+                <label class="form-label small" for="webhook_secret">{{ $isLocal ? __($info['webhook_label']) : ($isMp ? __('Webhook secret (signature)') : ($isStripe ? __('Signing secret (whsec_…)') : ($isPaypal ? __('Webhook ID') : __('Webhook secret')))) }}</label>
                 <div class="input-group">
                     <input type="password" class="form-control" id="webhook_secret" name="webhook_secret" placeholder="{{ $maskedSecret }}" autocomplete="new-password">
-                    @if(($hasSecretQuery || $provider === 'asaas') && !$isPaypal)<button type="button" class="btn btn-outline-secondary" onclick="var i=document.getElementById('webhook_secret');i.value=Array.from(crypto.getRandomValues(new Uint8Array(24))).map(function(b){return b.toString(16).padStart(2,'0')}).join('');i.type='text';">{{ __('Generate') }}</button>@endif
+                    @if(($hasSecretQuery || $isLocal || $provider === 'asaas') && !$isPaypal)<button type="button" class="btn btn-outline-secondary" onclick="var i=document.getElementById('webhook_secret');i.value=Array.from(crypto.getRandomValues(new Uint8Array(24))).map(function(b){return b.toString(16).padStart(2,'0')}).join('');i.type='text';">{{ __('Generate') }}</button>@endif
                 </div>
-                @if($isPaypal)<div class="form-text">{{ __('PayPal checks the signature of every notification: paste the Webhook ID of the webhook created in the PayPal developer dashboard. Without it all notifications are rejected.') }}</div>@elseif($isStripe)<div class="form-text">{{ __('Stripe signs every notification: paste the signing secret of the webhook endpoint (Stripe → Developers → Webhooks). Without it all notifications are rejected.') }}</div>@elseif(!$isMp)<div class="form-text">{{ $provider === 'asaas' ? __('Asaas: paste this same value as the "Auth token" of the webhook in the Asaas panel (32+ characters).') : __('Sent back to us in the webhook URL (?secret=…) so only the provider can notify. Use Generate, then save.') }}</div>@endif
+                @if($isLocal)<div class="form-text">{{ __($info['webhook_note']) }}</div>@elseif($isPaypal)<div class="form-text">{{ __('PayPal checks the signature of every notification: paste the Webhook ID of the webhook created in the PayPal developer dashboard. Without it all notifications are rejected.') }}</div>@elseif($isStripe)<div class="form-text">{{ __('Stripe signs every notification: paste the signing secret of the webhook endpoint (Stripe → Developers → Webhooks). Without it all notifications are rejected.') }}</div>@elseif(!$isMp)<div class="form-text">{{ $provider === 'asaas' ? __('Asaas: paste this same value as the "Auth token" of the webhook in the Asaas panel (32+ characters).') : __('Sent back to us in the webhook URL (?secret=…) so only the provider can notify. Use Generate, then save.') }}</div>@endif
                 <div class="form-check mt-1">
                     <input class="form-check-input" type="checkbox" id="clear_webhook_secret" name="clear_webhook_secret" value="1">
                     <label class="form-check-label small" for="clear_webhook_secret">{{ __('Remove the stored secret') }}</label>
@@ -88,14 +101,14 @@
                 <input class="form-check-input" type="checkbox" id="card_enabled" name="card_enabled" value="1" @checked($chk('card_enabled'))>
                 <label class="form-check-label" for="card_enabled"><i class="bi bi-credit-card me-1"></i>{{ __('Credit card') }}@unless($isMp) — {{ __('paid on the provider\'s secure page') }}@endunless</label>
             </div>
-            @unless($isPaypal)
+            @unless($isPaypal || $isLocal)
             <div class="form-check mb-3">
                 <input class="form-check-input" type="checkbox" id="pix_enabled" name="pix_enabled" value="1" @checked($chk('pix_enabled'))>
                 <label class="form-check-label" for="pix_enabled"><i class="bi bi-qr-code me-1"></i>Pix</label>
             </div>
             @endunless
             <div class="row g-3 mb-4">
-                <div class="col-md-6" @if($isPaypal) style="display:none" @endif>
+                <div class="col-md-6" @if($isPaypal || $isLocal) style="display:none" @endif>
                     <label class="form-label small" for="pix_expiration_minutes">{{ __('Pix validity (minutes)') }}</label>
                     <input type="number" min="30" max="43200" class="form-control" id="pix_expiration_minutes" name="pix_expiration_minutes" value="{{ $s('pix_expiration_minutes') }}">
                 </div>
@@ -107,6 +120,7 @@
                 @endif
             </div>
 
+            @unless($isLocal)
             <h6 class="fw-bold">{{ __('Recurrence') }}</h6>
             <div class="form-check mb-1">
                 <input class="form-check-input" type="checkbox" id="recurrence_enabled" name="recurrence_enabled" value="1" @checked($chk('recurrence_enabled'))>
@@ -122,6 +136,7 @@
                 @elseif($isStripe){{ __('Card: Stripe Billing charges the card every cycle and notifies us (renewal, failure, cancelation). Pix is paid on Stripe\'s page and cannot be renewed automatically.') }}
                 @else{{ __('With this provider the card is paid once per invoice. Automatic renewal works with Pix: each renewal invoice gets a new Pix code that is generated and emailed to the customer.') }}@endif
             </div>
+            @endunless
 
             <button class="btn btn-primary"><i class="bi bi-check2 me-1"></i>{{ __('Save') }}</button>
         </div>
@@ -130,7 +145,9 @@
     <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
         <div class="card-body p-4">
             <h6 class="fw-bold">{{ __('Webhook') }}</h6>
-            @if($isMp)
+            @if($isLocal)
+            <p class="small text-muted mb-2">{{ __($info['webhook_note']) }}</p>
+            @elseif($isMp)
             <p class="small text-muted mb-2">{{ __('In Mercado Pago > Your integrations > Webhooks, register this URL (production and test) and select the topics below.') }}</p>
             @elseif($provider === 'asaas')
             <p class="small text-muted mb-2">{{ __('In Asaas > Integrations > Webhooks, create a webhook with this URL, the same auth token as above, and the events PAYMENT_CONFIRMED and PAYMENT_RECEIVED.') }}</p>

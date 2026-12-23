@@ -2841,3 +2841,33 @@ All the conditions that are set must hold; rules are tried by priority and the f
 - **REST/MCP:** `GET/POST /api/v1/landing-pages`, `GET/PUT/DELETE /api/v1/landing-pages/{id}`, `GET /api/v1/landing-pages/{id}/stats?days=`; tools `list_landing_pages`, `create_landing_page`, `update_landing_page`, `delete_landing_page`, `get_landing_stats` (forms permission).
 - **Limits:** a fixed one-column layout with your colour (no drag-and-drop builder, no custom domain per page, no A/B of pages); a lead is attributed to the page only when it submits through the page's own form; unique visitors are per day; conversion = leads / visits.
 - **Fix in this release:** tools called through MCP no longer inherit the wrapper's `name` field (an *update* tool without a `name` argument used to rename things to the tool's name) and tools that read query-style arguments (`period`, `days`...) now receive them.
+
+## 75. Regional payment gateways (at least one per language)
+
+Sixteen providers were added to the eight already there (Admin > Payment gateway). The customer pays on the provider's hosted page, so card data never reaches this server; a notification only triggers a re-read of the payment (or is checked against the provider's signature), and an underpaid or other-currency payment is never applied.
+
+| Language | Provider(s) | Market |
+|---|---|---|
+| pt_BR | Asaas, Efí, AbacatePay, Pagar.me, PagBank, Mercado Pago | Brazil |
+| es | Mercado Pago | Latin America |
+| en | Stripe, PayPal | international |
+| hi, mr, te, ta | Razorpay | India |
+| ar | Tap, PayTabs | Gulf, Egypt |
+| nl, de, fr, it | Mollie | Europe |
+| ru | YooKassa | Russia |
+| id | Xendit | Indonesia |
+| pl, cs, hu, ro | PayU (hu also Barion) | Central Europe |
+| ja | KOMOJU | Japan |
+| tr | PayTR | Turkey |
+| vi | VNPAY | Vietnam |
+| bn | SSLCOMMERZ | Bangladesh |
+| el | Viva.com | Greece |
+| uk | LiqPay | Ukraine |
+| zh_CN | Antom (Alipay) | China |
+| ur | Safepay | Pakistan |
+
+**Setup:** fill the credentials in the provider's tab, set the webhook as the tab says, and set the exchange rate of the currency (`BILLING_RATE_INR`, `BILLING_RATE_PLN`, ...). Rates default to 0, which keeps the currency hidden. `APP_URL` must be public https.
+
+**Limits:** these integrations are covered by tests with faked HTTP only, not against the providers; run a sandbox payment before going live (Safepay, Viva, Antom and LiqPay in particular). No automatic renewal or Pix with these providers, and no refunds handling. CPF/CNPJ is not asked for them. Some providers only accept merchants registered in their country.
+
+**API/MCP (platform admin):** `GET /api/v1/admin/payment-gateways`, tool `admin_list_payment_gateways`.

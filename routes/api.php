@@ -41,8 +41,8 @@ Route::post('/webhooks/receivables/{user}', [\App\Http\Controllers\ReceivablesWe
 Route::post('/webhooks/telephony/{user}', [\App\Http\Controllers\TelephonyWebhookController::class, 'receive'])->whereNumber('user')->middleware('throttle:payment-webhooks')->name('webhooks.telephony');
 Route::post('/webhooks/mercadopago', [\App\Http\Controllers\MercadoPagoWebhookController::class, 'receive'])->middleware('throttle:payment-webhooks')->name('webhooks.mercadopago');
 // Asaas / Efí (appends /pix to the registered URL) / AbacatePay
-Route::post('/webhooks/{provider}/{path?}', [\App\Http\Controllers\GatewayWebhookController::class, 'receive'])
-    ->where('provider', 'asaas|efi|abacatepay|pagarme|stripe|paypal|pagbank')->where('path', '.*')->middleware('throttle:payment-webhooks')->name('webhooks.gateway');
+Route::match(['get', 'post'], '/webhooks/{provider}/{path?}', [\App\Http\Controllers\GatewayWebhookController::class, 'receive'])
+    ->where('provider', implode('|', array_diff(\App\Models\PaymentGateway::PROVIDERS, [\App\Models\PaymentGateway::MERCADOPAGO])))->where('path', '.*')->middleware('throttle:payment-webhooks')->name('webhooks.gateway');
 
 // Public contact form endpoints (used by the embeddable script on the owner's website; no login)
 Route::prefix('public/forms')->group(function () {
@@ -454,6 +454,7 @@ Route::prefix('v1')->group(function () {
         // Admin
         Route::middleware('admin.api')->prefix('admin')->group(function () {
             Route::get('/revenue', [\App\Http\Controllers\Api\Admin\RevenueController::class, 'report']);
+            Route::get('/payment-gateways', [\App\Http\Controllers\Api\Admin\PaymentGatewaysController::class, 'index']);
             Route::get('/users', [AdminUserController::class, 'index']);
             Route::get('/users/{user}', [AdminUserController::class, 'show']);
             Route::put('/users/{user}', [AdminUserController::class, 'update']);

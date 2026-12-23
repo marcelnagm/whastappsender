@@ -124,6 +124,12 @@ class BillingController extends Controller
         return redirect()->route('billing.index')->with('success', __('Subscription resumed.'));
     }
 
+    /** Public hop for the providers that return the customer with a POST (no session cookie there): go on as a GET. */
+    public function returnFromProvider(Invoice $invoice)
+    {
+        return redirect()->route('billing.invoice', $invoice, 303);
+    }
+
     public function invoice(Request $request, Invoice $invoice)
     {
         abort_unless((int) $invoice->user_id === (int) Auth::id(), 403);
@@ -163,13 +169,14 @@ class BillingController extends Controller
             'method' => 'required|in:card,pix',
             'gateway' => 'nullable|in:' . implode(',', \App\Models\PaymentGateway::PROVIDERS),
             'recurring' => 'nullable|boolean',
-            'document' => 'required|string|max:20',
+            // regional gateways do not use a CPF/CNPJ
+            'document' => ($local = $this->payments->gateway($request->input('gateway'), $invoice->currency) instanceof \App\Services\Payments\LocalGateway) ? 'nullable|string|max:40' : 'required|string|max:20',
             'card_token' => 'nullable|string|max:255',
             'payment_method_id' => 'nullable|string|max:50',
             'issuer_id' => 'nullable|string|max:50',
         ]);
 
-        if (!Document::valid($data['document'])) {
+        if (!$local && !Document::valid($data['document'])) {
             return $this->payResponse($request, $invoice, ['document' => __('Enter a valid CPF or CNPJ.')], 422);
         }
 
@@ -186,7 +193,7 @@ class BillingController extends Controller
         }
 
         $payRequest = new PayRequest(
-            $data['method'], $recurring, (string) $user->email, (string) $user->name, Document::digits($data['document']),
+            $data['method'], $recurring, (string) $user->email, (string) $user->name, $local ? '' : Document::digits($data['document']),
             $data['card_token'] ?? null, $data['payment_method_id'] ?? null, $data['issuer_id'] ?? null
         );
 

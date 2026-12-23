@@ -721,3 +721,6 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
 });
 
 Route::get('/instagram-media/{message}', [\App\Http\Controllers\InstagramMediaController::class, 'show'])->middleware('signed')->name('instagram.media');
+
+// payment providers return the customer here (some with a POST)
+Route::match(['get', 'post'], '/billing/return/{invoice}', [\App\Http\Controllers\BillingController::class, 'returnFromProvider'])->whereNumber('invoice')->name('billing.return');

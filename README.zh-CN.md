@@ -172,3 +172,6 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 ### 74. 带表单与来源追踪的落地页
 
 销售 > Landing pages：在 `/lp/<地址>` 托管页面，含标题、副标题、正文（以 `-` 开头的行为列表）、https 图片、主题色和您的一个表单。带 `?utm_source=...` 的链接会记录每次访问（忽略机器人，不保存 IP），表单线索携带相同来源。按来源统计：访问、独立访客、线索、转化率、成交商机与金额。REST `/api/v1/landing-pages*` 及 5 个 MCP 工具。修复：MCP 工具不再继承外层 `name` 字段，并能接收查询类参数（`period`、`days`）。限制：固定布局，不支持每页独立域名。
+
+## 75. 区域支付网关（每种语言至少一个）
+新增 16 个支付服务商：Razorpay、Tap、PayTabs、Mollie、YooKassa、Xendit、PayU、Barion、KOMOJU、PayTR、VNPAY、SSLCOMMERZ、Viva.com、LiqPay、Antom（支付宝）和 Safepay。客户在服务商页面付款；需设置货币汇率（`BILLING_RATE_*`）。目前仅用模拟请求测试，上线前请先做沙箱支付。不支持自动续费。详见 README.md §75。

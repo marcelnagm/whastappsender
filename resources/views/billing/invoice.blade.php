@@ -101,10 +101,12 @@
                             @endif
                         </div>
 
+                        @unless($gateway instanceof \App\Services\Payments\LocalGateway)
                         <div class="mb-3">
                             <label class="form-label small" for="document">{{ __('CPF / CNPJ of the payer') }}</label>
                             <input type="text" class="form-control" id="document" name="document" inputmode="numeric" value="{{ old('document') }}" required>
                         </div>
+                        @endunless
 
                         @if(in_array('card', $methods) && $cardMode === 'redirect')
                             <div id="cardRedirect" class="border rounded p-3 mb-3 small text-muted" style="display:none;">

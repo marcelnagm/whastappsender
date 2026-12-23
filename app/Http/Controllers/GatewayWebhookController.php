@@ -17,6 +17,14 @@ class GatewayWebhookController extends Controller
         $gateway = $gateways->driver($provider);
         abort_unless($gateway instanceof WebhookGateway, 404);
 
+        // only for providers that validate the URL with a GET
+        if ($request->isMethod('get')) {
+            if (method_exists($gateway, 'webhookChallenge')) {
+                return response()->json($gateway->webhookChallenge());
+            }
+            abort_unless(method_exists($gateway, 'webhookAck'), 405);
+        }
+
         if (!$gateway->verifyWebhook($request)) {
             // unauthenticated callers must not be able to grow the table: one rejected row per address and minute
             if (Cache::add('webhook-rejected:' . $provider . ':' . $request->ip(), 1, 60)) {
@@ -39,7 +47,7 @@ class GatewayWebhookController extends Controller
             ProcessGatewayEventJob::dispatch($stored->id)->onQueue('default');
         }
 
-        return response()->json(['status' => 'queued']);
+        return method_exists($gateway, 'webhookAck') ? $gateway->webhookAck() : response()->json(['status' => 'queued']);
     }
 
     /** The shared secret may travel in the query string: never store it. */

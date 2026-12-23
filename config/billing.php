@@ -22,6 +22,25 @@ return [
     'currencies' => [
         'USD' => ['symbol' => 'US$', 'rate' => (float) env('BILLING_RATE_USD', 0.18)],
         'EUR' => ['symbol' => '€', 'rate' => (float) env('BILLING_RATE_EUR', 0.16)],
+        // used by the regional gateways; offered only after a rate is set (0 = withdrawn)
+        'INR' => ['symbol' => '₹', 'rate' => (float) env('BILLING_RATE_INR', 0)],
+        'RUB' => ['symbol' => '₽', 'rate' => (float) env('BILLING_RATE_RUB', 0)],
+        'TRY' => ['symbol' => '₺', 'rate' => (float) env('BILLING_RATE_TRY', 0)],
+        'PLN' => ['symbol' => 'zł', 'rate' => (float) env('BILLING_RATE_PLN', 0)],
+        'CZK' => ['symbol' => 'Kč', 'rate' => (float) env('BILLING_RATE_CZK', 0)],
+        'HUF' => ['symbol' => 'Ft', 'rate' => (float) env('BILLING_RATE_HUF', 0)],
+        'RON' => ['symbol' => 'lei', 'rate' => (float) env('BILLING_RATE_RON', 0)],
+        'UAH' => ['symbol' => '₴', 'rate' => (float) env('BILLING_RATE_UAH', 0)],
+        'JPY' => ['symbol' => '¥', 'rate' => (float) env('BILLING_RATE_JPY', 0)],
+        'CNY' => ['symbol' => 'CN¥', 'rate' => (float) env('BILLING_RATE_CNY', 0)],
+        'VND' => ['symbol' => '₫', 'rate' => (float) env('BILLING_RATE_VND', 0)],
+        'IDR' => ['symbol' => 'Rp', 'rate' => (float) env('BILLING_RATE_IDR', 0)],
+        'BDT' => ['symbol' => '৳', 'rate' => (float) env('BILLING_RATE_BDT', 0)],
+        'PKR' => ['symbol' => 'Rs', 'rate' => (float) env('BILLING_RATE_PKR', 0)],
+        'SAR' => ['symbol' => 'SAR', 'rate' => (float) env('BILLING_RATE_SAR', 0)],
+        'AED' => ['symbol' => 'AED', 'rate' => (float) env('BILLING_RATE_AED', 0)],
+        'KWD' => ['symbol' => 'KWD', 'rate' => (float) env('BILLING_RATE_KWD', 0)],
+        'EGP' => ['symbol' => 'EGP', 'rate' => (float) env('BILLING_RATE_EGP', 0)],
     ],
 
     // Free trial given on the FIRST paid subscription of a user (0 = none)

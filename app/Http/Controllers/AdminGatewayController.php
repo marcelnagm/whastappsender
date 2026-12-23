@@ -56,9 +56,10 @@ class AdminGatewayController extends Controller
     {
         $provider = $this->provider($request);
 
-        $data = $request->validate([
+        $extra = (array) config("payments.providers.{$provider}.extra", []);
+        $data = $request->validate(array_map(fn () => 'nullable|string|max:2000', $extra) + [
             'enabled' => 'nullable|boolean',
-            'access_token' => 'nullable|string|max:255',
+            'access_token' => 'nullable|string|max:4000',   // RSA private keys are long
             'public_key' => 'nullable|string|max:255',
             'webhook_secret' => 'nullable|string|max:255',
             'card_enabled' => 'nullable|boolean',
@@ -102,6 +103,12 @@ class AdminGatewayController extends Controller
         if ($provider === PaymentGateway::EFI) {
             $settings['certificate_path'] = trim((string) ($data['certificate_path'] ?? ''));
             $settings['pix_key'] = trim((string) ($data['pix_key'] ?? ''));
+        }
+        foreach (array_keys($extra) as $key) {
+            $settings[$key] = trim((string) ($data[$key] ?? ''));
+        }
+        if (config("payments.providers.{$provider}.driver")) {
+            $settings['currencies'] = strtoupper(preg_replace('/[^A-Za-z,]/', '', (string) $request->input('currencies')));
         }
         $gateway->settings = $settings;
         $gateway->save();

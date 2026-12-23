@@ -16,8 +16,27 @@ class PaymentGateway extends Model
     public const PAGBANK = 'pagbank';
     public const PAYPAL = 'paypal';
 
+    // regional gateways (App\Services\Payments\LocalGateway), at least one for every language of the system
+    public const RAZORPAY = 'razorpay';
+    public const MOLLIE = 'mollie';
+    public const YOOKASSA = 'yookassa';
+    public const TAP = 'tap';
+    public const PAYTABS = 'paytabs';
+    public const XENDIT = 'xendit';
+    public const PAYU = 'payu';
+    public const KOMOJU = 'komoju';
+    public const PAYTR = 'paytr';
+    public const VNPAY = 'vnpay';
+    public const SSLCOMMERZ = 'sslcommerz';
+    public const BARION = 'barion';
+    public const VIVA = 'viva';
+    public const LIQPAY = 'liqpay';
+    public const ANTOM = 'antom';
+    public const SAFEPAY = 'safepay';
+
     /** Providers the customer can be offered, in the order shown to admins/customers (see config/payments.php) */
-    public const PROVIDERS = [self::ASAAS, self::EFI, self::ABACATEPAY, self::PAGARME, self::STRIPE, self::PAYPAL, self::PAGBANK, self::MERCADOPAGO];
+    public const PROVIDERS = [self::ASAAS, self::EFI, self::ABACATEPAY, self::PAGARME, self::STRIPE, self::PAYPAL, self::PAGBANK, self::MERCADOPAGO,
+        self::RAZORPAY, self::MOLLIE, self::YOOKASSA, self::TAP, self::PAYTABS, self::XENDIT, self::PAYU, self::KOMOJU, self::PAYTR, self::VNPAY, self::SSLCOMMERZ, self::BARION, self::VIVA, self::LIQPAY, self::ANTOM, self::SAFEPAY];
 
     protected $fillable = ['provider', 'enabled', 'access_token', 'public_key', 'webhook_secret', 'settings'];
 
@@ -59,8 +78,26 @@ class PaymentGateway extends Model
         return ($this->settings ?? [])[$key] ?? self::DEFAULTS[$key] ?? $default;
     }
 
+    /** Regional gateways declare their fields in config/payments.php (they have a "driver"). */
+    public function isLocal(): bool
+    {
+        return (bool) config("payments.providers.{$this->provider}.driver");
+    }
+
     public function isConfigured(): bool
     {
+        if ($this->isLocal()) {
+            $info = config("payments.providers.{$this->provider}");
+            foreach ($info['extra'] ?? [] as $key => $field) {
+                if (($field['required'] ?? false) && blank($this->setting($key))) {
+                    return false;
+                }
+            }
+
+            return filled($this->access_token) && (empty($info['public']) || filled($this->public_key))
+                && (empty($info['secret_required']) || filled($this->webhook_secret));
+        }
+
         if (in_array($this->provider, [self::EFI, self::PAYPAL], true)) {
             return filled($this->access_token) && filled($this->public_key); // client secret + client id
         }
@@ -92,6 +129,10 @@ class PaymentGateway extends Model
     public function methods(): array
     {
         $methods = [];
+
+        if ($this->isLocal()) {
+            return $this->setting('card_enabled') ? ['card'] : [];
+        }
 
         if ($this->provider === self::MERCADOPAGO) {
             if ($this->setting('card_enabled') && filled($this->public_key)) {

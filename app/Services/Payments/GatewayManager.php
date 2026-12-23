@@ -24,7 +24,8 @@ class GatewayManager
             GatewayConfig::STRIPE => new StripeGateway($config),
             GatewayConfig::PAYPAL => new PayPalGateway($config),
             GatewayConfig::PAGBANK => new PagBankGateway($config),
-            default => new MercadoPagoGateway($config),
+            GatewayConfig::MERCADOPAGO => new MercadoPagoGateway($config),
+            default => new (config("payments.providers.{$provider}.driver"))($config),
         };
     }
 
