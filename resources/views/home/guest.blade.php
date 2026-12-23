@@ -4,19 +4,23 @@
 
 @section('content')
 @php
-    $channels = [['bi-whatsapp', 'WhatsApp'], ['bi-telegram', 'Telegram'], ['bi-instagram', 'Instagram'], ['bi-facebook', 'Facebook'], ['bi-tiktok', 'TikTok'], ['bi-envelope-at', 'E-mail'], ['bi-window-stack', __('Website chat')]];
+    $channels = [['bi-whatsapp', 'WhatsApp'], ['bi-telegram', 'Telegram'], ['bi-instagram', 'Instagram'], ['bi-facebook', 'Facebook'], ['bi-tiktok', 'TikTok'], ['bi-envelope-at', 'E-mail'], ['bi-window-stack', __('Website chat')], ['bi-telephone-inbound', 'Viber'], ['bi-people', 'VK'], ['bi-wechat', 'WeChat'], ['bi-chat-square', 'MAX'], ['bi-chat-square-text', 'RCS'], ['bi-phone', 'SMS']];
+
+    $gateways = array_column(config('payments.providers', []), 'label');
+    $languageCount = count(config('languages.supported', []));
 
     $facts = [
-        ['7', __('channels in one inbox')],
+        [(string) count($channels), __('channels in one inbox')],
         ['AI', __('that learns your business')],
-        ['3', __('languages: PT, EN, ES')],
-        ['100%', __('yours: self-host on your server')],
-    ];
+        [(string) $languageCount, __('interface languages')],
+        [(string) count($gateways), __('payment gateways')],
+            ];
 
     // The whole product, by theme. Each tab: icon, title, one-line promise, items.
     $groups = [
         ['bi-chat-dots', __('Inbox and channels'), __('Your team answers everything in one place, with nothing falling through the cracks.'), [
             __('WhatsApp, Telegram, Instagram, Facebook, TikTok, e-mail and website chat together'),
+            __('Viber, VK, WeChat, MAX, RCS and SMS in the same inbox'),
             __('Website chat widget: one line of code and visitors join your inbox'),
             __('Shared mailboxes with a default owner and a signature'),
             __('Assign, mention teammates and keep internal notes'),
@@ -69,6 +73,42 @@
             __('Usage and cost of the AI visible, with limits per plan'),
             __('Backups and hardened delivery'),
         ]],
+        ['bi-credit-card', __('Sales and payments'), __('Go from the conversation to the money without leaving the system.'), [
+            __('Online catalog with self-service orders'),
+            __('Pix and boleto collection with your own account'),
+            __('Checkout and payment reminders inside the chat'),
+            __('Coupons, referral program and discount approval'),
+            __('Price lists with volume tiers and multiple currencies'),
+            __('Contracts with online signature'),
+            __('Partners and commissions'),
+        ]],
+        ['bi-headset', __('Service and operations'), __('Organize the day of the whole team, inside and outside the inbox.'), [
+            __('Support tickets with priorities and deadlines'),
+            __('Customer portal by magic link'),
+            __('Lead assignment rules and territories'),
+            __('Calendar sync with Google and Outlook, with Meet and Teams links'),
+            __('Installable app with push notifications'),
+            __('Click-to-call telephony and call notes'),
+            __('ERP connector for SAP Business One'),
+        ]],
+        ['bi-graph-up-arrow', __('AI copilot and reports'), __('Know what to do today and prove what worked.'), [
+            __('Follow-ups written by AI, with guard-rails and approval'),
+            __('Lead score and churn risk'),
+            __('Conversation summary, next best action and suggested replies'),
+            __('Audio transcription, voice replies and translation in the chat'),
+            __('Custom report builder and ready-made reports'),
+            __('Sales quotas, goals and revenue forecast'),
+            __('A/B tests and landing pages with source tracking'),
+        ]],
+        ['bi-plug', __('Integrations and API'), __('Connect the system to the tools and AI agents you already use.'), [
+            __('REST API to work with your data'),
+            __('MCP tools so AI agents can operate the CRM'),
+            __('Signed outbound webhooks to connect your stack'),
+            __('Custom objects and field permissions'),
+            __('Chatbot flow builder'),
+            __('Satisfaction surveys with triggers and alerts'),
+            __('Consent records and audit trail for LGPD'),
+        ]],
     ];
 
     $segments = [
@@ -96,6 +136,8 @@
         [__('How does the AI learn about my business?'), __('You give it your FAQs, texts, files, website and products. It answers from that material and, when it does not know, says it will check instead of inventing. The numbers in the reports are computed by the system from your own data; the AI only interprets them.')],
         [__('Which AI providers can I use?'), __('You bring your own key from the providers you prefer. You can see the usage of the month and your plan can set limits.')],
         [__('Can I put the chat on my website?'), __('Yes. Create the widget, paste one line of code on your site and visitors talk to your team or to the AI inside the same inbox as your other channels.')],
+        [__('Which payment gateways are supported?'), __('Plan subscriptions can be charged through :n gateways, with at least one for each interface language. Your business can also collect by Pix and boleto with its own account.', ['n' => count($gateways)])],
+        [__('Is there an API?'), __('Yes. There is a REST API and MCP tools, so your systems and AI agents can read and operate the CRM, according to your plan.')],
         [__('What about my customers\' data?'), __('It stays in your account. You can export it, and a customer can ask for it to be erased in one click.')],
         [__('Can I host it on my own server?'), __('Yes. The system is self-hosted with Docker and a one-command installer, so your data stays on your infrastructure.')],
     ];
@@ -115,6 +157,7 @@
             <ul class="navbar-nav mx-lg-auto">
                 <li class="nav-item"><a class="nav-link" href="#features">{{ __('Features') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="#ai">{{ __('AI') }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="#payments">{{ __('Payments') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="#segments">{{ __('Who it is for') }}</a></li>
                 @if (isset($plans) && $plans->isNotEmpty())<li class="nav-item"><a class="nav-link" href="#plans">{{ __('Plans') }}</a></li>@endif
                 <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
@@ -158,7 +201,7 @@
             <ul class="lp-trust list-unstyled d-flex flex-wrap gap-x-4 mb-0">
                 <li><i class="bi bi-check2-circle"></i>{{ __('No credit card to start') }}</li>
                 <li><i class="bi bi-check2-circle"></i>{{ __('Ready in minutes') }}</li>
-                <li><i class="bi bi-check2-circle"></i>{{ __('Portuguese, English and Spanish') }}</li>
+                <li><i class="bi bi-check2-circle"></i>{{ __('Interface in :n languages', ['n' => $languageCount]) }}</li>
             </ul>
         </div>
 
@@ -207,7 +250,7 @@
         <div class="col-lg-6 order-lg-2">
             <span class="lp-eyebrow"><i class="bi bi-chat-dots me-1"></i>{{ __('Inbox') }}</span>
             <h2 class="lp-h2">{{ __('One inbox. Every customer. Zero lost messages.') }}</h2>
-            <p class="lp-sub">{{ __('WhatsApp, Instagram, Telegram, Facebook, TikTok, e-mail and your website chat land in the same place, with the same tools: assignment, notes, labels, snooze and answer-time alerts.') }}</p>
+            <p class="lp-sub">{{ __('WhatsApp, social networks, e-mail, SMS and your website chat land in the same place, with the same tools: assignment, notes, labels, snooze and answer-time alerts.') }}</p>
             <ul class="lp-checks">
                 <li>{{ __('Shared mailboxes: each one can send new conversations to a person and signs every e-mail') }}</li>
                 <li>{{ __('Website chat: paste one line on your site and visitors become conversations') }}</li>
@@ -349,6 +392,18 @@
         </div>
     </section>
 
+    {{-- ───────── Payment gateways ───────── --}}
+    <section class="lp-section text-center" id="payments">
+        <span class="lp-eyebrow"><i class="bi bi-credit-card me-1"></i>{{ __('Payments') }}</span>
+        <h2 class="lp-h2 mb-2">{{ __('Payment gateways for every market') }}</h2>
+        <p class="lp-sub mx-auto" style="max-width:720px">{{ __('Charge plan subscriptions with the gateway your market knows, from Pix in Brazil to local methods in Europe and Asia. Card data is typed on the provider\'s page or tokenised by it, so it never reaches this server.') }}</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            @foreach ($gateways as $gateway)
+                <span class="lp-chan"><i class="bi bi-credit-card-2-front"></i>{{ $gateway }}</span>
+            @endforeach
+        </div>
+    </section>
+
     {{-- ───────── Plans ───────── --}}
     @if (isset($plans) && $plans->isNotEmpty())
     <section class="lp-section" id="plans">
@@ -408,7 +463,7 @@
             <div class="d-flex flex-wrap gap-3 small">
                 <a href="#features">{{ __('Features') }}</a><a href="#ai">{{ __('AI') }}</a>
                 @if (isset($plans) && $plans->isNotEmpty())<a href="#plans">{{ __('Plans') }}</a>@endif
-                <a href="#faq">FAQ</a>
+                <a href="#payments">{{ __('Payments') }}</a><a href="#faq">FAQ</a>
                 @guest<a href="{{ route('login.perform') }}">{{ __('Login') }}</a><a href="{{ route('register.perform') }}">{{ __('Sign-up') }}</a>@endguest
             </div>
             <small class="text-white-50">&copy; {{ date('Y') }} {{ config('app.name', 'Sender') }}</small>

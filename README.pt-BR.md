@@ -6,6 +6,27 @@
 
 **SAMA Envios** é uma plataforma em **Laravel** para disparos em massa e atendimento com **IA** no WhatsApp, Telegram, Instagram, Facebook Messenger, TikTok e e-mail, numa única caixa de entrada. Você escolhe o modelo de IA (Groq, OpenAI, Claude, Gemini, DeepSeek, Mistral, OpenRouter, Ollama ou qualquer endpoint compatível com OpenAI). Sobre a caixa de entrada há um **CRM de vendas** completo: funil Kanban, atribuição e etiquetas, tarefas, automações, campos personalizados, consentimento/opt-out e relatórios da equipe.
 
+## 🧭 Tudo o que o sistema faz
+
+Um único sistema, por área. Os detalhes estão no [README em inglês](README.md). As integrações externas foram testadas com simulações: faça um teste em sandbox antes de ir para produção.
+
+| Área | Recursos |
+|---|---|
+| **Canais e caixa de entrada** | 13 canais: WhatsApp, Telegram, Instagram, Facebook Messenger, TikTok, e-mail, chat do site, Viber, VK, WeChat, MAX, RCS e SMS. Mídia, caixas compartilhadas, atribuição, menções, notas, etiquetas, adiar, respostas rápidas, visões salvas, horário de atendimento, alertas de SLA, pesquisa de satisfação |
+| **CRM de vendas** | Funil Kanban, produtos, propostas, empresas e hierarquia de contas, checklists por etapa, alertas de negócio parado, previsão, ganhos e perdas, receita recorrente e renovações, tarefas, agendamentos, metas, territórios, regras de distribuição |
+| **Vender e receber** | Catálogo online com pedidos, cobrança por Pix e boleto com a sua conta, checkout e lembretes no chat, listas de preço, aprovação de desconto, cupons, indicação, multimoeda, contratos com assinatura online, parceiros e comissões |
+| **IA** | Agentes treinados com FAQ, arquivos, site e produtos; insights do negócio; copiloto de vendas (follow-up com travas, score de lead, risco de perda, resumos, sugestão de resposta); transcrição de áudio, resposta por voz, tradução no chat; Groq, OpenAI, Claude, Gemini, DeepSeek, Mistral, OpenRouter, Ollama ou compatível |
+| **Automação e campanhas** | Automações, sequências, construtor de chatbot e Typebot, campanhas com aprovação e teste A/B, aquecimento, formulários, segmentos, landing pages com rastreio de origem |
+| **Atendimento** | Tickets, portal do cliente (link mágico), telefonia e click-to-call, notas de ligação |
+| **Relatórios** | Painel de controle, relatórios prontos, construtor de relatórios, comparação de períodos, exportação, resumos diários e semanais |
+| **Segurança e privacidade** | Papéis e perfis de acesso, permissões por campo, auditoria, consentimento e LGPD, opt-out em todos os canais |
+| **Integrações** | API REST (Sanctum) e ferramentas MCP, webhooks assinados, agenda Google/Outlook com links Meet e Teams, feed iCal, SAP Business One |
+| **Plataforma** | App instalável com notificações (PWA), 26 idiomas, planos e cobrança, 24 gateways de pagamento, Docker e instalador em um comando, Laravel 12 com PHP 8.2+ |
+
+### Gateways de pagamento
+
+24 provedores para cobrar os planos: Asaas, Efí, AbacatePay, Pagar.me, PagBank, Mercado Pago, Stripe, PayPal, Razorpay, Tap, PayTabs, Mollie, YooKassa, Xendit, PayU, Barion, KOMOJU, PayTR, VNPAY, SSLCOMMERZ, Viva.com, LiqPay, Antom (Alipay), Safepay. Pelo menos um por idioma; mercados, configuração e limites na [seção 75](#75-gateways-de-pagamento-regionais-pelo-menos-um-por-idioma).
+
 ## ⚡ Início rápido
 
 **1. Testar na sua máquina** (PHP 8.2+, Composer e Docker). O Docker roda só MySQL, Evolution API (WhatsApp), MinIO e Mailpit:

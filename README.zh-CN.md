@@ -6,6 +6,27 @@
 
 **SAMA Envios** 是一个基于 **Laravel** 的平台，可在 WhatsApp、Telegram、Instagram、Facebook Messenger、TikTok 和电子邮件中群发消息，并借助 **AI** 提供客服，所有渠道汇集在同一个收件箱。AI 模型可自选（Groq、OpenAI、Claude、Gemini、DeepSeek、Mistral、OpenRouter、Ollama，或任何兼容 OpenAI 的接口）。收件箱之上是完整的**销售 CRM**：看板销售漏斗、会话分配与标签、任务、自动化、自定义字段、授权/退订管理和团队报表。
 
+## 🧭 全部功能
+
+按领域列出。详情见[英文 README](README.md)。外部集成仅用模拟数据测试，上线前请先在沙箱环境验证。
+
+| 领域 | 功能 |
+|---|---|
+| **渠道与收件箱** | 13 个渠道：WhatsApp、Telegram、Instagram、Facebook Messenger、TikTok、电子邮件、网站聊天、Viber、VK、微信、MAX、RCS、短信。媒体文件、共享邮箱、分配、提及、备注、标签、稍后处理、快捷回复、保存视图、营业时间、SLA 提醒、满意度调查 |
+| **销售 CRM** | 看板漏斗、产品、报价、公司与账户层级、阶段清单、停滞提醒、预测、赢单/输单分析、经常性收入与续约、任务、预约、销售指标、区域、线索分配规则 |
+| **销售与收款** | 在线产品目录与自助下单、使用自有账户收取 Pix 和 boleto、聊天内结账与提醒、价目表、折扣审批、优惠券、推荐计划、多币种、在线签署合同、合作伙伴与佣金 |
+| **AI** | 基于常见问题、文件、网站和产品训练的智能体；经营洞察；销售助手（受限自动跟进、线索评分、流失风险、摘要、回复建议）；语音转写、语音回复、聊天翻译；支持 Groq、OpenAI、Claude、Gemini、DeepSeek、Mistral、OpenRouter、Ollama 或兼容接口 |
+| **自动化与营销** | 自动化规则、跟进序列、聊天机器人流程构建器与 Typebot、带审批和 A/B 测试的群发、号码预热、表单、细分、带来源跟踪的落地页 |
+| **客户服务** | 工单、客户门户（免密链接）、电话与点击呼叫、通话记录 |
+| **报表** | 总控面板、现成报表、自定义报表、周期对比、导出、每日/每周摘要 |
+| **安全与隐私** | 角色与自定义权限、字段级权限、审计日志、同意记录与 LGPD、全渠道退订 |
+| **集成** | REST API（Sanctum）与 MCP 工具、签名 Webhook、Google/Outlook 日历同步（含 Meet 和 Teams 链接）、iCal、SAP Business One |
+| **平台** | 可安装应用与推送通知（PWA）、26 种界面语言、套餐与计费、24 个支付网关、Docker 与一键安装、Laravel 12 / PHP 8.2+ |
+
+### 支付网关
+
+用于收取套餐费用的 24 个服务商：Asaas, Efí, AbacatePay, Pagar.me, PagBank, Mercado Pago, Stripe, PayPal, Razorpay, Tap, PayTabs, Mollie, YooKassa, Xendit, PayU, Barion, KOMOJU, PayTR, VNPAY, SSLCOMMERZ, Viva.com, LiqPay, Antom (Alipay), Safepay。每种语言至少一个，详见下文第 75 节。
+
 ## ⚡ 快速开始
 
 **1. 在本机试用**（PHP 8.2+、Composer 和 Docker）。Docker 仅运行 MySQL、Evolution API（WhatsApp）、MinIO 和 Mailpit：

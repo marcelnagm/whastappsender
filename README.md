@@ -2,8 +2,8 @@
 
 🌍 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md)
 
-![PHP Version](https://img.shields.io/badge/php-%5E8.0-777bb4?style=for-the-badge&logo=php&logoColor=white)
-![Laravel Version](https://img.shields.io/badge/laravel-%5E9.0-ff2d20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP Version](https://img.shields.io/badge/php-%5E8.2-777bb4?style=for-the-badge&logo=php&logoColor=white)
+![Laravel Version](https://img.shields.io/badge/laravel-%5E12-ff2d20?style=for-the-badge&logo=laravel&logoColor=white)
 ![AI-Powered](https://img.shields.io/badge/AI-Groq_%C2%B7_OpenAI_%C2%B7_Claude_%C2%B7_Gemini_%C2%B7_Ollama-orange?style=for-the-badge&logo=openai)
 ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
 [![GitHub stars](https://img.shields.io/github/stars/marcelnagm/whastappsender?style=for-the-badge&logo=github)](https://github.com/marcelnagm/whastappsender/stargazers)
@@ -13,6 +13,27 @@
 > It's free, takes two seconds and is what keeps the project maintained. Thank you! 🙏
 
 **SAMA Envios** is a mission-critical communication infrastructure that merges the power of **Laravel** with the LLM of your choice (**Groq, OpenAI, Claude, Gemini, DeepSeek, Mistral, OpenRouter, Ollama or any OpenAI-compatible endpoint**). Designed for teams that demand stable bulk messaging and **Intelligent AI Customer Service** on WhatsApp, Telegram, Instagram, Facebook Messenger, TikTok and e-mail in one omnichannel inbox with per-channel statistics, answering through the very number, bot or account the customer wrote to. On top of the inbox sits a complete **sales CRM**: Kanban funnel, team inbox with assignment and labels, follow-up tasks, automations, custom fields and segments, consent register, team performance with goals and an AI-assisted deal forecast.
+
+## 🧭 Everything it does
+
+One system, by area. Details for each item are further down; external integrations are tested with fakes, so run a sandbox test before going live.
+
+| Area | Capabilities |
+|---|---|
+| **Channels and inbox** | 13 channels: WhatsApp, Telegram, Instagram, Facebook Messenger, TikTok, e-mail, website chat, Viber, VK, WeChat, MAX, RCS and SMS. Media, shared mailboxes, assignment, mentions, notes, labels, snooze, quick replies, saved views, opening hours, SLA alerts, satisfaction surveys |
+| **Sales CRM** | Kanban funnel, products, proposals, companies and account hierarchy, stage checklists, stalled-deal alerts, forecast, win/loss, recurring revenue and renewals, tasks, bookings, quotas, territories, lead assignment rules |
+| **Selling and getting paid** | Online catalog with self-service orders, Pix and boleto collection with your own account, checkout and reminders in the chat, price lists, discount approval, coupons, referrals, multi-currency, contracts with online signature, partners and commissions |
+| **AI** | Agents trained on your FAQ, files, site and products; business insights; sales copilot (guard-railed follow-ups, lead score, churn risk, summaries, suggested replies); audio transcription, voice replies, chat translation; Groq, OpenAI, Claude, Gemini, DeepSeek, Mistral, OpenRouter, Ollama or compatible |
+| **Automation and campaigns** | Automations, follow-up sequences, chatbot flow builder and Typebot, campaigns with approval and A/B tests, warm-up, forms, segments, landing pages with source tracking |
+| **Service** | Support tickets, customer portal (magic link), telephony and click-to-call, call notes |
+| **Reports** | Mission control, ready-made reports, custom report builder, period comparison, export, daily/weekly summaries |
+| **Security and privacy** | Roles and custom access profiles, field permissions, audit log, consent and LGPD requests, opt-out on every channel |
+| **Integrations** | REST API (Sanctum) and MCP tools, signed webhooks, Google/Outlook calendar sync with Meet and Teams links, iCal feed, SAP Business One |
+| **Platform** | Installable app with push (PWA), 26 interface languages, plans and billing, 24 payment gateways, Docker and one-command installer, Laravel 12 on PHP 8.2+ |
+
+### Payment gateways
+
+24 providers for plan billing: Asaas, Efí, AbacatePay, Pagar.me, PagBank, Mercado Pago, Stripe, PayPal, Razorpay, Tap, PayTabs, Mollie, YooKassa, Xendit, PayU, Barion, KOMOJU, PayTR, VNPAY, SSLCOMMERZ, Viva.com, LiqPay, Antom (Alipay), Safepay. At least one per interface language; see [payment gateways](#75-regional-payment-gateways-at-least-one-per-language) for markets, setup and limits.
 
 ## ⚡ Quick start
 
@@ -2016,7 +2037,7 @@ section of the public landing page; admins get **Admin → Billing** to see subs
 
 ### Payment gateways (choose and combine)
 
-Seven providers are built in, picked for their low public fees or for being the best known (Sep/2026; list prices, **confirm them with each provider**, they change and can be negotiated):
+The eight original providers are listed below (16 regional ones are in [section 75](#75-regional-payment-gateways-at-least-one-per-language), 24 in total). They were picked for their low public fees or for being the best known (Sep/2026; list prices, **confirm them with each provider**, they change and can be negotiated):
 
 | Provider | Pix | Card (one payment) | Card checkout | Card recurrence |
 |---|---|---|---|---|
@@ -2340,7 +2361,7 @@ Gateway credentials (Asaas, Efí, AbacatePay, Stone, Stripe, PayPal, PagBank, Me
 
 ## 💻 Technical Stack
 
-* **Backend:** Laravel 9 (Clean Code Architecture)
+* **Backend:** Laravel 12 on PHP 8.2+ (Clean Code Architecture)
 * **AI Engine:** multi-provider (Groq, OpenAI, Claude, Gemini, DeepSeek, Mistral, OpenRouter, Ollama, custom OpenAI-compatible)
 * **Channels:** Evolution API (WhatsApp), Telegram Bot API, Instagram / Facebook Graph API, TikTok Business Messaging, e-mail (`webklex/php-imap` + Symfony Mailer)
 * **Queues / cache:** database or Redis (Predis)
