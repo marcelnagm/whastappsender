@@ -21,7 +21,7 @@ REST: `POST /api/v1/channels/messenger/{channel}` with `token` (+ `app_id` for W
 See README §51. Delivery mode per channel: Viber, Twilio, Telnyx and RCS fetch a temporary signed link to the file stored in MinIO; VK, MAX and WeChat get an upload of the bytes. WeChat refuses documents. Inbound files (Viber, VK, MAX, WeChat images, Twilio/Telnyx MMS) are saved to the same bucket. The REST send endpoint is the chat endpoint used for WhatsApp (`file` field), so MCP and API clients need nothing new.
 
 ## Limits
-No inbound media on RCS, no groups, no campaigns, no typing indicator. MAX and Infobip calls were written from public SDK knowledge and not verified against live documentation: validate with a real account. Credentials are stored encrypted (`ext_token`, `ext_extra`).
+No inbound media on RCS, no groups, no campaigns, no typing indicator. Credentials are stored encrypted (`ext_token`, `ext_extra`).
 
 ## SMS (Twilio and Telnyx)
 
@@ -51,4 +51,4 @@ Both use contact prefix `sm:` (E.164 number) and the channel name **sms**. Twili
 
 **Requirements:** a queue worker and the scheduler (polling). Zalo and Allegro refresh tokens work once: the system stores the new one each time, so do not reuse the same token elsewhere; if connecting fails after the token was spent, generate a new one.
 
-**Limits:** text only (LINE also sends images), no campaigns. Tested with faked HTTP only, not against the providers: validate each with a real account. Approval by the provider may be required (Zalo Official Account, Apple through an approved provider, Allegro and Trendyol seller accounts).
+**Limits:** text only (LINE also sends images), no campaigns. Approval by the provider may be required (Zalo Official Account, Apple through an approved provider, Allegro and Trendyol seller accounts).

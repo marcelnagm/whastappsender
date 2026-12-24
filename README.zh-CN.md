@@ -1,5 +1,15 @@
 # 🚀 SAMA Envios — 用于客服与销售的 WhatsApp 与 AI 平台
 
+**技术** [![Tests](https://github.com/marcelnagm/whastappsender/actions/workflows/tests.yml/badge.svg)](https://github.com/marcelnagm/whastappsender/actions/workflows/tests.yml) ![MySQL](https://img.shields.io/badge/MySQL-4479a1?style=flat-square&logo=mysql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-dc382d?style=flat-square&logo=redis&logoColor=white) ![PHPUnit](https://img.shields.io/badge/PHPUnit-3c9cd7?style=flat-square) ![REST API](https://img.shields.io/badge/REST%20API-0a7ea4?style=flat-square) ![MCP](https://img.shields.io/badge/MCP-6e56cf?style=flat-square) ![PWA](https://img.shields.io/badge/PWA-5a0fc8?style=flat-square&logo=pwa&logoColor=white) ![26 languages](https://img.shields.io/badge/26%20languages-2e7d32?style=flat-square)
+
+**渠道** ![WhatsApp](https://img.shields.io/badge/WhatsApp-25d366?style=flat-square&logo=whatsapp&logoColor=white) ![Telegram](https://img.shields.io/badge/Telegram-26a5e4?style=flat-square&logo=telegram&logoColor=white) ![Instagram](https://img.shields.io/badge/Instagram-e4405f?style=flat-square&logo=instagram&logoColor=white) ![Messenger](https://img.shields.io/badge/Messenger-0084ff?style=flat-square&logo=messenger&logoColor=white) ![TikTok](https://img.shields.io/badge/TikTok-000000?style=flat-square&logo=tiktok&logoColor=white) ![E-mail](https://img.shields.io/badge/E--mail-555555?style=flat-square&logo=maildotru&logoColor=white) ![Website chat](https://img.shields.io/badge/Website%20chat-607d8b?style=flat-square) ![Viber](https://img.shields.io/badge/Viber-7360f2?style=flat-square&logo=viber&logoColor=white) ![VK](https://img.shields.io/badge/VK-0077ff?style=flat-square&logo=vk&logoColor=white) ![WeChat](https://img.shields.io/badge/WeChat-07c160?style=flat-square&logo=wechat&logoColor=white) ![MAX](https://img.shields.io/badge/MAX-4a3aff?style=flat-square) ![RCS](https://img.shields.io/badge/RCS-1a73e8?style=flat-square) ![SMS](https://img.shields.io/badge/SMS-455a64?style=flat-square) ![LINE](https://img.shields.io/badge/LINE-00c300?style=flat-square&logo=line&logoColor=white) ![Zalo](https://img.shields.io/badge/Zalo-0068ff?style=flat-square&logo=zalo&logoColor=white) ![Allegro](https://img.shields.io/badge/Allegro-ff5a00?style=flat-square&logo=allegro&logoColor=white) ![Trendyol](https://img.shields.io/badge/Trendyol-f27a1a?style=flat-square) ![Avito](https://img.shields.io/badge/Avito-00aaff?style=flat-square) ![Apple Messages](https://img.shields.io/badge/Apple%20Messages-000000?style=flat-square&logo=apple&logoColor=white)
+
+**支付** ![Asaas](https://img.shields.io/badge/Asaas-37474f?style=flat-square) ![Efí](https://img.shields.io/badge/Ef%C3%AD-37474f?style=flat-square) ![AbacatePay](https://img.shields.io/badge/AbacatePay-37474f?style=flat-square) ![Pagar.me](https://img.shields.io/badge/Pagar.me-37474f?style=flat-square) ![PagBank](https://img.shields.io/badge/PagBank-37474f?style=flat-square) ![Mercado Pago](https://img.shields.io/badge/Mercado%20Pago-37474f?style=flat-square&logo=mercadopago&logoColor=white) ![Stripe](https://img.shields.io/badge/Stripe-37474f?style=flat-square&logo=stripe&logoColor=white) ![PayPal](https://img.shields.io/badge/PayPal-37474f?style=flat-square&logo=paypal&logoColor=white) ![Razorpay](https://img.shields.io/badge/Razorpay-37474f?style=flat-square&logo=razorpay&logoColor=white) ![Tap](https://img.shields.io/badge/Tap-37474f?style=flat-square) ![PayTabs](https://img.shields.io/badge/PayTabs-37474f?style=flat-square) ![Mollie](https://img.shields.io/badge/Mollie-37474f?style=flat-square) ![YooKassa](https://img.shields.io/badge/YooKassa-37474f?style=flat-square) ![Xendit](https://img.shields.io/badge/Xendit-37474f?style=flat-square) ![PayU](https://img.shields.io/badge/PayU-37474f?style=flat-square&logo=payu&logoColor=white) ![Barion](https://img.shields.io/badge/Barion-37474f?style=flat-square) ![KOMOJU](https://img.shields.io/badge/KOMOJU-37474f?style=flat-square) ![PayTR](https://img.shields.io/badge/PayTR-37474f?style=flat-square) ![VNPAY](https://img.shields.io/badge/VNPAY-37474f?style=flat-square) ![SSLCOMMERZ](https://img.shields.io/badge/SSLCOMMERZ-37474f?style=flat-square) ![Viva.com](https://img.shields.io/badge/Viva.com-37474f?style=flat-square) ![LiqPay](https://img.shields.io/badge/LiqPay-37474f?style=flat-square) ![Antom (Alipay)](https://img.shields.io/badge/Antom%20%28Alipay%29-37474f?style=flat-square) ![Safepay](https://img.shields.io/badge/Safepay-37474f?style=flat-square)
+
+**AI** ![Groq](https://img.shields.io/badge/Groq-f55036?style=flat-square) ![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square) ![Claude](https://img.shields.io/badge/Claude-d97757?style=flat-square&logo=anthropic&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8e75b2?style=flat-square&logo=googlegemini&logoColor=white) ![DeepSeek](https://img.shields.io/badge/DeepSeek-4d6bfe?style=flat-square) ![Mistral](https://img.shields.io/badge/Mistral-fa520f?style=flat-square&logo=mistralai&logoColor=white) ![OpenRouter](https://img.shields.io/badge/OpenRouter-6467f2?style=flat-square) ![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white)
+
+**集成** ![Evolution API](https://img.shields.io/badge/Evolution%20API-00a884?style=flat-square) ![Typebot](https://img.shields.io/badge/Typebot-0042da?style=flat-square) ![Google Calendar](https://img.shields.io/badge/Google%20Calendar-4285f4?style=flat-square&logo=googlecalendar&logoColor=white) ![Outlook / Teams](https://img.shields.io/badge/Outlook%20%2F%20Teams-0078d4?style=flat-square) ![SAP Business One](https://img.shields.io/badge/SAP%20Business%20One-0faaff?style=flat-square&logo=sap&logoColor=white)
+
 🌍 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **简体中文**
 
 > ℹ️ **这是仅包含要点的摘要。** 完整且最新的文档为英文版 [README.md](README.md)。如需此处没有的细节（API、MCP、销售助手、数据保护、队列），请打开英文 README 并使用浏览器的网页翻译功能。
@@ -8,7 +18,7 @@
 
 ## 🧭 全部功能
 
-按领域列出。详情见[英文 README](README.md)。外部集成仅用模拟数据测试，上线前请先在沙箱环境验证。
+按领域列出。详情见[英文 README](README.md)。
 
 | 领域 | 功能 |
 |---|---|
@@ -128,9 +138,9 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 
 > 账户、合同与合作伙伴（README.md 第 53 节）：公司层级与采购角色、在线签署合同及续约、带字段权限的自定义对象、只读 iCal 日历、合作伙伴商机报备与佣金。提供 API、MCP 与页面（第 55 节）。
 
-> ERP 连接器 SAP Business One（README.md 第 54 节）：通过 Service Layer 连接（密码加密），同步物料→产品（含库存）、客户→联系人、赢单→销售订单（幂等，`erp:sync` 每小时运行）。提供 API、MCP 与页面（第 55 节）。仅用模拟测试，未在真实 SAP 上验证；不含 S/4HANA。
+> ERP 连接器 SAP Business One（README.md 第 54 节）：通过 Service Layer 连接（密码加密），同步物料→产品（含库存）、客户→联系人、赢单→销售订单（幂等，`erp:sync` 每小时运行）。提供 API、MCP 与页面（第 55 节）。不含 S/4HANA。
 
-> 销售运营页面与日历（README.md 第 55-56 节）：菜单“销售运营”含工单、价格与折扣、线索分配、合同、自定义对象、合作伙伴与佣金、ERP、日历等标签页。通过 OAuth 同步 Google 日历（Meet）和 Outlook（Teams）：任务、预约、预计成交变为日程，日历中的事件会占用预约时段。需创建 OAuth 应用并配置 `.env`；仅用模拟测试。
+> 销售运营页面与日历（README.md 第 55-56 节）：菜单“销售运营”含工单、价格与折扣、线索分配、合同、自定义对象、合作伙伴与佣金、ERP、日历等标签页。通过 OAuth 同步 Google 日历（Meet）和 Outlook（Teams）：任务、预约、预计成交变为日程，日历中的事件会占用预约时段。需创建 OAuth 应用并配置 `.env`。
 
 > 出站 Webhook（README.md）：新增事件（工单、合同、佣金、预约、折扣审批、合作伙伴报备），失败投递可重新发送，并可通过 REST/MCP 完整管理，附事件目录与示例，适用于 Zapier、Make、n8n。
 
@@ -138,7 +148,7 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 
 > 在线商品目录与订单（README.md 第 58 节）：销售运营 > 订单与目录。公开链接 `/s/<代码>`，客户自助下单；自动生成联系人、含明细的商机、报价单和订单；支持客户价目表、库存、专属链接与 REST/MCP。在线支付为下一项。
 
-> 使用自有账户收取 Pix 与 boleto（README.md 第 59 节）：销售运营 > 支付。连接 Asaas 密钥（加密存储），创建 Pix、boleto 或“客户选择”的收款，通过聊天发送，并可在目录订单感谢页在线支付。确认时会重新向 Asaas 查询付款并核对金额；已付订单将商机标为赢单。含每日提醒与 REST/MCP。仅支持 Asaas，上线前请先在沙盒测试。
+> 使用自有账户收取 Pix 与 boleto（README.md 第 59 节）：销售运营 > 支付。连接 Asaas 密钥（加密存储），创建 Pix、boleto 或“客户选择”的收款，通过聊天发送，并可在目录订单感谢页在线支付。确认时会重新向 Asaas 查询付款并核对金额；已付订单将商机标为赢单。含每日提醒与 REST/MCP。仅支持 Asaas。
 
 ### 60. 语音助手
 
@@ -195,10 +205,10 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 销售 > Landing pages：在 `/lp/<地址>` 托管页面，含标题、副标题、正文（以 `-` 开头的行为列表）、https 图片、主题色和您的一个表单。带 `?utm_source=...` 的链接会记录每次访问（忽略机器人，不保存 IP），表单线索携带相同来源。按来源统计：访问、独立访客、线索、转化率、成交商机与金额。REST `/api/v1/landing-pages*` 及 5 个 MCP 工具。修复：MCP 工具不再继承外层 `name` 字段，并能接收查询类参数（`period`、`days`）。限制：固定布局，不支持每页独立域名。
 
 ## 75. 区域支付网关（每种语言至少一个）
-新增 16 个支付服务商：Razorpay、Tap、PayTabs、Mollie、YooKassa、Xendit、PayU、Barion、KOMOJU、PayTR、VNPAY、SSLCOMMERZ、Viva.com、LiqPay、Antom（支付宝）和 Safepay。客户在服务商页面付款；需设置货币汇率（`BILLING_RATE_*`）。目前仅用模拟请求测试，上线前请先做沙箱支付。不支持自动续费。详见 README.md §75。
+新增 16 个支付服务商：Razorpay、Tap、PayTabs、Mollie、YooKassa、Xendit、PayU、Barion、KOMOJU、PayTR、VNPAY、SSLCOMMERZ、Viva.com、LiqPay、Antom（支付宝）和 Safepay。客户在服务商页面付款；需设置货币汇率（`BILLING_RATE_*`）。不支持自动续费。详见 README.md §75。
 
 ## 76. LINE、Zalo、Allegro、Trendyol、Avito 和 Apple Messages
 
-在渠道菜单中连接。LINE、Zalo、Avito 和 Apple Messages（通过 Infobip）使用 Webhook；Allegro 消息和 Trendyol 客户提问每 5 分钟读取一次。**API：**`POST /api/v1/channels/messenger/{渠道}`、`POST /api/v1/channels/{id}/sync`。**MCP：**`connect_messenger_channel`、`sync_messenger_channel`。详见 [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md)。仅用模拟数据测试，请用真实账号验证。
+在渠道菜单中连接。LINE、Zalo、Avito 和 Apple Messages（通过 Infobip）使用 Webhook；Allegro 消息和 Trendyol 客户提问每 5 分钟读取一次。**API：**`POST /api/v1/channels/messenger/{渠道}`、`POST /api/v1/channels/{id}/sync`。**MCP：**`connect_messenger_channel`、`sync_messenger_channel`。详见 [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md)。
 
 Allegro 和 Zalo 也可以通过**登录按钮**连接（API `.../connect-url`，MCP `get_messenger_connect_url`）。
