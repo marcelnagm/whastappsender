@@ -3355,5 +3355,8 @@
     "There is no customer question to answer.": "Nincs megválaszolandó vevői kérdés.",
     "Trendyol answers must have 10 to 2000 characters.": "A Trendyol-válaszoknak 10 és 2000 karakter közötti hosszúságúnak kell lenniük.",
     "Zalo app ID": "Zalo alkalmazás-azonosító",
-    "Zalo app secret": "Zalo alkalmazás titkos kulcsa"
+    "Zalo app secret": "Zalo alkalmazás titkos kulcsa",
+    "This authorization link is invalid or has expired. Start again.": "Ez az engedélyezési hivatkozás érvénytelen vagy lejárt. Kezdje újra.",
+    "Sign in with :channel": "Bejelentkezés ezzel: :channel",
+    "No token needed to sign in. Register this redirect URL in your app:": "A bejelentkezéshez nem kell token. Regisztrálja ezt az átirányítási URL-t az alkalmazásában:"
 }

@@ -213,6 +213,8 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
     Route::prefix('messengers')->name('messengers.')->group(function () {
         $mc = \App\Http\Controllers\MessengerController::class;
         Route::get('/', [$mc, 'index'])->name('index');
+        Route::post('/oauth/{channel}', [$mc, 'oauthStart'])->name('oauth.start')->where('channel', 'allegro|zalo')->middleware('throttle:10,1');
+        Route::get('/oauth/{channel}/callback', [$mc, 'oauthCallback'])->name('oauth.callback')->where('channel', 'allegro|zalo')->middleware('throttle:20,1');
         Route::post('/{channel}', [$mc, 'store'])->name('store')->whereIn('channel', \App\Services\Messengers\Messengers::KEYS)->middleware('throttle:10,1');
         Route::post('/{instance}/sync', [$mc, 'sync'])->name('sync')->whereNumber('instance')->middleware('throttle:10,1');
         Route::post('/{instance}/reconnect', [$mc, 'reconnect'])->name('reconnect')->whereNumber('instance');

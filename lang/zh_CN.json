@@ -3355,5 +3355,8 @@
     "There is no customer question to answer.": "没有需要回复的客户问题。",
     "Trendyol answers must have 10 to 2000 characters.": "Trendyol 回复必须为 10 至 2000 个字符。",
     "Zalo app ID": "Zalo 应用 ID",
-    "Zalo app secret": "Zalo 应用密钥"
+    "Zalo app secret": "Zalo 应用密钥",
+    "This authorization link is invalid or has expired. Start again.": "此授权链接无效或已过期，请重新开始。",
+    "Sign in with :channel": "使用 :channel 登录",
+    "No token needed to sign in. Register this redirect URL in your app:": "登录无需令牌。请在您的应用中登记此重定向网址："
 }

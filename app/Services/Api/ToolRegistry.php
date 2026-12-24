@@ -103,6 +103,10 @@ class ToolRegistry
                 'token' => ['type' => 'string'], 'app_id' => ['type' => 'string'], 'base_url' => ['type' => 'string'], 'sender' => ['type' => 'string'], 'account_sid' => ['type' => 'string'], 'from' => ['type' => 'string'],
                 'channel_secret' => ['type' => 'string'], 'app_secret' => ['type' => 'string'], 'oa_secret' => ['type' => 'string'], 'client_id' => ['type' => 'string'], 'client_secret' => ['type' => 'string'], 'seller_id' => ['type' => 'string'], 'api_secret' => ['type' => 'string'],
             ], ['channel', 'token']),
+            self::tool('get_messenger_connect_url', 'Link the person opens in a browser, signed in to the CRM, to connect Allegro (client_id, client_secret) or Zalo (app_id, app_secret, oa_secret) without pasting a token. Register the returned redirect_uri in the provider app.', [
+                'channel' => ['type' => 'string', 'enum' => ['allegro', 'zalo']],
+                'client_id' => ['type' => 'string'], 'client_secret' => ['type' => 'string'], 'app_id' => ['type' => 'string'], 'app_secret' => ['type' => 'string'], 'oa_secret' => ['type' => 'string'],
+            ], ['channel']),
             self::tool('sync_messenger_channel', 'Read new messages now from a channel without webhooks (Allegro, Trendyol).', [
                 'instance_id' => ['type' => 'integer'],
             ], ['instance_id']),
@@ -675,6 +679,7 @@ class ToolRegistry
             'check_unresponsive_contacts' => [\App\Http\Controllers\Api\ContactController::class, 'checkUnresponsive'],
 
             'list_channels' => [\App\Http\Controllers\Api\ChannelController::class, 'index'],
+            'get_messenger_connect_url' => [\App\Http\Controllers\Api\ChannelController::class, 'messengerConnectUrl'],
             'sync_messenger_channel' => [\App\Http\Controllers\Api\ChannelController::class, 'sync', 'instance_id' => 'instance'],
             'connect_messenger_channel' => [\App\Http\Controllers\Api\ChannelController::class, 'connectMessenger'],
             'connect_telegram_bot' => [\App\Http\Controllers\Api\ChannelController::class, 'connectTelegram'],

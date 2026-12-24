@@ -3355,5 +3355,8 @@
     "There is no customer question to answer.": "பதிலளிக்க வாடிக்கையாளர் கேள்வி எதுவும் இல்லை.",
     "Trendyol answers must have 10 to 2000 characters.": "Trendyol பதில்கள் 10 முதல் 2000 எழுத்துகள் வரை இருக்க வேண்டும்.",
     "Zalo app ID": "Zalo ஆப் ID",
-    "Zalo app secret": "Zalo ஆப் ரகசியம்"
+    "Zalo app secret": "Zalo ஆப் ரகசியம்",
+    "This authorization link is invalid or has expired. Start again.": "இந்த அங்கீகார இணைப்பு செல்லாதது அல்லது காலாவதியானது. மீண்டும் தொடங்குங்கள்.",
+    "Sign in with :channel": ":channel மூலம் உள்நுழைக",
+    "No token needed to sign in. Register this redirect URL in your app:": "உள்நுழைய டோக்கன் தேவையில்லை. இந்த திசைதிருப்பு URL-ஐ உங்கள் செயலியில் பதிவு செய்யுங்கள்:"
 }

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Http;
  * Allegro Message Center (Poland). Credentials: client id, client secret and a refresh token of the seller with the
  * allegro:api:messaging scope. Allegro has no webhooks: messages are read by polling (messengers:poll).
  */
-class AllegroDriver extends MessengerDriver
+class AllegroDriver extends MessengerDriver implements SupportsOAuth
 {
     private const OAUTH = 'https://allegro.pl/auth/oauth/token';
     private const API = 'https://api.allegro.pl';
@@ -39,6 +39,24 @@ class AllegroDriver extends MessengerDriver
         }
 
         return ['access_token' => $json['access_token'], 'refresh_token' => $json['refresh_token'] ?? $refresh, 'expires_at' => time() + (int) ($json['expires_in'] ?? 3600) - 300];
+    }
+
+    public function authorizeUrl(array $credentials, string $redirectUri, string $state, string $verifier): string
+    {
+        return 'https://allegro.pl/auth/oauth/authorize?' . http_build_query([
+            'response_type' => 'code', 'client_id' => $credentials['client_id'], 'redirect_uri' => $redirectUri, 'state' => $state,
+        ]);
+    }
+
+    public function exchangeCode(array $credentials, string $code, string $redirectUri, string $verifier): string
+    {
+        $json = (array) Http::timeout(20)->asForm()->withBasicAuth($credentials['client_id'], $credentials['client_secret'])
+            ->post(self::OAUTH, ['grant_type' => 'authorization_code', 'code' => $code, 'redirect_uri' => $redirectUri])->json();
+        if (empty($json['refresh_token'])) {
+            throw new MessengerException('Allegro: ' . ($json['error_description'] ?? $json['error'] ?? 'request failed'));
+        }
+
+        return $json['refresh_token'];
     }
 
     private function http(string $token)

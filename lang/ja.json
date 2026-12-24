@@ -3355,5 +3355,8 @@
     "There is no customer question to answer.": "回答すべき顧客からの質問はありません。",
     "Trendyol answers must have 10 to 2000 characters.": "Trendyolの回答は10〜2000文字である必要があります。",
     "Zalo app ID": "Zalo アプリID",
-    "Zalo app secret": "Zalo アプリシークレット"
+    "Zalo app secret": "Zalo アプリシークレット",
+    "This authorization link is invalid or has expired. Start again.": "この認可リンクは無効か、期限が切れています。最初からやり直してください。",
+    "Sign in with :channel": ":channel でサインイン",
+    "No token needed to sign in. Register this redirect URL in your app:": "サインインにトークンは不要です。このリダイレクト URL をアプリに登録してください："
 }

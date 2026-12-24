@@ -46,6 +46,24 @@ class MessengerController extends Controller
         return back()->with('success', __('Webhook registered again.'));
     }
 
+    public function oauthStart(Request $request, \App\Services\Messengers\MessengerOAuth $oauth, string $channel)
+    {
+        $data = $request->validate(collect($oauth::fields($channel))->map(fn () => 'required|string|max:500')->all());
+
+        return redirect()->away($oauth->start($request->user(), $channel, array_map('trim', $data)));
+    }
+
+    public function oauthCallback(Request $request, \App\Services\Messengers\MessengerOAuth $oauth, string $channel)
+    {
+        try {
+            $oauth->finish($request->user(), $channel, (string) $request->query('state', ''), (string) $request->query('code', ''));
+        } catch (ChannelException $e) {
+            return redirect()->route('messengers.index')->with('error', $e->getMessage());
+        }
+
+        return redirect()->route('messengers.index')->with('success', __(':channel account connected.', ['channel' => Messengers::driver($channel)->label()]));
+    }
+
     public function sync(Request $request, Instance $instance, \App\Services\Messengers\MessengerSync $sync)
     {
         $this->own($request, $instance);

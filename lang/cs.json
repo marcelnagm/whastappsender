@@ -3355,5 +3355,8 @@
     "There is no customer question to answer.": "Není žádný dotaz zákazníka, na který by bylo třeba odpovědět.",
     "Trendyol answers must have 10 to 2000 characters.": "Odpovědi Trendyol musí mít 10 až 2000 znaků.",
     "Zalo app ID": "ID aplikace Zalo",
-    "Zalo app secret": "Tajný klíč aplikace Zalo"
+    "Zalo app secret": "Tajný klíč aplikace Zalo",
+    "This authorization link is invalid or has expired. Start again.": "Tento autorizační odkaz je neplatný nebo vypršel. Začněte znovu.",
+    "Sign in with :channel": "Přihlásit se přes :channel",
+    "No token needed to sign in. Register this redirect URL in your app:": "K přihlášení není potřeba token. Zaregistrujte tuto adresu přesměrování ve své aplikaci:"
 }

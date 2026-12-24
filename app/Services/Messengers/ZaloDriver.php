@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Http;
  * Zalo Official Account API v3. Credentials: app id, app secret, refresh token and the OA secret key (webhook signature).
  * Access tokens last about 25 hours and every refresh returns a new single-use refresh token, stored again in ext_extra.
  */
-class ZaloDriver extends MessengerDriver
+class ZaloDriver extends MessengerDriver implements SupportsOAuth
 {
     private const OAUTH = 'https://oauth.zaloapp.com/v4/oa/access_token';
     private const API = 'https://openapi.zalo.me';
@@ -41,6 +41,25 @@ class ZaloDriver extends MessengerDriver
         }
 
         return ['access_token' => $json['access_token'], 'refresh_token' => $json['refresh_token'] ?? $refresh, 'expires_at' => time() + (int) ($json['expires_in'] ?? 3600) - 300];
+    }
+
+    public function authorizeUrl(array $credentials, string $redirectUri, string $state, string $verifier): string
+    {
+        return 'https://oauth.zaloapp.com/v4/oa/permission?' . http_build_query([
+            'app_id' => $credentials['app_id'], 'redirect_uri' => $redirectUri, 'state' => $state,
+            'code_challenge' => rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '='),
+        ]);
+    }
+
+    public function exchangeCode(array $credentials, string $code, string $redirectUri, string $verifier): string
+    {
+        $json = (array) Http::timeout(20)->asForm()->withHeaders(['secret_key' => $credentials['app_secret']])
+            ->post(self::OAUTH, ['code' => $code, 'app_id' => $credentials['app_id'], 'grant_type' => 'authorization_code', 'code_verifier' => $verifier])->json();
+        if (empty($json['refresh_token'])) {
+            throw new MessengerException('Zalo: ' . ($json['error_description'] ?? $json['error_name'] ?? 'request failed'));
+        }
+
+        return $json['refresh_token'];
     }
 
     private function token(Instance $instance): string

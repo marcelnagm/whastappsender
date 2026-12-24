@@ -214,6 +214,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/channels/stats', [ChannelController::class, 'stats']);
         Route::post('/channels/telegram', [ChannelController::class, 'connectTelegram']);
         Route::post('/channels/messenger/{channel}', [ChannelController::class, 'connectMessenger'])->whereIn('channel', \App\Services\Messengers\Messengers::KEYS);
+        Route::post('/channels/messenger/{channel}/connect-url', [ChannelController::class, 'messengerConnectUrl'])->whereIn('channel', ['allegro', 'zalo'])->middleware('throttle:10,1');
         Route::post('/channels/instagram', [ChannelController::class, 'connectInstagram']);
         Route::post('/channels/facebook', [ChannelController::class, 'connectFacebook']);
         Route::post('/channels/email', [ChannelController::class, 'connectEmail']);

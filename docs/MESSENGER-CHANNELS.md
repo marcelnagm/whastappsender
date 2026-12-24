@@ -47,6 +47,8 @@ Both use contact prefix `sm:` (E.164 number) and the channel name **sms**. Twili
 
 **MCP tools:** `connect_messenger_channel`, `sync_messenger_channel`, `list_channels`, `list_conversations`, `send_conversation_message`, `renew_channel_connection`, `remove_channel_account`.
 
+**Sign in instead of pasting a token (Allegro, Zalo):** at *Channels > LINE, Zalo, Viber and more* fill the app credentials and press *Sign in with ...*. First register `APP_URL/messengers/oauth/allegro/callback` or `.../zalo/callback` as the redirect URL in the provider app. The link is valid for 10 minutes, works once and only for the CRM user who created it. API: `POST /api/v1/channels/messenger/{allegro|zalo}/connect-url`; MCP: `get_messenger_connect_url` (open the returned link in a browser signed in to the CRM).
+
 **Requirements:** a queue worker and the scheduler (polling). Zalo and Allegro refresh tokens work once: the system stores the new one each time, so do not reuse the same token elsewhere; if connecting fails after the token was spent, generate a new one.
 
 **Limits:** text only (LINE also sends images), no campaigns. Tested with faked HTTP only, not against the providers: validate each with a real account. Approval by the provider may be required (Zalo Official Account, Apple through an approved provider, Allegro and Trendyol seller accounts).

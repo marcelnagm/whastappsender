@@ -3347,5 +3347,8 @@
     "There is no customer question to answer.": "Non ci sono domande dei clienti a cui rispondere.",
     "Trendyol answers must have 10 to 2000 characters.": "Le risposte Trendyol devono avere da 10 a 2000 caratteri.",
     "Zalo app ID": "ID app Zalo",
-    "Zalo app secret": "Segreto app Zalo"
+    "Zalo app secret": "Segreto app Zalo",
+    "This authorization link is invalid or has expired. Start again.": "Questo link di autorizzazione non è valido o è scaduto. Ricominci.",
+    "Sign in with :channel": "Accedi con :channel",
+    "No token needed to sign in. Register this redirect URL in your app:": "Per accedere non serve alcun token. Registra questo URL di reindirizzamento nella tua app:"
 }

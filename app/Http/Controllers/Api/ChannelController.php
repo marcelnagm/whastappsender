@@ -48,6 +48,19 @@ class ChannelController extends ApiController
         return $this->run(fn () => $this->success($this->present($accounts->connectMessenger(Auth::user(), $channel, array_map('trim', $data))), $driver->label() . ' account connected.', 201));
     }
 
+    /** Link the account owner opens in a browser (signed in to the CRM) to connect Allegro or Zalo without pasting a token. */
+    public function messengerConnectUrl(Request $request, \App\Services\Messengers\MessengerOAuth $oauth)
+    {
+        $channel = (string) ($request->route('channel') ?: $request->input('channel'));
+        abort_unless(in_array($channel, $oauth::channels(), true), 422, 'Unknown channel.');
+        $data = $request->validate(collect($oauth::fields($channel))->map(fn () => 'required|string|max:500')->all());
+
+        return $this->success([
+            'url' => $oauth->start(Auth::user(), $channel, array_map('trim', $data)),
+            'redirect_uri' => $oauth::redirectUri($channel), 'expires_in_minutes' => $oauth::TTL_MINUTES,
+        ], 'Open the link in a browser signed in to the CRM.');
+    }
+
     /** Reads new messages now (channels without webhooks: Allegro, Trendyol). */
     public function sync(Instance $instance, \App\Services\Messengers\MessengerSync $sync)
     {

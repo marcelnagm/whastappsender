@@ -2898,3 +2898,5 @@ Sixteen providers were added to the eight already there (Admin > Payment gateway
 Connect them at *Channels > LINE, Zalo, Viber and more*. Conversations share the same inbox, AI agents and statistics. LINE, Zalo, Avito and Apple Messages (through Infobip) use webhooks; Allegro messages and Trendyol customer questions are read every 5 minutes (`php artisan messengers:poll`, already in the scheduler).
 
 **API:** `POST /api/v1/channels/messenger/{line|zalo|allegro|trendyol|avito|apple}`, `POST /api/v1/channels/{id}/sync`. **MCP:** `connect_messenger_channel`, `sync_messenger_channel`. Credentials, limits and setup: [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md). Tested with faked HTTP only; validate with a real account before going live.
+
+Allegro and Zalo can also be connected with a **sign-in button** (API `.../connect-url`, MCP `get_messenger_connect_url`).

@@ -209,3 +209,5 @@ Vendas > Landing pages: página hospedada em `/lp/<endereço>` com título, subt
 ## 76. LINE, Zalo, Allegro, Trendyol, Avito e Apple Messages
 
 Conecte em *Canais > LINE, Zalo, Viber e outros*. LINE, Zalo, Avito e Apple Messages (via Infobip) usam webhook; Allegro e as perguntas de clientes da Trendyol são lidas a cada 5 minutos. **API:** `POST /api/v1/channels/messenger/{canal}` e `POST /api/v1/channels/{id}/sync`. **MCP:** `connect_messenger_channel`, `sync_messenger_channel`. Credenciais e limites em [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md). Testado só com respostas simuladas: valide com uma conta real.
+
+Allegro e Zalo também podem ser conectados por **botão de login** (API `.../connect-url`, MCP `get_messenger_connect_url`).

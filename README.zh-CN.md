@@ -200,3 +200,5 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 ## 76. LINE、Zalo、Allegro、Trendyol、Avito 和 Apple Messages
 
 在渠道菜单中连接。LINE、Zalo、Avito 和 Apple Messages（通过 Infobip）使用 Webhook；Allegro 消息和 Trendyol 客户提问每 5 分钟读取一次。**API：**`POST /api/v1/channels/messenger/{渠道}`、`POST /api/v1/channels/{id}/sync`。**MCP：**`connect_messenger_channel`、`sync_messenger_channel`。详见 [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md)。仅用模拟数据测试，请用真实账号验证。
+
+Allegro 和 Zalo 也可以通过**登录按钮**连接（API `.../connect-url`，MCP `get_messenger_connect_url`）。

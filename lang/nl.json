@@ -3355,5 +3355,8 @@
     "There is no customer question to answer.": "Er is geen klantvraag om te beantwoorden.",
     "Trendyol answers must have 10 to 2000 characters.": "Trendyol-antwoorden moeten 10 tot 2000 tekens bevatten.",
     "Zalo app ID": "Zalo-app-ID",
-    "Zalo app secret": "Zalo-appgeheim"
+    "Zalo app secret": "Zalo-appgeheim",
+    "This authorization link is invalid or has expired. Start again.": "Deze autorisatielink is ongeldig of verlopen. Begin opnieuw.",
+    "Sign in with :channel": "Inloggen met :channel",
+    "No token needed to sign in. Register this redirect URL in your app:": "Om in te loggen is geen token nodig. Registreer deze omleidings-URL in uw app:"
 }

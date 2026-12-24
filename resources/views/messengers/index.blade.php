@@ -24,6 +24,10 @@
               <input type="{{ $meta['secret'] ? 'password' : 'text' }}" name="{{ $field }}" autocomplete="off" class="form-control form-control-sm @if(old('_c') === $key) @error($field) is-invalid @enderror @endif" placeholder="{{ __($meta['label']) }}" required>
             @endforeach
             <button class="btn btn-primary btn-sm">{{ __('Connect') }}</button>
+            @if ($driver instanceof \App\Services\Messengers\SupportsOAuth)
+              <button class="btn btn-outline-primary btn-sm" formaction="{{ route('messengers.oauth.start', $key) }}" formnovalidate>{{ __('Sign in with :channel', ['channel' => $driver->label()]) }}</button>
+              <div class="small text-muted">{{ __('No token needed to sign in. Register this redirect URL in your app:') }} <code class="user-select-all">{{ \App\Services\Messengers\MessengerOAuth::redirectUri($key) }}</code></div>
+            @endif
           </form>
         </div></div></div>
       @endforeach
