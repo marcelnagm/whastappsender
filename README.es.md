@@ -12,7 +12,7 @@ Un solo sistema, por área. Los detalles están en el [README en inglés](README
 
 | Área | Funciones |
 |---|---|
-| **Canales y bandeja** | 13 canales: WhatsApp, Telegram, Instagram, Facebook Messenger, TikTok, correo, chat web, Viber, VK, WeChat, MAX, RCS y SMS. Archivos, buzones compartidos, asignación, menciones, notas, etiquetas, posponer, respuestas rápidas, vistas guardadas, horarios, alertas de SLA, encuestas de satisfacción |
+| **Canales y bandeja** | 19 canales: WhatsApp, Telegram, Instagram, Facebook Messenger, TikTok, correo, chat web, Viber, VK, WeChat, MAX, RCS, SMS, LINE, Zalo, Allegro, Trendyol, Avito y Apple Messages. Archivos, buzones compartidos, asignación, menciones, notas, etiquetas, posponer, respuestas rápidas, vistas guardadas, horarios, alertas de SLA, encuestas de satisfacción |
 | **CRM de ventas** | Embudo Kanban, productos, propuestas, empresas y jerarquía, listas por etapa, alertas de oportunidades paradas, pronóstico, ganadas y perdidas, ingresos recurrentes y renovaciones, tareas, reservas, cuotas, territorios, reglas de asignación |
 | **Vender y cobrar** | Catálogo en línea con pedidos, cobro por Pix y boleto con su cuenta, pago y recordatorios en el chat, listas de precios, aprobación de descuentos, cupones, referidos, multimoneda, contratos con firma en línea, socios y comisiones |
 | **IA** | Agentes entrenados con FAQ, archivos, sitio y productos; análisis del negocio; copiloto de ventas (seguimiento con límites, puntuación, riesgo de baja, resúmenes, respuestas sugeridas); transcripción de audio, respuestas de voz, traducción en el chat; Groq, OpenAI, Claude, Gemini, DeepSeek, Mistral, OpenRouter, Ollama o compatible |
@@ -205,3 +205,7 @@ Ventas > Landing pages: página alojada en `/lp/<dirección>` con título, subt�
 
 ## 75. Pasarelas de pago regionales (al menos una por idioma)
 16 proveedores nuevos: Razorpay, Tap, PayTabs, Mollie, YooKassa, Xendit, PayU, Barion, KOMOJU, PayTR, VNPAY, SSLCOMMERZ, Viva.com, LiqPay, Antom/Alipay y Safepay. El cliente paga en la página del proveedor; defina la cotización de la moneda (`BILLING_RATE_*`). Probados solo con HTTP simulado: haga un pago de prueba antes de producción. Sin renovación automática. Ver README.md §75.
+
+## 76. LINE, Zalo, Allegro, Trendyol, Avito y Apple Messages
+
+Se conectan en el menú de canales. LINE, Zalo, Avito y Apple Messages (vía Infobip) usan webhook; Allegro y las preguntas de Trendyol se leen cada 5 minutos. **API:** `POST /api/v1/channels/messenger/{canal}` y `POST /api/v1/channels/{id}/sync`. **MCP:** `connect_messenger_channel`, `sync_messenger_channel`. Detalles en [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md). Probado solo con respuestas simuladas: valide con una cuenta real.

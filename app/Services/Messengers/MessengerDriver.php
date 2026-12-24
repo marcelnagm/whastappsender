@@ -38,6 +38,24 @@ abstract class MessengerDriver
      */
     abstract public function connect(array $credentials): array;
 
+    /** auto = register() sets the webhook; manual = paste webhookUrl() in the provider console; poll = messengers:poll */
+    public function inboundMode(): string
+    {
+        return 'auto';
+    }
+
+    /** True when the webhook URL itself carries the secret */
+    public function secretInUrl(): bool
+    {
+        return false;
+    }
+
+    /** New events for providers without webhooks. @throws MessengerException */
+    public function poll(Instance $instance): array
+    {
+        return [];
+    }
+
     /** Tells the provider where to deliver messages (instance already saved). @throws MessengerException */
     public function register(Instance $instance): void
     {
@@ -55,7 +73,10 @@ abstract class MessengerDriver
      *
      * @return array{response:mixed,events:array<int,array{remote_id:string,name:?string,text:?string,type:string,message_id:string,timestamp:?int}>}
      */
-    abstract public function webhook(Request $request, Instance $instance): array;
+    public function webhook(Request $request, Instance $instance): array
+    {
+        abort(404); // providers without webhooks (see poll)
+    }
 
     /**
      * Sends a file the agent attached (same stored file as WhatsApp: ChatMessage::media_path on the default disk, e.g. MinIO).

@@ -51,6 +51,8 @@ class Kernel extends ConsoleKernel
         $schedule->command('email:fetch')->cron(config('email.fetch_cron', '* * * * *'))->withoutOverlapping()->onOneServer();
 
         // Chat messages scheduled for a time
+        $schedule->command('messengers:poll')->everyFiveMinutes()->withoutOverlapping()->onOneServer();
+
         $schedule->command('chat:send-scheduled')->everyMinute()->withoutOverlapping()->onOneServer();
         // reports by e-mail (daily / Mondays / 1st of the month, from 07:00)
         $schedule->command('reports:send-scheduled')->hourly()->withoutOverlapping()->onOneServer();

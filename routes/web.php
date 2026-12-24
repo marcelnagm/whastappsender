@@ -214,6 +214,7 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         $mc = \App\Http\Controllers\MessengerController::class;
         Route::get('/', [$mc, 'index'])->name('index');
         Route::post('/{channel}', [$mc, 'store'])->name('store')->whereIn('channel', \App\Services\Messengers\Messengers::KEYS)->middleware('throttle:10,1');
+        Route::post('/{instance}/sync', [$mc, 'sync'])->name('sync')->whereNumber('instance')->middleware('throttle:10,1');
         Route::post('/{instance}/reconnect', [$mc, 'reconnect'])->name('reconnect')->whereNumber('instance');
         Route::delete('/{instance}', [$mc, 'destroy'])->name('destroy')->whereNumber('instance');
     });

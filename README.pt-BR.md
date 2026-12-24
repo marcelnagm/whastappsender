@@ -12,7 +12,7 @@ Um único sistema, por área. Os detalhes estão no [README em inglês](README.m
 
 | Área | Recursos |
 |---|---|
-| **Canais e caixa de entrada** | 13 canais: WhatsApp, Telegram, Instagram, Facebook Messenger, TikTok, e-mail, chat do site, Viber, VK, WeChat, MAX, RCS e SMS. Mídia, caixas compartilhadas, atribuição, menções, notas, etiquetas, adiar, respostas rápidas, visões salvas, horário de atendimento, alertas de SLA, pesquisa de satisfação |
+| **Canais e caixa de entrada** | 19 canais: WhatsApp, Telegram, Instagram, Facebook Messenger, TikTok, e-mail, chat do site, Viber, VK, WeChat, MAX, RCS, SMS, LINE, Zalo, Allegro, Trendyol, Avito e Apple Messages. Mídia, caixas compartilhadas, atribuição, menções, notas, etiquetas, adiar, respostas rápidas, visões salvas, horário de atendimento, alertas de SLA, pesquisa de satisfação |
 | **CRM de vendas** | Funil Kanban, produtos, propostas, empresas e hierarquia de contas, checklists por etapa, alertas de negócio parado, previsão, ganhos e perdas, receita recorrente e renovações, tarefas, agendamentos, metas, territórios, regras de distribuição |
 | **Vender e receber** | Catálogo online com pedidos, cobrança por Pix e boleto com a sua conta, checkout e lembretes no chat, listas de preço, aprovação de desconto, cupons, indicação, multimoeda, contratos com assinatura online, parceiros e comissões |
 | **IA** | Agentes treinados com FAQ, arquivos, site e produtos; insights do negócio; copiloto de vendas (follow-up com travas, score de lead, risco de perda, resumos, sugestão de resposta); transcrição de áudio, resposta por voz, tradução no chat; Groq, OpenAI, Claude, Gemini, DeepSeek, Mistral, OpenRouter, Ollama ou compatível |
@@ -205,3 +205,7 @@ Vendas > Landing pages: página hospedada em `/lp/<endereço>` com título, subt
 
 ## 75. Gateways de pagamento regionais (pelo menos um por idioma)
 16 novos provedores: Razorpay (hi, mr, te, ta), Tap e PayTabs (ar), Mollie (nl, de, fr, it), YooKassa (ru), Xendit (id), PayU (pl, cs, hu, ro), Barion (hu), KOMOJU (ja), PayTR (tr), VNPAY (vi), SSLCOMMERZ (bn), Viva.com (el), LiqPay (uk), Antom/Alipay (zh_CN) e Safepay (ur). O cliente paga na página do provedor; defina a cotação da moeda (`BILLING_RATE_*`) para ela aparecer. Testados apenas com HTTP simulado: faça um pagamento em sandbox antes de produção. Sem renovação automática. Detalhes no README.md §75.
+
+## 76. LINE, Zalo, Allegro, Trendyol, Avito e Apple Messages
+
+Conecte em *Canais > LINE, Zalo, Viber e outros*. LINE, Zalo, Avito e Apple Messages (via Infobip) usam webhook; Allegro e as perguntas de clientes da Trendyol são lidas a cada 5 minutos. **API:** `POST /api/v1/channels/messenger/{canal}` e `POST /api/v1/channels/{id}/sync`. **MCP:** `connect_messenger_channel`, `sync_messenger_channel`. Credenciais e limites em [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md). Testado só com respostas simuladas: valide com uma conta real.

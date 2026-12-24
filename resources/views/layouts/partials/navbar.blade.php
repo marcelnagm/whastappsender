@@ -7,7 +7,7 @@
         ['bi-broadcast', __('Channels'), [
             ['channels', url('/instances'), 'bi-whatsapp', __('Whatsapp'), 'instances*'],
             ['channels', route('telegram.index'), 'bi-telegram', __('Telegram'), 'telegram*'],
-            ['channels', route('messengers.index'), 'bi-chat-left-dots', __('Viber, VK, WeChat, MAX, RCS'), 'messengers*'],
+            ['channels', route('messengers.index'), 'bi-chat-left-dots', __('LINE, Zalo, Viber and more'), 'messengers*'],
             ['channels', route('instagram.index'), 'bi-instagram', __('Instagram'), 'instagram*'],
             ['channels', route('facebook.index'), 'bi-facebook', __('Facebook'), 'facebook*'],
             ['channels', route('tiktok.index'), 'bi-tiktok', __('TikTok'), 'tiktok*'],

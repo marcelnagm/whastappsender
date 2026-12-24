@@ -4,7 +4,7 @@
 
 @section('content')
 @php
-    $channels = [['bi-whatsapp', 'WhatsApp'], ['bi-telegram', 'Telegram'], ['bi-instagram', 'Instagram'], ['bi-facebook', 'Facebook'], ['bi-tiktok', 'TikTok'], ['bi-envelope-at', 'E-mail'], ['bi-window-stack', __('Website chat')], ['bi-telephone-inbound', 'Viber'], ['bi-people', 'VK'], ['bi-wechat', 'WeChat'], ['bi-chat-square', 'MAX'], ['bi-chat-square-text', 'RCS'], ['bi-phone', 'SMS']];
+    $channels = [['bi-whatsapp', 'WhatsApp'], ['bi-telegram', 'Telegram'], ['bi-instagram', 'Instagram'], ['bi-facebook', 'Facebook'], ['bi-tiktok', 'TikTok'], ['bi-envelope-at', 'E-mail'], ['bi-window-stack', __('Website chat')], ['bi-telephone-inbound', 'Viber'], ['bi-people', 'VK'], ['bi-wechat', 'WeChat'], ['bi-chat-square', 'MAX'], ['bi-chat-square-text', 'RCS'], ['bi-phone', 'SMS'], ['bi-line', 'LINE'], ['bi-chat-quote', 'Zalo'], ['bi-shop', 'Allegro'], ['bi-bag', 'Trendyol'], ['bi-tags', 'Avito'], ['bi-apple', 'Apple Messages']];
 
     $gateways = array_column(config('payments.providers', []), 'label');
     $languageCount = count(config('languages.supported', []));
@@ -21,6 +21,7 @@
         ['bi-chat-dots', __('Inbox and channels'), __('Your team answers everything in one place, with nothing falling through the cracks.'), [
             __('WhatsApp, Telegram, Instagram, Facebook, TikTok, e-mail and website chat together'),
             __('Viber, VK, WeChat, MAX, RCS and SMS in the same inbox'),
+            __('LINE, Zalo, Allegro, Trendyol, Avito and Apple Messages too'),
             __('Website chat widget: one line of code and visitors join your inbox'),
             __('Shared mailboxes with a default owner and a signature'),
             __('Assign, mention teammates and keep internal notes'),

@@ -12,7 +12,7 @@
 
 | 领域 | 功能 |
 |---|---|
-| **渠道与收件箱** | 13 个渠道：WhatsApp、Telegram、Instagram、Facebook Messenger、TikTok、电子邮件、网站聊天、Viber、VK、微信、MAX、RCS、短信。媒体文件、共享邮箱、分配、提及、备注、标签、稍后处理、快捷回复、保存视图、营业时间、SLA 提醒、满意度调查 |
+| **渠道与收件箱** | 19 个渠道：WhatsApp、Telegram、Instagram、Facebook Messenger、TikTok、电子邮件、网站聊天、Viber、VK、微信、MAX、RCS、短信、LINE、Zalo、Allegro、Trendyol、Avito、Apple Messages。媒体文件、共享邮箱、分配、提及、备注、标签、稍后处理、快捷回复、保存视图、营业时间、SLA 提醒、满意度调查 |
 | **销售 CRM** | 看板漏斗、产品、报价、公司与账户层级、阶段清单、停滞提醒、预测、赢单/输单分析、经常性收入与续约、任务、预约、销售指标、区域、线索分配规则 |
 | **销售与收款** | 在线产品目录与自助下单、使用自有账户收取 Pix 和 boleto、聊天内结账与提醒、价目表、折扣审批、优惠券、推荐计划、多币种、在线签署合同、合作伙伴与佣金 |
 | **AI** | 基于常见问题、文件、网站和产品训练的智能体；经营洞察；销售助手（受限自动跟进、线索评分、流失风险、摘要、回复建议）；语音转写、语音回复、聊天翻译；支持 Groq、OpenAI、Claude、Gemini、DeepSeek、Mistral、OpenRouter、Ollama 或兼容接口 |
@@ -196,3 +196,7 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 
 ## 75. 区域支付网关（每种语言至少一个）
 新增 16 个支付服务商：Razorpay、Tap、PayTabs、Mollie、YooKassa、Xendit、PayU、Barion、KOMOJU、PayTR、VNPAY、SSLCOMMERZ、Viva.com、LiqPay、Antom（支付宝）和 Safepay。客户在服务商页面付款；需设置货币汇率（`BILLING_RATE_*`）。目前仅用模拟请求测试，上线前请先做沙箱支付。不支持自动续费。详见 README.md §75。
+
+## 76. LINE、Zalo、Allegro、Trendyol、Avito 和 Apple Messages
+
+在渠道菜单中连接。LINE、Zalo、Avito 和 Apple Messages（通过 Infobip）使用 Webhook；Allegro 消息和 Trendyol 客户提问每 5 分钟读取一次。**API：**`POST /api/v1/channels/messenger/{渠道}`、`POST /api/v1/channels/{id}/sync`。**MCP：**`connect_messenger_channel`、`sync_messenger_channel`。详见 [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md)。仅用模拟数据测试，请用真实账号验证。

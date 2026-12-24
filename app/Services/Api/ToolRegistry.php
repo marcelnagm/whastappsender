@@ -96,12 +96,16 @@ class ToolRegistry
 
             // Channels
             self::tool('list_channels', 'List connected channel accounts (telegram, instagram, tiktok, whatsapp).', [
-                'channel' => ['type' => 'string', 'enum' => ['whatsapp', 'telegram', 'instagram', 'facebook', 'tiktok', 'email']],
+                'channel' => ['type' => 'string', 'enum' => ['whatsapp', 'telegram', 'instagram', 'facebook', 'tiktok', 'email', ...\App\Services\Messengers\Messengers::KEYS]],
             ]),
-            self::tool('connect_messenger_channel', 'Connect Viber, VK, WeChat, MAX or RCS (Infobip), SMS via Twilio (account_sid + token + from) or Telnyx (token + from). Viber/VK/MAX: token. WeChat: app_id + token (AppSecret). RCS: base_url + token (API key) + sender.', [
-                'channel' => ['type' => 'string', 'enum' => ['viber', 'vk', 'wechat', 'max', 'rcs', 'sms_twilio', 'sms_telnyx']],
+            self::tool('connect_messenger_channel', 'Connect Viber, VK, WeChat, MAX, RCS, SMS, LINE, Zalo, Allegro, Trendyol, Avito or Apple Messages. Viber/VK/MAX: token. WeChat: app_id + token (AppSecret). RCS/apple: base_url + token (API key) + sender. sms_twilio: account_sid + token + from; sms_telnyx: token + from. line: token + channel_secret. zalo: app_id + app_secret + token (refresh token) + oa_secret. allegro: client_id + client_secret + token (refresh token). trendyol: seller_id + token (API key) + api_secret. avito: client_id + token (client secret).', [
+                'channel' => ['type' => 'string', 'enum' => \App\Services\Messengers\Messengers::KEYS],
                 'token' => ['type' => 'string'], 'app_id' => ['type' => 'string'], 'base_url' => ['type' => 'string'], 'sender' => ['type' => 'string'], 'account_sid' => ['type' => 'string'], 'from' => ['type' => 'string'],
+                'channel_secret' => ['type' => 'string'], 'app_secret' => ['type' => 'string'], 'oa_secret' => ['type' => 'string'], 'client_id' => ['type' => 'string'], 'client_secret' => ['type' => 'string'], 'seller_id' => ['type' => 'string'], 'api_secret' => ['type' => 'string'],
             ], ['channel', 'token']),
+            self::tool('sync_messenger_channel', 'Read new messages now from a channel without webhooks (Allegro, Trendyol).', [
+                'instance_id' => ['type' => 'integer'],
+            ], ['instance_id']),
             self::tool('connect_telegram_bot', 'Connect a Telegram bot with its BotFather token.', [
                 'token' => ['type' => 'string'],
             ], ['token']),
@@ -671,6 +675,7 @@ class ToolRegistry
             'check_unresponsive_contacts' => [\App\Http\Controllers\Api\ContactController::class, 'checkUnresponsive'],
 
             'list_channels' => [\App\Http\Controllers\Api\ChannelController::class, 'index'],
+            'sync_messenger_channel' => [\App\Http\Controllers\Api\ChannelController::class, 'sync', 'instance_id' => 'instance'],
             'connect_messenger_channel' => [\App\Http\Controllers\Api\ChannelController::class, 'connectMessenger'],
             'connect_telegram_bot' => [\App\Http\Controllers\Api\ChannelController::class, 'connectTelegram'],
             'connect_instagram_account' => [\App\Http\Controllers\Api\ChannelController::class, 'connectInstagram'],

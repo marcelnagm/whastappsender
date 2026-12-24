@@ -20,7 +20,7 @@ One system, by area. Details for each item are further down; external integratio
 
 | Area | Capabilities |
 |---|---|
-| **Channels and inbox** | 13 channels: WhatsApp, Telegram, Instagram, Facebook Messenger, TikTok, e-mail, website chat, Viber, VK, WeChat, MAX, RCS and SMS. Media, shared mailboxes, assignment, mentions, notes, labels, snooze, quick replies, saved views, opening hours, SLA alerts, satisfaction surveys |
+| **Channels and inbox** | 19 channels: WhatsApp, Telegram, Instagram, Facebook Messenger, TikTok, e-mail, website chat, Viber, VK, WeChat, MAX, RCS, SMS, LINE, Zalo, Allegro, Trendyol, Avito and Apple Messages ([section 76](#76-more-channels-line-zalo-allegro-trendyol-avito-and-apple-messages)). Media, shared mailboxes, assignment, mentions, notes, labels, snooze, quick replies, saved views, opening hours, SLA alerts, satisfaction surveys |
 | **Sales CRM** | Kanban funnel, products, proposals, companies and account hierarchy, stage checklists, stalled-deal alerts, forecast, win/loss, recurring revenue and renewals, tasks, bookings, quotas, territories, lead assignment rules |
 | **Selling and getting paid** | Online catalog with self-service orders, Pix and boleto collection with your own account, checkout and reminders in the chat, price lists, discount approval, coupons, referrals, multi-currency, contracts with online signature, partners and commissions |
 | **AI** | Agents trained on your FAQ, files, site and products; business insights; sales copilot (guard-railed follow-ups, lead score, churn risk, summaries, suggested replies); audio transcription, voice replies, chat translation; Groq, OpenAI, Claude, Gemini, DeepSeek, Mistral, OpenRouter, Ollama or compatible |
@@ -2892,3 +2892,9 @@ Sixteen providers were added to the eight already there (Admin > Payment gateway
 **Limits:** these integrations are covered by tests with faked HTTP only, not against the providers; run a sandbox payment before going live (Safepay, Viva, Antom and LiqPay in particular). No automatic renewal or Pix with these providers, and no refunds handling. CPF/CNPJ is not asked for them. Some providers only accept merchants registered in their country.
 
 **API/MCP (platform admin):** `GET /api/v1/admin/payment-gateways`, tool `admin_list_payment_gateways`.
+
+## 76. More channels: LINE, Zalo, Allegro, Trendyol, Avito and Apple Messages
+
+Connect them at *Channels > LINE, Zalo, Viber and more*. Conversations share the same inbox, AI agents and statistics. LINE, Zalo, Avito and Apple Messages (through Infobip) use webhooks; Allegro messages and Trendyol customer questions are read every 5 minutes (`php artisan messengers:poll`, already in the scheduler).
+
+**API:** `POST /api/v1/channels/messenger/{line|zalo|allegro|trendyol|avito|apple}`, `POST /api/v1/channels/{id}/sync`. **MCP:** `connect_messenger_channel`, `sync_messenger_channel`. Credentials, limits and setup: [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md). Tested with faked HTTP only; validate with a real account before going live.

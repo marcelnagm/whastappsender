@@ -1,11 +1,11 @@
 @extends('layouts.app-master')
 
-@section('template_title', __('Viber, VK, WeChat, MAX, RCS'))
+@section('template_title', __('LINE, Zalo, Viber and more'))
 
 @section('content')
 <div class="container-fluid py-4">
   <div class="row justify-content-center"><div class="col-lg-10">
-    <h1 class="h3 mb-4 fw-bold"><i class="bi bi-chat-left-dots text-primary me-2"></i>{{ __('Viber, VK, WeChat, MAX, RCS') }}</h1>
+    <h1 class="h3 mb-4 fw-bold"><i class="bi bi-chat-left-dots text-primary me-2"></i>{{ __('LINE, Zalo, Viber and more') }}</h1>
 
     @if (session('success'))<div class="alert alert-success border-0">{{ session('success') }}</div>@endif
     @if (session('error'))<div class="alert alert-danger border-0">{{ session('error') }}</div>@endif
@@ -41,15 +41,18 @@
               <td class="fw-semibold">{{ $a->name }}<div class="small text-muted">{{ $a->ext_username }}</div></td>
               <td><i class="bi {{ $d->icon() }} me-1"></i>{{ $d->label() }}</td>
               <td class="small">
-                @if (in_array($a->channel, ['wechat', 'rcs', 'sms_twilio', 'sms_telnyx'], true))
-                  <code class="user-select-all">{{ $d->webhookUrl($a, $a->channel !== 'wechat') }}</code>
+                @if ($d->inboundMode() === 'poll')
+                  <span class="text-muted">{{ __('Messages are read every 5 minutes') }}</span>
+                @elseif ($d->inboundMode() === 'manual')
+                  <code class="user-select-all">{{ $d->webhookUrl($a, $d->secretInUrl()) }}</code>
                   @if ($a->channel === 'wechat')<div class="text-muted">{{ __('Token') }}: <code class="user-select-all">{{ $a->ext_secret }}</code></div>@endif
-                  <div class="text-muted">{{ $a->channel === 'wechat' ? __('Paste both in the WeChat Official Account console (server configuration, plaintext mode).') : __('Configure this inbound URL in the provider portal (RCS: Infobip, SMS: the number or messaging profile).') }}</div>
+                  <div class="text-muted">{{ $a->channel === 'wechat' ? __('Paste both in the WeChat Official Account console (server configuration, plaintext mode).') : __('Configure this inbound URL in the provider console.') }}</div>
                 @else
                   <span class="text-muted">{{ __('Registered automatically') }}</span>
                 @endif
               </td>
               <td class="text-end">
+                @if ($d->inboundMode() === 'poll')<form method="POST" action="{{ route('messengers.sync', $a) }}" class="d-inline">@csrf<button class="btn btn-sm btn-outline-primary">{{ __('Synchronize now') }}</button></form>@endif
                 <form method="POST" action="{{ route('messengers.reconnect', $a) }}" class="d-inline">@csrf<button class="btn btn-sm btn-outline-secondary">{{ __('Register webhook again') }}</button></form>
                 <form method="POST" action="{{ route('messengers.destroy', $a) }}" class="d-inline" onsubmit="return confirm('{{ __('Remove this account?') }}')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">{{ __('Remove') }}</button></form>
               </td>

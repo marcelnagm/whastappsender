@@ -24,6 +24,7 @@ class MissionControl
         'whatsapp' => ['WhatsApp', 'bi-whatsapp'], 'telegram' => ['Telegram', 'bi-telegram'], 'instagram' => ['Instagram', 'bi-instagram'],
         'facebook' => ['Facebook', 'bi-facebook'], 'tiktok' => ['TikTok', 'bi-tiktok'], 'email' => ['E-mail', 'bi-envelope-at'], 'webchat' => ['Website chat', 'bi-chat-dots'],
         'viber' => ['Viber', 'bi-telephone'], 'vk' => ['VK', 'bi-chat-square-text'], 'wechat' => ['WeChat', 'bi-wechat'], 'max' => ['MAX', 'bi-chat-heart'], 'rcs' => ['RCS', 'bi-phone'], 'sms' => ['SMS', 'bi-chat-text'],
+        'line' => ['LINE', 'bi-line'], 'zalo' => ['Zalo', 'bi-chat-quote'], 'allegro' => ['Allegro', 'bi-shop'], 'trendyol' => ['Trendyol', 'bi-bag'], 'avito' => ['Avito', 'bi-tags'], 'apple' => ['Apple Messages', 'bi-apple'],
     ];
 
     /**

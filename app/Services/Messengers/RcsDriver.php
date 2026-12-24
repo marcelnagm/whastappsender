@@ -18,6 +18,9 @@ class RcsDriver extends MessengerDriver
     public function prefix(): string { return 'rc'; }
     public function icon(): string { return 'bi-phone'; }
 
+    public function inboundMode(): string { return 'manual'; }
+    public function secretInUrl(): bool { return true; }
+
     public function fields(): array
     {
         return [

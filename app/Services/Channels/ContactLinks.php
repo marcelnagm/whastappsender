@@ -12,7 +12,7 @@ use Illuminate\Support\Collection;
  */
 class ContactLinks
 {
-    public const PREFIXES = ['tg' => 'telegram', 'ig' => 'instagram', 'tt' => 'tiktok', 'fb' => 'facebook', 'em' => 'email', 'wc' => 'webchat', 'vb' => 'viber', 'vk' => 'vk', 'wx' => 'wechat', 'mx' => 'max', 'rc' => 'rcs', 'sm' => 'sms'];
+    public const PREFIXES = ['tg' => 'telegram', 'ig' => 'instagram', 'tt' => 'tiktok', 'fb' => 'facebook', 'em' => 'email', 'wc' => 'webchat', 'vb' => 'viber', 'vk' => 'vk', 'wx' => 'wechat', 'mx' => 'max', 'rc' => 'rcs', 'sm' => 'sms', 'ln' => 'line', 'zl' => 'zalo', 'al' => 'allegro', 'ty' => 'trendyol', 'av' => 'avito', 'am' => 'apple'];
 
     public static function channelOf(Contact $c): string
     {

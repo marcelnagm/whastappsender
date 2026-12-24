@@ -1,4 +1,4 @@
-# Viber, VK, WeChat, MAX and RCS
+# Viber, VK, WeChat, MAX, RCS, SMS, LINE, Zalo, Allegro, Trendyol, Avito and Apple Messages
 
 Generic "messenger driver" framework in `app/Services/Messengers`: one `MessengerDriver` per provider (`connect`, `register`, `send`, `webhook`), one webhook route `GET|POST /api/webhooks/messenger/{driver}/{instance}`, one inbound service (`MessengerInbound`) and one send branch in `SendChatMessageJob` / `SendAiReplyJob`.
 
@@ -31,3 +31,22 @@ No inbound media on RCS, no groups, no campaigns, no typing indicator. MAX and I
 | `sms_telnyx` | API v2 key + sender number | secret in URL (`?s=`) | manual: messaging profile webhook |
 
 Both use contact prefix `sm:` (E.164 number) and the channel name **sms**. Twilio was picked as the most popular API and Telnyx as the cheapest per segment (own network). Segmenting and carrier fees are billed by the provider; long replies are split by the carrier. Sender registration (10DLC, alphanumeric IDs, Brazil sender rules) is the customer's responsibility with the provider.
+
+## LINE, Zalo, Allegro, Trendyol, Avito, Apple Messages for Business
+
+| Channel (`key`) | Credentials (API / MCP field names) | How messages arrive | Reply window |
+|---|---|---|---|
+| LINE (`line`) | `token` (channel access token), `channel_secret` | webhook set automatically, `X-Line-Signature` checked | none (push messages count against the account's quota) |
+| Zalo (`zalo`) | `app_id`, `app_secret`, `token` (OA refresh token), `oa_secret` | webhook pasted in the Zalo developer console, `X-ZEvent-Signature` checked | 7 days (free consultation messages: 48 h) |
+| Allegro (`allegro`) | `client_id`, `client_secret`, `token` (refresh token with `allegro:api:messaging`) | polling every 5 minutes (`messengers:poll`) | none |
+| Trendyol (`trendyol`) | `seller_id`, `token` (API key), `api_secret` | polling of customer questions; the reply answers the latest question (10-2000 characters) | the marketplace's deadline |
+| Avito (`avito`) | `client_id`, `token` (client secret) | webhook set automatically, secret in the URL | none |
+| Apple Messages (`apple`) | `base_url`, `token` (API key), `sender` (business id), through Infobip | inbound URL pasted in the Infobip portal, secret in the URL | only the customer can start |
+
+**API (Sanctum):** `POST /api/v1/channels/messenger/{key}` to connect, `GET /api/v1/channels?channel={key}`, `GET /api/v1/conversations?channel={key}`, `POST /api/v1/conversations/{chat}/messages`, `POST /api/v1/channels/{id}/sync` (Allegro, Trendyol), `POST /api/v1/channels/{id}/renew`, `DELETE /api/v1/channels/{id}`.
+
+**MCP tools:** `connect_messenger_channel`, `sync_messenger_channel`, `list_channels`, `list_conversations`, `send_conversation_message`, `renew_channel_connection`, `remove_channel_account`.
+
+**Requirements:** a queue worker and the scheduler (polling). Zalo and Allegro refresh tokens work once: the system stores the new one each time, so do not reuse the same token elsewhere; if connecting fails after the token was spent, generate a new one.
+
+**Limits:** text only (LINE also sends images), no campaigns. Tested with faked HTTP only, not against the providers: validate each with a real account. Approval by the provider may be required (Zalo Official Account, Apple through an approved provider, Allegro and Trendyol seller accounts).

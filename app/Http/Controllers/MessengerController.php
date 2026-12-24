@@ -46,6 +46,18 @@ class MessengerController extends Controller
         return back()->with('success', __('Webhook registered again.'));
     }
 
+    public function sync(Request $request, Instance $instance, \App\Services\Messengers\MessengerSync $sync)
+    {
+        $this->own($request, $instance);
+        try {
+            $new = $sync->run($instance);
+        } catch (\App\Services\Messengers\MessengerException $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return back()->with('success', __(':n new messages.', ['n' => $new]));
+    }
+
     public function destroy(Request $request, Instance $instance, ChannelAccounts $accounts)
     {
         $this->own($request, $instance);

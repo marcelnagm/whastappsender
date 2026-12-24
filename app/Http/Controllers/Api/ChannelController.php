@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
 /** Telegram / Instagram / Facebook / TikTok / e-mail accounts (WhatsApp numbers stay in InstanceController). */
 class ChannelController extends ApiController
 {
-    private const CHANNELS = ['telegram', 'instagram', 'facebook', 'tiktok', 'email', 'viber', 'vk', 'wechat', 'max', 'rcs', 'sms_twilio', 'sms_telnyx'];
+    private const CHANNELS = ['telegram', 'instagram', 'facebook', 'tiktok', 'email', 'viber', 'vk', 'wechat', 'max', 'rcs', 'sms_twilio', 'sms_telnyx', 'line', 'zalo', 'allegro', 'trendyol', 'avito', 'apple'];
 
     public function index(Request $request)
     {
@@ -46,6 +46,18 @@ class ChannelController extends ApiController
         $data = $request->validate($rules);
 
         return $this->run(fn () => $this->success($this->present($accounts->connectMessenger(Auth::user(), $channel, array_map('trim', $data))), $driver->label() . ' account connected.', 201));
+    }
+
+    /** Reads new messages now (channels without webhooks: Allegro, Trendyol). */
+    public function sync(Instance $instance, \App\Services\Messengers\MessengerSync $sync)
+    {
+        $this->authorizeOwner($instance);
+        abort_unless($instance->isMessenger(), 422, 'Only messenger accounts can be synchronized.');
+        try {
+            return $this->success(['new_messages' => $sync->run($instance)], 'Synchronized.');
+        } catch (\App\Services\Messengers\MessengerException $e) {
+            return $this->error($e->getMessage(), 422);
+        }
     }
 
     public function connectInstagram(Request $request, ChannelAccounts $accounts)
@@ -125,6 +137,6 @@ class ChannelController extends ApiController
         return [
             'id' => $i->id, 'name' => $i->name, 'channel' => $i->channelKey(),
             'status' => $i->status, 'account' => $i->isEmail() ? $i->email_address : $i->instance_name,
-        ] + ($i->isMessenger() ? ['webhook_url' => \App\Services\Messengers\Messengers::driver($i->channel)->webhookUrl($i, in_array($i->channel, ['rcs', 'sms_twilio', 'sms_telnyx'], true)), 'verify_token' => $i->channel === 'wechat' ? $i->ext_secret : null] : []);
+        ] + ($i->isMessenger() ? ['webhook_url' => \App\Services\Messengers\Messengers::driver($i->channel)->webhookUrl($i, \App\Services\Messengers\Messengers::driver($i->channel)->secretInUrl()), 'inbound' => \App\Services\Messengers\Messengers::driver($i->channel)->inboundMode(), 'verify_token' => $i->channel === 'wechat' ? $i->ext_secret : null] : []);
     }
 }

@@ -20,6 +20,9 @@ class TelnyxSmsDriver extends MessengerDriver
     public function prefix(): string { return 'sm'; }
     public function icon(): string { return 'bi-chat-text'; }
 
+    public function inboundMode(): string { return 'manual'; }
+    public function secretInUrl(): bool { return true; }
+
     public function fields(): array
     {
         return [

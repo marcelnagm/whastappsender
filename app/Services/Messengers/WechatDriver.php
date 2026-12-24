@@ -21,6 +21,8 @@ class WechatDriver extends MessengerDriver
     public function icon(): string { return 'bi-wechat'; }
     public function replyWindowHours(): ?int { return 48; }
 
+    public function inboundMode(): string { return 'manual'; }
+
     public function fields(): array
     {
         return ['app_id' => ['label' => 'AppID', 'secret' => false], 'token' => ['label' => 'AppSecret', 'secret' => true]];

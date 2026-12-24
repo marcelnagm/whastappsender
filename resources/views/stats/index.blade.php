@@ -17,6 +17,12 @@
     'wechat'    => ['WeChat', 'bi-wechat', '#07c160'],
     'max'       => ['MAX', 'bi-chat-heart', '#8a2be2'],
     'rcs'       => ['RCS', 'bi-phone', '#1a73e8'],
+    'line'      => ['LINE', 'bi-line', '#06c755'],
+    'zalo'      => ['Zalo', 'bi-chat-quote', '#0068ff'],
+    'allegro'   => ['Allegro', 'bi-shop', '#ff5a00'],
+    'trendyol'  => ['Trendyol', 'bi-bag', '#f27a1a'],
+    'avito'     => ['Avito', 'bi-tags', '#00aaff'],
+    'apple'     => ['Apple Messages', 'bi-apple', '#34c759'],
     'sms'       => ['SMS', 'bi-chat-text', '#fd7e14'],
   ];
   $fmt = function ($min) {
