@@ -77,6 +77,9 @@ class ContactPrivacy
             DB::table('orders')->where('user_id', $uid)->where('contact_id', $contact->id)->update(['customer_name' => __('Erased contact'), 'customer_phone' => 'erased', 'customer_email' => null, 'address' => null]);
             DB::table('charges')->where('user_id', $uid)->where('contact_id', $contact->id)->update(['description' => null]);
             Activity::where('user_id', $uid)->where('contact_id', $contact->id)->update(['notes' => null, 'outcome' => null]);
+            DB::table('email_recipients')->where('contact_id', $contact->id)->update(['email' => 'erased', 'error' => null]);
+            DB::table('crm_suggestions')->where('user_id', $uid)->where('contact_id', $contact->id)->delete();
+            DB::table('ad_leads')->where('user_id', $uid)->where('contact_id', $contact->id)->update(['click_id' => null]);
 
             Contact::whereKey($contact->id)->toBase()->update([
                 'name' => __('Erased contact') . ' #' . $contact->id, 'contact' => 'erased-' . $contact->id, 'email' => null, 'lid' => null,

@@ -81,7 +81,14 @@ class EmailClient
             ->subject($subject)
             ->text($this->withSignature($text));
 
+        if (!empty($o['html'])) {
+            $mail->html($o['html']);
+        }
+
         $h = $mail->getHeaders();
+        foreach ((array) ($o['headers'] ?? []) as $name => $value) {
+            $h->addTextHeader($name, $value);
+        }
         $h->addIdHeader('Message-ID', $id);
         if (!empty($o['in_reply_to'])) {
             $h->addIdHeader('In-Reply-To', $o['in_reply_to']);

@@ -12,6 +12,7 @@ class VerifyCsrfToken extends Middleware
      * @var array<int, string>
      */
     protected $except = [
+        'e/u/*', // one-click unsubscribe from mail clients
         'billing/return/*', // payment providers send the customer back with a POST
     ];
 }

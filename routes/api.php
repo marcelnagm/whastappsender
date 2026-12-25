@@ -32,6 +32,8 @@ use Illuminate\Support\Facades\Route;
 Route::post('/webhook/whatsapp', [WebhookController::class, 'receive']);
 Route::get('/webhooks/facebook', [\App\Http\Controllers\FacebookWebhookController::class, 'verify'])->name('webhooks.facebook.verify');
 Route::post('/webhooks/facebook', [\App\Http\Controllers\FacebookWebhookController::class, 'receive'])->name('webhooks.facebook');
+Route::match(['get', 'post'], '/webhooks/ads/meta/{key}', [\App\Http\Controllers\AdsWebhookController::class, 'meta'])->middleware('throttle:payment-webhooks')->name('webhooks.ads.meta');
+Route::post('/webhooks/ads/google/{key}', [\App\Http\Controllers\AdsWebhookController::class, 'google'])->middleware('throttle:payment-webhooks')->name('webhooks.ads.google');
 Route::post('/webhooks/tiktok', [\App\Http\Controllers\TikTokWebhookController::class, 'receive'])->name('webhooks.tiktok');
 Route::get('/webhooks/instagram', [\App\Http\Controllers\InstagramWebhookController::class, 'verify'])->name('webhooks.instagram.verify');
 Route::post('/webhooks/instagram', [\App\Http\Controllers\InstagramWebhookController::class, 'receive'])->name('webhooks.instagram');
@@ -421,6 +423,19 @@ Route::prefix('v1')->group(function () {
         Route::post('/copilot/calls', [\App\Http\Controllers\Api\GrowthController::class, 'summarizeCall'])->middleware('throttle:20,1');
         Route::get('/copilot/calls', [\App\Http\Controllers\Api\GrowthController::class, 'calls']);
         Route::get('/copilot/outcomes', [\App\Http\Controllers\Api\GrowthController::class, 'outcomes']);
+
+        // E-mail marketing and ad-platform leads
+        $mk = \App\Http\Controllers\Api\MarketingController::class;
+        Route::get('/email-campaigns', [$mk, 'campaigns']);
+        Route::post('/email-campaigns', [$mk, 'createCampaign']);
+        Route::get('/email-campaigns/{campaign}', [$mk, 'showCampaign'])->whereNumber('campaign');
+        Route::post('/email-campaigns/{campaign}/send', [$mk, 'sendCampaign'])->whereNumber('campaign')->middleware('throttle:10,1');
+        Route::post('/email-campaigns/{campaign}/cancel', [$mk, 'cancelCampaign'])->whereNumber('campaign');
+        Route::get('/ads', [$mk, 'ads']);
+        Route::put('/ads', [$mk, 'updateAds']);
+        Route::get('/ads/leads', [$mk, 'leads']);
+        Route::post('/ads/conversions/send', [$mk, 'sendConversions'])->middleware('throttle:6,1');
+        Route::get('/ads/conversions/google', [$mk, 'googleConversions']);
 
         // CRM suggestions, knowledge base and public help center
         $hc = \App\Http\Controllers\Api\HelpController::class;

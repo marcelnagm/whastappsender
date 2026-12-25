@@ -37,6 +37,8 @@
         ['bi-megaphone', __('Marketing'), [
             ['campaigns.view', url('/campaigns'), 'bi-megaphone', __('Campaign'), 'campaigns*'],
             ['campaigns.view', route('campaign-items.index'), 'bi-list-check', __('Items'), 'campaign-items*'],
+            ['campaigns.view', route('email-campaigns.index'), 'bi-envelope-paper', __('E-mail marketing'), 'email-campaigns*'],
+            ['automations', route('ads.index'), 'bi-badge-ad', __('Ad leads'), 'ads*'],
             ['campaigns.approve', route('approvals.index'), 'bi-check2-square', __('Approvals'), 'approvals*'],
             ['automations', route('sequences.index'), 'bi-arrow-repeat', __('Follow-up sequences'), 'sequences*'],
         ]],

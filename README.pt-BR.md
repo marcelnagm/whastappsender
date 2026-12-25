@@ -225,3 +225,5 @@ Conecte em *Canais > LINE, Zalo, Viber e outros*. LINE, Zalo, Avito e Apple Mess
 Allegro e Zalo também podem ser conectados por **botão de login** (API `.../connect-url`, MCP `get_messenger_connect_url`).
 
 > **Sugestões de CRM, central de ajuda e artigos de chamados** (README.md §77): a IA lê a conversa e propõe nome, e-mail, campos, valor, data de fechamento e próxima tarefa, e nada muda sem você aplicar. A central pública em `/help/seu-endereco` mostra só artigos ativos e marcados como públicos. Um chamado resolvido vira rascunho de artigo, sem ler comentários internos. Tudo disponível por API e MCP. Rode `php artisan migrate`.
+
+> **E-mail marketing e leads de anúncios** (README.md §78 e §79): campanhas pelo seu próprio e-mail, só para quem deu consentimento, com descadastro, abertura e clique. Leads de formulários do Meta e do Google Ads viram contatos e negócios; vendas voltam ao Meta (Conversions API) e saem em CSV para o Google Ads. Tudo por API e MCP. Rode `php artisan migrate` e mantenha o agendador ativo.

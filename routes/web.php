@@ -59,6 +59,15 @@ Route::get('/f/{key}.js', [\App\Http\Controllers\PublicFormController::class, 's
 
 Route::get('/w/{key}.js', [\App\Http\Controllers\PublicWebchatController::class, 'script'])->where('key', '[a-z0-9-]+')->name('webchat.script');
 
+// Links of marketing e-mails (open pixel, click, unsubscribe)
+Route::prefix('e')->name('email.track.')->middleware('throttle:300,1')->group(function () {
+    $t = \App\Http\Controllers\EmailTrackingController::class;
+    Route::get('/o/{token}', [$t, 'open'])->name('open');
+    Route::get('/c/{token}/{link}', [$t, 'click'])->whereNumber('link')->name('click');
+    Route::get('/u/{token}', [$t, 'confirm'])->name('unsubscribe');
+    Route::post('/u/{token}', [$t, 'unsubscribe']);
+});
+
 // Public help center (only active articles marked public)
 Route::prefix('help')->name('help.')->middleware('throttle:120,1')->group(function () {
     Route::get('/{slug}', [\App\Http\Controllers\PublicHelpController::class, 'index'])->where('slug', '[a-z0-9-]+')->name('index');
@@ -362,6 +371,16 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         Route::get('/calendar/callback/{provider}', [$c, 'calendarCallback'])->where('provider', 'google|microsoft')->name('cal.callback');
         Route::post('/do/{op}', [$c, 'act'])->where('op', '[a-z.]+')->name('act');
     });
+
+    // E-mail marketing and ad-platform leads
+    $mk = \App\Http\Controllers\MarketingPageController::class;
+    Route::get('email-campaigns', [$mk, 'emails'])->name('email-campaigns.index');
+    Route::post('email-campaigns', [$mk, 'createEmail'])->name('email-campaigns.store');
+    Route::post('email-campaigns/{campaign}/send', [$mk, 'sendEmail'])->whereNumber('campaign')->middleware('throttle:10,1')->name('email-campaigns.send');
+    Route::post('email-campaigns/{campaign}/cancel', [$mk, 'cancelEmail'])->whereNumber('campaign')->name('email-campaigns.cancel');
+    Route::get('ads', [$mk, 'ads'])->name('ads.index');
+    Route::put('ads', [$mk, 'updateAds'])->name('ads.update');
+    Route::get('ads/google-conversions.csv', [$mk, 'googleCsv'])->name('ads.google-csv');
 
     // CRM updates proposed by the AI from a conversation
     Route::prefix('crm-suggestions')->name('crm-suggestions.')->group(function () {

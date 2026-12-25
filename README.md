@@ -2928,3 +2928,28 @@ Allegro and Zalo can also be connected with a **sign-in button** (API `.../conne
 | `POST /salesops/tickets/{id}/article` | `draft_article_from_ticket` |
 
 Run `php artisan migrate` after updating.
+
+### 78. E-mail marketing
+*Campaigns → E-mail marketing*: write a campaign, pick a segment and send through your own connected mailbox. Only contacts with **recorded consent** receive it; consent is checked again at send time. Each message has an unsubscribe link and one-click header (unsubscribing opts the person out on every channel), an open pixel and click tracking. Sending is paced by the scheduler (`email-campaigns:send`, 30 per minute). Open counts are approximate, since many mail clients block or preload images. Respect your mail provider's daily limits.
+
+| REST (`/api/v1`) | MCP tool |
+|---|---|
+| `GET /email-campaigns`, `GET /email-campaigns/{id}` | `list_email_campaigns`, `get_email_campaign` |
+| `POST /email-campaigns` `{name, subject, body, segment_id?, lifecycle_stage?, instance_id?}` | `create_email_campaign` |
+| `POST /email-campaigns/{id}/send`, `/cancel` | `send_email_campaign`, `cancel_email_campaign` |
+
+### 79. Ad leads (Meta and Google Ads) and conversions back
+*Campaigns → Ad leads* shows one webhook address per account for each platform. Leads become contacts and deals (with *open a deal from forms* on). Test leads are listed only. Marketing consent is recorded only if you declare that your forms ask for it, and never undoes an opt-out.
+
+- **Meta:** in your Meta app, subscribe the Page to `leadgen` with the webhook URL and verify token; save the App Secret and a Page Access Token with `leads_retrieval`.
+- **Google Ads:** in the lead form extension, paste the webhook URL and key.
+- **Conversions:** won Meta leads are sent to the Conversions API (Pixel/Dataset ID and token; hashed e-mail and phone; within 7 days of the sale). For Google Ads, download the CSV and import it under Conversions → Uploads (create an import conversion action with the same name, `CRM sale` by default).
+
+| REST (`/api/v1`) | MCP tool |
+|---|---|
+| `GET, PUT /ads` | `get_ads_settings`, `update_ads_settings` |
+| `GET /ads/leads` | `list_ad_leads` |
+| `POST /ads/conversions/send` | `send_ad_conversions` |
+| `GET /ads/conversions/google?conversion_name=` | `export_google_conversions` |
+
+Run `php artisan migrate` and keep the scheduler and queue running.

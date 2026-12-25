@@ -21,7 +21,11 @@ class LeadDeals
     {
         return Deal::where('user_id', $chat->user_id)->where('status', 'open')
             ->where(function ($q) use ($chat) {
-                $q->where('chat_id', $chat->id);
+                // a lead without a conversation must not match every other deal that has none (chat_id null)
+                $q->whereRaw('1 = 0');
+                if ($chat->id) {
+                    $q->orWhere('chat_id', $chat->id);
+                }
                 if ($chat->contact_id) {
                     $q->orWhere('contact_id', $chat->contact_id);
                 }
