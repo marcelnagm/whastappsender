@@ -1,5 +1,7 @@
 # 🚀 SAMA Envios - Enterprise AI & WhatsApp Automation Platform
 
+> 🤖 **New: run your CRM from your AI agent.** The [SAMA CRM Operator skill](https://www.agensi.io/skills/sama-crm-operator) (US$ 20, one-time) lets Claude Code, Cursor or Codex CLI summarise urgent chats and cold leads, draft replies for your approval and report on your sales funnel. It requires your own SAMA Envios installation with API access.
+
 🌍 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md)
 
 ![PHP Version](https://img.shields.io/badge/php-%5E8.2-777bb4?style=for-the-badge&logo=php&logoColor=white)
