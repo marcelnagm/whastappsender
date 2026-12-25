@@ -252,6 +252,7 @@ trait CreatesTestSchema
             '2026_12_19_130000_add_voice_summary.php',
             '2026_11_13_100000_add_webchat_and_saved_views.php',
             '2026_11_05_160000_add_message_sender_and_team_goals.php',
+            '2026_12_25_100000_add_crm_suggestions_and_help_center.php',
         ] as $file) {
             (require database_path('migrations/' . $file))->up();
         }

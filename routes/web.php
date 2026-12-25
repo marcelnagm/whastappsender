@@ -59,6 +59,12 @@ Route::get('/f/{key}.js', [\App\Http\Controllers\PublicFormController::class, 's
 
 Route::get('/w/{key}.js', [\App\Http\Controllers\PublicWebchatController::class, 'script'])->where('key', '[a-z0-9-]+')->name('webchat.script');
 
+// Public help center (only active articles marked public)
+Route::prefix('help')->name('help.')->middleware('throttle:120,1')->group(function () {
+    Route::get('/{slug}', [\App\Http\Controllers\PublicHelpController::class, 'index'])->where('slug', '[a-z0-9-]+')->name('index');
+    Route::get('/{slug}/{article}', [\App\Http\Controllers\PublicHelpController::class, 'show'])->where('slug', '[a-z0-9-]+')->whereNumber('article')->name('show');
+});
+
 // Public proposal (quote) page: the token is the access; answers are throttled
 Route::prefix('p')->name('proposals.public.')->group(function () {
     $pp = \App\Http\Controllers\PublicProposalController::class;
@@ -357,6 +363,14 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         Route::post('/do/{op}', [$c, 'act'])->where('op', '[a-z.]+')->name('act');
     });
 
+    // CRM updates proposed by the AI from a conversation
+    Route::prefix('crm-suggestions')->name('crm-suggestions.')->group(function () {
+        $cs = \App\Http\Controllers\CrmSuggestionsController::class;
+        Route::get('/', [$cs, 'index'])->name('index');
+        Route::post('/', [$cs, 'store'])->middleware('throttle:20,1')->name('store');
+        Route::post('/{suggestion}', [$cs, 'decide'])->whereNumber('suggestion')->name('decide');
+    });
+
     // Proposals (quotes) built from the items of a deal
     Route::prefix('proposals')->name('proposals.')->group(function () {
         $pr = \App\Http\Controllers\ProposalsController::class;
@@ -374,6 +388,7 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         $kb = \App\Http\Controllers\KbController::class;
         Route::get('/', [$kb, 'index'])->name('index');
         Route::get('/search', [$kb, 'search'])->name('search');
+        Route::put('/help-center', [$kb, 'helpCenter'])->name('help-center');
         Route::post('/', [$kb, 'store'])->name('store');
         Route::put('/{article}', [$kb, 'update'])->whereNumber('article')->name('update');
         Route::post('/{article}/used', [$kb, 'used'])->whereNumber('article')->name('used');

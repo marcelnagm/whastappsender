@@ -46,6 +46,9 @@
               <select name="status" class="form-select form-select-sm">@foreach (['open' => __('Open'), 'pending' => __('Pending'), 'solved' => __('Solved'), 'closed' => __('Closed')] as $v => $l)<option value="{{ $v }}" @selected($t['status'] === $v)>{{ $l }}</option>@endforeach</select>
               <button class="btn btn-sm btn-outline-primary">{{ __('Save') }}</button>
             </form>
+            @if (in_array($t['status'], ['solved', 'closed'], true))
+              <form method="POST" action="{{ $f('ticket.article') }}" class="mt-1">@csrf<input type="hidden" name="ticket" value="{{ $t['id'] }}"><button class="btn btn-sm btn-link p-0">{{ __('Draft help article') }}</button></form>
+            @endif
           </td>
           <td class="small text-muted">{{ $t['due_at'] ? \Illuminate\Support\Carbon::parse($t['due_at'])->format('d/m H:i') : '' }}</td>
           <td>

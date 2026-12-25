@@ -2911,3 +2911,20 @@ Connect them at *Channels > LINE, Zalo, Viber and more*. Conversations share the
 **API:** `POST /api/v1/channels/messenger/{line|zalo|allegro|trendyol|avito|apple}`, `POST /api/v1/channels/{id}/sync`. **MCP:** `connect_messenger_channel`, `sync_messenger_channel`. Credentials, limits and setup: [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md).
 
 Allegro and Zalo can also be connected with a **sign-in button** (API `.../connect-url`, MCP `get_messenger_connect_url`).
+
+### 77. CRM suggestions, public help center and articles from tickets
+- **CRM suggestions** (*AI & automation → CRM suggestions*): the AI reads a conversation and proposes the contact name, e-mail, your custom fields, the open deal's value and close date and the next task. Nothing changes until you tick and apply. E-mail addresses are read on your server and are not sent to the AI provider. Needs an AI agent with its key. Permission: manage contacts; fields hidden from a role stay hidden.
+- **Public help center** (*Knowledge base*): choose an address, turn it *Online* and mark articles **Public**. Only active and public articles appear at `/help/your-address`, with search.
+- **Article from a ticket** (*Sales operations → Tickets*): on a solved ticket, *Draft help article* writes an inactive, private article for you to review. Internal comments are never read.
+
+| REST (`/api/v1`) | MCP tool |
+|---|---|
+| `POST /crm-suggestions` `{chat_id}` | `suggest_crm_updates` |
+| `GET /crm-suggestions?status=` | `list_crm_suggestions` |
+| `POST /crm-suggestions/{id}/apply` `{fields?}` | `apply_crm_suggestion` |
+| `POST /crm-suggestions/{id}/reject` | `reject_crm_suggestion` |
+| `GET, POST /kb/articles`, `PUT, DELETE /kb/articles/{id}` | `list_kb_articles`, `create_kb_article`, `update_kb_article`, `delete_kb_article` |
+| `GET, PUT /help-center` | `get_help_center`, `update_help_center` |
+| `POST /salesops/tickets/{id}/article` | `draft_article_from_ticket` |
+
+Run `php artisan migrate` after updating.

@@ -49,6 +49,7 @@
             ['automations', route('flows.index'), 'bi-bezier2', __('Chatbot flows'), 'flows*'],
             ['automations', route('typebot.index'), 'bi-signpost-split', 'Typebot', 'typebot*'],
             ['automations', route('copilot.index'), 'bi-stars', __('Sales copilot'), 'copilot*'],
+            ['contacts.manage', route('crm-suggestions.index'), 'bi-magic', __('CRM suggestions'), 'crm-suggestions*'],
             ['automations', route('kb.index'), 'bi-book', __('Knowledge base'), 'kb*'],
             ['chat', route('replies.index'), 'bi-lightning-charge', __('Quick replies'), 'replies*'],
         ]],

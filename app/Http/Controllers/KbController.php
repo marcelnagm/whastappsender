@@ -14,7 +14,17 @@ class KbController extends Controller
         $q = trim((string) $request->query('q', ''));
         $articles = KbArticle::where('user_id', $request->user()->id)->when($q !== '', fn ($w) => $this->match($w, $q))->orderBy('title')->paginate(30)->withQueryString();
 
-        return view('kb.index', compact('articles', 'q'));
+        $helpCenters = app(\App\Services\Help\HelpCenters::class);
+        $help = $helpCenters->present($helpCenters->for(\App\Models\User::findOrFail($request->user()->id)));
+
+        return view('kb.index', compact('articles', 'q', 'help'));
+    }
+
+    public function helpCenter(Request $request, \App\Services\Help\HelpCenters $help)
+    {
+        $help->update(\App\Models\User::findOrFail($request->user()->id), $request->only(['slug', 'title', 'intro']) + ['enabled' => $request->boolean('enabled')]);
+
+        return back()->with('success', __('Help center saved.'));
     }
 
     /** JSON for the chat: the best active matches (all words must appear somewhere). */
@@ -59,7 +69,7 @@ class KbController extends Controller
     {
         $d = $request->validate(['title' => 'required|string|max:160', 'body' => 'required|string|max:4000', 'keywords' => 'nullable|string|max:255']);
 
-        return $d + ['active' => $request->boolean('active')];
+        return $d + ['active' => $request->boolean('active'), 'public' => $request->boolean('public')];
     }
 
     private function match($query, string $q)

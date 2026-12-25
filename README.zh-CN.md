@@ -214,3 +214,5 @@ php artisan demo:seed --fresh   # 清空所有数据，重新迁移并创建示�
 在渠道菜单中连接。LINE、Zalo、Avito 和 Apple Messages（通过 Infobip）使用 Webhook；Allegro 消息和 Trendyol 客户提问每 5 分钟读取一次。**API：**`POST /api/v1/channels/messenger/{渠道}`、`POST /api/v1/channels/{id}/sync`。**MCP：**`connect_messenger_channel`、`sync_messenger_channel`。详见 [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md)。
 
 Allegro 和 Zalo 也可以通过**登录按钮**连接（API `.../connect-url`，MCP `get_messenger_connect_url`）。
+
+> **CRM 更新建议、公开帮助中心与工单转文章**（README.md 第 77 节）：AI 阅读对话，建议姓名、邮箱、自定义字段、金额、预计成交日期和下一步任务，经您确认后才会修改。公开帮助中心 `/help/您的地址` 只显示启用且公开的文章。已解决的工单可生成文章草稿（不读取内部备注）。均支持 API 和 MCP。请运行 `php artisan migrate`。

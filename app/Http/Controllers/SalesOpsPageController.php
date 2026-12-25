@@ -59,6 +59,7 @@ class SalesOpsPageController extends Controller
         'ticket.create' => ['deals', S::class, 'createTicket', []],
         'ticket.update' => ['deals', S::class, 'updateTicket', ['ticket']],
         'ticket.comment' => ['deals', S::class, 'commentTicket', ['ticket']],
+        'ticket.article' => ['automations', \App\Http\Controllers\Api\HelpController::class, 'draftFromTicket', ['ticket']],
         'pricelist.create' => ['automations', S::class, 'createPriceList', []],
         'pricelist.item' => ['automations', S::class, 'setPriceItem', ['list']],
         'pricelist.delete' => ['automations', S::class, 'deletePriceList', ['list']],

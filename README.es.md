@@ -223,3 +223,5 @@ Ventas > Landing pages: página alojada en `/lp/<dirección>` con título, subt�
 Se conectan en el menú de canales. LINE, Zalo, Avito y Apple Messages (vía Infobip) usan webhook; Allegro y las preguntas de Trendyol se leen cada 5 minutos. **API:** `POST /api/v1/channels/messenger/{canal}` y `POST /api/v1/channels/{id}/sync`. **MCP:** `connect_messenger_channel`, `sync_messenger_channel`. Detalles en [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md).
 
 Allegro y Zalo también se conectan con un **botón de inicio de sesión** (API `.../connect-url`, MCP `get_messenger_connect_url`).
+
+> **Sugerencias de CRM, centro de ayuda y artículos desde tickets** (README.md §77): la IA lee la conversación y propone nombre, correo, campos, valor, fecha de cierre y próxima tarea; nada cambia sin su aprobación. El centro público en `/help/su-direccion` muestra solo artículos activos y públicos. Un ticket resuelto se convierte en borrador, sin leer comentarios internos. Disponible por API y MCP. Ejecute `php artisan migrate`.

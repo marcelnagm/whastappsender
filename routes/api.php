@@ -422,6 +422,20 @@ Route::prefix('v1')->group(function () {
         Route::get('/copilot/calls', [\App\Http\Controllers\Api\GrowthController::class, 'calls']);
         Route::get('/copilot/outcomes', [\App\Http\Controllers\Api\GrowthController::class, 'outcomes']);
 
+        // CRM suggestions, knowledge base and public help center
+        $hc = \App\Http\Controllers\Api\HelpController::class;
+        Route::get('/crm-suggestions', [$hc, 'suggestions']);
+        Route::post('/crm-suggestions', [$hc, 'suggest'])->middleware('throttle:20,1');
+        Route::post('/crm-suggestions/{suggestion}/apply', [$hc, 'apply'])->whereNumber('suggestion');
+        Route::post('/crm-suggestions/{suggestion}/reject', [$hc, 'reject'])->whereNumber('suggestion');
+        Route::get('/kb/articles', [$hc, 'articles']);
+        Route::post('/kb/articles', [$hc, 'createArticle']);
+        Route::put('/kb/articles/{article}', [$hc, 'updateArticle'])->whereNumber('article');
+        Route::delete('/kb/articles/{article}', [$hc, 'deleteArticle'])->whereNumber('article');
+        Route::get('/help-center', [$hc, 'helpCenter']);
+        Route::put('/help-center', [$hc, 'updateHelpCenter']);
+        Route::post('/salesops/tickets/{ticket}/article', [$hc, 'draftFromTicket'])->whereNumber('ticket')->middleware('throttle:20,1');
+
         // Omnichannel inbox
         Route::middleware('plan.feature:chat')->group(function () {
             Route::get('/conversations', [ConversationController::class, 'index']);

@@ -223,3 +223,5 @@ Vendas > Landing pages: página hospedada em `/lp/<endereço>` com título, subt
 Conecte em *Canais > LINE, Zalo, Viber e outros*. LINE, Zalo, Avito e Apple Messages (via Infobip) usam webhook; Allegro e as perguntas de clientes da Trendyol são lidas a cada 5 minutos. **API:** `POST /api/v1/channels/messenger/{canal}` e `POST /api/v1/channels/{id}/sync`. **MCP:** `connect_messenger_channel`, `sync_messenger_channel`. Credenciais e limites em [docs/MESSENGER-CHANNELS.md](docs/MESSENGER-CHANNELS.md).
 
 Allegro e Zalo também podem ser conectados por **botão de login** (API `.../connect-url`, MCP `get_messenger_connect_url`).
+
+> **Sugestões de CRM, central de ajuda e artigos de chamados** (README.md §77): a IA lê a conversa e propõe nome, e-mail, campos, valor, data de fechamento e próxima tarefa, e nada muda sem você aplicar. A central pública em `/help/seu-endereco` mostra só artigos ativos e marcados como públicos. Um chamado resolvido vira rascunho de artigo, sem ler comentários internos. Tudo disponível por API e MCP. Rode `php artisan migrate`.

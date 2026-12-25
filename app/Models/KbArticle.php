@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 /** An answer the team reuses: longer than a quick reply, found by words in the title, text or keywords. */
 class KbArticle extends Model
 {
-    protected $fillable = ['user_id', 'title', 'body', 'keywords', 'active', 'uses', 'created_by'];
+    protected $fillable = ['user_id', 'title', 'body', 'keywords', 'active', 'uses', 'created_by', 'public', 'ticket_id'];
 
-    protected $casts = ['active' => 'boolean'];
+    protected $casts = ['active' => 'boolean', 'public' => 'boolean'];
 
     protected static function booted(): void
     {
