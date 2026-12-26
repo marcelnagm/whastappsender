@@ -61,6 +61,9 @@ class Kernel extends ConsoleKernel
         $schedule->command('calendar:sync')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
         $schedule->command('email-campaigns:send')->everyMinute()->withoutOverlapping()->onOneServer();
         $schedule->command('ads:conversions')->everyTenMinutes()->withoutOverlapping()->onOneServer();
+        $schedule->command('social:publish')->everyMinute()->withoutOverlapping()->onOneServer();
+        $schedule->command('ai-visibility:run')->everyFiveMinutes()->withoutOverlapping()->onOneServer();
+        $schedule->command('web:prune')->daily()->onOneServer();
         $schedule->command('erp:sync')->hourly()->withoutOverlapping()->onOneServer();
         $schedule->command('leads:reassign-stale')->hourly()->withoutOverlapping()->onOneServer();
         // daily summary to the owner and proactive alerts

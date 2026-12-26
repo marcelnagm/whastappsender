@@ -25,6 +25,13 @@
     <textarea name="notes" rows="2" class="form-control mb-2" maxlength="5000" placeholder="{{ __('Notes') }}">{{ $co->notes }}</textarea>
     <div class="d-flex gap-2"><button class="btn btn-primary btn-sm">{{ __('Save') }}</button></div>
   </form>
+  @teamcan('contacts.manage')
+  <form method="POST" action="{{ route('companies.enrich', $co->id) }}" class="d-flex gap-2 mb-2">@csrf
+    <input name="cnpj" class="form-control form-control-sm" style="max-width:220px" value="{{ $co->tax_id }}" placeholder="CNPJ">
+    <button class="btn btn-sm btn-outline-primary">{{ __('Complete company data') }}</button>
+  </form>
+  @if ($co->city || $co->address)<p class="small text-muted">{{ $co->address }} {{ $co->city }}</p>@endif
+  @endteamcan
   <form method="POST" action="{{ route('companies.destroy', $co->id) }}" onsubmit="return confirm('{{ __('Remove this company? Contacts stay.') }}')" class="mb-3">@csrf @method('DELETE')<button class="btn btn-outline-danger btn-sm">{{ __('Remove') }}</button></form>
   @endteamcan
 

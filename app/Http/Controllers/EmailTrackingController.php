@@ -27,7 +27,9 @@ class EmailTrackingController extends Controller
         $r->opened_at ??= now();
         $r->save();
 
-        return redirect()->away($url);
+        $userId = (int) EmailCampaign::whereKey($r->campaign_id)->value('user_id');
+
+        return redirect()->away(app(\App\Services\Web\WebTracking::class)->decorate($userId, (int) $r->contact_id, $url));
     }
 
     /** GET only asks: mail scanners open every link. */

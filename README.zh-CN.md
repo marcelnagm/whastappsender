@@ -218,3 +218,6 @@ Allegro 和 Zalo 也可以通过**登录按钮**连接（API `.../connect-url`�
 > **CRM 更新建议、公开帮助中心与工单转文章**（README.md 第 77 节）：AI 阅读对话，建议姓名、邮箱、自定义字段、金额、预计成交日期和下一步任务，经您确认后才会修改。公开帮助中心 `/help/您的地址` 只显示启用且公开的文章。已解决的工单可生成文章草稿（不读取内部备注）。均支持 API 和 MCP。请运行 `php artisan migrate`。
 
 > **邮件营销与广告线索**（README.md 第 78、79 节）：通过您自己的邮箱群发，仅发给已同意的联系人，支持退订、打开与点击统计。Meta 与 Google Ads 表单线索自动生成联系人和商机；成交数据回传给 Meta（Conversions API），并可导出 CSV 导入 Google Ads。均支持 API 和 MCP。请运行 `php artisan migrate` 并保持计划任务运行。
+
+## 访客、社交媒体、公司信息与 AI（§80–§83）
+网站访问跟踪（不保存 IP）、Facebook 和 Instagram 定时发布、通过 CNPJ 或官网补全公司信息，以及监测 AI 是否提及您的品牌。以上功能均可通过 API 和 MCP 使用。

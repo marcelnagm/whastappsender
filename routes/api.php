@@ -424,6 +424,20 @@ Route::prefix('v1')->group(function () {
         Route::get('/copilot/calls', [\App\Http\Controllers\Api\GrowthController::class, 'calls']);
         Route::get('/copilot/outcomes', [\App\Http\Controllers\Api\GrowthController::class, 'outcomes']);
 
+        // Website visitors, social posts, enrichment and AI visibility
+        $gt = \App\Http\Controllers\Api\GrowthToolsController::class;
+        Route::get('/web-tracking', [$gt, 'tracker']);
+        Route::put('/web-tracking', [$gt, 'updateTracker']);
+        Route::get('/web-visitors', [$gt, 'visitors']);
+        Route::get('/web-visitors/{visitor}', [$gt, 'visitor'])->whereNumber('visitor');
+        Route::get('/social-posts', [$gt, 'posts']);
+        Route::post('/social-posts', [$gt, 'schedulePost']);
+        Route::post('/social-posts/{post}/cancel', [$gt, 'cancelPost'])->whereNumber('post');
+        Route::post('/companies/{company}/enrich', [$gt, 'enrich'])->whereNumber('company')->middleware('throttle:20,1');
+        Route::get('/ai-visibility', [$gt, 'visibility']);
+        Route::put('/ai-visibility', [$gt, 'updateVisibility']);
+        Route::post('/ai-visibility/run', [$gt, 'runVisibility'])->middleware('throttle:6,1');
+
         // E-mail marketing and ad-platform leads
         $mk = \App\Http\Controllers\Api\MarketingController::class;
         Route::get('/email-campaigns', [$mk, 'campaigns']);

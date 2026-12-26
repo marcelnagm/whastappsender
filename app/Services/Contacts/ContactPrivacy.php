@@ -78,6 +78,9 @@ class ContactPrivacy
             DB::table('charges')->where('user_id', $uid)->where('contact_id', $contact->id)->update(['description' => null]);
             Activity::where('user_id', $uid)->where('contact_id', $contact->id)->update(['notes' => null, 'outcome' => null]);
             DB::table('email_recipients')->where('contact_id', $contact->id)->update(['email' => 'erased', 'error' => null]);
+            $visitors = DB::table('web_visitors')->where('user_id', $uid)->where('contact_id', $contact->id)->pluck('id');
+            DB::table('web_views')->whereIn('visitor_id', $visitors)->delete();
+            DB::table('web_visitors')->whereIn('id', $visitors)->delete();
             DB::table('crm_suggestions')->where('user_id', $uid)->where('contact_id', $contact->id)->delete();
             DB::table('ad_leads')->where('user_id', $uid)->where('contact_id', $contact->id)->update(['click_id' => null]);
 

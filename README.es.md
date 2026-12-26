@@ -227,3 +227,6 @@ Allegro y Zalo también se conectan con un **botón de inicio de sesión** (API 
 > **Sugerencias de CRM, centro de ayuda y artículos desde tickets** (README.md §77): la IA lee la conversación y propone nombre, correo, campos, valor, fecha de cierre y próxima tarea; nada cambia sin su aprobación. El centro público en `/help/su-direccion` muestra solo artículos activos y públicos. Un ticket resuelto se convierte en borrador, sin leer comentarios internos. Disponible por API y MCP. Ejecute `php artisan migrate`.
 
 > **E-mail marketing y leads de anuncios** (README.md §78 y §79): campañas desde su propio correo, solo para quien dio consentimiento, con baja, aperturas y clics. Los leads de formularios de Meta y Google Ads se vuelven contactos y negocios; las ventas regresan a Meta (Conversions API) y se exportan en CSV para Google Ads. Disponible por API y MCP. Ejecute `php artisan migrate` y mantenga el programador activo.
+
+## Visitantes, redes sociales, empresas e IA (§80–§83)
+Seguimiento de visitas a su sitio (sin guardar IP), publicación programada en Facebook e Instagram, datos de empresa por CNPJ o sitio web y control de cuándo la IA menciona su marca. Todo también por API y MCP.

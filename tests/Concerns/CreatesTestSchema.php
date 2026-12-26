@@ -254,6 +254,7 @@ trait CreatesTestSchema
             '2026_11_05_160000_add_message_sender_and_team_goals.php',
             '2026_12_25_100000_add_crm_suggestions_and_help_center.php',
             '2026_12_26_100000_add_email_marketing_and_ads.php',
+            '2026_12_27_100000_add_web_tracking_social_enrichment_ai_visibility.php',
         ] as $file) {
             (require database_path('migrations/' . $file))->up();
         }

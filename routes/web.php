@@ -68,6 +68,10 @@ Route::prefix('e')->name('email.track.')->middleware('throttle:300,1')->group(fu
     Route::post('/u/{token}', [$t, 'unsubscribe']);
 });
 
+// Website tracker (public script and collection)
+Route::get('/t/{key}.js', [\App\Http\Controllers\WebTrackingController::class, 'script'])->middleware('throttle:600,1')->name('track.script');
+Route::post('/t/{key}', [\App\Http\Controllers\WebTrackingController::class, 'collect'])->middleware('throttle:120,1')->name('track.collect');
+
 // Public help center (only active articles marked public)
 Route::prefix('help')->name('help.')->middleware('throttle:120,1')->group(function () {
     Route::get('/{slug}', [\App\Http\Controllers\PublicHelpController::class, 'index'])->where('slug', '[a-z0-9-]+')->name('index');
@@ -372,6 +376,17 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         Route::post('/do/{op}', [$c, 'act'])->where('op', '[a-z.]+')->name('act');
     });
 
+    // Website visitors, social posts and AI visibility
+    $gt = \App\Http\Controllers\GrowthToolsPageController::class;
+    Route::get('visitors', [$gt, 'visitors'])->name('visitors.index');
+    Route::put('visitors', [$gt, 'updateTracker'])->name('visitors.update');
+    Route::get('social', [$gt, 'social'])->name('social.index');
+    Route::post('social', [$gt, 'schedulePost'])->name('social.store');
+    Route::post('social/{post}/cancel', [$gt, 'cancelPost'])->whereNumber('post')->name('social.cancel');
+    Route::get('ai-visibility', [$gt, 'visibility'])->name('ai-visibility.index');
+    Route::put('ai-visibility', [$gt, 'updateVisibility'])->name('ai-visibility.update');
+    Route::post('ai-visibility/run', [$gt, 'runVisibility'])->middleware('throttle:6,1')->name('ai-visibility.run');
+
     // E-mail marketing and ad-platform leads
     $mk = \App\Http\Controllers\MarketingPageController::class;
     Route::get('email-campaigns', [$mk, 'emails'])->name('email-campaigns.index');
@@ -464,6 +479,7 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
         Route::get('/{company}', [$co, 'show'])->whereNumber('company')->name('show');
         Route::put('/{company}', [$co, 'update'])->whereNumber('company')->name('update');
         Route::delete('/{company}', [$co, 'destroy'])->whereNumber('company')->name('destroy');
+        Route::post('/{company}/enrich', [\App\Http\Controllers\GrowthToolsPageController::class, 'enrich'])->whereNumber('company')->middleware('throttle:20,1')->name('enrich');
         Route::post('/{company}/contacts', [$co, 'attach'])->whereNumber('company')->name('attach');
         Route::delete('/{company}/contacts/{contact}', [$co, 'detach'])->whereNumber('company')->whereNumber('contact')->name('detach');
     });

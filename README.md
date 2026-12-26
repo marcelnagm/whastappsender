@@ -2953,3 +2953,15 @@ Run `php artisan migrate` after updating.
 | `GET /ads/conversions/google?conversion_name=` | `export_google_conversions` |
 
 Run `php artisan migrate` and keep the scheduler and queue running.
+
+## §80. Website visitor tracking
+Screen **Website visitors** (REST `/api/v1/web-tracking`, `/api/v1/web-visitors`; MCP `get_web_tracking`, `update_web_tracking`, `list_web_visitors`, `get_web_visitor`). Enter your domain, turn it on and paste the snippet on your site. A visitor becomes a known contact only after clicking a link of an e-mail you sent from this system to your own domain. No IP address is stored, Do Not Track / Global Privacy Control are respected, history is pruned after 90 days and is deleted when the contact is erased. Mention the tracking in your site's cookie/privacy notice.
+
+## §81. Social publishing
+Screen **Social posts** (REST `/api/v1/social-posts`; MCP `list_social_posts`, `schedule_social_post`, `cancel_social_post`). Schedule posts to connected Facebook Pages and Instagram professional accounts (Instagram needs a public https image). Likes and comments of the last 30 days are refreshed hourly. Your Meta app needs the publishing permissions (`pages_manage_posts`, `pages_read_engagement`, `instagram_business_content_publish`). Runs with `social:publish` on the scheduler.
+
+## §82. Company enrichment
+Button **Complete company data** on the company page (REST `POST /api/v1/companies/{id}/enrich`; MCP `enrich_company`). Uses the Brazilian CNPJ registry (BrasilAPI) and the description published on the company's website. Only empty fields are filled.
+
+## §83. AI visibility
+Screen **AI visibility** (REST `/api/v1/ai-visibility`; MCP `get_ai_visibility`, `update_ai_visibility`, `run_ai_visibility`). Asks up to 10 questions to up to 3 of your configured AI providers, on demand or weekly, and records whether your brand and competitors are named. It measures model answers through their APIs (no web search), not what the consumer chat apps show. Each check uses your AI credits. Runs with `ai-visibility:run` on the scheduler.
