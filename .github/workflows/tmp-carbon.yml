@@ -1,0 +1,17 @@
+name: tmp-carbon
+on:
+  push:
+    branches: [tmp/carbon-lock]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_sqlite, gd, zip, intl, bcmath
+      - run: composer update nesbot/carbon --no-install --no-interaction && composer audit --locked
+      - run: echo "LOCKB64 $(git diff composer.lock | gzip | base64 -w0)"
