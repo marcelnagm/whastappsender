@@ -13,5 +13,5 @@ jobs:
         with:
           php-version: '8.2'
           extensions: mbstring, pdo_sqlite, gd, zip, intl, bcmath
-      - run: composer update nesbot/carbon --no-install --no-interaction && composer audit --locked
+      - run: composer update nesbot/carbon --no-install --no-scripts --no-interaction && composer audit --locked
       - run: echo "LOCKB64 $(git diff composer.lock | gzip | base64 -w0)"
