@@ -81,6 +81,14 @@ class ContactPrivacy
             $visitors = DB::table('web_visitors')->where('user_id', $uid)->where('contact_id', $contact->id)->pluck('id');
             DB::table('web_views')->whereIn('visitor_id', $visitors)->delete();
             DB::table('web_visitors')->whereIn('id', $visitors)->delete();
+            foreach (['customer_assets', 'loyalty_entries'] as $table) {
+                DB::table($table)->where('user_id', $uid)->where('contact_id', $contact->id)->delete();
+            }
+            foreach (['field_visits', 'document_links', 'survey_responses'] as $table) {
+                DB::table($table)->where('contact_id', $contact->id)->delete();
+            }
+            DB::table('event_registrations')->where('contact_id', $contact->id)->delete();
+            DB::table('projects')->where('user_id', $uid)->where('contact_id', $contact->id)->update(['contact_id' => null, 'name' => '—']);
             DB::table('crm_suggestions')->where('user_id', $uid)->where('contact_id', $contact->id)->delete();
             DB::table('ad_leads')->where('user_id', $uid)->where('contact_id', $contact->id)->update(['click_id' => null]);
 

@@ -230,3 +230,6 @@ Allegro y Zalo también se conectan con un **botón de inicio de sesión** (API 
 
 ## Visitantes, redes sociales, empresas e IA (§80–§83)
 Seguimiento de visitas a su sitio (sin guardar IP), publicación programada en Facebook e Instagram, datos de empresa por CNPJ o sitio web y control de cuándo la IA menciona su marca. Todo también por API y MCP.
+
+## Operaciones y relación (§84–§93)
+Campos obligatorios por etapa, inventario, activos y garantías, fidelidad, gastos, visitas con check-in, proyectos de implantación, eventos, encuestas y documentos con seguimiento. Todo por pantalla, API y MCP (la subida de archivos es por pantalla o API).

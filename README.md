@@ -2965,3 +2965,34 @@ Button **Complete company data** on the company page (REST `POST /api/v1/compani
 
 ## §83. AI visibility
 Screen **AI visibility** (REST `/api/v1/ai-visibility`; MCP `get_ai_visibility`, `update_ai_visibility`, `run_ai_visibility`). Asks up to 10 questions to up to 3 of your configured AI providers, on demand or weekly, and records whether your brand and competitors are named. It measures model answers through their APIs (no web search), not what the consumer chat apps show. Each check uses your AI credits. Runs with `ai-visibility:run` on the scheduler.
+
+## §84. Required fields per stage
+On the pipeline screen choose which fields (value, contact, company, expected close date, owner, source, products) a deal needs to **enter** a stage. "Lost" is always allowed. REST `PUT /api/v1/pipeline-stages/{id}/required-fields`; MCP `set_stage_required_fields`.
+
+## §85. Stock control
+Screen **Stock**: products with a quantity. Won deals take their items out and reopened deals put them back; set a minimum to highlight low items. REST `/api/v1/stock`; MCP `list_stock`, `adjust_stock`.
+
+## §86. Customer assets and warranties
+Screen **Customer assets**; a follow-up task is created 30 days before a warranty ends (`assets:warranty`, daily). REST `/api/v1/assets`; MCP `list_assets`, `save_asset`, `delete_asset`.
+
+## §87. Loyalty points
+Screen **Loyalty points**: points on won deals (rate per currency unit), taken back if reopened, redeemed by the team. REST `/api/v1/loyalty`; MCP `get_loyalty`, `update_loyalty_settings`, `redeem_points`.
+
+## §88. Sales expenses
+Screen **Expenses**: the team records, an administrator approves. REST `/api/v1/expenses`; MCP `list_expenses`, `add_expense`, `decide_expense`.
+
+## §89. Field visits
+Screen **Visits** with check-in/check-out; the position is stored only if the person allows it in the browser. Tell your team that it is recorded. REST `/api/v1/visits`; MCP `list_visits`, `plan_visit`, `check_in_visit`, `check_out_visit`.
+
+## §90. Onboarding projects
+Screen **Projects**: templates of steps that become tasks, started by hand or when a deal is won. REST `/api/v1/projects`, `/api/v1/project-templates`; MCP `list_projects`, `save_project_template`, `start_project`, `toggle_project_step`.
+
+## §91. Events and webinars
+Screen **Events**: public sign-up page (`/ev/{token}`), seat limit and attendance. REST `/api/v1/events`; MCP `list_events`, `create_event`, `mark_event_attendance`.
+
+## §92. Custom surveys
+Screen **Surveys**: text, 1–5 rating and multiple-choice questions on a public link (`/sv/{token}`), answers are anonymous. REST `/api/v1/surveys`; MCP `list_surveys`, `create_survey`.
+
+## §93. Tracked documents
+Screen **Documents**: upload (10 MB), create a link per contact, see views; the first opening creates a task. REST `/api/v1/shared-documents` (multipart upload); MCP `list_shared_documents`, `create_document_link`, `delete_shared_document`. Anyone with the link can open the file.
+

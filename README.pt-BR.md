@@ -230,3 +230,6 @@ Allegro e Zalo também podem ser conectados por **botão de login** (API `.../co
 
 ## Visitantes, redes sociais, empresas e IA (§80–§83)
 Rastreamento das visitas ao seu site (sem guardar IP), publicação agendada no Facebook e Instagram, preenchimento de dados da empresa por CNPJ ou site e monitoramento de quando a IA cita sua marca. Tudo também via API e MCP.
+
+## Operações e relacionamento (§84–§93)
+Campos obrigatórios por etapa, estoque, ativos e garantias, fidelidade, despesas, visitas com check-in, projetos de implantação, eventos, pesquisas e documentos com rastreio. Tudo por tela, API e MCP (o envio de arquivos é por tela ou API).

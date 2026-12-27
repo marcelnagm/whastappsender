@@ -72,6 +72,14 @@ Route::prefix('e')->name('email.track.')->middleware('throttle:300,1')->group(fu
 Route::get('/t/{key}.js', [\App\Http\Controllers\WebTrackingController::class, 'script'])->middleware('throttle:600,1')->name('track.script');
 Route::post('/t/{key}', [\App\Http\Controllers\WebTrackingController::class, 'collect'])->middleware('throttle:120,1')->name('track.collect');
 
+// Event sign-up, survey and shared document pages
+$pp = \App\Http\Controllers\PublicPagesController::class;
+Route::get('/ev/{token}', [$pp, 'event'])->middleware('throttle:120,1')->name('events.public');
+Route::post('/ev/{token}', [$pp, 'register'])->middleware('throttle:10,1');
+Route::get('/sv/{token}', [$pp, 'survey'])->middleware('throttle:120,1')->name('surveys.public');
+Route::post('/sv/{token}', [$pp, 'answer'])->middleware('throttle:10,1');
+Route::get('/d/{token}', [$pp, 'document'])->middleware('throttle:60,1')->name('documents.public');
+
 // Public help center (only active articles marked public)
 Route::prefix('help')->name('help.')->middleware('throttle:120,1')->group(function () {
     Route::get('/{slug}', [\App\Http\Controllers\PublicHelpController::class, 'index'])->where('slug', '[a-z0-9-]+')->name('index');
@@ -386,6 +394,41 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
     Route::get('ai-visibility', [$gt, 'visibility'])->name('ai-visibility.index');
     Route::put('ai-visibility', [$gt, 'updateVisibility'])->name('ai-visibility.update');
     Route::post('ai-visibility/run', [$gt, 'runVisibility'])->middleware('throttle:6,1')->name('ai-visibility.run');
+
+    // Required stage fields, stock, customer assets, loyalty and expenses
+    $op = \App\Http\Controllers\OperationsPageController::class;
+    Route::post('pipeline/stages/{stage}/required', [$op, 'stageFields'])->whereNumber('stage')->name('pipeline.stages.required');
+    Route::get('stock', [$op, 'stock'])->name('stock.index');
+    Route::post('stock/{product}', [$op, 'adjustStock'])->whereNumber('product')->name('stock.adjust');
+    Route::get('assets', [$op, 'assets'])->name('assets.index');
+    Route::post('assets', [$op, 'storeAsset'])->name('assets.store');
+    Route::delete('assets/{asset}', [$op, 'deleteAsset'])->whereNumber('asset')->name('assets.destroy');
+    Route::get('loyalty', [$op, 'loyalty'])->name('loyalty.index');
+    Route::put('loyalty', [$op, 'updateLoyalty'])->name('loyalty.update');
+    Route::post('loyalty/redeem', [$op, 'redeem'])->name('loyalty.redeem');
+    Route::get('expenses', [$op, 'expenses'])->name('expenses.index');
+    Route::post('expenses', [$op, 'storeExpense'])->name('expenses.store');
+    Route::post('expenses/{expense}/decide', [$op, 'decideExpense'])->whereNumber('expense')->name('expenses.decide');
+
+    // Visits, projects, events, surveys and documents
+    $en = \App\Http\Controllers\EngagementPageController::class;
+    Route::get('visits', [$en, 'visits'])->name('visits.index');
+    Route::post('visits', [$en, 'planVisit'])->name('visits.store');
+    Route::post('visits/{visit}/check-in', [$en, 'checkIn'])->whereNumber('visit')->name('visits.checkin');
+    Route::post('visits/{visit}/check-out', [$en, 'checkOut'])->whereNumber('visit')->name('visits.checkout');
+    Route::get('projects', [$en, 'projects'])->name('projects.index');
+    Route::post('projects', [$en, 'startProject'])->name('projects.store');
+    Route::post('projects/templates', [$en, 'saveTemplate'])->name('projects.templates.store');
+    Route::post('projects/steps/{task}', [$en, 'toggleStep'])->whereNumber('task')->name('projects.steps.toggle');
+    Route::get('events', [$en, 'events'])->name('events.index');
+    Route::post('events', [$en, 'saveEvent'])->name('events.store');
+    Route::post('events/attendance/{registration}', [$en, 'attend'])->whereNumber('registration')->name('events.attend');
+    Route::get('surveys', [$en, 'surveys'])->name('surveys.index');
+    Route::post('surveys', [$en, 'saveSurvey'])->name('surveys.store');
+    Route::get('documents', [$en, 'documents'])->name('documents.index');
+    Route::post('documents', [$en, 'upload'])->name('documents.store');
+    Route::post('documents/{document}/links', [$en, 'documentLink'])->whereNumber('document')->name('documents.link');
+    Route::delete('documents/{document}', [$en, 'deleteDocument'])->whereNumber('document')->name('documents.destroy');
 
     // E-mail marketing and ad-platform leads
     $mk = \App\Http\Controllers\MarketingPageController::class;

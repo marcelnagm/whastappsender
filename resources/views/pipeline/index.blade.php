@@ -136,6 +136,12 @@
           <div class="form-check mt-1 small"><input type="checkbox" class="form-check-input" name="checklist_required" value="1" id="req{{ $s->id }}" @checked($s->checklist_required)><label class="form-check-label" for="req{{ $s->id }}">{{ __('Required to move the deal forward') }}</label></div>
         </details>
       </form>
+      <form method="post" action="{{ route('pipeline.stages.required', $s->id) }}" class="small mb-2">@csrf
+        <details @if ($s->required_fields) open @endif><summary class="text-muted">{{ __('Required fields') }}</summary>
+          @foreach (\App\Services\Pipeline\StageFields::FIELDS as $f => $label)<label class="me-2"><input type="checkbox" name="fields[]" value="{{ $f }}" @checked(in_array($f, (array) $s->required_fields))> {{ __($label) }}</label>@endforeach
+          <button class="btn btn-sm btn-outline-primary">{{ __('Save') }}</button>
+        </details>
+      </form>
       <form id="delStage{{ $s->id }}" method="post" action="{{ route('pipeline.stages.destroy', $s->id) }}">@csrf @method('DELETE')</form>
     @endforeach
     <form method="post" action="{{ route('pipeline.stages.store', $pipeline->id) }}" class="d-flex gap-2 border-top pt-3">

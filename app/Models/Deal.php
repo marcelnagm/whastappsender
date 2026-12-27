@@ -24,6 +24,16 @@ class Deal extends Model
                     report($e); // commissions must never block closing a deal
                 }
             }
+            if ($d->wasRecentlyCreated || $d->wasChanged('status')) {
+                // stock and loyalty points must never block closing a deal
+                foreach ([\App\Services\Catalog\Stock::class, \App\Services\Contacts\Loyalty::class, \App\Services\Tasks\Projects::class] as $service) {
+                    try {
+                        app($service)->syncDeal($d);
+                    } catch (\Throwable $e) {
+                        report($e);
+                    }
+                }
+            }
             if ($d->wasRecentlyCreated || $d->wasChanged(['status', 'contact_id'])) {
                 app(\App\Services\Contacts\Lifecycle::class)->onDeal($d);
             }

@@ -438,6 +438,45 @@ Route::prefix('v1')->group(function () {
         Route::put('/ai-visibility', [$gt, 'updateVisibility']);
         Route::post('/ai-visibility/run', [$gt, 'runVisibility'])->middleware('throttle:6,1');
 
+        // Required stage fields, stock, customer assets, loyalty and expenses
+        $op = \App\Http\Controllers\Api\OperationsController::class;
+        Route::put('/pipeline-stages/{stage}/required-fields', [$op, 'stageFields'])->whereNumber('stage');
+        Route::get('/stock', [$op, 'stock']);
+        Route::post('/stock/{product}', [$op, 'adjustStock'])->whereNumber('product');
+        Route::get('/assets', [$op, 'assets']);
+        Route::post('/assets', [$op, 'saveAsset']);
+        Route::put('/assets/{asset}', [$op, 'saveAsset'])->whereNumber('asset');
+        Route::delete('/assets/{asset}', [$op, 'deleteAsset'])->whereNumber('asset');
+        Route::get('/loyalty', [$op, 'loyalty']);
+        Route::put('/loyalty', [$op, 'updateLoyalty']);
+        Route::post('/loyalty/redeem', [$op, 'redeem']);
+        Route::get('/expenses', [$op, 'expenses']);
+        Route::post('/expenses', [$op, 'addExpense']);
+        Route::post('/expenses/{expense}/decide', [$op, 'decideExpense'])->whereNumber('expense');
+
+        // Visits, projects, events, surveys and documents
+        $en = \App\Http\Controllers\Api\EngagementController::class;
+        Route::get('/visits', [$en, 'visits']);
+        Route::post('/visits', [$en, 'planVisit']);
+        Route::post('/visits/{visit}/check-in', [$en, 'checkIn'])->whereNumber('visit');
+        Route::post('/visits/{visit}/check-out', [$en, 'checkOut'])->whereNumber('visit');
+        Route::get('/projects', [$en, 'projects']);
+        Route::post('/projects', [$en, 'startProject']);
+        Route::post('/project-templates', [$en, 'saveTemplate']);
+        Route::put('/project-templates/{template}', [$en, 'saveTemplate'])->whereNumber('template');
+        Route::post('/project-steps/{task}/toggle', [$en, 'toggleStep'])->whereNumber('task');
+        Route::get('/events', [$en, 'events']);
+        Route::post('/events', [$en, 'saveEvent']);
+        Route::put('/events/{event}', [$en, 'saveEvent'])->whereNumber('event');
+        Route::post('/event-registrations/{registration}/attendance', [$en, 'attend'])->whereNumber('registration');
+        Route::get('/surveys', [$en, 'surveys']);
+        Route::post('/surveys', [$en, 'saveSurvey']);
+        Route::put('/surveys/{survey}', [$en, 'saveSurvey'])->whereNumber('survey');
+        Route::get('/shared-documents', [$en, 'documents']);
+        Route::post('/shared-documents', [$en, 'upload'])->middleware('throttle:30,1');
+        Route::post('/shared-documents/{document}/links', [$en, 'documentLink'])->whereNumber('document');
+        Route::delete('/shared-documents/{document}', [$en, 'deleteDocument'])->whereNumber('document');
+
         // E-mail marketing and ad-platform leads
         $mk = \App\Http\Controllers\Api\MarketingController::class;
         Route::get('/email-campaigns', [$mk, 'campaigns']);
