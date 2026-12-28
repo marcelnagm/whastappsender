@@ -65,6 +65,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('ai-visibility:run')->everyFiveMinutes()->withoutOverlapping()->onOneServer();
         $schedule->command('web:prune')->daily()->onOneServer();
         $schedule->command('assets:warranty')->dailyAt('08:00')->onOneServer();
+        $schedule->command('leads:sla')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
         $schedule->command('erp:sync')->hourly()->withoutOverlapping()->onOneServer();
         $schedule->command('leads:reassign-stale')->hourly()->withoutOverlapping()->onOneServer();
         // daily summary to the owner and proactive alerts

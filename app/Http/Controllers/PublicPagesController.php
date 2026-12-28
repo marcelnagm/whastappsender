@@ -2,7 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Deal;
+use App\Models\DealRoom;
 use App\Models\DocumentLink;
+use App\Models\MeetingPoll;
+use App\Services\Forms\MeetingPolls;
+use App\Services\SalesOps\DealRooms;
 use App\Models\Event;
 use App\Models\SharedDocument;
 use App\Models\Survey;
@@ -35,6 +40,38 @@ class PublicPagesController extends Controller
     public function answer(Request $r, Surveys $surveys, string $token)
     {
         $surveys->answer(Survey::where('token', $token)->firstOrFail(), (array) $r->input('a', []));
+
+        return back()->with('done', true);
+    }
+
+    private function activeRoom(string $token): DealRoom
+    {
+        return DealRoom::where('token', $token)->where('active', true)->firstOrFail();
+    }
+
+    public function room(DealRooms $rooms, string $token)
+    {
+        $room = $this->activeRoom($token);
+        DealRoom::whereKey($room->id)->increment('views', 1, ['last_viewed_at' => now()]);
+
+        return view('public-pages.room', ['room' => $room, 'title' => (string) Deal::whereKey($room->deal_id)->value('title'), 'documents' => $rooms->documents($room)]);
+    }
+
+    public function roomStep(DealRooms $rooms, string $token, int $index)
+    {
+        $rooms->toggle($this->activeRoom($token), $index, true);
+
+        return back();
+    }
+
+    public function poll(string $token)
+    {
+        return view('public-pages.poll', ['poll' => MeetingPoll::where('token', $token)->firstOrFail()]);
+    }
+
+    public function vote(Request $r, MeetingPolls $polls, string $token)
+    {
+        $polls->vote(MeetingPoll::where('token', $token)->firstOrFail(), $r->all());
 
         return back()->with('done', true);
     }

@@ -257,6 +257,8 @@ trait CreatesTestSchema
             '2026_12_27_100000_add_web_tracking_social_enrichment_ai_visibility.php',
             '2026_12_28_100000_add_stage_fields_stock_assets_loyalty_expenses.php',
             '2026_12_29_100000_add_visits_projects_events_surveys_documents.php',
+            '2026_12_30_100000_add_work_orders_time_purchases_playbooks_announcements.php',
+            '2026_12_31_100000_add_lead_sla_deal_rooms_polls_comments.php',
         ] as $file) {
             (require database_path('migrations/' . $file))->up();
         }

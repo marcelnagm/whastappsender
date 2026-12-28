@@ -2996,3 +2996,32 @@ Screen **Surveys**: text, 1–5 rating and multiple-choice questions on a public
 ## §93. Tracked documents
 Screen **Documents**: upload (10 MB), create a link per contact, see views; the first opening creates a task. REST `/api/v1/shared-documents` (multipart upload); MCP `list_shared_documents`, `create_document_link`, `delete_shared_document`. Anyone with the link can open the file.
 
+## §94. Work orders
+Service orders per customer, with status, schedule, solution and price. REST `/api/v1/work-orders`; MCP `list_work_orders, create_work_order, update_work_order`.
+
+## §95. Time tracking
+Minutes worked on deals and tickets, 30-day totals; non-administrators see their own. REST `/api/v1/time-entries`; MCP `get_time_report, add_time_entry`.
+
+## §96. Purchasing
+Suppliers and purchase orders; receiving an order adds to stock. REST `/api/v1/purchasing, /suppliers, /purchase-orders`; MCP `get_purchasing, add_supplier, create_purchase_order, receive_purchase_order, cancel_purchase_order`.
+
+## §97. Playbooks
+Sales guides per stage and competitor. REST `/api/v1/playbooks`; MCP `list_playbooks, save_playbook, delete_playbook`.
+
+## §98. Announcements
+Team notices with read confirmation. REST `/api/v1/announcements`; MCP `list_announcements, publish_announcement, mark_announcement_read, delete_announcement`.
+
+## §99. Lead response deadline
+Time to first call, outgoing message or activity; a task when the deadline passes (`leads:sla`, every 15 minutes). REST `/api/v1/lead-sla`; MCP `get_lead_response, update_lead_response`.
+
+## §100. Deal room
+Public page per deal (`/room/{token}`) with a message, steps of both sides and tracked documents. Anyone with the link can open it. REST `/api/v1/deals/{id}/room`; MCP `get_deal_room, save_deal_room`.
+
+## §101. Meeting polls
+Propose times on a public link (`/mp/{token}`) and pick one. Voter names are visible only to the team. REST `/api/v1/meeting-polls`; MCP `list_meeting_polls, create_meeting_poll, choose_meeting_time`.
+
+## §102. Data quality
+Contacts and open deals with missing or doubtful data. REST `/api/v1/data-quality`; MCP `get_data_quality`.
+
+## §103. Deal comments
+Internal notes on a deal; `@name` creates a task for that team member. REST `/api/v1/deals/{id}/comments`; MCP `list_deal_comments, add_deal_comment`.

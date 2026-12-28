@@ -53,6 +53,7 @@
             <div class="kb-card" draggable="true" data-deal="{{ $d->id }}">
               <div class="d-flex justify-content-between gap-2">
                 <strong class="text-break">{{ $d->title }}</strong>
+                <a href="{{ route('deals.desk', $d->id) }}" class="small text-decoration-none ms-auto"><i class="bi bi-chat-left-text"></i></a>
                 <a href="#" class="small text-decoration-none" data-bs-toggle="modal" data-bs-target="#dealModal"
                    data-edit="{{ json_encode(['id' => $d->id, 'title' => $d->title, 'value' => $d->currency ? $d->original_value : $d->value, 'currency' => $d->currency, 'contact_id' => $d->contact_id, 'origin' => $d->origin, 'cycle' => $d->billing_cycle, 'date' => optional($d->expected_close_date)->format('Y-m-d')]) }}"
                    onclick="editDeal(JSON.parse(this.dataset.edit))"><i class="bi bi-pencil"></i></a>

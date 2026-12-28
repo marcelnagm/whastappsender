@@ -80,6 +80,12 @@ Route::get('/sv/{token}', [$pp, 'survey'])->middleware('throttle:120,1')->name('
 Route::post('/sv/{token}', [$pp, 'answer'])->middleware('throttle:10,1');
 Route::get('/d/{token}', [$pp, 'document'])->middleware('throttle:60,1')->name('documents.public');
 
+// Deal room and meeting poll pages
+Route::get('/room/{token}', [\App\Http\Controllers\PublicPagesController::class, 'room'])->middleware('throttle:120,1')->name('rooms.public');
+Route::post('/room/{token}/steps/{index}', [\App\Http\Controllers\PublicPagesController::class, 'roomStep'])->whereNumber('index')->middleware('throttle:30,1')->name('rooms.step');
+Route::get('/mp/{token}', [\App\Http\Controllers\PublicPagesController::class, 'poll'])->middleware('throttle:120,1')->name('polls.public');
+Route::post('/mp/{token}', [\App\Http\Controllers\PublicPagesController::class, 'vote'])->middleware('throttle:10,1');
+
 // Public help center (only active articles marked public)
 Route::prefix('help')->name('help.')->middleware('throttle:120,1')->group(function () {
     Route::get('/{slug}', [\App\Http\Controllers\PublicHelpController::class, 'index'])->where('slug', '[a-z0-9-]+')->name('index');
@@ -429,6 +435,38 @@ Route::group(['namespace' => 'App\Http\Controllers', 'middleware' => ['auth', 's
     Route::post('documents', [$en, 'upload'])->name('documents.store');
     Route::post('documents/{document}/links', [$en, 'documentLink'])->whereNumber('document')->name('documents.link');
     Route::delete('documents/{document}', [$en, 'deleteDocument'])->whereNumber('document')->name('documents.destroy');
+
+    // Work orders, time tracking, purchasing, playbooks and announcements
+    $tw = \App\Http\Controllers\TeamWorkPageController::class;
+    Route::get('work-orders', [$tw, 'workOrders'])->name('work-orders.index');
+    Route::post('work-orders', [$tw, 'saveWorkOrder'])->name('work-orders.store');
+    Route::put('work-orders/{order}', [$tw, 'saveWorkOrder'])->whereNumber('order')->name('work-orders.update');
+    Route::get('time', [$tw, 'time'])->name('time.index');
+    Route::post('time', [$tw, 'addTime'])->name('time.store');
+    Route::get('purchasing', [$tw, 'purchasing'])->name('purchasing.index');
+    Route::post('purchasing/suppliers', [$tw, 'addSupplier'])->name('purchasing.suppliers');
+    Route::post('purchasing/orders', [$tw, 'order'])->name('purchasing.orders');
+    Route::post('purchasing/orders/{order}/receive', [$tw, 'receive'])->whereNumber('order')->name('purchasing.receive');
+    Route::post('purchasing/orders/{order}/cancel', [$tw, 'cancelOrder'])->whereNumber('order')->name('purchasing.cancel');
+    Route::get('playbooks', [$tw, 'playbooks'])->name('playbooks.index');
+    Route::post('playbooks', [$tw, 'savePlaybook'])->name('playbooks.store');
+    Route::delete('playbooks/{playbook}', [$tw, 'deletePlaybook'])->whereNumber('playbook')->name('playbooks.destroy');
+    Route::get('announcements', [$tw, 'announcements'])->name('announcements.index');
+    Route::post('announcements', [$tw, 'publish'])->name('announcements.store');
+    Route::post('announcements/{announcement}/read', [$tw, 'markRead'])->whereNumber('announcement')->name('announcements.read');
+    Route::delete('announcements/{announcement}', [$tw, 'deleteAnnouncement'])->whereNumber('announcement')->name('announcements.destroy');
+
+    // Lead response, deal page, meeting polls and data quality
+    $dd = \App\Http\Controllers\DealDeskPageController::class;
+    Route::get('lead-sla', [$dd, 'sla'])->name('lead-sla.index');
+    Route::put('lead-sla', [$dd, 'updateSla'])->name('lead-sla.update');
+    Route::get('deals/{deal}/desk', [$dd, 'deal'])->whereNumber('deal')->name('deals.desk');
+    Route::post('deals/{deal}/comments', [$dd, 'comment'])->whereNumber('deal')->name('deals.comments.store');
+    Route::put('deals/{deal}/room', [$dd, 'saveRoom'])->whereNumber('deal')->name('deals.room.save');
+    Route::get('meeting-polls', [$dd, 'polls'])->name('polls.index');
+    Route::post('meeting-polls', [$dd, 'createPoll'])->name('polls.store');
+    Route::post('meeting-polls/{poll}/choose', [$dd, 'choose'])->whereNumber('poll')->name('polls.choose');
+    Route::get('data-quality', [$dd, 'quality'])->name('data-quality.index');
 
     // E-mail marketing and ad-platform leads
     $mk = \App\Http\Controllers\MarketingPageController::class;

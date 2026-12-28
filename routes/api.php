@@ -477,6 +477,40 @@ Route::prefix('v1')->group(function () {
         Route::post('/shared-documents/{document}/links', [$en, 'documentLink'])->whereNumber('document');
         Route::delete('/shared-documents/{document}', [$en, 'deleteDocument'])->whereNumber('document');
 
+        // Work orders, time tracking, purchasing, playbooks and announcements
+        $tw = \App\Http\Controllers\Api\TeamWorkController::class;
+        Route::get('/work-orders', [$tw, 'workOrders']);
+        Route::post('/work-orders', [$tw, 'saveWorkOrder']);
+        Route::put('/work-orders/{order}', [$tw, 'saveWorkOrder'])->whereNumber('order');
+        Route::get('/time-entries', [$tw, 'time']);
+        Route::post('/time-entries', [$tw, 'addTime']);
+        Route::get('/purchasing', [$tw, 'purchasing']);
+        Route::post('/suppliers', [$tw, 'addSupplier']);
+        Route::post('/purchase-orders', [$tw, 'order']);
+        Route::post('/purchase-orders/{order}/receive', [$tw, 'receive'])->whereNumber('order');
+        Route::post('/purchase-orders/{order}/cancel', [$tw, 'cancelOrder'])->whereNumber('order');
+        Route::get('/playbooks', [$tw, 'playbooks']);
+        Route::post('/playbooks', [$tw, 'savePlaybook']);
+        Route::put('/playbooks/{playbook}', [$tw, 'savePlaybook'])->whereNumber('playbook');
+        Route::delete('/playbooks/{playbook}', [$tw, 'deletePlaybook'])->whereNumber('playbook');
+        Route::get('/announcements', [$tw, 'announcements']);
+        Route::post('/announcements', [$tw, 'publish']);
+        Route::post('/announcements/{announcement}/read', [$tw, 'markRead'])->whereNumber('announcement');
+        Route::delete('/announcements/{announcement}', [$tw, 'deleteAnnouncement'])->whereNumber('announcement');
+
+        // Lead response, deal rooms, meeting polls, data quality and deal comments
+        $dd = \App\Http\Controllers\Api\DealDeskController::class;
+        Route::get('/lead-sla', [$dd, 'sla']);
+        Route::put('/lead-sla', [$dd, 'updateSla']);
+        Route::get('/deals/{deal}/room', [$dd, 'room'])->whereNumber('deal');
+        Route::put('/deals/{deal}/room', [$dd, 'saveRoom'])->whereNumber('deal');
+        Route::get('/meeting-polls', [$dd, 'polls']);
+        Route::post('/meeting-polls', [$dd, 'createPoll']);
+        Route::post('/meeting-polls/{poll}/choose', [$dd, 'choose'])->whereNumber('poll');
+        Route::get('/data-quality', [$dd, 'quality']);
+        Route::get('/deals/{deal}/comments', [$dd, 'comments'])->whereNumber('deal');
+        Route::post('/deals/{deal}/comments', [$dd, 'comment'])->whereNumber('deal');
+
         // E-mail marketing and ad-platform leads
         $mk = \App\Http\Controllers\Api\MarketingController::class;
         Route::get('/email-campaigns', [$mk, 'campaigns']);

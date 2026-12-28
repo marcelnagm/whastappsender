@@ -233,3 +233,6 @@ Rastreamento das visitas ao seu site (sem guardar IP), publicação agendada no 
 
 ## Operações e relacionamento (§84–§93)
 Campos obrigatórios por etapa, estoque, ativos e garantias, fidelidade, despesas, visitas com check-in, projetos de implantação, eventos, pesquisas e documentos com rastreio. Tudo por tela, API e MCP (o envio de arquivos é por tela ou API).
+
+## Serviço, compras e negociação (§94–§103)
+Ordens de serviço, horas, fornecedores e compras, playbooks, comunicados, prazo de primeiro contato, sala digital do negócio, enquete de horário, qualidade dos dados e comentários com @menções. Tudo por tela, API e MCP.

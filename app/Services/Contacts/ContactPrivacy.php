@@ -89,6 +89,8 @@ class ContactPrivacy
             }
             DB::table('event_registrations')->where('contact_id', $contact->id)->delete();
             DB::table('projects')->where('user_id', $uid)->where('contact_id', $contact->id)->update(['contact_id' => null, 'name' => '—']);
+            DB::table('work_orders')->where('contact_id', $contact->id)->delete();
+            DB::table('deal_rooms')->whereIn('deal_id', DB::table('deals')->where('user_id', $uid)->where('contact_id', $contact->id)->pluck('id'))->delete();
             DB::table('crm_suggestions')->where('user_id', $uid)->where('contact_id', $contact->id)->delete();
             DB::table('ad_leads')->where('user_id', $uid)->where('contact_id', $contact->id)->update(['click_id' => null]);
 

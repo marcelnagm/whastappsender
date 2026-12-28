@@ -233,3 +233,6 @@ Seguimiento de visitas a su sitio (sin guardar IP), publicación programada en F
 
 ## Operaciones y relación (§84–§93)
 Campos obligatorios por etapa, inventario, activos y garantías, fidelidad, gastos, visitas con check-in, proyectos de implantación, eventos, encuestas y documentos con seguimiento. Todo por pantalla, API y MCP (la subida de archivos es por pantalla o API).
+
+## Servicio, compras y negociación (§94–§103)
+Órdenes de servicio, horas, proveedores y compras, guías de venta, avisos, plazo de primer contacto, sala digital del negocio, encuesta de horario, calidad de datos y comentarios con @menciones. Todo por pantalla, API y MCP.
