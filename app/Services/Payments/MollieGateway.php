@@ -32,7 +32,7 @@ class MollieGateway extends LocalGateway
     protected function create(Invoice $invoice, PayRequest $request): array
     {
         $body = [
-            'amount' => ['currency' => strtoupper($invoice->currency), 'value' => $this->majorString((int) $invoice->amount_cents, $invoice->currency)],
+            'amount' => ['currency' => strtoupper($invoice->currency), 'value' => $this->value((int) $invoice->amount_cents, $invoice->currency)],
             'description' => mb_substr($this->description($invoice), 0, 255),
             'redirectUrl' => $this->back($invoice),
             'metadata' => ['invoice' => (string) $invoice->number],
@@ -50,6 +50,12 @@ class MollieGateway extends LocalGateway
         }
 
         return ['id' => (string) $response->json('id'), 'url' => (string) $response->json('_links.checkout.href')];
+    }
+
+    /** Mollie: only JPY and ISK have no decimals (HUF has two), unlike the list shared by the other drivers. */
+    private function value(int $cents, string $currency): string
+    {
+        return in_array(strtoupper($currency), ['JPY', 'ISK'], true) ? (string) (int) ceil($cents / 100) : number_format($cents / 100, 2, '.', '');
     }
 
     private function mollieLocale(): string

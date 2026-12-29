@@ -59,14 +59,15 @@ class PagarMeGateway extends HostedGateway
             $order['payments'] = [['payment_method' => 'pix', 'pix' => ['expires_in' => $this->pixMinutes() * 60]]];
         } else {
             $back = route('billing.invoice', $invoice);
-            $order['checkouts'] = [[
+            $order['payments'] = [['payment_method' => 'checkout', 'checkout' => [
                 'expires_in' => 4320,  // minutes
                 'default_payment_method' => 'credit_card',
                 'accepted_payment_methods' => ['credit_card'],
                 'success_url' => $back,
                 'skip_checkout_success_page' => true,
                 'customer_editable' => false,
-            ]];
+                'credit_card' => ['capture' => true, 'installments' => [['number' => 1, 'total' => (int) $invoice->amount_cents]]],
+            ]]];
         }
 
         try {

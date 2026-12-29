@@ -91,7 +91,11 @@ class VivaGateway extends LocalGateway
             return [];
         }
 
+        $code = $response->json('currencyCode'); // ISO 4217 numeric
+        $currency = $code === null ? null : (array_search((int) $code, self::NUMERIC, true) ?: (string) $code);
+
         return [
+            'currency' => $currency,
             'status' => $this->stateFrom($response->json('statusId'), ['F'], ['E', 'X']),
             'gateway_id' => $m[1],
             'invoice_number' => $response->json('merchantTrns'),

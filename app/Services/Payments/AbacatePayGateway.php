@@ -173,6 +173,8 @@ class AbacatePayGateway extends HostedGateway
             }
             $products = (array) ($billing['products'] ?? []);
             $total = array_sum(array_map(fn ($p) => (int) ($p['price'] ?? 0) * (int) ($p['quantity'] ?? 1), $products));
+            // the list documents no product price: the billing's own `amount` (cents) is what gets checked
+            $total = (int) ($billing['amount'] ?? 0) ?: $total;
             $number = ($products[0]['externalId'] ?? null) ?: ($billing['externalId'] ?? null);
 
             return [[

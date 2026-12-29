@@ -9,6 +9,7 @@ use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 
 /**
  * Stripe Brasil (https://docs.stripe.com): Checkout Session (hosted page) for card and Pix (Stripe shows the Pix QR on its page,
@@ -55,6 +56,19 @@ class StripeGateway extends HostedGateway
         return strtolower((string) ($invoice->currency ?: config('billing.currency', 'BRL')));
     }
 
+    /** Zero-decimal currencies are sent in whole units (rounded up, so the payment still covers the invoice). */
+    private const ZERO_DECIMAL = ['jpy'];
+
+    private function toStripe(int $cents, string $currency): int
+    {
+        return in_array(strtolower($currency), self::ZERO_DECIMAL, true) ? (int) ceil($cents / 100) : $cents;
+    }
+
+    private function fromStripe(mixed $amount, mixed $currency): int
+    {
+        return (int) $amount * (in_array(strtolower((string) $currency), self::ZERO_DECIMAL, true) ? 100 : 1);
+    }
+
     private function http(): PendingRequest
     {
         return Http::baseUrl(self::BASE)->withBasicAuth((string) $this->config->access_token, '')->asForm()->acceptJson()->timeout(30);
@@ -76,7 +90,7 @@ class StripeGateway extends HostedGateway
                 'quantity' => 1,
                 'price_data' => [
                     'currency' => $this->currency($invoice),
-                    'unit_amount' => (int) $invoice->amount_cents,
+                    'unit_amount' => $this->toStripe((int) $invoice->amount_cents, $this->currency($invoice)),
                     'product_data' => ['name' => mb_substr($this->description($invoice), 0, 250)],
                 ],
             ]],
@@ -121,7 +135,7 @@ class StripeGateway extends HostedGateway
                 'quantity' => 1,
                 'price_data' => [
                     'currency' => $this->currency($invoice),
-                    'unit_amount' => (int) $invoice->amount_cents,
+                    'unit_amount' => $this->toStripe((int) $invoice->amount_cents, $this->currency($invoice)),
                     'recurring' => ['interval' => $invoice->cycle === 'yearly' ? 'year' : 'month'],
                     'product_data' => ['name' => mb_substr($this->description($invoice), 0, 250)],
                 ],
@@ -180,7 +194,8 @@ class StripeGateway extends HostedGateway
         }
 
         $item = $sub->json('items.data.0');
-        if (!$item || (int) ($item['price']['unit_amount'] ?? 0) === $amountCents) {
+        $amount = $this->toStripe($amountCents, (string) ($item['price']['currency'] ?? ''));
+        if (!$item || (int) ($item['price']['unit_amount'] ?? 0) === $amount) {
             return;
         }
 
@@ -191,7 +206,7 @@ class StripeGateway extends HostedGateway
                 'price_data' => [
                     'currency' => $item['price']['currency'],
                     'product' => is_array($item['price']['product'] ?? null) ? $item['price']['product']['id'] : $item['price']['product'],
-                    'unit_amount' => $amountCents,
+                    'unit_amount' => $amount,
                     'recurring' => ['interval' => $item['price']['recurring']['interval'] ?? 'month'],
                 ],
             ]],
@@ -275,7 +290,7 @@ class StripeGateway extends HostedGateway
         'invoice.payment_failed' => 'in_',
         'customer.subscription.deleted' => 'sub_',
         'charge.refunded' => 'ch_',
-        'charge.dispute.created' => 'dp_',
+        'charge.dispute.created' => ['du_', 'dp_'],
     ];
 
     public function webhookEvents(Request $request): array
@@ -284,7 +299,7 @@ class StripeGateway extends HostedGateway
         $id = (string) $request->input('data.object.id', '');
         $prefix = self::EVENTS[$type] ?? null;
 
-        return $prefix && str_starts_with($id, $prefix) ? [['type' => $type, 'id' => $id]] : [];
+        return $prefix && Str::startsWith($id, $prefix) ? [['type' => $type, 'id' => $id]] : [];
     }
 
     public function reconcile(string $type, string $id): ?array
@@ -334,7 +349,7 @@ class StripeGateway extends HostedGateway
 
         return [$this->base(($s['payment_status'] ?? '') === 'paid' ? 'paid' : 'pending', (string) ($s['id'] ?? $id), [
             'invoice_number' => ($s['client_reference_id'] ?? null) ?: null,
-            'amount_cents' => (int) ($s['amount_total'] ?? 0),
+            'amount_cents' => $this->fromStripe($s['amount_total'] ?? 0, $s['currency'] ?? ''),
             'currency' => strtoupper((string) ($s['currency'] ?? '')),
             'payment_type' => $pix ? 'bank_transfer' : 'credit_card',
             'subscription_gateway_id' => ($s['mode'] ?? '') === 'subscription' ? (($s['subscription'] ?? null) ?: null) : null,
@@ -351,7 +366,7 @@ class StripeGateway extends HostedGateway
         }
 
         return [$this->base($paid ? ($i['status'] === 'paid' ? 'paid' : 'pending') : 'failed', (string) $i['id'], [
-            'amount_cents' => (int) ($i['amount_paid'] ?? 0),
+            'amount_cents' => $this->fromStripe($i['amount_paid'] ?? 0, $i['currency'] ?? ''),
             'currency' => strtoupper((string) ($i['currency'] ?? '')),
             'event' => $paid ? 'renewal' : 'payment_failed',
             'subscription_gateway_id' => (string) $sub,
@@ -373,7 +388,7 @@ class StripeGateway extends HostedGateway
         return [$this->base('pending', (string) $c['id'], [
             'event' => 'refunded',
             'invoice_number' => ($c['metadata']['invoice'] ?? null) ?: null,
-            'amount_cents' => (int) ($c['amount_refunded'] ?? 0),
+            'amount_cents' => $this->fromStripe($c['amount_refunded'] ?? 0, $c['currency'] ?? ''),
             'currency' => strtoupper((string) ($c['currency'] ?? '')),
             'ref_id' => ($c['invoice'] ?? null) ?: ($c['payment_intent'] ?? null),
             'full' => (bool) ($c['refunded'] ?? false),
@@ -384,7 +399,7 @@ class StripeGateway extends HostedGateway
     {
         return [$this->base('pending', (string) $d['id'], [
             'event' => 'dispute',
-            'amount_cents' => (int) ($d['amount'] ?? 0),
+            'amount_cents' => $this->fromStripe($d['amount'] ?? 0, $d['currency'] ?? ''),
             'currency' => strtoupper((string) ($d['currency'] ?? '')),
             'ref_id' => ($d['charge'] ?? null) ?: null,
             'reason' => $d['reason'] ?? null,

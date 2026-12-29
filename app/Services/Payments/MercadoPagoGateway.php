@@ -220,7 +220,8 @@ class MercadoPagoGateway implements PaymentGateway
             return false;
         }
 
-        $dataId = $request->query('data.id', $request->input('data.id'));
+        // PHP turns the dot of the ?data.id= query parameter into an underscore
+        $dataId = $request->query('data_id') ?? $request->input('data.id');
         $manifest = '';
         if ($dataId !== null && $dataId !== '') {
             $manifest .= 'id:' . (ctype_alnum((string) $dataId) ? strtolower((string) $dataId) : $dataId) . ';';

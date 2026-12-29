@@ -86,7 +86,6 @@ class PagBankGateway extends HostedGateway
         $body = [
             'reference_id' => $invoice->number,
             'customer' => $this->customer($request),
-            'customer_modifiable' => false,
             'items' => [['reference_id' => $invoice->number, 'name' => mb_substr($this->description($invoice), 0, 100), 'quantity' => 1, 'unit_amount' => (int) $invoice->amount_cents]],
             'payment_methods' => [['type' => 'CREDIT_CARD']],
             'redirect_url' => $back,

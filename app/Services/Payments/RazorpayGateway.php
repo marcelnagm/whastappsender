@@ -28,11 +28,13 @@ class RazorpayGateway extends LocalGateway
     protected function create(Invoice $invoice, PayRequest $request): array
     {
         $response = $this->api()->post('/payment_links', [
-            'amount' => (int) $invoice->amount_cents,       // paise
+            'amount' => $this->units((int) $invoice->amount_cents, $invoice->currency),   // smallest unit (paise)
             'currency' => strtoupper($invoice->currency),
             'accept_partial' => false,
             'description' => mb_substr($this->description($invoice), 0, 2000),
-            'reference_id' => (string) $invoice->number,
+            // unique per link and at most 40 characters: a second attempt for the same invoice needs a new one
+            'reference_id' => mb_substr((string) $invoice->number, 0, 33) . '-' . bin2hex(random_bytes(3)),
+            'notes' => ['invoice' => (string) $invoice->number],
             'customer' => array_filter(['name' => $request->name, 'email' => $request->email]),
             'notify' => ['sms' => false, 'email' => false],
             'reminder_enable' => false,
@@ -60,10 +62,29 @@ class RazorpayGateway extends LocalGateway
 
         return [
             'status' => $this->stateFrom($response->json('status'), ['paid'], ['expired', 'cancelled']),
-            'invoice_number' => $response->json('reference_id'),
-            'amount_cents' => (int) $response->json('amount_paid') ?: null,
+            'invoice_number' => $response->json('notes.invoice') ?: $response->json('reference_id'),
+            'amount_cents' => $this->fromUnits((int) $response->json('amount_paid'), (string) $response->json('currency')) ?: null,
             'currency' => $response->json('currency'),
         ];
+    }
+
+    /** Our cents (1/100) → Razorpay's smallest unit: JPY has none, KWD/BHD/OMR have three (last digit 0). */
+    private function units(int $cents, string $currency): int
+    {
+        return match (strtoupper($currency)) {
+            'JPY' => (int) ceil($cents / 100),
+            'KWD', 'BHD', 'OMR' => $cents * 10,
+            default => $cents,
+        };
+    }
+
+    private function fromUnits(int $units, string $currency): int
+    {
+        return match (strtoupper($currency)) {
+            'JPY' => $units * 100,
+            'KWD', 'BHD', 'OMR' => intdiv($units, 10),
+            default => $units,
+        };
     }
 
     public function testConnection(): array

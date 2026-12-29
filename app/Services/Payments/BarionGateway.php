@@ -29,7 +29,8 @@ class BarionGateway extends LocalGateway
     {
         $cur = strtoupper($invoice->currency);
         $oid = $this->ref($invoice);
-        $total = $this->major((int) $invoice->amount_cents, $cur);
+        // HUF has no decimals: round up, else the payment would be lower than the invoice and never applied
+        $total = $cur === 'HUF' ? (int) ceil($invoice->amount_cents / 100) : $this->major((int) $invoice->amount_cents, $cur);
         $name = mb_substr($this->description($invoice), 0, 200);
         $body = [
             'POSKey' => (string) $this->config->access_token,

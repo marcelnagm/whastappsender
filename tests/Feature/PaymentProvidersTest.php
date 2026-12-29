@@ -541,7 +541,7 @@ class PaymentProvidersTest extends TestCase
 
         $this->actingAs($user)->post(route('billing.pay', $invoice), ['method' => 'card', 'gateway' => 'pagarme', 'document' => self::CPF, 'recurring' => 0])
             ->assertRedirect('https://pagar.me/checkout/abc');
-        Http::assertSent(fn ($q) => $q->method() === 'POST' && isset($q['checkouts']) && $q['checkouts'][0]['accepted_payment_methods'] === ['credit_card'] && !isset($q['payments']));
+        Http::assertSent(fn ($q) => $q->method() === 'POST' && ($q['payments'][0]['payment_method'] ?? '') === 'checkout' && $q['payments'][0]['checkout']['accepted_payment_methods'] === ['credit_card'] && !isset($q['checkouts']));
 
         $this->postJson('/api/webhooks/pagarme?secret=pm-secret', ['type' => 'order.paid', 'data' => ['id' => 'or_9', 'code' => $invoice->number]])->assertOk();
         $this->assertSame(Invoice::PAID, $invoice->fresh()->status);

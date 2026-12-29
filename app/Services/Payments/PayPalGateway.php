@@ -93,8 +93,13 @@ class PayPalGateway extends HostedGateway
         return Http::baseUrl($this->base())->withToken($token)->withHeaders($headers)->asJson()->acceptJson()->timeout(30);
     }
 
-    private function amount(int $cents): string
+    private function amount(int $cents, string $currency): string
     {
+        // PayPal rejects decimals in these currencies (rounded up, so the payment still covers the invoice)
+        if (in_array(strtoupper($currency), ['HUF', 'JPY', 'TWD'], true)) {
+            return (string) (int) ceil($cents / 100);
+        }
+
         return number_format($cents / 100, 2, '.', '');
     }
 
@@ -135,7 +140,7 @@ class PayPalGateway extends HostedGateway
                     'custom_id' => $invoice->number,
                     'invoice_id' => $invoice->number . '-' . ((int) (($invoice->gateway_payload ?? [])['paypal_attempts'] ?? 0) + 1),
                     'description' => mb_substr($this->description($invoice), 0, 127),
-                    'amount' => ['currency_code' => $this->currency($invoice), 'value' => $this->amount((int) $invoice->amount_cents)],
+                    'amount' => ['currency_code' => $this->currency($invoice), 'value' => $this->amount((int) $invoice->amount_cents, $this->currency($invoice))],
                 ]],
                 'payment_source' => ['paypal' => ['experience_context' => [
                     'return_url' => $back, 'cancel_url' => $back, 'user_action' => 'PAY_NOW',
@@ -173,7 +178,7 @@ class PayPalGateway extends HostedGateway
                 'billing_cycles' => [[
                     'frequency' => ['interval_unit' => $invoice->cycle === 'yearly' ? 'YEAR' : 'MONTH', 'interval_count' => 1],
                     'tenure_type' => 'REGULAR', 'sequence' => 1, 'total_cycles' => 0,
-                    'pricing_scheme' => ['fixed_price' => ['value' => $this->amount((int) $invoice->amount_cents), 'currency_code' => $this->currency($invoice)]],
+                    'pricing_scheme' => ['fixed_price' => ['value' => $this->amount((int) $invoice->amount_cents, $this->currency($invoice)), 'currency_code' => $this->currency($invoice)]],
                 ]],
                 'payment_preferences' => ['auto_bill_outstanding' => true, 'payment_failure_threshold' => 3],
             ]);
@@ -253,7 +258,7 @@ class PayPalGateway extends HostedGateway
         $r = $this->http()->post('/v1/billing/plans/' . rawurlencode((string) $sub->json('plan_id')) . '/update-pricing-schemes', [
             'pricing_schemes' => [[
                 'billing_cycle_sequence' => 1,
-                'pricing_scheme' => ['fixed_price' => ['value' => $this->amount($amountCents), 'currency_code' => $price['currency_code']]],
+                'pricing_scheme' => ['fixed_price' => ['value' => $this->amount($amountCents, (string) $price['currency_code']), 'currency_code' => $price['currency_code']]],
             ]],
         ]);
         if (!$r->successful()) {

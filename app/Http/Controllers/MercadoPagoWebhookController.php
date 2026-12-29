@@ -19,7 +19,7 @@ class MercadoPagoWebhookController extends Controller
 
         // Notifications come as JSON body + query (?data.id=...&type=...) or, for the legacy IPN, ?topic=...&id=...
         $type = (string) ($request->input('type') ?? $request->query('type') ?? $request->query('topic') ?? '');
-        $id = (string) ($request->input('data.id') ?? $request->query('data.id') ?? $request->query('id') ?? '');
+        $id = (string) ($request->input('data.id') ?? $request->query('data_id') ?? $request->query('id') ?? '');
 
         if (!$gateway->verifySignature($request)) {
             if (Cache::add('webhook-rejected:mercadopago:' . $request->ip(), 1, 60)) { // one row per address and minute

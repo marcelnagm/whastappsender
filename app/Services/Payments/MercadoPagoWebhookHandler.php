@@ -144,6 +144,13 @@ class MercadoPagoWebhookHandler
     {
         $paidCents = (int) round(((float) ($payment['transaction_amount'] ?? 0)) * 100);
 
+        $currency = strtoupper((string) ($payment['currency_id'] ?? ''));
+        if ($currency !== '' && $currency !== strtoupper((string) ($invoice->currency ?: 'BRL'))) {
+            Log::warning("Payment {$paymentId} is in {$currency}, invoice {$invoice->number} is in {$invoice->currency}; not applied");
+
+            return [self::IGNORED, "currency {$currency} differs from invoice {$invoice->currency}"];
+        }
+
         if ($paidCents < $invoice->amount_cents) {
             Log::warning("Payment {$paymentId} ({$paidCents}) is lower than invoice {$invoice->number} ({$invoice->amount_cents}); not applied");
 
