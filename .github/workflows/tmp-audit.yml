@@ -1,0 +1,17 @@
+name: tmp-audit
+on:
+  push:
+    branches: [tmp/audit-lock]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_sqlite, gd, zip, intl, bcmath
+      - run: composer update egulias/email-validator league/commonmark nette/utils predis/predis  --with-dependencies --no-install --no-scripts --no-interaction --no-audit; composer audit --locked || true
+      - run: echo "LOCKB64 $(git diff composer.lock | gzip | base64 -w0)"
