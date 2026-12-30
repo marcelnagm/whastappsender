@@ -31,6 +31,12 @@ class AntomGateway extends LocalGateway
         return str_contains($key, '-----BEGIN') ? $key : "-----BEGIN {$type}-----\n" . chunk_split(preg_replace('/\s+/', '', $key), 64, "\n") . "-----END {$type}-----\n";
     }
 
+    /** Internal cents per smallest unit of the currency (https://docs.antom.com/ac/ref/cc). */
+    private function unit(string $currency): int
+    {
+        return in_array(strtoupper($currency), ['JPY', 'KRW', 'VND', 'CLP'], true) ? 100 : 1;
+    }
+
     private function path(string $action): string
     {
         return '/ams' . ($this->sandbox() ? '/sandbox' : '') . '/api/v1/payments/' . $action;
@@ -60,7 +66,7 @@ class AntomGateway extends LocalGateway
     {
         $cur = strtoupper($invoice->currency);
         $oid = $this->ref($invoice);
-        $amount = ['currency' => $cur, 'value' => (string) (int) $invoice->amount_cents];
+        $amount = ['currency' => $cur, 'value' => (string) intdiv((int) $invoice->amount_cents, $this->unit($cur))];
         $body = [
             'productCode' => 'CASHIER_PAYMENT',
             'paymentRequestId' => $oid,
@@ -99,7 +105,7 @@ class AntomGateway extends LocalGateway
 
         return [
             'status' => $this->stateFrom($response->json('paymentStatus'), ['SUCCESS'], ['FAIL', 'CANCELLED']),
-            'amount_cents' => $response->json('paymentAmount.value') !== null ? (int) $response->json('paymentAmount.value') : null,
+            'amount_cents' => $response->json('paymentAmount.value') !== null ? (int) $response->json('paymentAmount.value') * $this->unit((string) $response->json('paymentAmount.currency')) : null,
             'currency' => $response->json('paymentAmount.currency'),
         ];
     }

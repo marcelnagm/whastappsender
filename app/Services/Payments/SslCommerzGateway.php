@@ -45,6 +45,7 @@ class SslCommerzGateway extends LocalGateway
             'cus_email' => $request->email,
             'cus_add1' => 'N/A',
             'cus_city' => 'N/A',
+            'cus_postcode' => 'N/A',
             'cus_country' => 'Bangladesh',
             'cus_phone' => 'N/A',
             'shipping_method' => 'NO',

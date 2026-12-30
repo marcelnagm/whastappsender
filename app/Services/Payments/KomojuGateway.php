@@ -25,11 +25,17 @@ class KomojuGateway extends LocalGateway
         return $this->http()->baseUrl('https://komoju.com/api/v1')->withBasicAuth((string) $this->config->access_token, '');
     }
 
+    /** Internal cents per smallest unit of the currency: KOMOJU counts yen as yen, dollars as cents. */
+    private function unit(string $currency): int
+    {
+        return in_array(strtoupper($currency), ['JPY', 'KRW'], true) ? 100 : 1;
+    }
+
     protected function create(Invoice $invoice, PayRequest $request): array
     {
         $cur = strtoupper($invoice->currency);
         $response = $this->api()->post('/sessions', [
-            'amount' => (int) $this->major((int) $invoice->amount_cents, $cur),
+            'amount' => intdiv((int) $invoice->amount_cents, $this->unit($cur)),
             'currency' => $cur,
             'return_url' => $this->back($invoice),
             'email' => $request->email,
@@ -62,7 +68,7 @@ class KomojuGateway extends LocalGateway
             'status' => $this->stateFrom($response->json('status'), ['captured', 'completed'], ['expired', 'cancelled', 'failed']),
             'gateway_id' => $isPayment ? ($response->json('session') ?: $id) : $id,
             'invoice_number' => $response->json('metadata.invoice'),
-            'amount_cents' => $this->fromMajor($response->json('amount'), $cur),
+            'amount_cents' => $response->json('amount') !== null ? (int) $response->json('amount') * $this->unit($cur) : null,
             'currency' => $cur,
         ];
     }

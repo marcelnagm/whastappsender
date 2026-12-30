@@ -93,7 +93,12 @@ class PayTrGateway extends LocalGateway
             return [];
         }
         $paid = $request->input('status') === 'success';
-        $this->remember($id, ['status' => $paid ? 'paid' : 'failed', 'amount_cents' => $paid ? (int) $request->input('total_amount') : null]);
+        $currency = strtoupper((string) $request->input('currency'));
+        $this->remember($id, [
+            'status' => $paid ? 'paid' : 'failed',
+            'amount_cents' => $paid ? (int) $request->input('total_amount') : null,
+            'currency' => $currency === 'TL' ? 'TRY' : ($currency ?: null),
+        ]);
 
         return [['type' => 'notification', 'id' => $id]];
     }

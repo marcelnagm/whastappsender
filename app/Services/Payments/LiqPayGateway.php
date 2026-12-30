@@ -24,13 +24,13 @@ class LiqPayGateway extends LocalGateway
     {
         $key = (string) $this->config->access_token;
 
-        return base64_encode(sha1($key . $data . $key, true));
+        return base64_encode(hash('sha3-256', $key . $data . $key, true));
     }
 
     /** @return array{data:string,signature:string} */
     private function pack(array $params): array
     {
-        $data = base64_encode((string) json_encode($params + ['version' => 3, 'public_key' => (string) $this->config->public_key]));
+        $data = base64_encode((string) json_encode($params + ['version' => 7, 'public_key' => (string) $this->config->public_key]));
 
         return ['data' => $data, 'signature' => $this->sign($data)];
     }

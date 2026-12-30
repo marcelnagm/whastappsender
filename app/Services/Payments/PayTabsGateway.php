@@ -69,8 +69,14 @@ class PayTabsGateway extends LocalGateway
             return [];
         }
 
+        $status = $this->stateFrom($response->json('payment_result.response_status'), ['A'], ['C', 'D', 'E', 'X', 'V']);
+        // an approved authorization, refund or void is not money received
+        if ($status === 'paid' && in_array(strtolower((string) $response->json('tran_type')), ['auth', 'refund', 'void', 'register'], true)) {
+            $status = 'pending';
+        }
+
         return [
-            'status' => $this->stateFrom($response->json('payment_result.response_status'), ['A'], ['D', 'E', 'X', 'V']),
+            'status' => $status,
             'invoice_number' => $response->json('cart_id'),
             'amount_cents' => $this->fromMajor($response->json('cart_amount'), (string) $response->json('cart_currency')),
             'currency' => $response->json('cart_currency'),

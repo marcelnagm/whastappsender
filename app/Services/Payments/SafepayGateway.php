@@ -75,27 +75,27 @@ class SafepayGateway extends LocalGateway
 
     private function tracker(Request $request): string
     {
-        return (string) ($request->input('data.notification.tracker') ?? $request->input('data.tracker') ?? $request->input('data.token') ?? '');
+        return (string) $request->input('data.tracker', '');
     }
 
-    /** X-SFPY-SIGNATURE = HMAC-SHA512(tracker, shared secret). */
+    /** X-SFPY-SIGNATURE = HMAC-SHA512(raw body, shared secret): covers the state and the amount, not only the tracker. */
     public function verifyWebhook(Request $request): bool
     {
         $secret = (string) $this->config->webhook_secret;
-        $tracker = $this->tracker($request);
 
-        return $secret !== '' && $tracker !== '' && hash_equals(hash_hmac('sha512', $tracker, $secret), strtolower((string) $request->header('X-SFPY-SIGNATURE')));
+        return $secret !== '' && hash_equals(hash_hmac('sha512', $request->getContent(), $secret), strtolower((string) $request->header('X-SFPY-SIGNATURE')));
     }
 
     public function webhookEvents(Request $request): array
     {
         $id = $this->tracker($request);
-        $state = strtoupper((string) ($request->input('data.notification.state') ?? $request->input('data.state') ?? ''));
-        if ($id === '' || $state !== 'PAID') {
+        $amount = $request->input('data.amount');   // smallest unit of the currency
+        $currency = strtoupper((string) $request->input('data.currency'));
+        if ($id === '' || $request->input('type') !== 'payment.succeeded' || $request->input('data.state') !== 'TRACKER_ENDED'
+            || !is_numeric($amount) || $currency === '') {
             return [];
         }
-        // the signature only covers the tracker: the amount of the charge is the one we created it with
-        $this->remember($id, ['status' => 'paid']);
+        $this->remember($id, ['status' => 'paid', 'amount_cents' => (int) $amount, 'currency' => $currency]);
 
         return [['type' => 'payment', 'id' => $id]];
     }

@@ -210,7 +210,7 @@ class RegionalGatewaysTest extends TestCase
         $data = base64_encode(json_encode(['order_id' => $oid]));
 
         $this->post('/api/webhooks/liqpay', ['data' => $data, 'signature' => 'x'])->assertStatus(401);
-        $this->post('/api/webhooks/liqpay', ['data' => $data, 'signature' => base64_encode(sha1('k-liqpay' . $data . 'k-liqpay', true))])->assertOk();
+        $this->post('/api/webhooks/liqpay', ['data' => $data, 'signature' => base64_encode(hash('sha3-256', 'k-liqpay' . $data . 'k-liqpay', true))])->assertOk();
 
         $this->assertSame(Invoice::PAID, $invoice->fresh()->status);
     }
@@ -264,5 +264,102 @@ class RegionalGatewaysTest extends TestCase
         $row = collect($response->json('data'))->firstWhere('provider', 'razorpay');
         $this->assertTrue($row['ready']);
         $this->assertSame(['INR'], $row['currencies']);
+    }
+
+    public function test_liqpay_uses_api_version_7(): void
+    {
+        $this->enable('liqpay');
+        [$user, $invoice] = $this->invoice('UAH');
+
+        parse_str((string) parse_url($this->pay($user, $invoice, 'liqpay')->redirectUrl, PHP_URL_QUERY), $query);
+
+        $this->assertSame(7, json_decode(base64_decode($query['data']), true)['version']);
+        $this->assertSame(base64_encode(hash('sha3-256', 'k-liqpay' . $query['data'] . 'k-liqpay', true)), $query['signature']);
+    }
+
+    public function test_komoju_and_antom_amounts_use_the_smallest_currency_unit(): void
+    {
+        $this->enable('komoju', [], ['currencies' => 'JPY,USD']);
+        $this->enable('antom', [], ['currencies' => 'JPY']);
+        [$user, $invoice] = $this->invoice('USD', 1234);
+        $this->fake([
+            'komoju.com/api/v1/sessions' => Http::response(['id' => 'ks1', 'session_url' => 'https://komoju.com/sessions/ks1']),
+            'komoju.com/api/v1/payments/p1' => Http::response(['status' => 'captured', 'session' => 'ks1', 'amount' => 1234, 'currency' => 'USD']),
+            '*payments/pay' => Http::response(['normalUrl' => 'https://global.alipay.com/x']),
+            '*payments/inquiryPayment' => Http::response(['result' => ['resultStatus' => 'S'], 'paymentStatus' => 'SUCCESS', 'paymentAmount' => ['value' => '1500', 'currency' => 'JPY']]),
+        ]);
+        $manager = app(GatewayManager::class);
+
+        $this->pay($user, $invoice, 'komoju');
+        Http::assertSent(fn ($r) => str_contains($r->url(), '/sessions') && $r['amount'] === 1234);
+        $this->assertSame(1234, $manager->driver('komoju')->reconcile('payment.captured', 'p1')[0]['amount_cents']);
+
+        $invoice->forceFill(['currency' => 'JPY', 'amount_cents' => 150000])->save();
+        $this->pay($user, $invoice->fresh(), 'antom');
+        Http::assertSent(fn ($r) => str_ends_with($r->url(), '/payments/pay') && $r['paymentAmount']['value'] === '1500');
+        $this->assertSame(150000, $manager->driver('antom')->reconcile('PAYMENT_RESULT', 'x')[0]['amount_cents']);
+    }
+
+    public function test_sslcommerz_session_sends_the_mandatory_postcode(): void
+    {
+        $this->enable('sslcommerz');
+        [$user, $invoice] = $this->invoice('BDT');
+        $this->fake(['*gwprocess/v4/api.php' => Http::response(['status' => 'SUCCESS', 'GatewayPageURL' => 'https://pay.sslcommerz.com/x'])]);
+
+        $this->pay($user, $invoice, 'sslcommerz');
+
+        Http::assertSent(fn ($r) => $r['cus_postcode'] === 'N/A');
+    }
+
+    public function test_paytabs_approved_refund_is_not_a_payment(): void
+    {
+        $this->enable('paytabs');
+        [, $invoice] = $this->invoice('AED');
+        $this->fake(['secure.paytabs.com/payment/query' => Http::response([
+            'tran_type' => 'Refund', 'cart_id' => $invoice->number, 'cart_amount' => '1500.00', 'cart_currency' => 'AED', 'payment_result' => ['response_status' => 'A'],
+        ])]);
+
+        $this->post('/api/webhooks/paytabs?secret=whs', ['tran_ref' => 'TST1'])->assertOk();
+
+        $this->assertNotSame(Invoice::PAID, $invoice->fresh()->status);
+    }
+
+    public function test_paytr_payment_in_another_currency_is_not_applied(): void
+    {
+        $this->enable('paytr');
+        [, $invoice] = $this->invoice('USD');
+        $invoice->forceFill(['gateway_invoice_id' => 'oid1'])->save();
+        $hash = base64_encode(hash_hmac('sha256', 'oid1whssuccess150000', 'k-paytr', true));
+
+        $this->post('/api/webhooks/paytr', ['merchant_oid' => 'oid1', 'status' => 'success', 'total_amount' => '150000', 'currency' => 'TL', 'hash' => $hash])->assertOk();
+
+        $this->assertNotSame(Invoice::PAID, $invoice->fresh()->status);
+    }
+
+    public function test_safepay_signature_covers_the_body_and_the_amount_is_checked(): void
+    {
+        $this->enable('safepay');
+        [, $invoice] = $this->invoice('PKR');
+        $invoice->forceFill(['gateway_invoice_id' => 'track_1'])->save();
+        $body = fn (int $amount) => json_encode(['type' => 'payment.succeeded', 'data' => ['tracker' => 'track_1', 'state' => 'TRACKER_ENDED', 'amount' => $amount, 'currency' => 'PKR']]);
+        $send = fn (string $content, string $signature) => $this->call('POST', '/api/webhooks/safepay', [], [], [], ['CONTENT_TYPE' => 'application/json', 'HTTP_X_SFPY_SIGNATURE' => $signature], $content);
+        $sign = fn (string $content) => hash_hmac('sha512', $content, 'whs');
+
+        // the old tracker-only signature and a tampered body are refused
+        $send($body(150000), hash_hmac('sha512', 'track_1', 'whs'))->assertStatus(401);
+        $send($body(150000), $sign($body(100)))->assertStatus(401);
+        $send($body(100), $sign($body(100)))->assertOk();
+        $this->assertNotSame(Invoice::PAID, $invoice->fresh()->status);
+
+        $send($body(150000), $sign($body(150000)))->assertOk();
+        $this->assertSame(Invoice::PAID, $invoice->fresh()->status);
+    }
+
+    public function test_paytabs_cancelled_transaction_is_failed(): void
+    {
+        $this->enable('paytabs');
+        $this->fake(['secure.paytabs.com/payment/query' => Http::response(['tran_type' => 'Sale', 'payment_result' => ['response_status' => 'C']])]);
+
+        $this->assertSame('failed', app(GatewayManager::class)->driver('paytabs')->reconcile('transaction', 'TST1')[0]['status']);
     }
 }
