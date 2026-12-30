@@ -88,9 +88,9 @@ class MessengerMediaTest extends TestCase
     public function test_max_uploads_then_attaches_token(): void
     {
         Http::fake([
-            'platform-api.max.ru/uploads*' => Http::response(['url' => 'https://upload.max.test/u/1', 'token' => 'TK']),
+            'platform-api2.max.ru/uploads*' => Http::response(['url' => 'https://upload.max.test/u/1', 'token' => 'TK']),
             'upload.max.test/*' => Http::response(['ok' => true]),
-            'platform-api.max.ru/messages*' => Http::response(['message' => ['body' => ['mid' => 'm1']]]),
+            'platform-api2.max.ru/messages*' => Http::response(['message' => ['body' => ['mid' => 'm1']]]),
         ]);
         $m = $this->send($this->media($this->account('max'), 'mx:9', 'document', 'application/pdf', 'a.pdf'));
 

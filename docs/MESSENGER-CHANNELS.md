@@ -17,6 +17,13 @@ Generic "messenger driver" framework in `app/Services/Messengers`: one `Messenge
 
 REST: `POST /api/v1/channels/messenger/{channel}` with `token` (+ `app_id` for WeChat; `base_url`, `sender` for RCS); list with `GET /api/v1/channels?channel=viber`; remove with `DELETE /api/v1/channels/{id}`. MCP: `connect_messenger_channel`, `list_channels`, `renew_channel_connection`, `remove_channel_account`.
 
+## Provider requirements (checked December 2026)
+- Viber: since 5 Feb 2024 new bots are only created on commercial terms (apply through Rakuten Viber).
+- MAX: the API host is `platform-api2.max.ru`; the server must trust the Russian Ministry of Digital Development (Mintsifry) root certificate. Webhooks need https on port 443 with a trusted certificate.
+- WeChat: customer service messages need a certified account; at most 5 replies within 48 h of the customer's message.
+- LINE: enable "Use webhook" in the LINE Developers Console.
+- Avito: Messenger API access depends on a paid Avito subscription (third-party source; confirm with Avito).
+
 ## Media
 See README §51. Delivery mode per channel: Viber, Twilio, Telnyx and RCS fetch a temporary signed link to the file stored in MinIO; VK, MAX and WeChat get an upload of the bytes. WeChat refuses documents. Inbound files (Viber, VK, MAX, WeChat images, Twilio/Telnyx MMS) are saved to the same bucket. The REST send endpoint is the chat endpoint used for WhatsApp (`file` field), so MCP and API clients need nothing new.
 

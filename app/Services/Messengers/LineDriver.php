@@ -59,12 +59,26 @@ class LineDriver extends MessengerDriver
 
     public function send(Instance $instance, string $remoteId, string $text): string
     {
-        return $this->push($instance, $remoteId, ['type' => 'text', 'text' => mb_substr($text, 0, 5000)]);
+        return $this->push($instance, $remoteId, ['type' => 'text', 'text' => $this->clip($text)]);
+    }
+
+    /** LINE counts the 5000 limit in UTF-16 code units (most emoji count as 2); never cut a character in half. */
+    private function clip(string $text): string
+    {
+        $cut = mb_substr($text, 0, 5000);
+        while (strlen(mb_convert_encoding($cut, 'UTF-16LE', 'UTF-8')) > 10000) {
+            $cut = mb_substr($cut, 0, -1);
+        }
+
+        return $cut;
     }
 
     public function sendMedia(Instance $instance, string $remoteId, array $media): string
     {
         if ($media['type'] !== 'image') {
+            throw new MessengerException(__(':channel only accepts text and images here.', ['channel' => $this->label()]));
+        }
+        if (!in_array($media['mime'], ['image/jpeg', 'image/png'], true) || (int) $media['size'] > 10 * 1024 * 1024) {
             throw new MessengerException(__(':channel only accepts text and images here.', ['channel' => $this->label()]));
         }
         $id = $this->push($instance, $remoteId, ['type' => 'image', 'originalContentUrl' => $media['url'], 'previewImageUrl' => $media['url']]);

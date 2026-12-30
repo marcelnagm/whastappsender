@@ -162,7 +162,7 @@ class MessengerChannelsTest extends TestCase
         Http::fake([
             'chatapi.viber.com/*' => Http::response(['status' => 0, 'message_token' => 'vt1']),
             'api.vk.com/*' => Http::response(['response' => 4242]),
-            'platform-api.max.ru/*' => Http::response(['message' => ['body' => ['mid' => 'mx1']]]),
+            'platform-api2.max.ru/*' => Http::response(['message' => ['body' => ['mid' => 'mx1']]]),
             'x.api.infobip.com/*' => Http::response(['messages' => [['messageId' => 'rc1']]]),
             'api.weixin.qq.com/cgi-bin/token*' => Http::response(['access_token' => 'AT']),
             'api.weixin.qq.com/cgi-bin/message/*' => Http::response(['errcode' => 0]),
@@ -176,7 +176,7 @@ class MessengerChannelsTest extends TestCase
             $this->assertSame('sent', $m->fresh()->status, $ch . ': ' . $m->fresh()->error);
         }
 
-        Http::assertSent(fn (Request $r) => str_contains($r->url(), 'platform-api.max.ru/messages?user_id=9') && $r->hasHeader('Authorization', 'tok') && $r['text'] === 'resposta');
+        Http::assertSent(fn (Request $r) => str_contains($r->url(), 'platform-api2.max.ru/messages?user_id=9') && $r->hasHeader('Authorization', 'tok') && $r['text'] === 'resposta');
         Http::assertSent(fn (Request $r) => str_contains($r->url(), '/rcs/2/messages') && $r->hasHeader('Authorization', 'App tok') && $r['messages'][0]['destinations'][0]['to'] === '551199');
         Http::assertSent(fn (Request $r) => str_contains($r->url(), 'custom/send?access_token=AT') && $r['touser'] === 'o1');
     }
@@ -202,7 +202,7 @@ class MessengerChannelsTest extends TestCase
 
     public function test_rest_connect_and_list(): void
     {
-        Http::fake(['platform-api.max.ru/me' => Http::response(['user_id' => 77, 'name' => 'Bot MAX', 'username' => 'botmax']), 'platform-api.max.ru/subscriptions' => Http::response(['success' => true])]);
+        Http::fake(['platform-api2.max.ru/me' => Http::response(['user_id' => 77, 'name' => 'Bot MAX', 'username' => 'botmax']), 'platform-api2.max.ru/subscriptions' => Http::response(['success' => true])]);
         Sanctum::actingAs($this->user->fresh());
 
         $this->postJson('/api/v1/channels/messenger/max', ['token' => 'mtok'])->assertCreated()->assertJsonPath('data.channel', 'max');

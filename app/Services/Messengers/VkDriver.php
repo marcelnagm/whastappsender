@@ -74,7 +74,7 @@ class VkDriver extends MessengerDriver
     public function send(Instance $instance, string $remoteId, string $text): string
     {
         $id = $this->call((string) $instance->ext_token, 'messages.send', [
-            'user_id' => (int) $remoteId, 'random_id' => random_int(1, PHP_INT_MAX >> 1), 'message' => $text,
+            'user_id' => (int) $remoteId, 'random_id' => random_int(1, 2147483647), 'message' => mb_substr($text, 0, 9000),
         ]);
 
         return (string) (is_array($id) ? ($id[0]['message_id'] ?? uniqid('vk')) : $id);
@@ -103,7 +103,7 @@ class VkDriver extends MessengerDriver
         if (!preg_match('/\d_\d/', $att)) {
             throw new MessengerException('VK: upload failed');
         }
-        $id = $this->call($t, 'messages.send', ['user_id' => $peer, 'random_id' => random_int(1, PHP_INT_MAX >> 1), 'message' => (string) $media['caption'], 'attachment' => $att]);
+        $id = $this->call($t, 'messages.send', ['user_id' => $peer, 'random_id' => random_int(1, 2147483647), 'message' => mb_substr((string) $media['caption'], 0, 9000), 'attachment' => $att]);
 
         return (string) (is_array($id) ? ($id[0]['message_id'] ?? uniqid('vk')) : $id);
     }

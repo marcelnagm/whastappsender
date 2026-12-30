@@ -5,11 +5,12 @@ namespace App\Services\Messengers;
 use App\Models\Instance;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Sleep;
 
-/** MAX messenger bot platform (platform-api.max.ru). Token goes in the Authorization header; webhook calls carry X-Max-Bot-Api-Secret. */
+/** MAX messenger bot platform (platform-api2.max.ru). Token goes in the Authorization header; webhook calls carry X-Max-Bot-Api-Secret. */
 class MaxDriver extends MessengerDriver
 {
-    private const API = 'https://platform-api.max.ru';
+    private const API = 'https://platform-api2.max.ru';
 
     public function key(): string { return 'max'; }
     public function label(): string { return 'MAX'; }
@@ -52,14 +53,14 @@ class MaxDriver extends MessengerDriver
     public function unregister(Instance $instance): void
     {
         try {
-            $this->http((string) $instance->ext_token)->delete(self::API . '/subscriptions', ['url' => $this->webhookUrl($instance)]);
+            $this->http((string) $instance->ext_token)->delete(self::API . '/subscriptions?url=' . urlencode($this->webhookUrl($instance)));
         } catch (\Throwable $e) {
         }
     }
 
     public function send(Instance $instance, string $remoteId, string $text): string
     {
-        $r = $this->ensureOk($this->http((string) $instance->ext_token)->post(self::API . '/messages?user_id=' . urlencode($remoteId), ['text' => $text]), 'MAX');
+        $r = $this->ensureOk($this->http((string) $instance->ext_token)->post(self::API . '/messages?user_id=' . urlencode($remoteId), ['text' => mb_substr($text, 0, 4000)]), 'MAX');
 
         return (string) ($r['message']['body']['mid'] ?? uniqid('mx'));
     }
@@ -78,9 +79,16 @@ class MaxDriver extends MessengerDriver
         if (!$token) {
             throw new MessengerException('MAX: upload returned no token');
         }
-        $r = $this->ensureOk($http->post(self::API . '/messages?user_id=' . urlencode($remoteId), [
-            'text' => (string) $media['caption'], 'attachments' => [['type' => $type, 'payload' => ['token' => $token]]],
-        ]), 'MAX');
+        $body = ['text' => mb_substr((string) $media['caption'], 0, 4000), 'attachments' => [['type' => $type, 'payload' => ['token' => $token]]]];
+        // MAX processes uploads asynchronously and answers "attachment.not.ready" until it is done
+        foreach ([2, 5, 15, 30, null] as $wait) {
+            $res = $this->http((string) $instance->ext_token)->post(self::API . '/messages?user_id=' . urlencode($remoteId), $body);
+            if ($wait === null || $res->json('code') !== 'attachment.not.ready') {
+                break;
+            }
+            Sleep::for($wait)->seconds();
+        }
+        $r = $this->ensureOk($res, 'MAX');
 
         return (string) ($r['message']['body']['mid'] ?? uniqid('mx'));
     }
