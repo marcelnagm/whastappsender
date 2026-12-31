@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "各ステージや各競合他社に対して、何を伝え、何をすべきかの指針。",
     "Service orders for your customers, from opening to completion.": "お客様のためのサービス注文。受付から完了まで。",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "仕入先と発注書。発注を受領すると在庫に加算されます。",
-    "Record hours worked on deals and tickets (last 30 days).": "商談とチケットで記録された作業時間（過去30日間）。"
+    "Record hours worked on deals and tickets (last 30 days).": "商談とチケットで記録された作業時間（過去30日間）。",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "OpenAI の音声は、ご自身のキーでテストするまでオフです。有効にするには .env に AI_SPEECH_OPENAI_ENABLED=true を設定してください。"
 }

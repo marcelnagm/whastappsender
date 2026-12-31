@@ -74,7 +74,9 @@ return [
             'models' => ['gpt-6-luna', 'gpt-6.1-terra', 'gpt-6.2-sol'],
             'docs' => 'https://platform.openai.com/api-keys',
             'transcription_model' => env('AI_TRANSCRIPTION_MODEL_OPENAI', 'gpt-transcribe'),
-            'speech_model' => env('AI_SPEECH_MODEL_OPENAI', 'tts-1'), 'speech_voice' => env('AI_SPEECH_VOICE_OPENAI', 'alloy'), 'speech_format' => 'mp3',
+            // OpenAI voice goes through Chat Completions (tts-1 shuts down on 2027-01-06). Off until tested with a real key.
+            'speech_api' => 'chat', 'speech_enabled' => (bool) env('AI_SPEECH_OPENAI_ENABLED', false),
+            'speech_model' => env('AI_SPEECH_MODEL_OPENAI', 'gpt-audio-1.5'), 'speech_voice' => env('AI_SPEECH_VOICE_OPENAI', 'alloy'), 'speech_format' => 'mp3',
             'vision_model' => env('AI_VISION_MODEL_OPENAI', 'gpt-6-luna'),
         ],
         'anthropic' => [

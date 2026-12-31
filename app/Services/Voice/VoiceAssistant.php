@@ -70,6 +70,9 @@ class VoiceAssistant
             throw new LlmException($why);
         }
         if (!($profile = $this->speechProfile($owner))) {
+            if (\App\Models\AiProfile::where('user_id', $owner->id)->where('enabled', true)->get()->contains(fn ($p) => LlmClient::speechTurnedOff($p))) {
+                throw new LlmException(LlmClient::speechOffMessage());
+            }
             throw new LlmException(__('Turn on an AI agent on Groq or OpenAI (with its API key) to speak.'));
         }
 

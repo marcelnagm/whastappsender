@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "हर चरण में और हर प्रतिस्पर्धी के मुकाबले क्या कहना और करना है।",
     "Service orders for your customers, from opening to completion.": "आपके ग्राहकों के लिए सेवा ऑर्डर, शुरुआत से पूर्ति तक।",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "आपूर्तिकर्ता और खरीद ऑर्डर। ऑर्डर प्राप्त होने पर स्टॉक बढ़ता है।",
-    "Record hours worked on deals and tickets (last 30 days).": "डील और टिकटों पर लगे घंटे दर्ज करें (पिछले 30 दिन)।"
+    "Record hours worked on deals and tickets (last 30 days).": "डील और टिकटों पर लगे घंटे दर्ज करें (पिछले 30 दिन)।",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "OpenAI आवाज़ तब तक बंद है जब तक आप इसे अपनी कुंजी से जाँच न लें। चालू करने के लिए .env में AI_SPEECH_OPENAI_ENABLED=true सेट करें।"
 }

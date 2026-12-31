@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "ما يجب قوله وفعله في كل مرحلة وتجاه كل منافس.",
     "Service orders for your customers, from opening to completion.": "أوامر الخدمة لعملائك، من الفتح حتى الإنجاز.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "الموردون وأوامر الشراء. استلام الطلب يضيف إلى المخزون.",
-    "Record hours worked on deals and tickets (last 30 days).": "سجّل الساعات المعمولة في الصفقات والتذاكر (آخر 30 يومًا)."
+    "Record hours worked on deals and tickets (last 30 days).": "سجّل الساعات المعمولة في الصفقات والتذاكر (آخر 30 يومًا).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "صوت OpenAI متوقف إلى أن تختبره بمفتاحك. اضبط AI_SPEECH_OPENAI_ENABLED=true في ‎.env لتشغيله."
 }

@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "Τι να λέτε και να κάνετε σε κάθε στάδιο και απέναντι σε κάθε ανταγωνιστή.",
     "Service orders for your customers, from opening to completion.": "Παραγγελίες σέρβις για τους πελάτες σας, από το άνοιγμα έως την ολοκλήρωση.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "Προμηθευτές και παραγγελίες αγοράς. Η παραλαβή παραγγελίας αυξάνει το απόθεμα.",
-    "Record hours worked on deals and tickets (last 30 days).": "Καταγράψτε τις ώρες εργασίας σε συμφωνίες και αιτήματα (τελευταίες 30 ημέρες)."
+    "Record hours worked on deals and tickets (last 30 days).": "Καταγράψτε τις ώρες εργασίας σε συμφωνίες και αιτήματα (τελευταίες 30 ημέρες).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "Η φωνή OpenAI είναι απενεργοποιημένη μέχρι να τη δοκιμάσετε με το κλειδί σας. Ορίστε AI_SPEECH_OPENAI_ENABLED=true στο .env για ενεργοποίηση."
 }

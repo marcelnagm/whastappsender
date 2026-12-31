@@ -12,6 +12,7 @@
     </div>
 
     @if (session('success'))<div class="alert alert-success border-0">{{ session('success') }}</div>@endif
+    @if ($profiles->contains(fn ($p) => \App\Services\AI\Llm\LlmClient::speechTurnedOff($p)))<div class="alert alert-warning border-0"><i class="bi bi-volume-mute me-1"></i>{{ \App\Services\AI\Llm\LlmClient::speechOffMessage() }}</div>@endif
 
     <div class="card shadow-sm mb-4"><div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-2">
       <div>

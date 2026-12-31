@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "在每个阶段以及针对每个竞争对手应说什么、做什么。",
     "Service orders for your customers, from opening to completion.": "为您的客户提供的服务单，从开单到完成。",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "供应商与采购订单。收到订单后会增加库存。",
-    "Record hours worked on deals and tickets (last 30 days).": "记录在交易和工单上花费的工时（最近 30 天）。"
+    "Record hours worked on deals and tickets (last 30 days).": "记录在交易和工单上花费的工时（最近 30 天）。",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "OpenAI 语音已关闭，请先用您的密钥测试。在 .env 中设置 AI_SPEECH_OPENAI_ENABLED=true 即可开启。"
 }

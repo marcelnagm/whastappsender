@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "Mit mondjon és tegyen az egyes szakaszokban és az egyes versenytársakkal szemben.",
     "Service orders for your customers, from opening to completion.": "Szerviz-munkalapok ügyfelei számára, a megnyitástól a befejezésig.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "Szállítók és beszerzési rendelések. Rendelés átvétele növeli a készletet.",
-    "Record hours worked on deals and tickets (last 30 days).": "Rögzítse az üzleteken és jegyeken dolgozott órákat (az elmúlt 30 nap)."
+    "Record hours worked on deals and tickets (last 30 days).": "Rögzítse az üzleteken és jegyeken dolgozott órákat (az elmúlt 30 nap).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "Az OpenAI hang ki van kapcsolva, amíg nem próbálja ki a saját kulcsával. A bekapcsoláshoz állítsa be: AI_SPEECH_OPENAI_ENABLED=true a .env fájlban."
 }

@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "Що казати і робити на кожному етапі та проти кожного конкурента.",
     "Service orders for your customers, from opening to completion.": "Сервісні замовлення для ваших клієнтів, від відкриття до завершення.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "Постачальники та замовлення на закупівлю. Отримання замовлення додає до запасів.",
-    "Record hours worked on deals and tickets (last 30 days).": "Фіксуйте години, витрачені на угоди та заявки (останні 30 днів)."
+    "Record hours worked on deals and tickets (last 30 days).": "Фіксуйте години, витрачені на угоди та заявки (останні 30 днів).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "Голос OpenAI вимкнено, доки ви не перевірите його зі своїм ключем. Щоб увімкнути, задайте AI_SPEECH_OPENAI_ENABLED=true у .env."
 }

@@ -3558,5 +3558,6 @@
     "What to say and do at each stage and against each competitor.": "Cosa dire e fare in ogni fase e contro ciascun concorrente.",
     "Service orders for your customers, from opening to completion.": "Ordini di assistenza per i tuoi clienti, dall'apertura al completamento.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "Fornitori e ordini d'acquisto. La ricezione di un ordine aumenta lo stock.",
-    "Record hours worked on deals and tickets (last 30 days).": "Registra le ore lavorate su trattative e ticket (ultimi 30 giorni)."
+    "Record hours worked on deals and tickets (last 30 days).": "Registra le ore lavorate su trattative e ticket (ultimi 30 giorni).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "La voce OpenAI è disattivata finché non la provi con la tua chiave. Imposta AI_SPEECH_OPENAI_ENABLED=true in .env per attivarla."
 }

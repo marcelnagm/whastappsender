@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "Nên nói và làm gì ở từng giai đoạn và với từng đối thủ cạnh tranh.",
     "Service orders for your customers, from opening to completion.": "Đơn dịch vụ cho khách hàng, từ lúc mở đến lúc hoàn thành.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "Nhà cung cấp và đơn mua hàng. Nhận đơn hàng sẽ cộng vào tồn kho.",
-    "Record hours worked on deals and tickets (last 30 days).": "Ghi lại số giờ làm việc cho thương vụ và phiếu (30 ngày qua)."
+    "Record hours worked on deals and tickets (last 30 days).": "Ghi lại số giờ làm việc cho thương vụ và phiếu (30 ngày qua).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "Giọng nói OpenAI đang tắt cho đến khi bạn thử bằng khóa của mình. Đặt AI_SPEECH_OPENAI_ENABLED=true trong .env để bật."
 }

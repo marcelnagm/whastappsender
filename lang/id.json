@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "Apa yang harus dikatakan dan dilakukan di setiap tahap dan terhadap setiap pesaing.",
     "Service orders for your customers, from opening to completion.": "Pesanan layanan untuk pelanggan Anda, dari pembukaan hingga penyelesaian.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "Pemasok dan pesanan pembelian. Menerima pesanan menambah stok.",
-    "Record hours worked on deals and tickets (last 30 days).": "Catat jam kerja pada peluang dan tiket (30 hari terakhir)."
+    "Record hours worked on deals and tickets (last 30 days).": "Catat jam kerja pada peluang dan tiket (30 hari terakhir).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "Suara OpenAI dimatikan sampai Anda mengujinya dengan kunci Anda. Atur AI_SPEECH_OPENAI_ENABLED=true di .env untuk mengaktifkannya."
 }

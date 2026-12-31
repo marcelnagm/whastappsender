@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "Her aşamada ve her rakibe karşı ne söyleyip ne yapacağınız.",
     "Service orders for your customers, from opening to completion.": "Müşterileriniz için açılıştan tamamlanmaya kadar hizmet siparişleri.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "Tedarikçiler ve satın alma siparişleri. Bir siparişi teslim almak stoğa ekler.",
-    "Record hours worked on deals and tickets (last 30 days).": "Fırsatlar ve biletler üzerinde çalışılan saatleri kaydedin (son 30 gün)."
+    "Record hours worked on deals and tickets (last 30 days).": "Fırsatlar ve biletler üzerinde çalışılan saatleri kaydedin (son 30 gün).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "OpenAI sesi, anahtarınızla test edene kadar kapalıdır. Açmak için .env dosyasında AI_SPEECH_OPENAI_ENABLED=true ayarlayın."
 }

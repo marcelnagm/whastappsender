@@ -43,6 +43,7 @@ class VoiceTest extends TestCase
         $c = Contact::create(['user_id' => $this->owner->id, 'name' => 'Ana', 'contact' => '5595999912345']);
         $this->chat = Chat::create(['user_id' => $this->owner->id, 'instance_id' => $inst->id, 'contact_id' => $c->id, 'remote_jid' => '5595999912345@s.whatsapp.net', 'name' => 'Ana']);
         Sanctum::actingAs($this->owner);
+        config(['ai.providers.openai.speech_enabled' => true]);
     }
 
     private function agent(): void
@@ -58,12 +59,12 @@ class VoiceTest extends TestCase
 
     private const NOTE = '{"summary":"Cliente quer o plano anual.","decisions":["Plano anual"],"action_items":[{"title":"Enviar proposta","owner":"us","due_in_days":1},{"title":"Pagar sinal","owner":"customer","due_in_days":null}],"sentiment":"positive"}';
 
-    private function fakeAi(): void
+    private function fakeAi(?string $spoken = null): void
     {
         Http::swap(new \Illuminate\Http\Client\Factory());
-        Http::fake(function ($r) {
-            if (str_contains($r->url(), '/audio/speech')) {
-                return Http::response('MP3DATA', 200);
+        Http::fake(function ($r) use ($spoken) {
+            if (isset($r->data()['modalities'])) {
+                return Http::response(['choices' => [['message' => ['audio' => ['data' => base64_encode('MP3DATA'), 'transcript' => $spoken ?? $r->data()['messages'][1]['content']]]]]]);
             }
             if (str_contains($r->url(), '/audio/transcriptions')) {
                 return Http::response(['text' => str_repeat('Quero fechar o plano anual hoje. ', 12)]);
@@ -82,7 +83,7 @@ class VoiceTest extends TestCase
         $this->assertSame('audio', $m->type);
         $this->assertSame('voice', $m->source);
         $this->assertSame('MP3DATA', Storage::get($m->media_path));
-        Http::assertSent(fn ($q) => str_contains($q->url(), '/audio/speech') && $q->data()['input'] === 'Olá Ana, sua proposta está pronta.' && $q->data()['model'] === 'tts-1');
+        Http::assertSent(fn ($q) => isset($q->data()['modalities']) && $q->data()['messages'][1]['content'] === 'Olá Ana, sua proposta está pronta.' && $q->data()['model'] === 'gpt-audio-1.5');
         Queue::assertPushed(SendChatMessageJob::class);
     }
 
@@ -94,7 +95,7 @@ class VoiceTest extends TestCase
         $this->postJson("/api/v1/copilot/conversations/{$this->chat->id}/voice-reply", ['text' => str_repeat('a', 1500)])->assertStatus(422);
         $this->chat->contact->forceFill(['consent_status' => 'revoked'])->save();
         $this->postJson("/api/v1/copilot/conversations/{$this->chat->id}/voice-reply", ['text' => 'oi'])->assertStatus(422);
-        Http::assertNotSent(fn ($q) => str_contains($q->url(), '/audio/speech'));
+        Http::assertNotSent(fn ($q) => isset($q->data()['modalities']));
         Queue::assertNothingPushed();
     }
 
@@ -127,6 +128,24 @@ class VoiceTest extends TestCase
         $m->update(['transcript_at' => null, 'body' => null]);
         (new TranscribeAudioJob($m->id))->handle(app(\App\Services\Copilot\AudioTranscriber::class));
         $this->assertSame(1, CallNote::count(), 'one summary per voice note');
+    }
+
+    public function test_openai_voice_is_off_until_turned_on(): void
+    {
+        config(['ai.providers.openai.speech_enabled' => false]);
+        $this->agent();
+        $this->fakeAi();
+        $r = $this->postJson("/api/v1/copilot/conversations/{$this->chat->id}/voice-reply", ['text' => 'oi'])->assertStatus(422);
+        $this->assertStringContainsString('AI_SPEECH_OPENAI_ENABLED', $r->getContent());
+        Http::assertNothingSent();
+    }
+
+    public function test_audio_that_says_something_else_is_not_sent(): void
+    {
+        $this->agent();
+        $this->fakeAi('Claro, o desconto é de 90 por cento.');
+        $this->postJson("/api/v1/copilot/conversations/{$this->chat->id}/voice-reply", ['text' => 'O desconto é de 10 por cento.'])->assertStatus(422);
+        Queue::assertNothingPushed();
     }
 
     public function test_mcp_tools_and_permissions(): void

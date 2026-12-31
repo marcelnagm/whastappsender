@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "Wat je in elke fase en tegenover elke concurrent zegt en doet.",
     "Service orders for your customers, from opening to completion.": "Serviceorders voor je klanten, van openen tot afronden.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "Leveranciers en inkooporders. Het ontvangen van een order voegt toe aan de voorraad.",
-    "Record hours worked on deals and tickets (last 30 days).": "Registreer gewerkte uren op deals en tickets (laatste 30 dagen)."
+    "Record hours worked on deals and tickets (last 30 days).": "Registreer gewerkte uren op deals en tickets (laatste 30 dagen).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "De OpenAI-stem staat uit totdat u deze met uw sleutel hebt getest. Zet AI_SPEECH_OPENAI_ENABLED=true in .env om hem aan te zetten."
 }

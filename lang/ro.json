@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "Ce să spui și ce să faci în fiecare etapă și împotriva fiecărui concurent.",
     "Service orders for your customers, from opening to completion.": "Comenzi de service pentru clienții tăi, de la deschidere până la finalizare.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "Furnizori și comenzi de achiziție. Primirea unei comenzi adaugă la stoc.",
-    "Record hours worked on deals and tickets (last 30 days).": "Înregistrează orele lucrate la oportunități și tichete (ultimele 30 de zile)."
+    "Record hours worked on deals and tickets (last 30 days).": "Înregistrează orele lucrate la oportunități și tichete (ultimele 30 de zile).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "Vocea OpenAI este oprită până o testați cu cheia dvs. Setați AI_SPEECH_OPENAI_ENABLED=true în .env pentru a o porni."
 }

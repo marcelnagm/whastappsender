@@ -22,5 +22,6 @@
     "Criado": "Created",
     "Último uso": "Last used",
     "Revogar": "Revoke",
-    "LOTE #": "BATCH #"
+    "LOTE #": "BATCH #",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on."
 }

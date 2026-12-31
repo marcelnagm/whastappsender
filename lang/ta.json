@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "ஒவ்வொரு நிலையிலும் ஒவ்வொரு போட்டியாளருக்கு எதிராகவும் என்ன சொல்ல வேண்டும், என்ன செய்ய வேண்டும்.",
     "Service orders for your customers, from opening to completion.": "உங்கள் வாடிக்கையாளர்களுக்கான சேவை ஆர்டர்கள், தொடக்கம் முதல் நிறைவு வரை.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "சப்ளையர்கள் மற்றும் கொள்முதல் ஆர்டர்கள். ஆர்டரைப் பெறுவது இருப்பில் சேர்க்கிறது.",
-    "Record hours worked on deals and tickets (last 30 days).": "ஒப்பந்தங்கள் மற்றும் டிக்கெட்டுகளில் செலவிட்ட நேரத்தைப் பதிவு செய் (கடந்த 30 நாட்கள்)."
+    "Record hours worked on deals and tickets (last 30 days).": "ஒப்பந்தங்கள் மற்றும் டிக்கெட்டுகளில் செலவிட்ட நேரத்தைப் பதிவு செய் (கடந்த 30 நாட்கள்).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "உங்கள் விசையுடன் சோதிக்கும் வரை OpenAI குரல் அணைக்கப்பட்டிருக்கும். இயக்க .env இல் AI_SPEECH_OPENAI_ENABLED=true என அமைக்கவும்."
 }

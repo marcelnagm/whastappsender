@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "Co říkat a dělat v každé fázi a vůči každému konkurentovi.",
     "Service orders for your customers, from opening to completion.": "Servisní zakázky pro vaše zákazníky, od otevření po dokončení.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "Dodavatelé a nákupní objednávky. Příjem objednávky přidá do skladu.",
-    "Record hours worked on deals and tickets (last 30 days).": "Zaznamenejte hodiny odpracované na obchodech a požadavcích (posledních 30 dní)."
+    "Record hours worked on deals and tickets (last 30 days).": "Zaznamenejte hodiny odpracované na obchodech a požadavcích (posledních 30 dní).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "Hlas OpenAI je vypnutý, dokud ho nevyzkoušíte se svým klíčem. Zapnete ho nastavením AI_SPEECH_OPENAI_ENABLED=true v .env."
 }

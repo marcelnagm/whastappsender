@@ -3566,5 +3566,6 @@
     "What to say and do at each stage and against each competitor.": "ప్రతి దశలో మరియు ప్రతి పోటీదారుకు వ్యతిరేకంగా ఏమి చెప్పాలి మరియు ఏమి చేయాలి.",
     "Service orders for your customers, from opening to completion.": "మీ కస్టమర్ల కోసం సేవా ఆర్డర్లు, ప్రారంభం నుండి పూర్తి వరకు.",
     "Suppliers and purchase orders. Receiving an order adds to the stock.": "సరఫరాదారులు మరియు కొనుగోలు ఆర్డర్లు. ఆర్డర్ స్వీకరించడం స్టాక్‌ను పెంచుతుంది.",
-    "Record hours worked on deals and tickets (last 30 days).": "డీల్స్ మరియు టికెట్లపై పని చేసిన గంటలను నమోదు చేయండి (గత 30 రోజులు)."
+    "Record hours worked on deals and tickets (last 30 days).": "డీల్స్ మరియు టికెట్లపై పని చేసిన గంటలను నమోదు చేయండి (గత 30 రోజులు).",
+    "OpenAI voice is turned off until you test it with your key. Set AI_SPEECH_OPENAI_ENABLED=true in .env to turn it on.": "మీ కీతో పరీక్షించే వరకు OpenAI వాయిస్ ఆఫ్‌లో ఉంటుంది. ఆన్ చేయడానికి .env లో AI_SPEECH_OPENAI_ENABLED=true అని సెట్ చేయండి."
 }
