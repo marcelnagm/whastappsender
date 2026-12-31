@@ -11,7 +11,7 @@
 */
 return [
     'graph_url' => rtrim((string) env('FACEBOOK_GRAPH_URL', 'https://graph.facebook.com'), '/'),
-    'api_version' => env('FACEBOOK_API_VERSION', 'v21.0'),
+    'api_version' => env('FACEBOOK_API_VERSION', 'v25.0'),
 
     // Meta app dashboard > Messenger > Webhooks
     'app_secret' => env('FACEBOOK_APP_SECRET', env('INSTAGRAM_APP_SECRET')),

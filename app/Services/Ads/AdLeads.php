@@ -132,7 +132,7 @@ class AdLeads
             $res = Http::timeout(15)->withToken($c->meta_capi_token)->post(config('facebook.graph_url') . '/' . config('facebook.api_version') . '/' . $c->meta_pixel_id . '/events', ['data' => [[
                 'event_name' => 'Purchase', 'event_time' => \Illuminate\Support\Carbon::parse($lead->won_at)->timestamp, 'event_id' => 'deal-' . $lead->deal_id, 'action_source' => 'system_generated',
                 'user_data' => array_filter(['lead_id' => ctype_digit($lead->external_id) ? (int) $lead->external_id : null, 'em' => $hash(mb_strtolower(trim((string) $contact?->email))), 'ph' => $hash(preg_replace('/\D+/', '', (string) $contact?->contact))]),
-                'custom_data' => ['value' => (float) $lead->deal_value, 'currency' => $lead->deal_currency ?: CurrencySetting::baseFor($c->user_id)],
+                'custom_data' => ['event_source' => 'crm', 'lead_event_source' => (string) config('app.name'), 'value' => (float) $lead->deal_value, 'currency' => $lead->deal_currency ?: CurrencySetting::baseFor($c->user_id)],
             ]]]);
             AdLead::whereKey($lead->id)->update(['conversion_attempts' => $lead->conversion_attempts + 1, 'conversion_status' => $res->successful() ? 'sent' : 'failed',
                 'conversion_error' => $res->successful() ? null : mb_substr((string) $res->json('error.message', 'HTTP ' . $res->status()), 0, 300), 'conversion_sent_at' => $res->successful() ? now() : null]);

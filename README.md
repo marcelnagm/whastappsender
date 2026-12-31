@@ -824,7 +824,7 @@ Customer ◄── Instagram ◄── graph.instagram.com/{version}/me/messages
 ```
 INSTAGRAM_APP_SECRET=your-meta-app-secret
 INSTAGRAM_VERIFY_TOKEN=any-long-random-string-you-also-type-in-the-dashboard
-#INSTAGRAM_API_VERSION=v21.0
+#INSTAGRAM_API_VERSION=v25.0
 #INSTAGRAM_WINDOW_HOURS=24
 #INSTAGRAM_TIMEOUT=30
 #INSTAGRAM_MAX_DOWNLOAD_BYTES=26214400
@@ -865,7 +865,7 @@ Customer ◄── Messenger ◄── graph.facebook.com/{version}/me/messages 
 ```
 FACEBOOK_APP_SECRET=your-meta-app-secret
 FACEBOOK_VERIFY_TOKEN=any-long-random-string
-#FACEBOOK_API_VERSION=v21.0
+#FACEBOOK_API_VERSION=v25.0
 #FACEBOOK_WINDOW_HOURS=24
 #FACEBOOK_TIMEOUT=30
 ```
@@ -2237,10 +2237,10 @@ See the table in [AI Agents](#-ai-agents-multi-provider): `GROQ_API_KEY`, `OPENA
 |---|---|---|
 | `TELEGRAM_API_URL`, `TELEGRAM_TIMEOUT`, `TELEGRAM_MAX_DOWNLOAD_BYTES` | api.telegram.org, 30, 20 MB | Bot API address (self-hosted server), timeout, largest file downloaded |
 | `INSTAGRAM_APP_SECRET`, `INSTAGRAM_VERIFY_TOKEN` | — | Webhook signature check and the verify token typed in the Meta dashboard |
-| `INSTAGRAM_API_VERSION`, `INSTAGRAM_GRAPH_URL`, `INSTAGRAM_TIMEOUT`, `INSTAGRAM_MAX_DOWNLOAD_BYTES` | v21.0 … | Graph API version/address, timeout, download limit |
+| `INSTAGRAM_API_VERSION`, `INSTAGRAM_GRAPH_URL`, `INSTAGRAM_TIMEOUT`, `INSTAGRAM_MAX_DOWNLOAD_BYTES` | v25.0 … | Graph API version/address, timeout, download limit |
 | `INSTAGRAM_WINDOW_HOURS`, `INSTAGRAM_MEDIA_LINK_MINUTES` | 24, 30 | Reply window after the customer's last message; validity of the public media link |
 | `FACEBOOK_APP_SECRET`, `FACEBOOK_VERIFY_TOKEN` | Instagram's | Same as Instagram; default to the Instagram values (one Meta app can serve both) |
-| `FACEBOOK_API_VERSION`, `FACEBOOK_GRAPH_URL`, `FACEBOOK_WINDOW_HOURS`, `FACEBOOK_TIMEOUT`, `FACEBOOK_MAX_DOWNLOAD_BYTES` | v21.0, 24 h … | Same meaning as Instagram |
+| `FACEBOOK_API_VERSION`, `FACEBOOK_GRAPH_URL`, `FACEBOOK_WINDOW_HOURS`, `FACEBOOK_TIMEOUT`, `FACEBOOK_MAX_DOWNLOAD_BYTES` | v25.0, 24 h … | Same meaning as Instagram |
 | `TIKTOK_APP_ID`, `TIKTOK_APP_SECRET` | — | Developer-portal app credentials (OAuth and webhook signature) |
 | `TIKTOK_WINDOW_HOURS`, `TIKTOK_SIGNATURE_TOLERANCE`, `TIKTOK_TIMEOUT`, `TIKTOK_MAX_DOWNLOAD_BYTES` | 48, 300 s, 30, 25 MB | Reply window, accepted clock skew on signatures, timeout, download limit |
 | `TIKTOK_API_URL`, `TIKTOK_AUTH_URL`, `TIKTOK_PATH_SEND`, `_TOKEN`, `_REFRESH`, `_MESSAGES`, `_UPLOAD`, `_DOWNLOAD`, `_WEBHOOK` | TikTok defaults | Endpoint overrides, only if the portal shows different ones for your API version |

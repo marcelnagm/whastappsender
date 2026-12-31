@@ -121,6 +121,9 @@ class EmailMarketingAdsTest extends TestCase
         Deal::query()->update(['status' => 'won', 'closed_at' => now(), 'value' => 100]);
         $this->assertSame(1, app(AdLeads::class)->sendConversions(app(AdLeads::class)->connection($this->owner)));
         $this->assertSame(0, app(AdLeads::class)->sendConversions(app(AdLeads::class)->connection($this->owner)));
+        // Graph API version still supported, and the fields Meta requires for CRM lead events
+        Http::assertSent(fn ($r) => str_contains($r->url(), '/v25.0/123456/events')
+            && $r['data'][0]['custom_data']['event_source'] === 'crm' && $r['data'][0]['custom_data']['lead_event_source'] !== '');
         $this->assertStringContainsString('Cj0abc,CRM sale,', $this->getJson('/api/v1/ads/conversions/google')->json('data.csv'));
     }
 }

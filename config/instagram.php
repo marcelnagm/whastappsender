@@ -10,7 +10,7 @@
 */
 return [
     'graph_url' => rtrim((string) env('INSTAGRAM_GRAPH_URL', 'https://graph.instagram.com'), '/'),
-    'api_version' => env('INSTAGRAM_API_VERSION', 'v21.0'),
+    'api_version' => env('INSTAGRAM_API_VERSION', 'v25.0'),
 
     // Meta app dashboard > Instagram > API setup > Webhooks
     'app_secret' => env('INSTAGRAM_APP_SECRET'),
