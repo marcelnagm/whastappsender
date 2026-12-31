@@ -220,23 +220,18 @@ class CalendarSync
         $ours = CalendarLink::where('user_id', $c->user_id)->where('provider', $c->provider)->pluck('external_id')->all();
         $rows = [];
         if ($c->provider === 'google') {
-            $res = $this->http($c)->get($this->base($c), ['timeMin' => $from->copy()->utc()->format('Y-m-d\TH:i:s\Z'), 'timeMax' => $to->copy()->utc()->format('Y-m-d\TH:i:s\Z'), 'singleEvents' => 'true', 'maxResults' => 250]);
-            if (! $res->successful()) {
-                throw new \RuntimeException('Calendar read failed: HTTP ' . $res->status());
-            }
-            foreach ((array) $res->json('items') as $e) {
+            $query = ['timeMin' => $from->copy()->utc()->format('Y-m-d\TH:i:s\Z'), 'timeMax' => $to->copy()->utc()->format('Y-m-d\TH:i:s\Z'), 'singleEvents' => 'true', 'maxResults' => 250];
+            foreach ($this->pages($c, $this->http($c), $this->base($c), $query) as $e) {
                 if (($e['status'] ?? '') === 'cancelled' || ($e['transparency'] ?? '') === 'transparent' || in_array($e['id'] ?? '', $ours, true) || empty($e['start']['dateTime'])) {
                     continue; // all-day, free or our own events do not block slots
                 }
                 $rows[] = [$e['id'], Carbon::parse($e['start']['dateTime']), Carbon::parse($e['end']['dateTime'])];
             }
         } else {
-            $res = $this->http($c)->withHeaders(['Prefer' => 'outlook.timezone="UTC"'])->get('https://graph.microsoft.com/v1.0/me/calendarView', [
-                'startDateTime' => $from->copy()->utc()->format('Y-m-d\TH:i:s'), 'endDateTime' => $to->copy()->utc()->format('Y-m-d\TH:i:s'), '$top' => 250, '$select' => 'id,start,end,isAllDay,showAs,isCancelled']);
-            if (! $res->successful()) {
-                throw new \RuntimeException('Calendar read failed: HTTP ' . $res->status());
-            }
-            foreach ((array) $res->json('value') as $e) {
+            $query = [
+                'startDateTime' => $from->copy()->utc()->format('Y-m-d\TH:i:s'), 'endDateTime' => $to->copy()->utc()->format('Y-m-d\TH:i:s'), '$top' => 250, '$select' => 'id,start,end,isAllDay,showAs,isCancelled'];
+            $http = $this->http($c)->withHeaders(['Prefer' => 'outlook.timezone="UTC"']);
+            foreach ($this->pages($c, $http, 'https://graph.microsoft.com/v1.0/me/calendarView', $query) as $e) {
                 if (! empty($e['isCancelled']) || ! empty($e['isAllDay']) || in_array($e['showAs'] ?? 'busy', ['free', 'workingElsewhere'], true) || in_array($e['id'] ?? '', $ours, true)) {
                     continue;
                 }
@@ -249,6 +244,27 @@ class CalendarSync
         }
 
         return count($rows);
+    }
+
+    /** Every event of a listing: Google continues with nextPageToken, Graph with the full @odata.nextLink address. */
+    private function pages(CalendarConnection $c, PendingRequest $http, string $url, ?array $query): \Generator
+    {
+        for ($i = 0; $url && $i < 40; $i++) {
+            $res = $query === null ? $http->get($url) : $http->get($url, $query);
+            if (! $res->successful()) {
+                throw new \RuntimeException('Calendar read failed: HTTP ' . $res->status());
+            }
+            $body = (array) $res->json();
+            yield from (array) ($body[$c->provider === 'google' ? 'items' : 'value'] ?? []);
+            if ($c->provider === 'google') {
+                $token = $body['nextPageToken'] ?? null;
+                $query['pageToken'] = $token;
+                $url = $token ? $url : null;
+            } else {
+                $url = $body['@odata.nextLink'] ?? null;
+                $query = null; // the link already carries the parameters
+            }
+        }
     }
 
     public function sync(CalendarConnection $c): array

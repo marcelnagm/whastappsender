@@ -84,7 +84,7 @@ class AiAgentsTest extends TestCase
             return $req->url() === 'https://api.openai.com/v1/chat/completions'
                 && $req->hasHeader('Authorization', 'Bearer sk-secret-1234')
                 && $req['messages'][0] === ['role' => 'system', 'content' => 'sys']
-                && $req['temperature'] === 0.5;
+                && $req['model'] === 'gpt-6-luna' && !isset($req['temperature']); // retired id mapped to its successor
         });
     }
 
@@ -110,9 +110,37 @@ class AiAgentsTest extends TestCase
             return $req->url() === 'https://api.anthropic.com/v1/messages'
                 && $req->hasHeader('x-api-key', 'sk-secret-1234')
                 && $req['system'] === 'sys'
-                && $req['temperature'] === 1.0
+                && !isset($req['temperature'])
                 && $req['messages'] === [['role' => 'user', 'content' => "a\nb"]];
         });
+    }
+
+    public function test_anthropic_older_models_keep_temperature_and_history_never_ends_as_prefill(): void
+    {
+        Http::fake(['api.anthropic.com/*' => Http::response(['content' => [['type' => 'text', 'text' => 'Hi']]])]);
+        app(LlmClient::class)->chat($this->agent(['provider' => 'anthropic', 'model' => 'claude-haiku-4-5-20251001', 'temperature' => 1.5]), 's', [
+            ['role' => 'user', 'content' => 'a'], ['role' => 'assistant', 'content' => 'b'],
+        ]);
+        Http::assertSent(fn ($req) => $req['temperature'] === 1.0 && count($req['messages']) === 3 && $req['messages'][2]['role'] === 'user');
+    }
+
+    public function test_retired_models_are_answered_by_their_successor_without_rewriting_the_agent(): void
+    {
+        Http::fake(['*' => Http::response(['choices' => [['message' => ['content' => 'ok']]]])]);
+        $p = $this->agent(['provider' => 'groq', 'model' => 'llama-3.3-70b-versatile']);
+        app(LlmClient::class)->chat($p, 's', [['role' => 'user', 'content' => 'x']]);
+        Http::assertSent(fn ($req) => $req['model'] === 'openai/gpt-oss-120b');
+        $this->assertSame('llama-3.3-70b-versatile', $p->fresh()->model);
+    }
+
+    public function test_groq_speech_uses_orpheus_and_refuses_text_over_its_limit(): void
+    {
+        Http::fake(['*' => Http::response('RIFF')]);
+        $p = $this->agent(['provider' => 'groq', 'model' => 'openai/gpt-oss-20b']);
+        app(LlmClient::class)->speak($p, 'hello');
+        Http::assertSent(fn ($req) => $req['model'] === 'canopylabs/orpheus-v1-english' && $req['voice'] === 'troy');
+        $this->expectException(\App\Services\AI\Llm\LlmException::class);
+        app(LlmClient::class)->speak($p, str_repeat('a', 201));
     }
 
     public function test_gemini_request_and_parsing(): void

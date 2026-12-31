@@ -34,12 +34,20 @@ return [
     | Models for reports (Insights). Reading a lot of numbers and reasoning about them needs a stronger model than
     | answering a customer, so each provider can name one ('insight_model'); when it does not, the agent's own model
     | is used. Business types marked 'deep' use it, the others ('light') use the agent's model and cost less.
-    | Override per provider with AI_INSIGHT_MODEL_<PROVIDER>, e.g. AI_INSIGHT_MODEL_OPENAI=gpt-4.1.
+    | Override per provider with AI_INSIGHT_MODEL_<PROVIDER>, e.g. AI_INSIGHT_MODEL_OPENAI=gpt-6-luna.
     */
     'insight_models' => [
         'groq' => env('AI_INSIGHT_MODEL_GROQ', 'openai/gpt-oss-120b'),
-        'openai' => env('AI_INSIGHT_MODEL_OPENAI', 'gpt-4.1'),
+        'openai' => env('AI_INSIGHT_MODEL_OPENAI', 'gpt-6-luna'),
         'anthropic' => env('AI_INSIGHT_MODEL_ANTHROPIC', 'claude-sonnet-5-5'),
+    ],
+
+    // ids the provider has shut down (or is about to): agents saved with them are answered by the documented successor
+    'retired_models' => [
+        'groq' => ['llama-3.3-70b-versatile' => 'openai/gpt-oss-120b', 'llama-3.1-8b-instant' => 'openai/gpt-oss-20b'],
+        'openai' => ['gpt-4o-mini' => 'gpt-6-luna', 'gpt-4o' => 'gpt-6-luna', 'gpt-4.1-mini' => 'gpt-6-luna', 'gpt-4.1' => 'gpt-6-luna'],
+        'gemini' => ['gemini-2.0-flash' => 'gemini-3.8-flash', 'gemini-2.0-flash-001' => 'gemini-3.8-flash'],
+        'deepseek' => ['deepseek-chat' => 'deepseek-flash', 'deepseek-reasoner' => 'deepseek-flash'],
     ],
 
     'providers' => [
@@ -50,11 +58,11 @@ return [
             'key_env' => 'GROQ_API_KEY',
             'key' => env('GROQ_API_KEY'), // read here: env() returns null outside config files once config is cached
             'max_tokens_param' => 'max_completion_tokens',
-            'models' => ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b'],
+            'models' => ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'],
             'docs' => 'https://console.groq.com/keys',
             'transcription_model' => env('AI_TRANSCRIPTION_MODEL_GROQ', 'whisper-large-v3-turbo'), // speech to text (voice notes)
-            'speech_model' => env('AI_SPEECH_MODEL_GROQ', 'playai-tts'), 'speech_voice' => env('AI_SPEECH_VOICE_GROQ', 'Fritz-PlayAI'), 'speech_format' => 'wav', // text to speech (voice replies)
-            'vision_model' => env('AI_VISION_MODEL_GROQ', 'meta-llama/llama-4-scout-17b-16e-instruct'),   // reads images (payment proofs)
+            'speech_model' => env('AI_SPEECH_MODEL_GROQ', 'canopylabs/orpheus-v1-english'), 'speech_voice' => env('AI_SPEECH_VOICE_GROQ', 'troy'), 'speech_format' => 'wav', 'speech_max_chars' => 200, // text to speech (voice replies)
+            'vision_model' => env('AI_VISION_MODEL_GROQ', 'qwen/qwen3.8-27b'),   // reads images (payment proofs)
         ],
         'openai' => [
             'label' => 'OpenAI (ChatGPT)',
@@ -63,11 +71,11 @@ return [
             'key_env' => 'OPENAI_API_KEY',
             'key' => env('OPENAI_API_KEY'), // read here: env() returns null outside config files once config is cached
             'max_tokens_param' => 'max_completion_tokens',
-            'models' => ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1-mini', 'gpt-4.1'],
+            'models' => ['gpt-6-luna', 'gpt-6.1-terra', 'gpt-6.2-sol'],
             'docs' => 'https://platform.openai.com/api-keys',
-            'transcription_model' => env('AI_TRANSCRIPTION_MODEL_OPENAI', 'whisper-1'),
+            'transcription_model' => env('AI_TRANSCRIPTION_MODEL_OPENAI', 'gpt-transcribe'),
             'speech_model' => env('AI_SPEECH_MODEL_OPENAI', 'tts-1'), 'speech_voice' => env('AI_SPEECH_VOICE_OPENAI', 'alloy'), 'speech_format' => 'mp3',
-            'vision_model' => env('AI_VISION_MODEL_OPENAI', 'gpt-4o-mini'),
+            'vision_model' => env('AI_VISION_MODEL_OPENAI', 'gpt-6-luna'),
         ],
         'anthropic' => [
             'label' => 'Anthropic (Claude)',
@@ -84,7 +92,7 @@ return [
             'base_url' => 'https://generativelanguage.googleapis.com/v1beta',
             'key_env' => 'GEMINI_API_KEY',
             'key' => env('GEMINI_API_KEY'), // read here: env() returns null outside config files once config is cached
-            'models' => ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
+            'models' => ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.5-pro'],
             'docs' => 'https://aistudio.google.com/apikey',
         ],
         'deepseek' => [
@@ -93,7 +101,7 @@ return [
             'base_url' => 'https://api.deepseek.com/v1',
             'key_env' => 'DEEPSEEK_API_KEY',
             'key' => env('DEEPSEEK_API_KEY'), // read here: env() returns null outside config files once config is cached
-            'models' => ['deepseek-chat', 'deepseek-reasoner'],
+            'models' => ['deepseek-flash', 'deepseek-v4-pro'],
             'docs' => 'https://platform.deepseek.com/api_keys',
         ],
         'mistral' => [

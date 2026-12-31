@@ -101,6 +101,22 @@ class SalesOpsPagesTest extends TestCase
         $this->assertSame(0, \App\Models\CalendarLink::count());
     }
 
+    public function test_busy_import_follows_every_page_of_google_and_graph(): void
+    {
+        $slot = fn (string $id) => ['id' => $id, 'start' => ['dateTime' => now()->addDay()->format('Y-m-d\TH:i:s\Z')], 'end' => ['dateTime' => now()->addDay()->addHour()->format('Y-m-d\TH:i:s\Z')]];
+        \Illuminate\Support\Facades\Http::fake(function ($req) use ($slot) {
+            if (str_contains($req->url(), 'googleapis.com')) {
+                return \Illuminate\Support\Facades\Http::response(str_contains($req->url(), 'pageToken=p2') ? ['items' => [$slot('g2')]] : ['items' => [$slot('g1')], 'nextPageToken' => 'p2']);
+            }
+
+            return \Illuminate\Support\Facades\Http::response(str_contains($req->url(), 'skip=1') ? ['value' => [$slot('m2')]] : ['value' => [$slot('m1')], '@odata.nextLink' => 'https://graph.microsoft.com/v1.0/me/calendarView?skip=1']);
+        });
+        foreach (['google', 'microsoft'] as $provider) {
+            $c = \App\Models\CalendarConnection::create(['user_id' => $this->owner->id, 'provider' => $provider, 'access_token' => 't', 'expires_at' => now()->addHour(), 'sync_out' => false, 'sync_in' => true, 'status' => 'connected']);
+            $this->assertSame(2, app(\App\Services\Calendar\CalendarSync::class)->sync($c)['busy'], $provider);
+        }
+    }
+
     public function test_busy_blocks_remove_booking_slots_and_state_is_checked(): void
     {
         $this->assertFalse(\App\Http\Controllers\Api\CalendarSyncController::stateValid('garbage', $this->owner->id, 'google'));

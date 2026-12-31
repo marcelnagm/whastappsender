@@ -46,7 +46,7 @@ class AiSettingsController extends Controller
     public function create(Request $request)
     {
         return view('ai.form', $this->formData($request, new AiProfile([
-            'enabled' => true, 'provider' => 'groq', 'model' => 'llama-3.3-70b-versatile', 'temperature' => 0.7, 'max_tokens' => 1024,
+            'enabled' => true, 'provider' => 'groq', 'model' => 'openai/gpt-oss-120b', 'temperature' => 0.7, 'max_tokens' => 1024,
         ])));
     }
 

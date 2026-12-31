@@ -57,7 +57,7 @@ class ProfileController extends ApiController
             $data['ai_business_hours_only'] = $request->boolean('ai_business_hours_only');
         }
         if (isset($data['ai_model'])) {
-            $data['ai_model'] = trim((string) $data['ai_model']) ?: 'llama-3.3-70b-versatile';
+            $data['ai_model'] = trim((string) $data['ai_model']) ?: 'openai/gpt-oss-120b';
         }
 
         $user->update($data);

@@ -41,7 +41,7 @@ class AiProfileResolver
             'name' => 'Default agent',
             'enabled' => true,
             'provider' => 'groq',
-            'model' => $user->ai_model ?: 'llama-3.3-70b-versatile',
+            'model' => $user->ai_model ?: 'openai/gpt-oss-120b',
             'temperature' => $user->ai_temperature ?? 0.7,
             'max_tokens' => $user->ai_max_tokens ?? 1024,
             'system_prompt' => $user->ai_system_prompt,

@@ -73,6 +73,19 @@ class ErpSapTest extends TestCase
         $this->assertSame(1, $orders);
     }
 
+    public function test_route_cookie_is_kept_and_rooted_next_link_is_not_doubled(): void
+    {
+        Http::fake([
+            '*/Login' => Http::response(['SessionId' => 's1'], 200, ['Set-Cookie' => 'ROUTEID=.node2; path=/']),
+            '*skip=20*' => Http::response(['value' => [['ItemCode' => 'P2']]]),
+            '*Items*' => Http::response(['value' => [['ItemCode' => 'P1']], 'odata.nextLink' => '/b1s/v1/Items?$skip=20']),
+        ]);
+        $sap = new \App\Services\Erp\SapB1(new ErpConnection($this->conn + ['user_id' => $this->owner->id]));
+
+        $this->assertSame(2, $sap->syncItems($sap->login()));
+        Http::assertSent(fn ($r) => str_contains($r->url(), 'skip=20') && !str_contains($r->url(), 'b1s/v1/b1s') && $r->header('Cookie')[0] === 'B1SESSION=s1; ROUTEID=.node2');
+    }
+
     public function test_bad_credentials_mark_error(): void
     {
         Http::fake(['*/Login' => Http::response(['error' => ['message' => ['value' => 'Invalid password']]], 401)]);

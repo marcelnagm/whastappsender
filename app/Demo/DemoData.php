@@ -341,7 +341,7 @@ class DemoData
         $team = $this->ids['team'];
         $ch = $this->ids['chats'];
         $ms = $this->ids['msg'];
-        $this->ins('ai_profiles', ['user_id' => $u, 'instance_id' => $this->ids['instance'], 'name' => 'Assistente Aurora', 'enabled' => 1, 'provider' => 'groq', 'model' => 'llama-3.3-70b-versatile', 'api_key' => \Illuminate\Support\Facades\Crypt::encryptString('demo-not-a-real-key'), 'temperature' => 0.5, 'max_tokens' => 400,
+        $this->ins('ai_profiles', ['user_id' => $u, 'instance_id' => $this->ids['instance'], 'name' => 'Assistente Aurora', 'enabled' => 1, 'provider' => 'groq', 'model' => 'openai/gpt-oss-120b', 'api_key' => \Illuminate\Support\Facades\Crypt::encryptString('demo-not-a-real-key'), 'temperature' => 0.5, 'max_tokens' => 400,
             'system_prompt' => 'Você é o assistente da Loja Aurora. Seja simpático, objetivo e nunca invente preços.', 'use_knowledge' => 1]);
         $this->ins('copilot_settings', ['user_id' => $u, 'followup_enabled' => 1, 'require_approval' => 1, 'max_per_day' => 20, 'max_per_contact' => 2, 'min_silence_hours' => 24, 'quiet_start' => 20, 'quiet_end' => 8, 'max_discount_pct' => 5, 'min_chance' => 20,
             'instructions' => 'Tom caloroso, frases curtas.', 'auto_transcribe' => 1, 'track_links' => 1, 'agent_language' => 'pt_BR', 'smart_timing' => 1, 'urgency_alerts' => 1, 'read_proofs' => 1, 'sentiment_alerts' => 1,
@@ -378,9 +378,9 @@ class DemoData
         $this->ins('digests', ['user_id' => $u, 'period' => 'daily', 'data' => ['period' => 'daily', 'days' => 1, 'won' => ['count' => 2, 'total_value' => 338], 'waiting' => ['count' => 3], 'overdue_tasks' => ['count' => 2]], 'created_at' => now()->subDay()]);
         $this->ins('crm_questions', ['user_id' => $u, 'asked_by' => $u, 'question' => 'Quais negócios têm mais chance de fechar?', 'queries' => ['top_leads'], 'answer' => 'Os três com maior chance são a cesta da Ana, a cafeteira do Leandro e as canecas da Carla.']);
         foreach (range(1, 40) as $i) {
-            $this->ins('ai_usage', ['user_id' => $u, 'kind' => ['reply', 'copilot_followup', 'copilot_qa', 'copilot_sentiment'][$i % 4], 'provider' => 'groq', 'model' => 'llama-3.3-70b-versatile', 'tokens_in' => random_int(300, 900), 'tokens_out' => random_int(40, 200), 'created_at' => now()->subDays(random_int(0, 25))]);
+            $this->ins('ai_usage', ['user_id' => $u, 'kind' => ['reply', 'copilot_followup', 'copilot_qa', 'copilot_sentiment'][$i % 4], 'provider' => 'groq', 'model' => 'openai/gpt-oss-120b', 'tokens_in' => random_int(300, 900), 'tokens_out' => random_int(40, 200), 'created_at' => now()->subDays(random_int(0, 25))]);
         }
-        $this->ins('ai_disclosures', ['user_id' => $u, 'provider' => 'groq', 'model' => 'llama-3.3-70b-versatile', 'chars' => 1840, 'masked' => 6]);
+        $this->ins('ai_disclosures', ['user_id' => $u, 'provider' => 'groq', 'model' => 'openai/gpt-oss-120b', 'chars' => 1840, 'masked' => 6]);
         $this->ins('knowledge_sources', ['user_id' => $u, 'type' => 'text', 'title' => 'Catálogo da Loja Aurora', 'content' => 'Cestas, kits, canecas e cafés especiais.', 'status' => 'ready', 'chunks_count' => 6, 'last_indexed_at' => now()->subDays(3)]);
     }
 

@@ -40,6 +40,12 @@ class LlmClient
             throw new LlmException(__('Nothing to answer.'));
         }
 
+        $successor = config('ai.retired_models.' . $profile->provider)[$profile->model] ?? null;
+        if ($successor) {
+            $profile = clone $profile; // the stored agent is not rewritten
+            $profile->model = $successor;
+        }
+
         try {
             return match ($provider['protocol']) {
                 'anthropic' => $this->anthropic($profile, $base, $key, $systemPrompt, $messages),
@@ -76,8 +82,10 @@ class LlmClient
         $base = $this->baseUrl($profile, $provider);
 
         try {
+            // gpt-transcribe takes a languages[] list instead of language
+            $hint = $provider['transcription_model'] === 'gpt-transcribe' ? 'languages[]' : 'language';
             $res = Http::withToken((string) $key)->timeout(120)->attach('file', $binary, $filename)
-                ->post($base . '/audio/transcriptions', array_filter(['model' => $provider['transcription_model'], 'response_format' => 'json', 'language' => $language]));
+                ->post($base . '/audio/transcriptions', array_filter(['model' => $provider['transcription_model'], 'response_format' => 'json', $hint => $language]));
         } catch (\Throwable $e) {
             throw new LlmException($this->scrub($e->getMessage(), $key));
         }
@@ -112,6 +120,9 @@ class LlmClient
         }
         $key = $this->apiKey($profile, $provider);
         $format = $provider['speech_format'] ?? 'mp3';
+        if (!empty($provider['speech_max_chars']) && mb_strlen($text) > $provider['speech_max_chars']) {
+            throw new LlmException(__('The provider refused to produce the audio (:s).', ['s' => 'max ' . $provider['speech_max_chars']]));
+        }
         try {
             $res = Http::withToken((string) $key)->timeout(120)->post($this->baseUrl($profile, $provider) . '/audio/speech',
                 ['model' => $provider['speech_model'], 'voice' => $provider['speech_voice'] ?? 'alloy', 'input' => $text, 'response_format' => $format]);
@@ -156,8 +167,7 @@ class LlmClient
                     ['type' => 'image_url', 'image_url' => ['url' => 'data:' . $mime . ';base64,' . base64_encode($binary)]],
                 ]]],
                 ($provider['max_tokens_param'] ?? 'max_tokens') => 400,
-                'temperature' => 0,
-            ]);
+            ] + (str_starts_with($provider['vision_model'], 'gpt-6') ? ['reasoning_effort' => 'none'] : ['temperature' => 0]));
         } catch (\Throwable $e) {
             throw new LlmException($this->scrub($e->getMessage(), $key));
         }
@@ -180,8 +190,8 @@ class LlmClient
             'stream' => false,
         ];
 
-        // reasoning families (o-series, gpt-5) only accept the default temperature
-        if (!($p->provider === 'openai' && preg_match('/^(o\d|gpt-5)/i', $p->model))) {
+        // reasoning families (o-series, gpt-5, gpt-6) only accept the default temperature
+        if (!($p->provider === 'openai' && preg_match('/^(o\d|gpt-[56])/i', $p->model))) {
             $body['temperature'] = (float) $p->temperature;
         }
 
@@ -218,16 +228,23 @@ class LlmClient
             throw new LlmException(__('Nothing to answer.'));
         }
 
+        // no prefill on current models: the last turn must be the user's
+        if (end($turns)['role'] === 'assistant') {
+            $turns[] = ['role' => 'user', 'content' => '(no new message from the customer)'];
+        }
+
+        // Claude 4.7 and later answer 400 to sampling parameters
+        $sampling = preg_match('/^claude-[a-z]+-(4-[7-9]|[5-9])(?!\d)/', $p->model) ? [] : ['temperature' => min(1.0, (float) $p->temperature)];   // Anthropic accepts 0..1
+
         $json = $this->send(
             $this->http()->withHeaders(['x-api-key' => (string) $key, 'anthropic-version' => '2023-06-01']),
             $base . '/messages',
             [
                 'model' => $p->model,
                 'max_tokens' => (int) $p->max_tokens,
-                'temperature' => min(1.0, (float) $p->temperature),   // Anthropic accepts 0..1
                 'system' => $system,
                 'messages' => $turns,
-            ],
+            ] + $sampling,
             $key
         );
 

@@ -15,6 +15,9 @@ use Illuminate\Support\Facades\Http;
  */
 class SapB1
 {
+    /** Load balancer stickiness cookie returned by Login next to B1SESSION. */
+    private ?string $route = null;
+
     public function __construct(private ErpConnection $c) {}
 
     private function url(string $path): string
@@ -35,13 +38,15 @@ class SapB1
         if (! $sid) {
             throw new \RuntimeException('SAP login returned no session');
         }
+        $cookies = implode("\n", $res->toPsrResponse()->getHeader('Set-Cookie'));
+        $this->route = preg_match('/(?:^|\n)ROUTEID=([^;\n]+)/', $cookies, $m) ? $m[1] : null;
 
         return $sid;
     }
 
     private function http(string $sid)
     {
-        return Http::timeout(60)->acceptJson()->withHeaders(['Cookie' => 'B1SESSION=' . $sid, 'Prefer' => 'odata.maxpagesize=200']);
+        return Http::timeout(60)->acceptJson()->withHeaders(['Cookie' => 'B1SESSION=' . $sid . ($this->route ? '; ROUTEID=' . $this->route : ''), 'Prefer' => 'odata.maxpagesize=200']);
     }
 
     /** All rows of a collection, following odata.nextLink (bounded). */
@@ -56,8 +61,9 @@ class SapB1
             foreach ((array) $res->json('value') as $row) {
                 yield $row;
             }
-            $link = $res->json('odata.nextLink') ?? $res->json('@odata.nextLink');
-            $next = $link ? (str_starts_with($link, 'http') ? $link : $this->url($link)) : null;
+            $body = (array) $res->json(); // literal keys: json('odata.nextLink') would read the dot as nesting
+            $link = $body['odata.nextLink'] ?? $body['@odata.nextLink'] ?? null;
+            $next = $link ? (str_starts_with($link, 'http') ? $link : $this->url(preg_replace('~^/?b1s/v1/~', '', $link))) : null; // the link may repeat the service root
         }
     }
 
