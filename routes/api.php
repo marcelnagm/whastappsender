@@ -572,6 +572,7 @@ Route::prefix('v1')->group(function () {
         // Admin
         Route::middleware('admin.api')->prefix('admin')->group(function () {
             Route::get('/revenue', [\App\Http\Controllers\Api\Admin\RevenueController::class, 'report']);
+            Route::get('/integrations/status', [\App\Http\Controllers\Api\Admin\IntegrationStatusController::class, 'index'])->middleware('throttle:6,1');
             Route::get('/payment-gateways', [\App\Http\Controllers\Api\Admin\PaymentGatewaysController::class, 'index']);
             Route::get('/users', [AdminUserController::class, 'index']);
             Route::get('/users/{user}', [AdminUserController::class, 'show']);

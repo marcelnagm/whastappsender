@@ -3025,3 +3025,25 @@ Contacts and open deals with missing or doubtful data. REST `/api/v1/data-qualit
 
 ## §103. Deal comments
 Internal notes on a deal; `@name` creates a task for that team member. REST `/api/v1/deals/{id}/comments`; MCP `list_deal_comments, add_deal_comment`.
+
+## Integration status check
+
+Run this on your own server to see whether each external service is reachable and whether the configured keys are accepted. It only sends `GET` requests: nothing is created, charged or sent, and keys are never shown.
+
+```bash
+php artisan integrations:check            # everything
+php artisan integrations:check ai         # a group: ai, channels, payments, services
+php artisan integrations:check stripe --json
+```
+
+Also `GET /api/v1/admin/integrations/status?only=ai` and the MCP tool `admin_check_integrations` (platform admins only).
+
+| Status | Meaning |
+|---|---|
+| `ok` | The key was accepted |
+| `auth_failed` | The key was refused (401/403) |
+| `error` | The service answered something else to the key |
+| `reachable` | The host answered; no key was tested |
+| `unreachable` | No answer: DNS, firewall, TLS certificate or timeout |
+
+Keys are tested for the AI providers, Evolution API and Qdrant. For payment gateways and the other channels only the network and TLS are checked.

@@ -227,3 +227,7 @@ Allegro 和 Zalo 也可以通过**登录按钮**连接（API `.../connect-url`�
 
 ## 服务、采购与成交（§94–§103）
 工单、工时、供应商与采购、销售手册、团队公告、首次联系时限、交易共享页面、会议时间投票、数据质量和带 @ 提及的评论。均可通过界面、API 和 MCP 使用。
+
+## 集成状态检查
+
+在您的服务器上运行 `php artisan integrations:check`，查看每个外部服务的状态（只读）。也可使用 `GET /api/v1/admin/integrations/status` 或 MCP 工具 `admin_check_integrations`。详见 [README](README.md#integration-status-check)。

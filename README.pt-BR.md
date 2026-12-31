@@ -236,3 +236,7 @@ Campos obrigatórios por etapa, estoque, ativos e garantias, fidelidade, despesa
 
 ## Serviço, compras e negociação (§94–§103)
 Ordens de serviço, horas, fornecedores e compras, playbooks, comunicados, prazo de primeiro contato, sala digital do negócio, enquete de horário, qualidade dos dados e comentários com @menções. Tudo por tela, API e MCP.
+
+## Verificação das integrações
+
+Rode `php artisan integrations:check` no seu servidor para ver o status de cada serviço externo (somente leitura). Também em `GET /api/v1/admin/integrations/status` e na ferramenta MCP `admin_check_integrations`. Detalhes no [README](README.md#integration-status-check).
