@@ -20,6 +20,15 @@ class MediaFetcher
                 $req = $req->withBasicAuth($auth[0], $auth[1]);
             }
             $r = $req->get($url);
+            // one hop (Twilio media redirects to its CDN): the target is checked again and never gets the credentials
+            if ($r->redirect()) {
+                $next = (string) $r->header('Location');
+                $nextHost = parse_url($next, PHP_URL_HOST);
+                if (!$nextHost || parse_url($next, PHP_URL_SCHEME) !== 'https' || !self::publicHost($nextHost)) {
+                    return null;
+                }
+                $r = Http::timeout(30)->withOptions(['allow_redirects' => false])->get($next);
+            }
             if (!$r->successful() || strlen($r->body()) > (int) config('chat.max_upload_kb', 16384) * 1024) {
                 return null;
             }

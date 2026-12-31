@@ -84,6 +84,21 @@ class SmsChannelsTest extends TestCase
         $this->assertSame('Ana', $c->name);
     }
 
+    public function test_twilio_signature_covers_the_untrimmed_body(): void
+    {
+        $i = $this->account('sms_twilio');
+        $params = ['Body' => " oi \n", 'From' => '+5511988887777', 'MessageSid' => 'SM3'];
+        $data = Messengers::driver('sms_twilio')->webhookUrl($i, true);
+        foreach ($params as $k => $v) {
+            $data .= $k . $v;
+        }
+
+        $this->call('POST', "/api/webhooks/messenger/sms_twilio/{$i->id}?s=sekret", $params, [], [], [
+            'CONTENT_TYPE' => 'application/x-www-form-urlencoded', 'HTTP_X_TWILIO_SIGNATURE' => base64_encode(hash_hmac('sha1', $data, 'authtok', true)),
+        ], http_build_query($params))->assertOk();
+        $this->assertSame(1, ChatMessage::count());
+    }
+
     public function test_twilio_ignores_whatsapp_senders(): void
     {
         $i = $this->account('sms_twilio');

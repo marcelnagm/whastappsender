@@ -171,6 +171,20 @@ class MessengerMediaTest extends TestCase
         Http::assertSent(fn (Request $r) => str_contains($r->url(), 'media.files.test') && $r->hasHeader('Authorization'));
     }
 
+    public function test_media_redirect_is_followed_without_credentials_and_only_to_safe_hosts(): void
+    {
+        Http::fake([
+            'api.media.test/ok' => Http::response('', 307, ['Location' => 'https://cdn.media.test/file']),
+            'api.media.test/bad' => Http::response('', 307, ['Location' => 'https://127.0.0.1/file']),
+            'cdn.media.test/*' => Http::response('img', 200, ['Content-Type' => 'image/png']),
+        ]);
+
+        $file = \App\Services\Messengers\MediaFetcher::fetch('https://api.media.test/ok', ['AC1', 'tok']);
+        $this->assertSame('img', $file['binary'] ?? null);
+        Http::assertSent(fn (Request $r) => str_contains($r->url(), 'cdn.media.test') && !$r->hasHeader('Authorization'));
+        $this->assertNull(\App\Services\Messengers\MediaFetcher::fetch('https://api.media.test/bad', ['AC1', 'tok']));
+    }
+
     public function test_rest_send_accepts_base64_and_link_and_requires_text_or_file(): void
     {
         Http::fake([

@@ -92,9 +92,10 @@ class RcsDriver extends MessengerDriver
 
         $events = [];
         foreach ((array) $request->json('results', []) as $m) {
-            $from = (string) ($m['from'] ?? '');
+            // current Infobip inbound payload names the customer "sender"; older one "from"
+            $from = (string) ($m['sender'] ?? $m['from'] ?? '');
             $text = (string) ($m['message']['text'] ?? $m['content']['text'] ?? '');
-            if ($from === '') {
+            if ($from === '' || (!isset($m['message']) && !isset($m['content']))) { // delivery reports carry neither
                 continue;
             }
             $events[] = [

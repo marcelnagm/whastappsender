@@ -73,7 +73,9 @@ class TwilioSmsDriver extends MessengerDriver
 
     private function signatureOk(Request $request, Instance $instance): bool
     {
-        $params = $request->post();
+        // Twilio signs the values as sent; TrimStrings / ConvertEmptyStringsToNull change the request bag, so read the raw body
+        parse_str((string) $request->getContent(), $params);
+        $params = $params ?: $request->post(); // the test client sends no raw body
         ksort($params, SORT_STRING);
         $data = $this->webhookUrl($instance, true);
         foreach ($params as $k => $v) {

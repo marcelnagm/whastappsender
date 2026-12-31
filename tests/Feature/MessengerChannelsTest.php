@@ -148,6 +148,20 @@ class MessengerChannelsTest extends TestCase
         $this->assertSame('unsupported', ChatMessage::where('message_id', 'like', '%r2')->first()->type);
     }
 
+    public function test_rcs_inbound_reads_sender_field_and_skips_reports(): void
+    {
+        $i = $this->account('rcs', ['base_url' => 'https://x.api.infobip.com']);
+
+        $this->postJson("/api/webhooks/messenger/rcs/{$i->id}?s=sekret", ['results' => [
+            ['sender' => '447415774332', 'to' => 'MySender', 'integrationType' => 'RCS', 'messageId' => 'in-1', 'message' => ['type' => 'text', 'text' => 'Hello']],
+            ['sender' => 'MySender', 'to' => '447415774332', 'messageId' => 'dlr-1', 'status' => ['groupName' => 'DELIVERED']],
+        ]])->assertOk();
+
+        $this->assertSame(1, ChatMessage::count());
+        $this->assertSame('Hello', ChatMessage::first()->body);
+        $this->assertSame('rc:447415774332', \App\Models\Chat::first()->remote_jid);
+    }
+
     private function outbound(Instance $i, string $jid, string $body = 'resposta'): ChatMessage
     {
         $c = Contact::create(['user_id' => $this->user->id, 'contact' => $jid, 'status' => $i->channel]);
