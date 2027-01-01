@@ -240,3 +240,7 @@ Campos obligatorios por etapa, inventario, activos y garantías, fidelidad, gast
 ## Comprobación de integraciones
 
 Ejecute `php artisan integrations:check` en su servidor para ver el estado de cada servicio externo (solo lectura). También en `GET /api/v1/admin/integrations/status` y la herramienta MCP `admin_check_integrations`. Detalles en el [README](README.md#integration-status-check).
+
+## Guías de configuración de integraciones
+
+Sitio oficial, requisitos, pasos y pruebas (en inglés): [pagos](docs/integrations/PAYMENTS.md), [canales](docs/integrations/CHANNELS.md), [IA y servicios](docs/integrations/SERVICES.md).

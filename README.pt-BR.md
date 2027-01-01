@@ -240,3 +240,7 @@ Ordens de serviço, horas, fornecedores e compras, playbooks, comunicados, prazo
 ## Verificação das integrações
 
 Rode `php artisan integrations:check` no seu servidor para ver o status de cada serviço externo (somente leitura). Também em `GET /api/v1/admin/integrations/status` e na ferramenta MCP `admin_check_integrations`. Detalhes no [README](README.md#integration-status-check).
+
+## Guias de configuração das integrações
+
+Site oficial, pré-requisitos, passo a passo e teste (em inglês): [pagamentos](docs/integrations/PAYMENTS.md), [canais](docs/integrations/CHANNELS.md), [IA e serviços](docs/integrations/SERVICES.md).

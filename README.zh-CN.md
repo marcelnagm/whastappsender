@@ -231,3 +231,7 @@ Allegro 和 Zalo 也可以通过**登录按钮**连接（API `.../connect-url`�
 ## 集成状态检查
 
 在您的服务器上运行 `php artisan integrations:check`，查看每个外部服务的状态（只读）。也可使用 `GET /api/v1/admin/integrations/status` 或 MCP 工具 `admin_check_integrations`。详见 [README](README.md#integration-status-check)。
+
+## 集成配置指南
+
+官方网站、前提条件、操作步骤与测试方法（英文）：[支付](docs/integrations/PAYMENTS.md)、[渠道](docs/integrations/CHANNELS.md)、[AI 与服务](docs/integrations/SERVICES.md)。
