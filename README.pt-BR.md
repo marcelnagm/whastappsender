@@ -243,4 +243,4 @@ Rode `php artisan integrations:check` no seu servidor para ver o status de cada 
 
 ## Guias de configuração das integrações
 
-Site oficial, pré-requisitos, passo a passo e teste (em inglês): [pagamentos](docs/integrations/PAYMENTS.md), [canais](docs/integrations/CHANNELS.md), [IA e serviços](docs/integrations/SERVICES.md).
+Site oficial, pré-requisitos, passo a passo e teste: [pagamentos](docs/integrations/PAYMENTS.pt-BR.md), [canais](docs/integrations/CHANNELS.pt-BR.md), [IA e serviços](docs/integrations/SERVICES.pt-BR.md).

@@ -17,10 +17,10 @@ Site: https://doc.evolution-api.com/v2/en/env (environment) and https://doc.evol
 
 **Prerequisites:** a running Evolution API server (`docker-compose.yml` includes one) and a phone with WhatsApp.
 
-1. In `.env` set `WHATSAPP_PROTOCOL`, `WHATSAPP_URL`, `WHATSAPP_PORT` to where the app reaches Evolution. Check the port: `.env.example` uses 8081, `docker-compose.yml` publishes 8080.
+1. In `.env` set `WHATSAPP_PROTOCOL`, `WHATSAPP_URL`, `WHATSAPP_PORT` to where the app reaches Evolution. With the bundled compose files use `WHATSAPP_URL=evolution-api` and `WHATSAPP_PORT=8080` (the port inside the Docker network).
 2. Set `WHATSAPP_APIKEY` to a long random value you generate. It must equal Evolution's `AUTHENTICATION_API_KEY` (compose passes it through).
 3. Set `EVOLUTION_WEBHOOK_SECRET` to another random value (the installer generates one). Without it the webhook answers 503.
-4. On Evolution set `WEBHOOK_GLOBAL_ENABLED=true`, `WEBHOOK_GLOBAL_URL=APP_URL/api/webhook/whatsapp?secret=<EVOLUTION_WEBHOOK_SECRET>`, `WEBHOOK_GLOBAL_WEBHOOK_BY_EVENTS=false`. Note: the sample `.env.docker` URL has no `?secret=`; add it.
+4. On Evolution set `WEBHOOK_GLOBAL_ENABLED=true`, `WEBHOOK_GLOBAL_URL=APP_URL/api/webhook/whatsapp?secret=<EVOLUTION_WEBHOOK_SECRET>`, `WEBHOOK_GLOBAL_WEBHOOK_BY_EVENTS=false`. In `.docker/.env.docker`, replace the `CHANGE_ME_TO_EVOLUTION_WEBHOOK_SECRET` placeholder.
 5. Enable events `MESSAGES_SET`, `MESSAGES_UPSERT`, `MESSAGES_UPDATE`, `SEND_MESSAGE`, `CONNECTION_UPDATE`, `CONTACTS_UPSERT` (variables `WEBHOOK_EVENTS_<NAME>=true`).
 6. For the browser QR screen set `MIX_WHATSAPP_PUBLIC_URL`, `_PORT`, `_PROTOCOL` (rebuild the frontend assets afterwards).
 7. In the app open the instances (numbers) screen, create an instance and scan the QR code with WhatsApp > Linked devices.
