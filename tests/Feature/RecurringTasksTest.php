@@ -53,7 +53,8 @@ class RecurringTasksTest extends TestCase
     {
         $t = $this->task('monthly', now()->addDay()->setDate(now()->year + 1, 1, 31)->setTime(9, 0));
         app(FollowUps::class)->toggle($t, $this->owner);
-        $this->assertSame('02-28', Task::where('id', '!=', $t->id)->first()->due_at->format('m-d'));
+        // last day of February of that year (28, or 29 in leap years)
+        $this->assertSame($t->due_at->copy()->setDate($t->due_at->year, 2, 1)->endOfMonth()->format('Y-m-d'), Task::where('id', '!=', $t->id)->first()->due_at->format('Y-m-d'));
 
         $plain = Task::create(['user_id' => $this->owner->id, 'title' => 'x', 'due_at' => now()->addDay(), 'assigned_to' => $this->owner->id, 'created_by' => $this->owner->id]);
         app(FollowUps::class)->toggle($plain, $this->owner);
